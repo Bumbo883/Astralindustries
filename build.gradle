@@ -1,0 +1,17 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+version = '0.1.0-alpha.1'
+group = 'dev.astralindustries'
+base { archivesName = 'astral_industries' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+neoForge {
+    version = project.neo_version
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+    }
+    mods { astral_industries { sourceSet(sourceSets.main) } }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
