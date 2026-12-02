@@ -1,0 +1,39 @@
+{
+  "carvers": [],
+  "downfall": 0,
+  "effects": {
+    "water_color": 4159443
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "astral_industries:survey_site"
+    ],
+    [],
+    [
+      "astral_industries:martian_hematite_ore",
+      "astral_industries:martian_crystal_ore",
+      "astral_industries:mars_secondary_ore"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [{"type":"astral_industries:basalt_grazer","weight":13,"minCount":2,"maxCount":3}],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.15
+}

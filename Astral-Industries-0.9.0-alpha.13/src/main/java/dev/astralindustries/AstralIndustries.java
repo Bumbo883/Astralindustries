@@ -1,0 +1,33 @@
+package dev.astralindustries;
+import dev.astralindustries.moon.LunarOutpostStructure;
+import dev.astralindustries.moon.MoonSurvival;
+import dev.astralindustries.orbit.OrbitalProgress;
+import dev.astralindustries.registry.AstralContent;
+import dev.astralindustries.rocket.RocketItem;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+@Mod(AstralIndustries.MOD_ID)
+public final class AstralIndustries {
+    public static final String MOD_ID = "astral_industries";
+    public AstralIndustries(IEventBus bus, net.neoforged.fml.ModContainer container) {
+        RocketItem.register(bus);
+        dev.astralindustries.industrial.OilFieldFeature.register(bus);
+        dev.astralindustries.industrial.OilRefiningRecipe.register(bus);
+        MoonSurvival.register(bus);
+        LunarOutpostStructure.register(bus);
+        OrbitalProgress.register(bus);
+        dev.astralindustries.orbit.SurveySiteFeature.register(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MoonSurvival::onPlayerTick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MoonSurvival::onPlayerChangedDimension);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MoonSurvival::onLivingFall);
+        dev.astralindustries.fauna.PlanetFauna.register(bus);
+        AstralContent.register(bus);
+        dev.astralindustries.industrial.PressRecipe.register(bus);
+        dev.astralindustries.industrial.AlloyRecipe.register(bus);
+        dev.astralindustries.industrial.OxygenRecipe.register(bus);
+        dev.astralindustries.industrial.OrbitalRefiningRecipe.register(bus);
+        dev.astralindustries.industrial.AntimatterSynthesisRecipe.register(bus);
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,
+                dev.astralindustries.industrial.IndustrialConfig.SPEC);
+    }
+}

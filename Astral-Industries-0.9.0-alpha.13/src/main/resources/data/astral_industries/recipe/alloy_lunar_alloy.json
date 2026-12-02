@@ -1,0 +1,5 @@
+{
+  "type": "astral_industries:alloying",
+  "ingredients": ["astral_industries:lunar_crystal", "astral_industries:structural_alloy"],
+  "result": { "id": "astral_industries:lunar_alloy" }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "ACA",
+    "PEP"
+  ],
+  "key": {
+    "P": "astral_industries:lunar_alloy_plate",
+    "F": "astral_industries:industrial_frame",
+    "A": "minecraft:copper_ingot",
+    "C": "astral_industries:advanced_circuit",
+    "E": "astral_industries:energy_cell"
+  },
+  "result": {
+    "id": "astral_industries:orbital_refiner"
+  }
+}

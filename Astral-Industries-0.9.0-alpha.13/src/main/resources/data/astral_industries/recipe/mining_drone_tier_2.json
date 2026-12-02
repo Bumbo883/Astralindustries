@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "CAC",
+    " E "
+  ],
+  "key": {
+    "P": "astral_industries:lunar_alloy_plate",
+    "C": "minecraft:iron_pickaxe",
+    "A": "astral_industries:mining_drone",
+    "E": "astral_industries:advanced_circuit"
+  },
+  "result": {
+    "id": "astral_industries:mining_drone_tier_2"
+  }
+}

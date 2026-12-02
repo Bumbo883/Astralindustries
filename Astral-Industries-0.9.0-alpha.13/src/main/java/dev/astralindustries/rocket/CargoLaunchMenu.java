@@ -1,0 +1,122 @@
+package dev.astralindustries.rocket;
+
+import dev.astralindustries.orbit.CargoMission;
+import dev.astralindustries.orbit.CargoMission.Route;
+import dev.astralindustries.orbit.CargoMission.Status;
+import dev.astralindustries.orbit.SurveyTarget;
+import dev.astralindustries.registry.Machines;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+
+public final class CargoLaunchMenu extends AbstractContainerMenu {
+    public static final int LAUNCH = 0;
+    public static final int ABORT = 1;
+    public static final int SELECT_TARGET = 2;
+    private static final int STATUS = 0;
+    private static final int ROUTE = 1;
+    private static final int FUEL = 2;
+    private static final int COST = 3;
+    private static final int SECONDS = 4;
+    private static final int TARGET = 5;
+    private static final int SECTOR = 6;
+    private final Player owner;
+    private final ContainerLevelAccess access;
+    private final BoardableRocketEntity rocket;
+    private final SimpleContainerData data = new SimpleContainerData(7);
+
+    public CargoLaunchMenu(int id, Inventory inventory) {
+        this(id, inventory, ContainerLevelAccess.NULL, null);
+    }
+
+    CargoLaunchMenu(int id, Inventory inventory, ContainerLevelAccess access, BoardableRocketEntity rocket) {
+        super(Machines.CARGO_LAUNCH_MENU.get(), id);
+        this.owner = inventory.player;
+        this.access = access;
+        this.rocket = rocket;
+        addSlot(new Slot(rocket == null ? new SimpleContainer(1) : rocket.cargo(), 0, 21, 38) {
+            @Override public boolean mayPlace(ItemStack stack) {
+                return canLoad(owner) && CargoMission.of(stack) != null;
+            }
+
+            @Override public boolean mayPickup(Player player) { return player == owner && canLoad(player); }
+            @Override public int getMaxStackSize() { return 1; }
+        });
+        addStandardInventorySlots(inventory, 8, 109);
+        addDataSlots(data);
+        refresh();
+    }
+
+    private boolean canLoad(Player player) {
+        if (player.level().isClientSide()) {
+            return switch (status()) {
+                case NO_ROCKET, COUNTDOWN, ASCENT, RETURNING -> false;
+                default -> true;
+            };
+        }
+        return rocket != null && stillValid(player) && rocket.canHandleCargo(player);
+    }
+
+    @Override public boolean stillValid(Player player) {
+        return player == owner && stillValid(access, player, Machines.CARGO_LAUNCH_CONTROL.get())
+                && access.evaluate((level, pos) -> rocket == null
+                        || CargoLaunchControlBlock.findCargo(level, pos, level.getBlockState(pos), player) == rocket, true);
+    }
+
+    private void refresh() {
+        if (!(owner.level() instanceof ServerLevel level)) return;
+        CargoMission mission = rocket == null ? null : rocket.cargoMission();
+        data.set(STATUS, (rocket == null ? Status.NO_ROCKET : rocket.cargoStatus(level, owner)).ordinal());
+        data.set(ROUTE, mission == null ? 0 : mission.route().ordinal() + 1);
+        data.set(FUEL, rocket == null ? 0 : RocketItem.fuelLevel(rocket.getItem()));
+        data.set(COST, mission == null ? 0 : mission.fuel());
+        data.set(TARGET, mission == null || mission.target() == null ? 0 : mission.target().ordinal() + 1);
+        data.set(SECTOR, mission == null ? 0 : mission.sector() + 1);
+        data.set(SECONDS, rocket == null ? 0 : rocket.cargoSeconds());
+    }
+
+    @Override public void broadcastChanges() {
+        refresh();
+        super.broadcastChanges();
+    }
+
+    @Override public boolean clickMenuButton(Player player, int button) {
+        if (rocket == null || !(player.level() instanceof ServerLevel level) || !stillValid(player)) return false;
+        boolean changed = switch (button) {
+            case LAUNCH -> rocket.beginCargo(level, player);
+            case ABORT -> rocket.cancelCargo(level, player);
+            case SELECT_TARGET -> rocket.nextCargoTarget(player);
+            default -> false;
+        };
+        refresh();
+        return changed;
+    }
+
+    @Override public ItemStack quickMoveStack(Player player, int index) {
+        Slot slot = slots.get(index);
+        if (!slot.hasItem() || !slot.mayPickup(player)) return ItemStack.EMPTY;
+        var stack = slot.getItem();
+        var original = stack.copy();
+        boolean moved = index == 0 ? moveItemStackTo(stack, 1, slots.size(), true)
+                : moveItemStackTo(stack, 0, 1, false);
+        if (!moved) return ItemStack.EMPTY;
+        if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
+        else slot.setChanged();
+        slot.onTake(player, stack);
+        return original;
+    }
+
+    public Status status() { return Status.values()[data.get(STATUS)]; }
+    public Route route() { return data.get(ROUTE) == 0 ? null : Route.values()[data.get(ROUTE) - 1]; }
+    public SurveyTarget target() { return data.get(TARGET) == 0 ? null : SurveyTarget.values()[data.get(TARGET) - 1]; }
+    public int sector() { return data.get(SECTOR); }
+    public int fuel() { return data.get(FUEL); }
+    public int cost() { return data.get(COST); }
+    public int seconds() { return data.get(SECONDS); }
+}

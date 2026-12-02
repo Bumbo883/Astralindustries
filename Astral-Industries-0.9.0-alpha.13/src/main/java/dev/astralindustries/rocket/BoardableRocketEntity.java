@@ -1,0 +1,655 @@
+package dev.astralindustries.rocket;
+
+import dev.astralindustries.orbit.CargoMission;
+import dev.astralindustries.orbit.CargoMission.Status;
+import dev.astralindustries.orbit.DysonArray;
+import dev.astralindustries.orbit.SurveyTarget;
+import java.util.Set;
+import net.minecraft.world.SimpleContainer;
+import dev.astralindustries.registry.Machines;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.phys.Vec3;
+
+public final class BoardableRocketEntity extends ItemEntity {
+    public static final int COUNTDOWN_TICKS = 50;
+    public static final int ASCENT_TICKS = 92;
+    static final int CARGO_FLIGHT_HEIGHT = 28;
+    static final int ROUTE_CLEARANCE = 42;
+    private static final EntityDataAccessor<Integer> FLIGHT_STAGE =
+            SynchedEntityData.defineId(BoardableRocketEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> TRANSIT_SECONDS =
+            SynchedEntityData.defineId(BoardableRocketEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DESCENT =
+            SynchedEntityData.defineId(BoardableRocketEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> LANDING_MODULE =
+            SynchedEntityData.defineId(BoardableRocketEntity.class, EntityDataSerializers.BOOLEAN);
+    private SurveyTarget cargoTarget = SurveyTarget.MOON;
+    private int solarSector;
+    private final SimpleContainer cargo = new SimpleContainer(1);
+    private BlockPos cargoDeparture;
+    private int cargoCountdown;
+    private boolean cargoReturning;
+    private boolean recoverCargoAfterLoad;
+    private int ignitionTicks;
+    private LandingApproach approach;
+    private int ascentTicks;
+    private BlockPos departure;
+    private int cruiseTicks;
+    private int cruiseDuration;
+    private int ceiling;
+    private boolean interruptedFlight;
+
+    public BoardableRocketEntity(EntityType<? extends BoardableRocketEntity> type, Level level) {
+        super(type, level);
+        setNeverPickUp();
+        setUnlimitedLifetime();
+        setInvulnerable(true);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder data) {
+        super.defineSynchedData(data);
+        data.define(FLIGHT_STAGE, 0);
+        data.define(TRANSIT_SECONDS, 0);
+        data.define(DESCENT, 0);
+        data.define(LANDING_MODULE, false);
+    }
+
+    /** Negative during countdown, positive during ascent, zero outside the sequence. */
+    public int flightStage() {
+        return entityData.get(FLIGHT_STAGE);
+    }
+
+    public int transitSeconds() { return entityData.get(TRANSIT_SECONDS); }
+
+    public int descentPercent() { return entityData.get(DESCENT); }
+
+    public boolean isLandingModule() { return entityData.get(LANDING_MODULE); }
+
+    @Override protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        if (RocketItem.profile(getItem()) == RocketProfile.CARGO) {
+            output.store("cargo_target", SurveyTarget.CODEC, cargoTarget);
+            output.putInt("solar_sector", solarSector);
+            output.store("cargo_payload", ItemStack.OPTIONAL_CODEC, cargo.getItem(0));
+            if (cargoDeparture != null) output.store("cargo_departure", BlockPos.CODEC, cargoDeparture);
+        }
+        if (departure != null) output.store("flight_departure", BlockPos.CODEC, departure);
+        output.putBoolean("landing_module", isLandingModule());
+        if (approach != null) output.store("flight_landing", BlockPos.CODEC, approach.pos());
+    }
+
+    @Override protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        if (RocketItem.profile(getItem()) == RocketProfile.CARGO) {
+            cargoTarget = input.read("cargo_target", SurveyTarget.CODEC).orElse(SurveyTarget.MOON);
+            solarSector = Math.clamp(input.getIntOr("solar_sector", 0), 0, DysonArray.SECTORS - 1);
+            cargo.setItem(0, input.read("cargo_payload", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
+            cargoDeparture = input.read("cargo_departure", BlockPos.CODEC).orElse(null);
+            recoverCargoAfterLoad = cargoDeparture != null;
+        }
+        departure = input.read("flight_departure", BlockPos.CODEC).orElse(null);
+        interruptedFlight = departure != null;
+        entityData.set(LANDING_MODULE, input.getBooleanOr("landing_module", false));
+        approach = input.read("flight_landing", BlockPos.CODEC)
+                .map(pos -> new LandingApproach(pos, isLandingModule())).orElse(null);
+        if (approach != null) entityData.set(DESCENT, 1);
+    }
+
+    @Override
+    public void tick() {
+        if (level() instanceof ServerLevel && interruptedFlight) {
+            interruptedFlight = false;
+            abortFlight();
+        }
+        if (level() instanceof ServerLevel server && RocketItem.profile(getItem()) == RocketProfile.CARGO) {
+            // Old visual-only flights may exist in a save.
+            if (getTarget() == null) {
+                discard();
+                return;
+            }
+            if (recoverCargoAfterLoad) {
+                recoverCargoAfterLoad = false;
+                parkCargo(server);
+            }
+            if (cargoDeparture != null) tickCargo(server);
+        }
+        if (level() instanceof ServerLevel server && departure != null) {
+            advanceAscent(server);
+            if (isRemoved()) return;
+        }
+        if (level() instanceof ServerLevel server && approach != null) advanceDescent(server);
+        super.tick();
+        if (level() instanceof ServerLevel server && ignitionTicks > 0) {
+            if (!isVehicle()) {
+                ignitionTicks = 0;
+                entityData.set(FLIGHT_STAGE, 0);
+            } else if (--ignitionTicks == 0) {
+                entityData.set(FLIGHT_STAGE, 0);
+                ignite(server);
+            } else {
+                entityData.set(FLIGHT_STAGE, -ignitionTicks);
+                if (ignitionTicks <= 24 && ignitionTicks % 3 == 0) {
+                    server.sendParticles(ParticleTypes.POOF, getX(), getY() + 0.15, getZ(),
+                            9, 0.42, 0.12, 0.42, 0.045);
+                }
+            }
+        }
+        if (level() instanceof ServerLevel serverLevel && tickCount % 2 == 0 && getDeltaMovement().y > 0.04) {
+            double exhaustY = getY() - 0.1;
+            serverLevel.sendParticles(ParticleTypes.FLAME, getX(), exhaustY, getZ(), 7, 0.17, 0.18, 0.17, 0.07);
+            serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), exhaustY - 0.35, getZ(),
+                    6, 0.31, 0.28, 0.31, 0.055);
+            serverLevel.sendParticles(ParticleTypes.CLOUD, getX(), exhaustY - 0.7, getZ(),
+                    7, 0.45, 0.36, 0.45, 0.07);
+        }
+    }
+
+    BlockPos cargoPad() {
+        if (RocketItem.profile(getItem()) != RocketProfile.CARGO) return null;
+        return cargoDeparture == null ? blockPosition() : cargoDeparture;
+    }
+
+    SimpleContainer cargo() { return cargo; }
+
+    CargoMission cargoMission() { return CargoMission.of(cargo.getItem(0), cargoTarget, solarSector); }
+
+    boolean nextCargoTarget(Player player) {
+        CargoMission mission = cargoMission();
+        if (!canHandleCargo(player) || mission == null) return false;
+        if (mission.solarPart() != null) {
+            solarSector = (solarSector + 1) % DysonArray.SECTORS;
+            return true;
+        }
+        if (mission.target() == null) return false;
+        var targets = SurveyTarget.values();
+        cargoTarget = targets[(cargoTarget.ordinal() + 1) % targets.length];
+        return true;
+    }
+
+    boolean canHandleCargo(Player player) {
+        return cargoDeparture == null && ownsCargo(player) && isAtLaunchDeck(blockPosition());
+    }
+
+    boolean ownsCargo(Player player) {
+        return player.isAlive() && !player.isSpectator() && player.level() == level() && !isRemoved()
+                && RocketItem.profile(getItem()) == RocketProfile.CARGO && player.getUUID().equals(getTarget());
+    }
+
+    int cargoSeconds() { return (cargoCountdown + 19) / 20; }
+
+    Status cargoStatus(ServerLevel level, Player owner) {
+        if (!ownsCargo(owner)) return Status.NO_ROCKET;
+        if (cargoReturning) return Status.RETURNING;
+        if (cargoDeparture != null) return cargoCountdown > 0 ? Status.COUNTDOWN : Status.ASCENT;
+        if (!isAtLaunchDeck(blockPosition())) return Status.NO_ROCKET;
+        return checkCargo(level, owner, blockPosition());
+    }
+
+    private Status checkCargo(ServerLevel level, Player owner, BlockPos pad) {
+        if (!level.getBlockState(pad).is(Machines.ROCKET_LAUNCH_PAD.get())
+                || !RocketLaunchPadBlock.hasCrewedClearance(level, pad, CARGO_FLIGHT_HEIGHT + 4)) {
+            return Status.OBSTRUCTED;
+        }
+        CargoMission mission = cargoMission();
+        return mission == null ? Status.EMPTY : mission.readiness(level, owner, getItem());
+    }
+
+    boolean beginCargo(ServerLevel level, Player owner) {
+        if (cargoStatus(level, owner) != Status.READY) return false;
+        cargoDeparture = blockPosition();
+        cargoCountdown = COUNTDOWN_TICKS;
+        entityData.set(FLIGHT_STAGE, -cargoCountdown);
+        return true;
+    }
+
+    boolean cancelCargo(ServerLevel level, Player owner) {
+        if (!ownsCargo(owner) || cargoCountdown <= 0) return false;
+        parkCargo(level);
+        return true;
+    }
+
+    private void tickCargo(ServerLevel level) {
+        double deckY = cargoDeparture.getY() + RocketLaunchPadBlock.DECK_HEIGHT + 0.01;
+        if (cargoReturning) {
+            if (getY() - deckY <= 0.08 || verticalCollision) parkCargo(level);
+            else {
+                setDeltaMovement(0, -Math.min(0.8, Math.max(0.08, (getY() - deckY) * 0.13)), 0);
+                needsSync = true;
+            }
+            return;
+        }
+        Player owner = level.getPlayerByUUID(getTarget());
+        if (owner == null || !ownsCargo(owner)) {
+            parkCargo(level);
+            return;
+        }
+        if (cargoCountdown > 0) {
+            entityData.set(FLIGHT_STAGE, -cargoCountdown);
+            if (--cargoCountdown != 0) {
+                if (cargoCountdown <= 20 && cargoCountdown % 4 == 0) {
+                    level.sendParticles(ParticleTypes.POOF, getX(), getY() + 0.15, getZ(), 9, 0.42, 0.12, 0.42, 0.045);
+                }
+                return;
+            }
+            if (checkCargo(level, owner, cargoDeparture) != Status.READY) {
+                abortCargo(level, owner);
+                return;
+            }
+            setNoGravity(true);
+            setOnGround(false);
+            setDeltaMovement(0, 0.16, 0);
+            needsSync = true;
+            entityData.set(FLIGHT_STAGE, 1);
+            RocketLaunchPadBlock.emitLaunchEffect(level, cargoDeparture);
+            return;
+        }
+        double climbed = getY() - deckY;
+        if (verticalCollision || !level.getBlockState(cargoDeparture).is(Machines.ROCKET_LAUNCH_PAD.get())) {
+            abortCargo(level, owner);
+            return;
+        }
+        if (climbed >= CARGO_FLIGHT_HEIGHT) {
+            CargoMission mission = cargoMission();
+            ItemStack rocket = getItem().copy();
+            if (checkCargo(level, owner, cargoDeparture) != Status.READY
+                    || !CargoMission.dispatch(level, owner, rocket, cargo.getItem(0), cargoTarget, solarSector)) {
+                abortCargo(level, owner);
+                return;
+            }
+            setItem(rocket);
+            cargo.setItem(0, ItemStack.EMPTY);
+            cargoReturning = true;
+            setDeltaMovement(Vec3.ZERO);
+            owner.sendSystemMessage(Component.translatable(switch (mission.route()) {
+                case DYSON -> "message.astral_industries.dyson_dispatched";
+                case PLANETARY_STATION -> "message.astral_industries.station_kit_dispatched";
+                default -> "message.astral_industries.cargo_dispatched";
+            }));
+            return;
+        }
+        entityData.set(FLIGHT_STAGE, Math.clamp((int) (climbed * ASCENT_TICKS / CARGO_FLIGHT_HEIGHT), 1, ASCENT_TICKS));
+        setDeltaMovement(0, Math.min(1.25, 0.22 + climbed * 0.09), 0);
+        needsSync = true;
+    }
+
+    private void abortCargo(ServerLevel level, Player owner) {
+        parkCargo(level);
+        owner.sendOverlayMessage(Component.translatable("message.astral_industries.cargo_aborted"));
+    }
+
+    private void parkCargo(ServerLevel level) {
+        Vec3 safe = Vec3.atBottomCenterOf(cargoDeparture);
+        if (level.getBlockState(cargoDeparture).is(Machines.ROCKET_LAUNCH_PAD.get())
+                && level.getBlockState(cargoDeparture.above()).isAir() && level.getBlockState(cargoDeparture.above(2)).isAir()) {
+            safe = safe.add(0, RocketLaunchPadBlock.DECK_HEIGHT + 0.01, 0);
+        } else {
+            safe = Vec3.atBottomCenterOf(level.getHeightmapPos(
+                    net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cargoDeparture));
+        }
+        cargoDeparture = null;
+        cargoCountdown = 0;
+        cargoReturning = false;
+        entityData.set(FLIGHT_STAGE, 0);
+        setNoGravity(false);
+        setDeltaMovement(Vec3.ZERO);
+        teleportTo(safe.x, safe.y, safe.z);
+        needsSync = true;
+    }
+
+    private void ignite(ServerLevel server) {
+        BlockPos pad = blockPosition();
+        Entity pilot = getFirstPassenger();
+        if (!(pilot instanceof Player player)) return;
+        if (!canDepartAt(pad)
+                || !RocketLaunchPadBlock.hasCrewedClearance(server, pad)) {
+            player.sendOverlayMessage(Component.translatable("message.astral_industries.rocket_launch_obstructed"));
+            ejectPassengers();
+            return;
+        }
+        int fuel = RocketItem.fuelLevel(getItem());
+        String route = RocketItem.destination(getItem());
+        if (!route.isEmpty()) {
+            var trip = RocketLaunchPadBlock.resolveDestination(getItem(), route, server, pad, player);
+            if (trip == null) {
+                ejectPassengers();
+                return;
+            }
+            var origin = FlightSite.at(server);
+            var destination = FlightSite.at(trip.level());
+            ceiling = server.getMaxY() - 6;
+            cruiseDuration = FlightSite.transitTicks(origin, destination);
+            int clearance = cruiseDuration == 0 ? ROUTE_CLEARANCE : server.getMaxY() - pad.getY();
+            if ((ceiling <= pad.getY() && cruiseDuration > 0)
+                    || !RocketLaunchPadBlock.hasCrewedClearance(server, pad, clearance)) {
+                player.sendOverlayMessage(Component.translatable("message.astral_industries.rocket_launch_obstructed"));
+                ejectPassengers();
+                return;
+            }
+            departure = pad;
+            ascentTicks = ASCENT_TICKS;
+            cruiseTicks = 0;
+            entityData.set(FLIGHT_STAGE, 1);
+            setOnGround(false);
+            setDeltaMovement(0.0, 0.10, 0.0);
+            needsSync = true;
+            RocketLaunchPadBlock.emitLaunchEffect(server, pad);
+            player.sendOverlayMessage(Component.translatable("message.astral_industries.rocket_ascent"));
+            return;
+        }
+        if (fuel < RocketLaunchPadBlock.FUEL_COST) {
+            player.sendOverlayMessage(Component.translatable("message.astral_industries.rocket_launch_fuel_low",
+                    RocketLaunchPadBlock.FUEL_COST));
+            ejectPassengers();
+            return;
+        }
+        var fueledRocket = getItem().copy();
+        RocketItem.setFuelLevel(fueledRocket, fuel - RocketLaunchPadBlock.FUEL_COST);
+        setItem(fueledRocket);
+        setOnGround(false);
+        setDeltaMovement(0.0, 0.65, 0.0);
+        needsSync = true;
+        RocketLaunchPadBlock.emitLaunchEffect(server, pad);
+    }
+
+    private void advanceAscent(ServerLevel server) {
+        if (!(getFirstPassenger() instanceof ServerPlayer pilot)) {
+            abortFlight();
+            return;
+        }
+        if (verticalCollision && getY() > departure.getY() + 1.0 && cruiseTicks == 0) {
+            pilot.sendOverlayMessage(Component.translatable("message.astral_industries.rocket_launch_obstructed"));
+            abortFlight();
+            return;
+        }
+        if (cruiseDuration > 0) {
+            double remaining = ceiling - getY();
+            if (remaining > 0.10 && cruiseTicks == 0) {
+                double climbed = Math.max(0, getY() - departure.getY());
+                entityData.set(FLIGHT_STAGE, Math.clamp(
+                        (int) (ASCENT_TICKS * climbed / (ceiling - departure.getY())), 1, ASCENT_TICKS));
+                setDeltaMovement(0, Math.min(remaining, 0.16 + Math.min(3.2, climbed / 18.0)), 0);
+                needsSync = true;
+                return;
+            }
+            setNoGravity(true);
+            setDeltaMovement(Vec3.ZERO);
+            if (cruiseTicks == 0) {
+                cruiseTicks = cruiseDuration + 1;
+                if (isLandingModule()) {
+                    pilot.sendSystemMessage(Component.translatable("message.astral_industries.rocket_orbit_rendezvous"));
+                }
+            }
+            if (--cruiseTicks > 0) {
+                entityData.set(TRANSIT_SECONDS, (cruiseTicks + 19) / 20);
+                return;
+            }
+        } else if (--ascentTicks > 0) {
+            double progress = 1.0 - (double) ascentTicks / ASCENT_TICKS;
+            entityData.set(FLIGHT_STAGE, ASCENT_TICKS - ascentTicks);
+            setDeltaMovement(0, 0.10 + 0.78 * progress * progress, 0);
+            needsSync = true;
+            return;
+        }
+        String route = RocketItem.destination(getItem());
+        var trip = RocketLaunchPadBlock.resolveDestination(getItem(), route, server, departure, pilot);
+        if (trip == null || !transferToArrival(server, pilot, trip)) abortFlight();
+    }
+
+    private boolean transferToArrival(ServerLevel source, ServerPlayer pilot, RocketLaunchPadBlock.FlightDestination trip) {
+        ServerLevel destination = trip.level();
+        LandingApproach landing = trip.approach();
+        var arriving = Machines.BOARDABLE_ROCKET.get().create(destination, EntitySpawnReason.TRIGGERED);
+        if (arriving == null) return false;
+        var fueled = getItem().copy();
+        RocketLaunchPadBlock.prepareReturn(fueled, source, departure, isLandingModule(), trip.fuel());
+        arriving.setItem(fueled);
+        arriving.setTarget(pilot.getUUID());
+        arriving.setYRot(getYRot());
+        arriving.approach = landing;
+        arriving.entityData.set(DESCENT, 1);
+        arriving.entityData.set(LANDING_MODULE, landing.module());
+        arriving.setNoGravity(true);
+        Vec3 upper = landing.touchdown().add(0, LandingApproach.HEIGHT, 0);
+        arriving.setPos(upper);
+        // Create the arrival vehicle before committing the source rocket and its fuel.
+        if (!destination.addFreshEntity(arriving)) return false;
+        pilot.stopRiding();
+        if (!pilot.teleportTo(destination, upper.x, upper.y, upper.z, Set.of(), pilot.getYRot(), pilot.getXRot(), true)) {
+            arriving.discard();
+            return false;
+        }
+        pilot.resetFallDistance();
+        if (pilot.startRiding(arriving, true, true)) {
+            discard();
+            return true;
+        }
+        arriving.discard();
+        Vec3 back = returnPosition();
+        pilot.teleportTo(source, back.x, back.y, back.z, Set.of(), pilot.getYRot(), pilot.getXRot(), true);
+        return false;
+    }
+
+    private void advanceDescent(ServerLevel level) {
+        Vec3 target = approach.touchdown();
+        double remaining = getY() - target.y;
+        if (remaining <= 4 || verticalCollision) {
+            if (!approach.canTouchDown(level, this)) {
+                FlightSite site = FlightSite.at(level);
+                LandingApproach alternate = site != null && site.isStation()
+                        ? LandingApproach.alternateDeck(level, approach.pos(), this) : null;
+                if (alternate == null) alternate = LandingApproach.surface(level, approach.pos(), this);
+                if (alternate != null) {
+                    approach = alternate;
+                    entityData.set(LANDING_MODULE, alternate.module());
+                    Vec3 high = alternate.touchdown().add(0, LandingApproach.HEIGHT, 0);
+                    teleportTo(high.x, high.y, high.z);
+                    setDeltaMovement(Vec3.ZERO);
+                    needsSync = true;
+                    return;
+                }
+                setDeltaMovement(Vec3.ZERO);
+                if (getFirstPassenger() instanceof ServerPlayer pilot && tickCount % 40 == 0) {
+                    pilot.sendOverlayMessage(Component.translatable("message.astral_industries.rocket_landing_unavailable"));
+                }
+                return;
+            }
+            if (remaining <= 0.025 || verticalCollision) {
+                finishLanding(level, target);
+                return;
+            }
+        }
+
+        entityData.set(DESCENT, Math.clamp(100 - (int) (remaining * 100 / LandingApproach.HEIGHT), 1, 99));
+        double speed = Math.min(0.94, Math.max(0.075, remaining * 0.095));
+        setDeltaMovement(0, -Math.min(remaining, speed), 0);
+        needsSync = true;
+        if (tickCount % 3 == 0 && remaining < 19) {
+            level.sendParticles(ParticleTypes.FLAME, getX(), getY() - 0.1, getZ(), 6, 0.25, 0.15, 0.25, 0.04);
+            level.sendParticles(ParticleTypes.CLOUD, getX(), getY() - 0.4, getZ(), 8, 0.4, 0.2, 0.4, 0.06);
+        }
+    }
+
+    private void finishLanding(ServerLevel level, Vec3 target) {
+        // Keep the checked touchdown available while the passenger is dismounted.
+        teleportTo(target.x, target.y, target.z);
+        setDeltaMovement(Vec3.ZERO);
+        if (getFirstPassenger() instanceof ServerPlayer pilot) {
+            pilot.resetFallDistance();
+            dev.astralindustries.orbit.PlanetaryStations.recordLanding(pilot, FlightSite.at(level));
+            pilot.sendOverlayMessage(Component.translatable(isLandingModule()
+                    ? "message.astral_industries.rocket_module_arrived" : "message.astral_industries.rocket_deck_arrived"));
+        }
+        ejectPassengers();
+        RocketLaunchPadBlock.emitArrivalEffect(level, approach.pos());
+        approach = null;
+        entityData.set(DESCENT, 0);
+        setNoGravity(false);
+        needsSync = true;
+    }
+
+    @Override
+    public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+        if (departure != null) return returnPosition();
+        if (approach != null && level() instanceof ServerLevel server) {
+            if (approach.canTouchDown(server, this)) return approach.touchdown();
+            var alternate = LandingApproach.surface(server, approach.pos(), this);
+            if (alternate != null) return alternate.touchdown();
+        }
+        return super.getDismountLocationForPassenger(passenger);
+    }
+
+
+    private Vec3 returnPosition() {
+        if (isLandingModule() && level() instanceof ServerLevel server && LandingApproach.validSurface(server, departure)) {
+            return new LandingApproach(departure, true).touchdown();
+        }
+        if (!isLandingModule() && RocketLaunchPadBlock.hasLaunchClearance(level(), departure)
+                && level().getBlockState(departure).is(Machines.ROCKET_LAUNCH_PAD.get())) {
+            return Vec3.atBottomCenterOf(departure).add(0, RocketLaunchPadBlock.DECK_HEIGHT + 0.01, 0);
+        }
+        return Vec3.atBottomCenterOf(level().getHeightmapPos(
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, departure));
+    }
+
+    private void abortFlight() {
+        Vec3 safe = returnPosition();
+        ejectPassengers();
+        departure = null;
+        ascentTicks = 0;
+        cruiseDuration = 0;
+        cruiseTicks = 0;
+        entityData.set(FLIGHT_STAGE, 0);
+        entityData.set(TRANSIT_SECONDS, 0);
+        setNoGravity(false);
+        setDeltaMovement(Vec3.ZERO);
+        teleportTo(safe.x, safe.y, safe.z);
+        needsSync = true;
+    }
+
+    boolean canPlanFlight(Player player) {
+        return player.isAlive() && !player.isSpectator() && !player.isPassenger() && player.level() == level()
+                && player.distanceToSqr(this) <= 36 && player.getUUID().equals(getTarget())
+                && !isRemoved() && !isVehicle() && departure == null && approach == null && !isCargo() && canDepartAt(blockPosition());
+    }
+
+    private boolean canDepartAt(BlockPos pos) {
+        return isLandingModule()
+                ? level() instanceof ServerLevel server && Math.abs(getDeltaMovement().y) < 0.2 && LandingApproach.validSurface(server, pos)
+                : isAtLaunchDeck(pos);
+    }
+
+    private boolean isCargo() { return RocketItem.profile(getItem()) == RocketProfile.CARGO; }
+
+    private boolean isAtLaunchDeck(BlockPos pad) {
+        return level().getBlockState(pad).is(Machines.ROCKET_LAUNCH_PAD.get())
+                && Math.abs(getY() - pad.getY() - RocketLaunchPadBlock.DECK_HEIGHT) < 0.15
+                && Math.abs(getDeltaMovement().y) < 0.2;
+    }
+
+    @Override
+    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
+        RocketProfile profile = RocketItem.profile(getItem());
+        double seat = profile == null ? 0.85 : switch (profile) {
+            case TIER_1 -> 0.85;
+            case TIER_2 -> 0.96;
+            case TIER_3 -> 1.07;
+            case TIER_4 -> 2.26;
+            case TIER_5 -> 2.77;
+            case TIER_6 -> 3.04;
+            case CARGO -> 0.85;
+        };
+        return new Vec3(0, (isLandingModule() ? 0.85 : seat) * scale, 0);
+    }
+
+    @Override public boolean isPickable() { return !isRemoved(); }
+    @Override public boolean canUsePortal(boolean allowPassengers) { return false; }
+    @Override
+    public void playerTouch(Player player) {
+        RocketProfile profile = RocketItem.profile(getItem());
+        if ((profile == null || !profile.canBoard()) && player.getUUID().equals(getTarget())) {
+            super.playerTouch(player);
+        }
+    }
+
+    @Override
+    protected boolean canAddPassenger(Entity passenger) {
+        RocketProfile profile = RocketItem.profile(getItem());
+        return profile != null && profile.canBoard() && passenger instanceof Player
+                && passenger.getUUID().equals(getTarget()) && getPassengers().isEmpty();
+    }
+
+    @Override public InteractionResult interact(Player player, InteractionHand hand, Vec3 hit) {
+        if (FlightSite.at(level()) == null || descentPercent() > 0 || !getPassengers().isEmpty()
+                || (!onGround() && !isAtLaunchDeck(blockPosition()))) {
+            return InteractionResult.PASS;
+        }
+        if (level().isClientSide()) return InteractionResult.SUCCESS_SERVER;
+        if (!(player instanceof ServerPlayer serverPlayer) || !player.getUUID().equals(getTarget())) {
+            return InteractionResult.PASS;
+        }
+        if (isCargo()) {
+            if (cargoDeparture != null) return InteractionResult.FAIL;
+            if (!player.isShiftKeyDown() || !cargo.isEmpty()) {
+                player.sendOverlayMessage(Component.translatable("message.astral_industries.cargo_use_console"));
+                return InteractionResult.SUCCESS_SERVER;
+            }
+        }
+        if (player.isShiftKeyDown() && !isLandingModule()) {
+            if (player.getInventory().getFreeSlot() < 0) return InteractionResult.FAIL;
+            var recovered = getItem().copy();
+            if (!player.getInventory().add(recovered)) return InteractionResult.FAIL;
+            discard();
+            player.sendOverlayMessage(Component.translatable("message.astral_industries.rocket_recovered"));
+            return InteractionResult.SUCCESS_SERVER;
+        }
+        RocketProfile profile = RocketItem.profile(getItem());
+        if (profile == null || !profile.canBoard()) return InteractionResult.PASS;
+        if (hand != InteractionHand.MAIN_HAND || !canPlanFlight(player)) return InteractionResult.PASS;
+        serverPlayer.openMenu(new SimpleMenuProvider(
+                (id, inventory, owner) -> new FlightMapMenu(id, inventory, this),
+                Component.translatable("screen.astral_industries.flight_map")));
+        return InteractionResult.SUCCESS_SERVER;
+    }
+
+    boolean beginFlight(ServerPlayer pilot, String route) {
+        if (!canPlanFlight(pilot)) return false;
+        if (route.isEmpty()) {
+            if (isLandingModule()) return false;
+            var fuel = new RocketLaunchPadBlock.TravelFuel(RocketLaunchPadBlock.FUEL_COST, false);
+            if (!fuel.hasEnough(getItem())) return false;
+        } else if (RocketLaunchPadBlock.resolveDestination(getItem(), route, pilot.level(), blockPosition(), pilot) == null) {
+            return false;
+        }
+        if (!RocketLaunchPadBlock.hasCrewedClearance(level(), blockPosition())) return false;
+        if (!pilot.startRiding(this, false, true)) return false;
+        ItemStack planned = getItem().copy();
+        RocketItem.setDestination(planned, route);
+        setItem(planned);
+        ignitionTicks = COUNTDOWN_TICKS;
+        entityData.set(FLIGHT_STAGE, -COUNTDOWN_TICKS);
+        pilot.sendOverlayMessage(Component.translatable("message.astral_industries.rocket_boarded"));
+        return true;
+    }
+}
