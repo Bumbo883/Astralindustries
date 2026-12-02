@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "AWA",
+    "PFP"
+  ],
+  "key": {
+    "P": "astral_industries:structural_alloy_plate",
+    "C": "astral_industries:basic_circuit",
+    "A": "astral_industries:aerospace_steel",
+    "W": "minecraft:crafting_table",
+    "F": "astral_industries:industrial_frame"
+  },
+  "result": {
+    "id": "astral_industries:rocket_assembly_bench"
+  }
+}

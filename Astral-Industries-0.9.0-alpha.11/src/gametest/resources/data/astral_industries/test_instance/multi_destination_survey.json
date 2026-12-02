@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:multi_destination_survey",
+  "max_ticks": 100,
+  "required": true,
+  "structure": "minecraft:empty"
+}

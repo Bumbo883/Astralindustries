@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CRC",
+    "PSP",
+    " K "
+  ],
+  "key": {
+    "C": "minecraft:amethyst_shard",
+    "R": "astral_industries:refined_martian_crystal",
+    "P": "minecraft:spyglass",
+    "S": "astral_industries:survey_satellite_tier_2",
+    "K": "astral_industries:advanced_circuit"
+  },
+  "result": {
+    "id": "astral_industries:survey_satellite_tier_3",
+    "count": 1
+  }
+}

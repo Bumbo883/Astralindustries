@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "PSP",
+    " K "
+  ],
+  "key": {
+    "C": "minecraft:amethyst_shard",
+    "P": "minecraft:spyglass",
+    "S": "astral_industries:survey_satellite",
+    "K": "astral_industries:advanced_circuit"
+  },
+  "result": {
+    "id": "astral_industries:survey_satellite_tier_2",
+    "count": 1
+  }
+}

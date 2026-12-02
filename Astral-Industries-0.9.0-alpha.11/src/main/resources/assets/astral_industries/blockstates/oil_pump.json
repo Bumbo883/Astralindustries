@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "astral_industries:block/oil_pump"
+    },
+    "lit=true": {
+      "model": "astral_industries:block/oil_pump_active"
+    }
+  }
+}

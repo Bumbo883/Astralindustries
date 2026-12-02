@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "astral_industries:lunar_alloy" }] } },
+    "has_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipe": "astral_industries:press_lunar_alloy_plate" } }
+  },
+  "requirements": [["has_ingredient", "has_recipe"]],
+  "rewards": { "recipes": ["astral_industries:press_lunar_alloy_plate"] }
+}

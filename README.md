@@ -1,4 +1,12 @@
-# Astral Industries — 0.1.0-alpha.1
+# Astral Industries
+
+Mod de progressão industrial e exploração espacial para Minecraft 26.1.2 com NeoForge.
+
+A versão ativa é a [Alpha 11](Astral-Industries-0.9.0-alpha.11/README.md), que adiciona o enxame e a esfera de Dyson. Veja as [pré-releases e JARs](https://github.com/Bumbo883/Astralindustries/releases) ou o [roadmap atualizado](Astral-Industries-0.9.0-alpha.11/ROADMAP.md).
+
+Para compilar e rodar os GameTests no Windows, use Java 25 e execute `.scriptsalidate.ps1` na raiz.
+
+## Referência histórica da Alpha 1
 Protótipo de fundação, não compilado. Minecraft 26.1.2, NeoForge 26.1.2.130, Java 25, ModDevGradle 2.0.148.
 
 ## Windows

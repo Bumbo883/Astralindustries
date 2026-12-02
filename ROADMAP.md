@@ -1,4 +1,8 @@
 # Roadmap
+
+Consulte o [roadmap da versão ativa](Astral-Industries-0.9.0-alpha.11/ROADMAP.md) para ver a progressão atual.
+
+## Planejamento inicial
 - 0.1 alpha.1: registro, materiais e receitas.
 - 0.1 alpha.2: primeira máquina (prensa), armazenamento e transferência energética, persistência, GUI e testes.
 - 0.2: indústria, combustível e ligas.

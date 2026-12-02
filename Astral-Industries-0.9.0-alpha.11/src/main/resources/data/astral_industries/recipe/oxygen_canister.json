@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IFI",
+    "GBG",
+    " I "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "F": "astral_industries:carbon_fiber",
+    "G": "minecraft:glass",
+    "B": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "astral_industries:oxygen_canister",
+    "count": 1
+  }
+}

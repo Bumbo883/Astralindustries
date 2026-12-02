@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "ESE",
+    "IPI"
+  ],
+  "key": {
+    "P": "astral_industries:structural_alloy_plate",
+    "C": "astral_industries:advanced_circuit",
+    "E": "astral_industries:energy_cell",
+    "S": "astral_industries:industrial_frame",
+    "I": "minecraft:piston"
+  },
+  "result": {
+    "id": "astral_industries:lunar_rover"
+  }
+}

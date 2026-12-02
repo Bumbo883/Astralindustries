@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "astral_industries:block/orbital_refiner"
+    },
+    "lit=true": {
+      "model": "astral_industries:block/orbital_refiner_on"
+    }
+  }
+}
