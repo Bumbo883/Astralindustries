@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CDC",
+    "APA",
+    "CEC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "D": "minecraft:daylight_detector",
+    "A": "astral_industries:lunar_alloy_plate",
+    "P": "astral_industries:advanced_circuit",
+    "E": "astral_industries:energy_cell"
+  },
+  "result": {
+    "id": "astral_industries:orbital_receiver"
+  }
+}

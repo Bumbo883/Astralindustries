@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "ANA",
+    "PFP"
+  ],
+  "key": {
+    "P": "astral_industries:lunar_alloy_plate",
+    "C": "astral_industries:advanced_circuit",
+    "A": "astral_industries:aerospace_steel",
+    "N": "astral_industries:refined_martian_crystal",
+    "F": "astral_industries:industrial_frame"
+  },
+  "result": {
+    "id": "astral_industries:assembly_upgrade_ii"
+  }
+}

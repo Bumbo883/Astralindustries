@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["PIP", "CFC", "PIP"],
+  "key": {
+    "P": "astral_industries:lunar_alloy_plate",
+    "I": "minecraft:iron_ingot",
+    "C": "astral_industries:advanced_circuit",
+    "F": "astral_industries:industrial_frame"
+  },
+  "result": { "id": "astral_industries:pressure_controller" }
+}

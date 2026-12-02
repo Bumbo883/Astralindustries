@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "astral_industries:block/cargo_console_top",
+    "front": "astral_industries:block/cargo_console_connector",
+    "side": "astral_industries:block/launch_fuel_module"
+  }
+}

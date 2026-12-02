@@ -1,0 +1,83 @@
+package dev.astralindustries.rocket;
+
+import dev.astralindustries.registry.AstralContent;
+import dev.astralindustries.registry.Machines;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+public enum RocketAssemblyRecipe {
+    T1(1, "modular_rocket"), T2(1, "rocket_tier_2"), CARGO(1, "cargo_rocket"),
+    T3(2, "rocket_tier_3"), T4(2, "rocket_tier_4"), T5(3, "rocket_tier_5");
+
+    public static final int INPUT_COUNT = 8;
+    private final int benchLevel;
+    private final String id;
+
+    RocketAssemblyRecipe(int benchLevel, String id) {
+        this.benchLevel = benchLevel;
+        this.id = id;
+    }
+
+    public int benchLevel() { return benchLevel; }
+    public String id() { return id; }
+    public Component label() { return Component.translatable("screen.astral_industries.assembly." + id); }
+
+    public ItemStack output() {
+        return new ItemStack(switch (this) {
+            case T1 -> AstralContent.MODULAR_ROCKET.get();
+            case T2 -> AstralContent.ROCKET_TIER_2.get();
+            case CARGO -> AstralContent.CARGO_ROCKET.get();
+            case T3 -> AstralContent.ROCKET_TIER_3.get();
+            case T4 -> AstralContent.ROCKET_TIER_4.get();
+            case T5 -> AstralContent.ROCKET_TIER_5.get();
+        });
+    }
+
+    public ItemStack requirement(int slot) {
+        return switch (slot) {
+            case 0 -> new ItemStack(AstralContent.ROCKET_HULL.get());
+            case 1 -> new ItemStack(AstralContent.ROCKET_ENGINE.get());
+            case 2 -> new ItemStack(this == T4 || this == T5 ? AstralContent.CRYOGENIC_TANK.get() : AstralContent.ROCKET_TANK.get());
+            case 3 -> new ItemStack(switch (this) {
+                case T1, T2 -> AstralContent.NAVIGATION_CORE.get();
+                case CARGO -> AstralContent.ADVANCED_CIRCUIT.get();
+                case T3, T4, T5 -> AstralContent.ORBITAL_NAVIGATION_CORE.get();
+            });
+            case 4 -> switch (this) {
+                case T1 -> ItemStack.EMPTY;
+                case T2, CARGO -> new ItemStack(AstralContent.STRUCTURAL_ALLOY_PLATE.get(), 2);
+                case T3, T4 -> new ItemStack(AstralContent.LUNAR_ALLOY_PLATE.get(), 2);
+                case T5 -> new ItemStack(AstralContent.LUNAR_ALLOY_PLATE.get());
+            };
+            case 5 -> switch (this) {
+                case T1 -> ItemStack.EMPTY;
+                case T2, T3 -> new ItemStack(AstralContent.ADVANCED_CIRCUIT.get());
+                case CARGO -> new ItemStack(Items.CHEST);
+                case T4 -> new ItemStack(AstralContent.NAVIGATION_CORE.get());
+                case T5 -> new ItemStack(Machines.PRESSURE_CONTROLLER.get());
+            };
+            case 6 -> switch (this) {
+                case T1, T4 -> ItemStack.EMPTY;
+                case T2 -> new ItemStack(AstralContent.LUNAR_CRYSTAL.get());
+                case CARGO -> new ItemStack(AstralContent.INDUSTRIAL_FRAME.get(), 2);
+                case T3 -> ItemStack.EMPTY;
+                case T5 -> new ItemStack(AstralContent.REFINED_TITAN_COMPOUND.get());
+            };
+            case 7 -> this == T3 || this == T4 || this == T5 ? new ItemStack(AstralContent.ENERGY_CELL.get(), 2) : ItemStack.EMPTY;
+            default -> throw new IndexOutOfBoundsException(slot);
+        };
+    }
+
+    public boolean matches(Container inputs) {
+        for (int slot = 0; slot < INPUT_COUNT; slot++) {
+            ItemStack need = requirement(slot);
+            ItemStack actual = inputs.getItem(slot);
+            if (need.isEmpty() ? !actual.isEmpty() : !actual.is(need.getItem()) || actual.getCount() < need.getCount()) {
+                return false;
+            }
+        }
+        return true;
+    }
+}

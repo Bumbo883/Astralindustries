@@ -1,0 +1,86 @@
+package dev.astralindustries.orbit;
+
+import com.mojang.serialization.JsonOps;
+import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.registry.AstralContent;
+import dev.astralindustries.registry.Machines;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import dev.astralindustries.rocket.RocketItem;
+import java.util.function.Consumer;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+@EventBusSubscriber(modid = AstralIndustries.MOD_ID)
+public final class DysonArrayGameTest {
+    @SubscribeEvent
+    public static void register(RegisterEvent event) {
+        event.register(Registries.TEST_FUNCTION, registry ->
+                registry.register(Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "dyson_array"),
+                        (Consumer<GameTestHelper>) DysonArrayGameTest::check));
+    }
+
+    private static void check(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var sender = helper.makeMockPlayer(GameType.SURVIVAL);
+        var rocket = new ItemStack(AstralContent.CARGO_ROCKET.get());
+        RocketItem.setFuelLevel(rocket, 48);
+        var segment = new ItemStack(AstralContent.DYSON_SEGMENT.get());
+        helper.assertFalse(CargoMission.dispatch(level, sender, rocket, segment, SurveyTarget.MOON, 0),
+                "A sector must receive collectors before a frame");
+        helper.assertValueEqual(RocketItem.fuelLevel(rocket), 48, "Rejected payload spent fuel");
+        var collector = new ItemStack(AstralContent.SOLAR_COLLECTOR.get());
+        helper.assertTrue(CargoMission.dispatch(level, sender, rocket, collector, SurveyTarget.MOON, 4),
+                "Physical cargo must dispatch to the chosen sector");
+        helper.assertTrue(collector.isEmpty(), "Collector survived a successful dispatch");
+        helper.assertValueEqual(RocketItem.fuelLevel(rocket), 34, "Collector fuel");
+        var array = restore(DysonArray.get(level));
+        long now = OrbitalLogistics.clock(level);
+        helper.assertValueEqual(array.generation(2), 2, "In-transit collector generated power");
+        helper.assertTrue(array.remainingSeconds(4, now) > 0, "Transit was not saved");
+        helper.assertFalse(array.dispatch(4, DysonArray.Part.COLLECTOR, now), "Second launch overbooked a sector");
+        array.deliver(now + DysonArray.Part.COLLECTOR.duration());
+        array.deliver(now + DysonArray.Part.COLLECTOR.duration());
+        helper.assertValueEqual(array.collectors(4), 1, "Arrival must apply once to its own sector");
+        helper.assertValueEqual(array.collectors(0), 0, "Collector changed the wrong sector");
+        helper.assertValueEqual(array.generation(2), 10, "Legacy and swarm generation must coexist");
+
+        long start = now + 400;
+        for (var part : DysonArray.Part.values()) {
+            for (int wave = 0; wave < 2; wave++) {
+                for (int sector = 0; sector < DysonArray.SECTORS; sector++) {
+                    if (part == DysonArray.Part.COLLECTOR && sector == 4 && wave == 0) continue;
+                    helper.assertTrue(array.dispatch(sector, part, start), "Could not dispatch a valid part to sector " + sector);
+                }
+                start += part.duration();
+                array.deliver(start);
+            }
+        }
+        helper.assertFalse(array.dispatch(0, DysonArray.Part.SEGMENT, start), "Completed sector accepted duplicates");
+        helper.assertValueEqual(restore(array).completedSectors(), DysonArray.SECTORS, "Full sphere must persist");
+        helper.assertValueEqual(array.generation(0), 192, "Sphere generation and completion bonus");
+
+        var port = OrbitalStation.SOLAR_RECEIVER;
+        var oldPort = level.getBlockState(port);
+        var oldAbove = level.getBlockState(port.above());
+        level.setBlock(port, Machines.ORBITAL_RECEIVER.get().defaultBlockState(), Block.UPDATE_ALL);
+        helper.assertValueEqual(DysonArray.receiverCapacityAtStation(level), 64, "Standard receiver cap");
+        level.setBlock(port, Machines.DYSON_RECEIVER.get().defaultBlockState(), Block.UPDATE_ALL);
+        helper.assertValueEqual(DysonArray.receiverCapacityAtStation(level), 256, "Advanced receiver cap");
+        level.setBlock(port.above(), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        helper.assertValueEqual(DysonArray.receiverCapacityAtStation(level), 0, "Obstruction must cut the link");
+        level.setBlock(port.above(), oldAbove, Block.UPDATE_ALL);
+        level.setBlock(port, oldPort, Block.UPDATE_ALL);
+        helper.succeed();
+    }
+
+    private static DysonArray restore(DysonArray array) {
+        return DysonArray.CODEC.parse(JsonOps.INSTANCE, DysonArray.CODEC.encodeStart(JsonOps.INSTANCE, array).getOrThrow()).getOrThrow();
+    }
+}

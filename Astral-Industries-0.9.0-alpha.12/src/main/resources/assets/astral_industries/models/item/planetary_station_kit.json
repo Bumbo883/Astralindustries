@@ -1,0 +1,7 @@
+{
+  "parent": "astral_industries:item/station_expansion_kit",
+  "textures": {
+    "accent": "astral_industries:item/rocket_material/stripe",
+    "screen": "astral_industries:item/equipment/solar_panel"
+  }
+}

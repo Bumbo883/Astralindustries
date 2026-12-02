@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "PBP",
+    "IFI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "astral_industries:basic_circuit",
+    "P": "minecraft:copper_ingot",
+    "B": "minecraft:bucket",
+    "F": "astral_industries:industrial_frame"
+  },
+  "result": {
+    "id": "astral_industries:launch_fuel_module"
+  }
+}

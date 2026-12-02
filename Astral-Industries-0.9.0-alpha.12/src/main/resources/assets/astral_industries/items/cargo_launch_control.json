@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "astral_industries:block/cargo_launch_control"
+  }
+}

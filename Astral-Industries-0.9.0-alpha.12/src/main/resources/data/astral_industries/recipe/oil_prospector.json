@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "RKR",
+    " I "
+  ],
+  "key": {
+    "C": "minecraft:compass",
+    "R": "minecraft:redstone",
+    "K": "astral_industries:basic_circuit",
+    "I": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "astral_industries:oil_prospector",
+    "count": 1
+  }
+}

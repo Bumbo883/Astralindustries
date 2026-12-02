@@ -156,11 +156,11 @@ Fórmula operacional:
 
 ### Stack e Runtime
 
-Java 25, Minecraft 26.1.2, NeoForge 26.1.2.130 e Gradle Wrapper 9.2.1 na Alpha 11. Confira os manifests quando mudar a versão. A integração com JEI é opcional.
+Java 25, Minecraft 26.1.2, NeoForge 26.1.2.130 e Gradle Wrapper 9.2.1 na Alpha 12. Confira os manifests quando mudar a versão. A integração com JEI é opcional.
 
 ### Mapa do Repositório
 
-A versão ativa é Astral-Industries-0.9.0-alpha.11. Cada pasta de versão contém um projeto Gradle independente. Preserve as versões anteriores como snapshots. A versão ativa contém src/main/java, src/main/resources, src/gametest, README.md e ROADMAP.md.
+A versão ativa é Astral-Industries-0.9.0-alpha.12. Cada pasta de versão contém um projeto Gradle independente. Preserve as versões anteriores como snapshots. A versão ativa contém src/main/java, src/main/resources, src/gametest, README.md e ROADMAP.md.
 
 ### Comandos Oficiais de Validação
 
