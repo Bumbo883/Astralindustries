@@ -1,0 +1,6 @@
+{
+  "type": "astral_industries:pressing",
+  "category": "misc",
+  "ingredient": "astral_industries:lunar_alloy",
+  "result": { "id": "astral_industries:lunar_alloy_plate" }
+}

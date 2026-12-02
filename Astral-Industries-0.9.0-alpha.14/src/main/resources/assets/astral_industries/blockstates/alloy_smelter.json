@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "astral_industries:block/alloy_smelter"
+    },
+    "lit=true": {
+      "model": "astral_industries:block/alloy_smelter_on"
+    }
+  }
+}

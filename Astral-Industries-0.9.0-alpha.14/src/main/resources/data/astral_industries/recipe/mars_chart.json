@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PXP",
+    "PCP"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "X": "astral_industries:lunar_crystal",
+    "C": "minecraft:compass"
+  },
+  "result": {
+    "id": "astral_industries:mars_chart"
+  }
+}

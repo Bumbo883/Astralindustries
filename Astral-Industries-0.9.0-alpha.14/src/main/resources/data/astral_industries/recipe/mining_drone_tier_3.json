@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "EAE",
+    " I "
+  ],
+  "key": {
+    "P": "astral_industries:lunar_alloy_plate",
+    "C": "astral_industries:advanced_circuit",
+    "E": "astral_industries:energy_cell",
+    "A": "astral_industries:mining_drone_tier_2",
+    "I": "minecraft:diamond_pickaxe"
+  },
+  "result": {
+    "id": "astral_industries:mining_drone_tier_3"
+  }
+}

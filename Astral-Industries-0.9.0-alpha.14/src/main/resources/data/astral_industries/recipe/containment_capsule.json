@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "CGC",
+    " P "
+  ],
+  "key": {
+    "P": "astral_industries:structural_alloy_plate",
+    "C": "astral_industries:advanced_circuit",
+    "G": "minecraft:tinted_glass"
+  },
+  "result": {
+    "id": "astral_industries:containment_capsule",
+    "count": 2
+  }
+}

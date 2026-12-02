@@ -1,0 +1,457 @@
+package dev.astralindustries.industrial;
+
+import dev.astralindustries.registry.AstralContent;
+import dev.astralindustries.registry.Machines;
+import dev.astralindustries.moon.MoonSurvival;
+import dev.astralindustries.orbit.OrbitalLogistics;
+import dev.astralindustries.orbit.DysonArray;
+import dev.astralindustries.orbit.OrbitalStation;
+import dev.astralindustries.rocket.FlightSite;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Stream;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+
+public final class MachineEntity extends BlockEntity {
+    public enum Kind {
+        GENERATOR(1, 40_000, 0), BATTERY(0, 1_000_000, 0),
+        PRESS(1, 20_000, 100), ALLOY_SMELTER(2, 20_000, AlloyRecipe.WORK_TICKS),
+        OXYGENATOR(1, 24_000, OxygenRecipe.WORK_TICKS), PRESSURE_CONTROLLER(0, 24_000, 0),
+        ORBITAL_RECEIVER(0, 8_000, 0), ORBITAL_REFINER(1, 2_000, OrbitalRefiningRecipe.WORK_TICKS),
+        OIL_PUMP(1, 12_000, 80), OIL_REFINERY(1, 16_000, OilRefiningRecipe.WORK_TICKS),
+        ANTIMATTER_SYNTHESIZER(2, 32_768, AntimatterSynthesisRecipe.WORK_TICKS),
+        DARK_ENERGY_BATTERY(0, 8_000_000, 0);
+
+        final int slots;
+        final int capacity;
+        final int workTicks;
+        final int inputSlots;
+
+        Kind(int inputSlots, int capacity, int workTicks) {
+            this.inputSlots = inputSlots;
+            this.slots = inputSlots + (workTicks > 0 ? 1 : 0);
+            this.capacity = capacity;
+            this.workTicks = workTicks;
+        }
+
+        boolean processesRecipes() { return workTicks > 0; }
+        boolean storesEnergyForDistribution() { return this == BATTERY || this == DARK_ENERGY_BATTERY; }
+        boolean generatesEnergy() { return this == GENERATOR || this == ORBITAL_RECEIVER; }
+
+        boolean accepts(int slot, ItemStack stack) {
+            if (this == OIL_PUMP) return slot == 0 && stack.is(AstralContent.EMPTY_OIL_CANISTER.get());
+            return slot >= 0 && slot < inputSlots && (this == GENERATOR ? stack.is(Items.COAL) : !stack.isEmpty());
+        }
+    }
+
+    public enum SynthesisLink { READY, STATION_REQUIRED, SPHERE_REQUIRED, RECEIVER_REQUIRED }
+
+    private final Kind kind;
+    private final Inventory inventory;
+    private final SimpleEnergyHandler energy;
+    private int burn;
+    private int progress;
+    private Identifier activeRecipe;
+    private Set<BlockPos> habitatAir = Set.of();
+    private int habitatScanCountdown;
+    private boolean habitatSealed;
+    private boolean habitatPressurized;
+    private SynthesisLink synthesisLink = SynthesisLink.STATION_REQUIRED;
+
+    public MachineEntity(BlockPos pos, BlockState state) {
+        super(Machines.ENTITY.get(), pos, state);
+        if (state.is(Machines.GENERATOR.get())) kind = Kind.GENERATOR;
+        else if (state.is(Machines.BATTERY.get())) kind = Kind.BATTERY;
+        else if (state.is(Machines.DARK_ENERGY_BATTERY.get())) kind = Kind.DARK_ENERGY_BATTERY;
+        else if (state.is(Machines.PRESS.get())) kind = Kind.PRESS;
+        else if (state.is(Machines.ALLOY_SMELTER.get())) kind = Kind.ALLOY_SMELTER;
+        else if (state.is(Machines.OXYGENATOR.get())) kind = Kind.OXYGENATOR;
+        else if (state.is(Machines.PRESSURE_CONTROLLER.get())) kind = Kind.PRESSURE_CONTROLLER;
+        else if (state.is(Machines.ORBITAL_RECEIVER.get()) || state.is(Machines.DYSON_RECEIVER.get())) kind = Kind.ORBITAL_RECEIVER;
+        else if (state.is(Machines.ORBITAL_REFINER.get())) kind = Kind.ORBITAL_REFINER;
+        else if (state.is(Machines.OIL_PUMP.get())) kind = Kind.OIL_PUMP;
+        else if (state.is(Machines.OIL_REFINERY.get())) kind = Kind.OIL_REFINERY;
+        else if (state.is(Machines.ANTIMATTER_SYNTHESIZER.get())) kind = Kind.ANTIMATTER_SYNTHESIZER;
+        else throw new IllegalArgumentException("Unsupported machine block " + state.getBlock());
+        inventory = new Inventory();
+        // The refinery draws at most 1 FE/t, leaving capacity for the habitat on a single collector.
+        int receiveLimit = kind == Kind.ORBITAL_REFINER ? OrbitalRefiningRecipe.FE_PER_TICK : 1000;
+        energy = new SimpleEnergyHandler(kind.capacity, kind.generatesEnergy() ? 0 : receiveLimit,
+                kind.generatesEnergy() || kind.storesEnergyForDistribution() ? 1000 : 0) {
+            @Override protected void onEnergyChanged(int previous) {
+                MachineEntity.this.setChanged();
+            }
+        };
+    }
+
+    public Kind kind() { return kind; }
+    public WorldlyContainer inventory() { return inventory; }
+
+    boolean acceptsInput(int slot, ItemStack stack) {
+        if (!kind.accepts(slot, stack)) return false;
+        if (!(getLevel() instanceof ServerLevel world)) return true;
+        return switch (kind) {
+            case PRESS -> world.recipeAccess().getRecipeFor(PressRecipe.TYPE.get(),
+                    new SingleRecipeInput(stack), world).isPresent();
+            case OXYGENATOR -> world.recipeAccess().getRecipeFor(OxygenRecipe.TYPE.get(),
+                    new SingleRecipeInput(stack), world).isPresent();
+            case ORBITAL_REFINER -> world.recipeAccess().getRecipeFor(OrbitalRefiningRecipe.TYPE.get(),
+                    new SingleRecipeInput(stack), world).isPresent();
+            case OIL_REFINERY -> world.recipeAccess().getRecipeFor(OilRefiningRecipe.TYPE.get(),
+                    new SingleRecipeInput(stack), world).isPresent();
+            case ALLOY_SMELTER -> acceptsPairedInput(slot, stack, world.recipeAccess().recipeMap()
+                    .byType(AlloyRecipe.TYPE.get()).stream().map(recipe -> recipe.value().ingredients()));
+            case ANTIMATTER_SYNTHESIZER -> acceptsPairedInput(slot, stack, world.recipeAccess().recipeMap()
+                    .byType(AntimatterSynthesisRecipe.TYPE.get()).stream().map(recipe -> recipe.value().ingredients()));
+            default -> true;
+        };
+    }
+
+    private boolean acceptsPairedInput(int slot, ItemStack stack, Stream<List<Ingredient>> recipes) {
+        int otherSlot = 1 - slot;
+        ItemStack other = inventory.getItem(otherSlot);
+        return recipes.anyMatch(ingredients -> ingredients.get(slot).test(stack)
+                && (other.isEmpty() || ingredients.get(otherSlot).test(other)));
+    }
+
+    SynthesisLink synthesisLink() { return synthesisLink; }
+    public EnergyHandler energy() { return energy; }
+    int stored() { return energy.getAmountAsInt(); }
+    int workRemaining() {
+        return switch (kind) {
+            case GENERATOR -> burn;
+            case PRESSURE_CONTROLLER -> habitatPressurized ? 1 : 0;
+            default -> progress;
+        };
+    }
+
+    boolean habitatPressurized() { return habitatPressurized; }
+
+    boolean tryRefillPlayer(ServerPlayer player) {
+        if (kind != Kind.OXYGENATOR || !(getLevel() instanceof ServerLevel world)
+                || !MoonSurvival.requiresOxygen(world) || inventory.getItem(kind.inputSlots).isEmpty()) return false;
+        return refillFromStoredCanister(player);
+    }
+
+    boolean refillFromStoredCanister(ServerPlayer player) {
+        if (kind != Kind.OXYGENATOR || inventory.getItem(kind.inputSlots).isEmpty()) return false;
+        if (MoonSurvival.oxygen(player) >= MoonSurvival.oxygenCapacity(player)) {
+            player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.astral_industries.oxygen_full"));
+            return true;
+        }
+        MoonSurvival.refill(player, MoonSurvival.CANISTER_OXYGEN_TICKS);
+        if (!player.getAbilities().instabuild) inventory.removeItem(kind.inputSlots, 1);
+        player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(
+                "message.astral_industries.oxygen_refilled", MoonSurvival.oxygen(player) / 20));
+        return true;
+    }
+
+    public void tick() {
+        if (!(getLevel() instanceof ServerLevel world)) return;
+        int stored = stored();
+        boolean active = false;
+        if (kind == Kind.GENERATOR && stored <= kind.capacity - IndustrialConfig.GENERATOR_FE_PER_TICK.get()) {
+            if (burn == 0 && kind.accepts(0, inventory.getItem(0))) {
+                inventory.removeItem(0, 1);
+                burn = 1600;
+            }
+            if (burn > 0) {
+                active = true;
+                burn--;
+                energy.set(stored + IndustrialConfig.GENERATOR_FE_PER_TICK.get());
+                setChanged();
+            }
+        }
+        if (kind == Kind.PRESS) active = tickPress(world, stored);
+        if (kind == Kind.OIL_PUMP) active = tickOilPump(world, stored);
+        if (kind == Kind.OIL_REFINERY) {
+            var input = new SingleRecipeInput(inventory.getItem(0));
+            var recipe = world.recipeAccess().getRecipeFor(OilRefiningRecipe.TYPE.get(), input, world).orElse(null);
+            active = process(recipe, input, stored, OilRefiningRecipe.FE_PER_TICK);
+        }
+        if (kind == Kind.ALLOY_SMELTER) active = tickAlloy(world, stored);
+        if (kind == Kind.ANTIMATTER_SYNTHESIZER) active = tickSynthesis(world, stored);
+        if (kind == Kind.OXYGENATOR) active = tickOxygenator(world, stored);
+        if (kind == Kind.PRESSURE_CONTROLLER) active = tickPressureController(world, stored);
+        if (kind == Kind.ORBITAL_RECEIVER) active = tickOrbitalReceiver(world, stored);
+        if (kind == Kind.ORBITAL_REFINER && FlightSite.at(world) != null && FlightSite.at(world).isStation()) {
+            var input = new SingleRecipeInput(inventory.getItem(0));
+            var recipe = world.recipeAccess().getRecipeFor(OrbitalRefiningRecipe.TYPE.get(), input, world).orElse(null);
+            active = process(recipe, input, stored, OrbitalRefiningRecipe.FE_PER_TICK);
+        }
+        if ((kind.generatesEnergy() || kind.storesEnergyForDistribution()) && stored() > 0) {
+            int budget = Math.min(IndustrialConfig.TRANSFER_FE_PER_TICK.get(), stored());
+            for (EnergyRoutes.Target target : EnergyRoutes.find(world, getBlockPos())) {
+                if (budget == 0) break;
+                if (kind.storesEnergyForDistribution() && world.getBlockEntity(target.pos()) instanceof MachineEntity other
+                        && other.kind.storesEnergyForDistribution()) continue;
+                EnergyHandler receiver = world.getCapability(Capabilities.Energy.BLOCK, target.pos(), target.face());
+                if (receiver == null || receiver == energy) continue;
+                try (Transaction tx = Transaction.openRoot()) {
+                    int moved = receiver.insert(budget, tx);
+                    if (moved > 0 && energy.extract(moved, tx) == moved) {
+                        tx.commit();
+                        budget -= moved;
+                        active = true;
+                    }
+                }
+            }
+        }
+        BlockState state = getBlockState();
+        if (state.getValue(MachineBlock.ACTIVE) != active) {
+            world.setBlock(getBlockPos(), state.setValue(MachineBlock.ACTIVE, active), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    private boolean tickOrbitalReceiver(ServerLevel world, int stored) {
+        BlockPos pos = getBlockPos();
+        if (FlightSite.at(world) != FlightSite.STATION || !pos.equals(OrbitalStation.SOLAR_RECEIVER)) return false;
+        int capacity = DysonArray.receiverCapacityAtStation(world);
+        if (capacity == 0) return false;
+        long now = OrbitalLogistics.clock(world);
+        var logistics = OrbitalLogistics.get(world);
+        var dyson = DysonArray.get(world);
+        logistics.update(now);
+        dyson.deliver(now);
+        int rate = Math.min(dyson.generation(logistics.solarRate()), capacity);
+        if (rate == 0 || stored == kind.capacity) return false;
+        energy.set(Math.min(kind.capacity, stored + rate));
+        return true;
+    }
+
+    private boolean tickPressureController(ServerLevel world, int stored) {
+        if (habitatScanCountdown-- <= 0) {
+            HabitatPressure.Volume volume = HabitatPressure.scan(world, getBlockPos());
+            habitatAir = volume.airCells();
+            habitatSealed = volume.sealed();
+            habitatScanCountdown = 19;
+        }
+        habitatPressurized = habitatSealed && stored > 0;
+        if (!habitatPressurized) return false;
+        energy.set(stored - HabitatPressure.FE_PER_TICK);
+        for (ServerPlayer player : world.players()) {
+            BlockPos feet = player.blockPosition();
+            if (habitatAir.contains(feet) && habitatAir.contains(feet.above())) {
+                MoonSurvival.markHabitatProtected(player);
+            }
+        }
+        setChanged();
+        return true;
+    }
+
+    private boolean tickOilPump(ServerLevel world, int stored) {
+        int cost = 6;
+        ItemStack output = inventory.getItem(1);
+        if (!world.dimension().equals(net.minecraft.world.level.Level.OVERWORLD)
+                || !kind.accepts(0, inventory.getItem(0)) || stored < cost
+                || (!output.isEmpty() && (!output.is(AstralContent.CRUDE_OIL.get())
+                        || output.getCount() >= output.getMaxStackSize()))) return false;
+        BlockPos deposit = oilBelow(world, getBlockPos());
+        if (deposit == null) {
+            if (progress > 0) {
+                progress = 0;
+                setChanged();
+            }
+            return false;
+        }
+        if (progress + 1 == kind.workTicks) {
+            var spent = deposit.getY() < 0 ? net.minecraft.world.level.block.Blocks.DEEPSLATE
+                    : net.minecraft.world.level.block.Blocks.STONE;
+            if (!world.setBlockAndUpdate(deposit, spent.defaultBlockState())) return false;
+            inventory.removeItem(0, 1);
+            inventory.setItem(1, new ItemStack(AstralContent.CRUDE_OIL.get(), output.getCount() + 1));
+            progress = 0;
+        } else {
+            progress++;
+        }
+        energy.set(stored - cost);
+        setChanged();
+        return true;
+    }
+
+    static BlockPos oilBelow(ServerLevel world, BlockPos pump) {
+        for (int depth = 1; depth <= 8 && pump.getY() - depth >= world.getMinY(); depth++) {
+            BlockPos center = pump.below(depth);
+            for (BlockPos pos : BlockPos.betweenClosed(center.offset(-1, 0, -1), center.offset(1, 0, 1))) {
+                if (world.hasChunkAt(pos) && world.getBlockState(pos).is(Machines.OIL_RESERVOIR.get())) return pos.immutable();
+            }
+        }
+        return null;
+    }
+
+    private boolean tickPress(ServerLevel world, int stored) {
+        ItemStack input = inventory.getItem(0);
+        var recipeInput = new SingleRecipeInput(input);
+        var recipe = world.recipeAccess().getRecipeFor(PressRecipe.TYPE.get(), recipeInput, world).orElse(null);
+        return process(recipe, recipeInput, stored, IndustrialConfig.PRESS_FE_PER_TICK.get());
+    }
+
+    private boolean tickAlloy(ServerLevel world, int stored) {
+        var input = new AlloyRecipe.Input(inventory.getItem(0), inventory.getItem(1));
+        var recipe = world.recipeAccess().getRecipeFor(AlloyRecipe.TYPE.get(), input, world).orElse(null);
+        return process(recipe, input, stored, AlloyRecipe.FE_PER_TICK);
+    }
+
+    private boolean tickOxygenator(ServerLevel world, int stored) {
+        ItemStack input = inventory.getItem(0);
+        var recipeInput = new SingleRecipeInput(input);
+        var recipe = world.recipeAccess().getRecipeFor(OxygenRecipe.TYPE.get(), recipeInput, world).orElse(null);
+        return process(recipe, recipeInput, stored, OxygenRecipe.FE_PER_TICK);
+    }
+
+    private boolean tickSynthesis(ServerLevel world, int stored) {
+        synthesisLink = checkSynthesisLink(world);
+        var input = CraftingInput.of(2, 1, List.of(inventory.getItem(0), inventory.getItem(1)));
+        var recipe = world.recipeAccess().getRecipeFor(AntimatterSynthesisRecipe.TYPE.get(), input, world).orElse(null);
+        return process(recipe, input, synthesisLink == SynthesisLink.READY ? stored : 0,
+                AntimatterSynthesisRecipe.FE_PER_TICK);
+    }
+
+    private static SynthesisLink checkSynthesisLink(ServerLevel world) {
+        if (FlightSite.at(world) != FlightSite.STATION) return SynthesisLink.STATION_REQUIRED;
+        var dyson = DysonArray.get(world);
+        dyson.deliver(OrbitalLogistics.clock(world));
+        if (dyson.completedSectors() < DysonArray.SECTORS) return SynthesisLink.SPHERE_REQUIRED;
+        if (DysonArray.receiverCapacity(world) != DysonArray.ADVANCED_CAPACITY) return SynthesisLink.RECEIVER_REQUIRED;
+        return SynthesisLink.READY;
+    }
+
+    private String recipeSaveKey() {
+        return switch (kind) {
+            case ALLOY_SMELTER -> "alloy_recipe";
+            case ANTIMATTER_SYNTHESIZER -> "antimatter_recipe";
+            case OXYGENATOR -> "oxygen_recipe";
+            case ORBITAL_REFINER -> "orbital_refining_recipe";
+            case OIL_REFINERY -> "oil_refining_recipe";
+            default -> "press_recipe";
+        };
+    }
+
+    private <I extends RecipeInput> boolean process(RecipeHolder<? extends Recipe<I>> recipe, I input, int stored, int cost) {
+        Identifier id = recipe == null ? null : recipe.id().identifier();
+        if (!Objects.equals(id, activeRecipe)) {
+            activeRecipe = id;
+            progress = 0;
+            setChanged();
+        }
+        if (recipe == null || stored < cost) return false;
+        ItemStack result = recipe.value().assemble(input);
+        if (result.isEmpty()) return false;
+        int outputSlot = kind.inputSlots;
+        ItemStack output = inventory.getItem(outputSlot);
+        int count = output.getCount() + result.getCount();
+        if (count > result.getMaxStackSize()
+                || (!output.isEmpty() && !ItemStack.isSameItemSameComponents(output, result))) return false;
+        energy.set(stored - cost);
+        if (++progress >= kind.workTicks) {
+            progress = 0;
+            for (int slot = 0; slot < outputSlot; slot++) inventory.removeItem(slot, 1);
+            inventory.setItem(outputSlot, result.copyWithCount(count));
+        }
+        setChanged();
+        return true;
+    }
+
+    @Override protected void saveAdditional(ValueOutput out) {
+        super.saveAdditional(out);
+        out.putInt("energy", stored());
+        out.putInt("burn", burn);
+        out.putInt("progress", progress);
+        out.storeNullable(recipeSaveKey(), Identifier.CODEC, activeRecipe);
+        for (int slot = 0; slot < kind.slots; slot++) {
+            out.store("slot_" + slot, ItemStack.OPTIONAL_CODEC, inventory.getItem(slot));
+        }
+    }
+
+    @Override protected void loadAdditional(ValueInput in) {
+        super.loadAdditional(in);
+        energy.set(Math.clamp(in.getIntOr("energy", 0), 0, kind.capacity));
+        burn = Math.clamp(in.getIntOr("burn", 0), 0, 1600);
+        progress = Math.clamp(in.getIntOr("progress", 0), 0, Math.max(0, kind.workTicks - 1));
+        activeRecipe = in.read(recipeSaveKey(), Identifier.CODEC).orElseGet(() ->
+                kind == Kind.PRESS && progress > 0 && in.getIntOr("input", 0) > 0
+                        ? Identifier.fromNamespaceAndPath("astral_industries", "press_aerospace_plate")
+                        : null);
+        switch (kind) {
+            case GENERATOR -> inventory.setItem(0, in.read("slot_0", ItemStack.OPTIONAL_CODEC).orElseGet(
+                    () -> new ItemStack(Items.COAL, Math.clamp(in.getIntOr("fuel", 0), 0, 64))));
+            case PRESS -> {
+                inventory.setItem(0, in.read("slot_0", ItemStack.OPTIONAL_CODEC).orElseGet(
+                        () -> new ItemStack(AstralContent.AEROSPACE_STEEL.get(), Math.clamp(in.getIntOr("input", 0), 0, 64))));
+                inventory.setItem(1, in.read("slot_1", ItemStack.OPTIONAL_CODEC).orElseGet(
+                        () -> new ItemStack(AstralContent.AEROSPACE_PLATE.get(), Math.clamp(in.getIntOr("output", 0), 0, 64))));
+            }
+            case ALLOY_SMELTER, OXYGENATOR, ORBITAL_REFINER, OIL_PUMP, OIL_REFINERY, ANTIMATTER_SYNTHESIZER -> {
+                for (int slot = 0; slot < kind.slots; slot++) {
+                    inventory.setItem(slot, in.read("slot_" + slot, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
+                }
+            }
+            case PRESSURE_CONTROLLER -> { }
+            case BATTERY, DARK_ENERGY_BATTERY, ORBITAL_RECEIVER -> { }
+        }
+    }
+
+    @Override public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        if (getLevel() instanceof ServerLevel world) {
+            for (int slot = 0; slot < kind.slots; slot++) {
+                Block.popResource(world, pos, inventory.removeItemNoUpdate(slot));
+            }
+        }
+        super.preRemoveSideEffects(pos, state);
+    }
+
+    private final class Inventory extends SimpleContainer implements WorldlyContainer {
+        Inventory() { super(kind.slots); }
+
+        @Override public void setChanged() { MachineEntity.this.setChanged(); }
+        @Override public boolean stillValid(Player player) {
+            return net.minecraft.world.Container.stillValidBlockEntity(MachineEntity.this, player);
+        }
+        @Override public boolean canPlaceItem(int slot, ItemStack stack) { return acceptsInput(slot, stack); }
+        @Override public int[] getSlotsForFace(Direction side) {
+            return switch (kind) {
+                case BATTERY, DARK_ENERGY_BATTERY, ORBITAL_RECEIVER -> new int[0];
+                case PRESSURE_CONTROLLER -> new int[0];
+                case GENERATOR -> side == Direction.DOWN ? new int[0] : new int[]{0};
+                case PRESS, OXYGENATOR, ORBITAL_REFINER, OIL_PUMP, OIL_REFINERY -> new int[]{side == Direction.DOWN ? 1 : 0};
+                case ALLOY_SMELTER, ANTIMATTER_SYNTHESIZER -> new int[]{switch (side) {
+                    case UP -> 0;
+                    case DOWN -> 2;
+                    default -> 1;
+                }};
+            };
+        }
+        @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) {
+            return side != Direction.DOWN && canPlaceItem(slot, stack);
+        }
+        @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
+            return kind.processesRecipes() && slot == kind.inputSlots && side == Direction.DOWN;
+        }
+    }
+}

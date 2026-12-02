@@ -1,0 +1,10 @@
+{
+  "type": "astral_industries:alloying",
+  "ingredients": [
+    "astral_industries:aerospace_steel",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "astral_industries:structural_alloy"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "astral_industries:orbital_refining",
+  "category": "misc",
+  "ingredient": "astral_industries:proxima_crystal",
+  "result": {
+    "id": "astral_industries:dark_energy_cell"
+  }
+}
