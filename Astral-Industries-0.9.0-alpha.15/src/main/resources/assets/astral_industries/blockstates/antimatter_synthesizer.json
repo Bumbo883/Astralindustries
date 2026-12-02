@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "astral_industries:block/antimatter_synthesizer"
+    },
+    "lit=true": {
+      "model": "astral_industries:block/antimatter_synthesizer_on"
+    }
+  }
+}

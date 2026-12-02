@@ -1,0 +1,11 @@
+{
+  "type": "astral_industries:mars",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "astral_industries:mars",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "astral_industries:mars"
+    }
+  }
+}
