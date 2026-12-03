@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TCT",
+    "MAM",
+    "PNP"
+  ],
+  "key": {
+    "T": "astral_industries:triton_crystal",
+    "C": "astral_industries:advanced_circuit",
+    "M": "astral_industries:refined_martian_crystal",
+    "A": "astral_industries:antimatter_capsule",
+    "P": "astral_industries:structural_alloy_plate",
+    "N": "astral_industries:orbital_navigation_core"
+  },
+  "result": {
+    "id": "astral_industries:advanced_propulsion_core",
+    "count": 1
+  }
+}

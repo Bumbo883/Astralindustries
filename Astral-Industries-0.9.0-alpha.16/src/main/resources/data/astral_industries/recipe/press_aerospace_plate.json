@@ -1,0 +1,5 @@
+{
+  "type": "astral_industries:pressing",
+  "ingredient": "astral_industries:aerospace_steel",
+  "result": {"id": "astral_industries:aerospace_plate"}
+}

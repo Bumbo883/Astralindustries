@@ -1,0 +1,38 @@
+{
+  "carvers": [],
+  "downfall": 0,
+  "effects": {
+    "water_color": 4958661
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "astral_industries:survey_site"
+    ],
+    [],
+    [
+      "astral_industries:europa_salt_ore",
+      "astral_industries:europa_secondary_ore"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [{"type":"astral_industries:icebreaker","weight":10,"minCount":1,"maxCount":2}],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0
+}

@@ -2,7 +2,7 @@
 
 Mod de progressão industrial e exploração espacial para Minecraft 26.1.2 com NeoForge.
 
-A versão ativa é a [Alpha 15](Astral-Industries-0.9.0-alpha.15/README.md), que adiciona o Carga Interestelar e o Anel de Acreção para extração de energia escura. Veja as [pré-releases e JARs](https://github.com/Bumbo883/Astralindustries/releases) ou o [roadmap atualizado](Astral-Industries-0.9.0-alpha.15/ROADMAP.md).
+A versão ativa é a [Alpha 16](Astral-Industries-0.9.0-alpha.16/README.md), que adiciona petróleo líquido preto e poças naturais. Veja as [pré-releases e JARs](https://github.com/Bumbo883/Astralindustries/releases) ou o [roadmap atualizado](Astral-Industries-0.9.0-alpha.16/ROADMAP.md).
 
 Para compilar e rodar os GameTests no Windows, use Java 25 e execute `.scriptsalidate.ps1` na raiz.
 

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PXP",
+    "PCP"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "X": "astral_industries:advanced_circuit",
+    "C": "minecraft:compass"
+  },
+  "result": {
+    "id": "astral_industries:orbital_chart"
+  }
+}

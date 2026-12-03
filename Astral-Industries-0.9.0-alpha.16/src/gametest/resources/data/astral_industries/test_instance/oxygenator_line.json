@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:oxygenator_line",
+  "max_ticks": 500,
+  "required": true,
+  "structure": "minecraft:empty"
+}

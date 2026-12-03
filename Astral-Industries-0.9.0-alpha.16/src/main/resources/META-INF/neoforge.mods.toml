@@ -1,0 +1,18 @@
+license="All Rights Reserved"
+[[mods]]
+modId="astral_industries"
+version="0.9.0-alpha.16"
+displayName="Astral Industries"
+description="Explore Mars, refine navigation crystals in orbit, and fly a crewed mission to Europa."
+[[dependencies.astral_industries]]
+modId="neoforge"
+type="required"
+versionRange="[26.1.2.130,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.astral_industries]]
+modId="minecraft"
+type="required"
+versionRange="[26.1.2]"
+ordering="NONE"
+side="BOTH"

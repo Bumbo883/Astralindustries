@@ -1,0 +1,6 @@
+{
+  "parent": "astral_industries:block/alloy_smelter",
+  "textures": {
+    "side": "astral_industries:block/alloy_smelter_side_on"
+  }
+}
