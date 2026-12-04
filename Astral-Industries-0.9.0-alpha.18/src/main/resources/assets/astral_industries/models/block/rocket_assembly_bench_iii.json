@@ -1,0 +1,6 @@
+{
+  "parent": "astral_industries:block/rocket_assembly_bench",
+  "textures": {
+    "level": "astral_industries:block/approved_launch/bench_mark_3"
+  }
+}

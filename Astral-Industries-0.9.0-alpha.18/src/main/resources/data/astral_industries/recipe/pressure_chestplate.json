@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["I I", "IFI", "III"],
+  "key": {
+    "I": "astral_industries:aerospace_plate",
+    "F": "astral_industries:carbon_fiber"
+  },
+  "result": { "id": "astral_industries:pressure_chestplate", "count": 1 }
+}

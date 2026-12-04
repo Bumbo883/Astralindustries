@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PRP",
+    "CBC",
+    "PRP"
+  ],
+  "key": {
+    "P": "astral_industries:aerospace_plate",
+    "R": "minecraft:redstone",
+    "C": "minecraft:copper_ingot",
+    "B": "astral_industries:basic_circuit"
+  },
+  "result": {
+    "id": "astral_industries:energy_cell",
+    "count": 1
+  }
+}

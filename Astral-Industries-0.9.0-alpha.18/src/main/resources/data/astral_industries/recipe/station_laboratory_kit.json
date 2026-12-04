@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "RFG",
+    "IPI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "astral_industries:structural_alloy_plate",
+    "R": "astral_industries:orbital_refiner",
+    "F": "astral_industries:industrial_frame",
+    "G": "astral_industries:coal_generator"
+  },
+  "result": {
+    "id": "astral_industries:station_laboratory_kit"
+  }
+}

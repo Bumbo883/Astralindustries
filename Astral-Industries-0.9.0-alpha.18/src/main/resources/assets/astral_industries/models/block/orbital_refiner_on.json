@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "astral_industries:block/orbital_refiner_on",
+    "top": "astral_industries:block/orbital_refiner_top_on",
+    "bottom": "astral_industries:block/equipment/underside"
+  }
+}

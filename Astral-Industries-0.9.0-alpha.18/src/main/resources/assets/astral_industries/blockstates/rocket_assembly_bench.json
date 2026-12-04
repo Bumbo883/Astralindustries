@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "bench_level=1": {
+      "model": "astral_industries:block/rocket_assembly_bench"
+    },
+    "bench_level=2": {
+      "model": "astral_industries:block/rocket_assembly_bench_ii"
+    },
+    "bench_level=3": {
+      "model": "astral_industries:block/rocket_assembly_bench_iii"
+    }
+  }
+}

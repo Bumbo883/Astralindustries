@@ -1,0 +1,11 @@
+{
+  "type": "astral_industries:proxima_b",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "astral_industries:proxima_b",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "astral_industries:proxima_b"
+    }
+  }
+}
