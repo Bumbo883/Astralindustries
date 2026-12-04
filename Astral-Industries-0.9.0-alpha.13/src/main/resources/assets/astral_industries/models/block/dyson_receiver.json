@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "astral_industries:block/energy_battery_top",
-    "side": "astral_industries:block/cryogenic_refueler",
-    "top": "astral_industries:block/cryogenic_refueler_top"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "astral_industries:block/station_refueler",
-    "top": "astral_industries:block/station_refueler_top",
-    "bottom": "astral_industries:block/station_refueler"
-  }
-}
