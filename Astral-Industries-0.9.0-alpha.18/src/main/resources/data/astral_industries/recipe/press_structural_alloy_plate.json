@@ -1,7 +1,0 @@
-{
-  "type": "astral_industries:pressing",
-  "ingredient": "astral_industries:structural_alloy",
-  "result": {
-    "id": "astral_industries:structural_alloy_plate"
-  }
-}

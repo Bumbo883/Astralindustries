@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "astral_industries:block/oil_refinery",
-    "top": "astral_industries:block/oil_refinery_top",
-    "bottom": "astral_industries:block/equipment/underside"
-  }
-}

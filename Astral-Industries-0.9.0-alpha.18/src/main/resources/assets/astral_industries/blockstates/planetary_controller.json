@@ -1,1 +1,0 @@
-{"variants":{"facing=north":{"model":"astral_industries:block/planetary_controller"},"facing=east":{"model":"astral_industries:block/planetary_controller","y":90},"facing=south":{"model":"astral_industries:block/planetary_controller","y":180},"facing=west":{"model":"astral_industries:block/planetary_controller","y":270}}}
