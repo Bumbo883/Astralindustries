@@ -1,0 +1,73 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:rocket_assembly_bench"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:assembly_upgrade_ii"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:any_of",
+          "terms": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "astral_industries:rocket_assembly_bench",
+              "properties": {
+                "bench_level": "2"
+              }
+            },
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "astral_industries:rocket_assembly_bench",
+              "properties": {
+                "bench_level": "3"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:assembly_upgrade_iii"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "astral_industries:rocket_assembly_bench",
+          "properties": {
+            "bench_level": "3"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:physical_cargo_dispatch",
+  "max_ticks": 230,
+  "required": true,
+  "structure": "minecraft:empty"
+}

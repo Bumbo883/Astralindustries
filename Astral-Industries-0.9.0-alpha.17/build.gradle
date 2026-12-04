@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+version = '0.9.0-alpha.17'
+group = 'dev.astralindustries'
+base { archivesName = 'astral_industries' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+repositories {
+    maven {
+        url = 'https://maven.blamejared.com'
+        content { includeGroup 'mezz.jei' }
+    }
+}
+dependencies {
+    compileOnly 'mezz.jei:jei-26.1.2-neoforge-api:29.54.0.123'
+}
+def industrialTests = providers.gradleProperty('industrialTests').isPresent()
+if (industrialTests) {
+    layout.buildDirectory = layout.projectDirectory.dir('build/industrial-tests')
+    sourceSets.main.java.srcDir('src/gametest/java')
+    sourceSets.main.resources.srcDir('src/gametest/resources')
+}
+neoForge {
+    version = project.neo_version
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+        if (industrialTests) {
+            gameTestServer {
+                type = 'gameTestServer'
+                gameDirectory = project.layout.buildDirectory.dir('run')
+            }
+        }
+    }
+    mods { astral_industries { sourceSet(sourceSets.main) } }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+tasks.named('downloadAssets') {
+    // NeoForm can use the same Java 25 toolchain required by this project.
+    javaExecutable = javaToolchains.launcherFor(java.toolchain).map { it.executablePath.asFile.absolutePath }
+}

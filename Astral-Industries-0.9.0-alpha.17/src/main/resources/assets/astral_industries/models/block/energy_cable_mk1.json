@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "astral_industries:block/energy_cable_mk1_side",
+    "end": "astral_industries:block/energy_cable_mk1_end"
+  }
+}

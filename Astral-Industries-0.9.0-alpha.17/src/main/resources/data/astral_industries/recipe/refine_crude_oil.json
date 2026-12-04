@@ -1,0 +1,8 @@
+{
+  "type": "astral_industries:oil_refining",
+  "category": "misc",
+  "ingredient": "astral_industries:crude_oil",
+  "result": {
+    "id": "astral_industries:refined_oil"
+  }
+}

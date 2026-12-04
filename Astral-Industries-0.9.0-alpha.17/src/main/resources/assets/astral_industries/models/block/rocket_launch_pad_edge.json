@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "graphite": "astral_industries:block/equipment/pad_base",
+    "stripe": "astral_industries:block/equipment/pad_marker",
+    "particle": "astral_industries:block/equipment/pad_base"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        26,
+        215,
+        0
+      ],
+      "scale": [
+        0.84,
+        0.84,
+        0.84
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        60,
+        0
+      ],
+      "scale": [
+        0.57,
+        0.57,
+        0.57
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        60,
+        0
+      ],
+      "scale": [
+        0.57,
+        0.57,
+        0.57
+      ]
+    },
+    "thirdperson_righthand": {
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "thirdperson_lefthand": {
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    }
+  },
+  "elements": [
+    {"from":[0,2.25,0],"to":[16,3.92,1.16],"faces":{"north":{"texture":"#graphite"},"south":{"texture":"#graphite"},"east":{"texture":"#graphite"},"west":{"texture":"#graphite"},"up":{"texture":"#graphite"},"down":{"texture":"#graphite"}}},
+    {"from":[1.4,3.921,0.13],"to":[3.6,3.99,1.05],"faces":{"north":{"texture":"#stripe"},"south":{"texture":"#stripe"},"east":{"texture":"#stripe"},"west":{"texture":"#stripe"},"up":{"texture":"#stripe"},"down":{"texture":"#stripe"}}},
+    {"from":[6.9,3.921,0.13],"to":[9.100000000000001,3.99,1.05],"faces":{"north":{"texture":"#stripe"},"south":{"texture":"#stripe"},"east":{"texture":"#stripe"},"west":{"texture":"#stripe"},"up":{"texture":"#stripe"},"down":{"texture":"#stripe"}}},
+    {"from":[12.4,3.921,0.13],"to":[14.600000000000001,3.99,1.05],"faces":{"north":{"texture":"#stripe"},"south":{"texture":"#stripe"},"east":{"texture":"#stripe"},"west":{"texture":"#stripe"},"up":{"texture":"#stripe"},"down":{"texture":"#stripe"}}}
+  ]
+}

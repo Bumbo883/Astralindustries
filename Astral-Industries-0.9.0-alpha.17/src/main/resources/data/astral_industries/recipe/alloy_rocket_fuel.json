@@ -1,0 +1,11 @@
+{
+  "type": "astral_industries:alloying",
+  "ingredients": [
+    "astral_industries:refined_oil",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "astral_industries:rocket_fuel",
+    "count": 4
+  }
+}

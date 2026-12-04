@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "CCC",
+    "PPP"
+  ],
+  "key": {
+    "P": "astral_industries:aerospace_plate",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "astral_industries:energy_cable_mk1",
+    "count": 8
+  }
+}

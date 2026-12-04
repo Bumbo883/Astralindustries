@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PEP",
+    "CFC",
+    "PEP"
+  ],
+  "key": {
+    "P": "astral_industries:aerospace_plate",
+    "E": "astral_industries:energy_cell",
+    "C": "astral_industries:basic_circuit",
+    "F": "astral_industries:industrial_frame"
+  },
+  "result": {
+    "id": "astral_industries:energy_battery",
+    "count": 1
+  }
+}
