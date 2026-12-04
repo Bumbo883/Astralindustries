@@ -1,8 +1,0 @@
-{
-  "type": "astral_industries:orbital_refining",
-  "category": "misc",
-  "ingredient": "astral_industries:titan_compound",
-  "result": {
-    "id": "astral_industries:refined_titan_compound"
-  }
-}

@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:recipes/root",
-  "criteria": {
-    "has_ingredient": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "astral_industries:aerospace_plate" }] } },
-    "has_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipe": "astral_industries:pressure_leggings" } }
-  },
-  "requirements": [["has_ingredient", "has_recipe"]],
-  "rewards": { "recipes": ["astral_industries:pressure_leggings"] }
-}

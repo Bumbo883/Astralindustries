@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:function",
-  "environment": "minecraft:default",
-  "function": "astral_industries:tiered_planetary_equipment",
-  "max_ticks": 1860,
-  "required": true,
-  "structure": "minecraft:empty"
-}
