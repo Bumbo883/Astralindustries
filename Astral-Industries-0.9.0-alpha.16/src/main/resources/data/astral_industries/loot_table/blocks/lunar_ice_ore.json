@@ -1,6 +1,0 @@
-{
-  "type": "minecraft:block",
-  "pools": [
-    { "rolls": 1, "entries": [{ "type": "minecraft:item", "name": "astral_industries:lunar_ice" }], "conditions": [{ "condition": "minecraft:survives_explosion" }] }
-  ]
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "astral_industries:block/energy_battery_top",
-    "side": "astral_industries:block/dark_energy_receiver_side",
-    "top": "astral_industries:block/dark_energy_receiver_on_top"
-  }
-}
