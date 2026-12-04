@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "astral_industries:block/cryogenic_refueler"
+    }
+  }
+}

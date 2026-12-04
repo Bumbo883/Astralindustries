@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:planetary_missions",
+  "max_ticks": 680,
+  "required": true,
+  "structure": "minecraft:empty"
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "astral_industries:block/orbital_receiver",
+  "textures": {
+    "window": "astral_industries:block/approved_energy/energy_orbital_window_on"
+  }
+}

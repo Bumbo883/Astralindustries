@@ -2,9 +2,9 @@
 
 Mod de progressão industrial e exploração espacial para Minecraft 26.1.2 com NeoForge.
 
-A versão ativa é a [Alpha 18](Astral-Industries-0.9.0-alpha.18/README.md), com refinaria de combustível líquido, tubulação e montagem ampliada do T1. Veja as [pré-releases e JARs](https://github.com/Bumbo883/Astralindustries/releases) ou o [roadmap atualizado](Astral-Industries-0.9.0-alpha.18/ROADMAP.md).
+A versão ativa é a [Alpha 24](Astral-Industries-0.9.0-alpha.24/README.md). Ela reúne a progressão da Lua até Próxima b, as plataformas por tier e as proteções ambientais. Veja as [pré-releases e JARs](https://github.com/Bumbo883/Astralindustries/releases) e o [roadmap atualizado](Astral-Industries-0.9.0-alpha.24/ROADMAP.md).
 
-Para compilar e rodar os GameTests no Windows, use Java 25 e execute `.scriptsalidate.ps1` na raiz.
+Para compilar e rodar os GameTests no Windows, use Java 25 e execute `.\scripts\validate.ps1` na raiz.
 
 ## Referência histórica da Alpha 1
 Protótipo de fundação, não compilado. Minecraft 26.1.2, NeoForge 26.1.2.130, Java 25, ModDevGradle 2.0.148.

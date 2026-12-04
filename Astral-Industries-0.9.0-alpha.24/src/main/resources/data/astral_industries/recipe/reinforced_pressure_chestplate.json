@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["A A", "SCS", "ARA"],
+  "key": {
+    "A": "astral_industries:aerospace_plate",
+    "S": "astral_industries:structural_alloy_plate",
+    "C": "astral_industries:carbon_fiber",
+    "R": "astral_industries:refined_titan_compound"
+  },
+  "result": { "id": "astral_industries:reinforced_pressure_chestplate" }
+}

@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "astral_industries:item/pressure_chestplate",
+    "tints": [{ "type": "minecraft:constant", "value": 15109300 }]
+  }
+}

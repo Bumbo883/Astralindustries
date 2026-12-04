@@ -1,0 +1,74 @@
+package dev.astralindustries.industrial;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStackTemplate;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
+
+public final class FluidTankEntity extends BlockEntity {
+    public static final int CAPACITY = 16 * PropellantFluids.MILLIBUCKETS_PER_BUCKET;
+    private static final String CONTENTS_KEY = "contents";
+
+    private final FluidStacksResourceHandler contents = new FluidStacksResourceHandler(1, CAPACITY) {
+        @Override
+        protected void onContentsChanged(int index, FluidStack previousContents) {
+            setChanged();
+        }
+    };
+
+    public FluidTankEntity(BlockPos pos, BlockState state) {
+        super(FluidNetwork.TANK_ENTITY.get(), pos, state);
+    }
+
+    public FluidStacksResourceHandler contents() {
+        return contents;
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        restore(input.read(CONTENTS_KEY, FluidStack.OPTIONAL_CODEC).orElse(FluidStack.EMPTY));
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        FluidStack fluid = storedFluid();
+        if (!fluid.isEmpty()) output.store(CONTENTS_KEY, FluidStack.OPTIONAL_CODEC, fluid);
+    }
+
+    @Override
+    protected void applyImplicitComponents(DataComponentGetter input) {
+        super.applyImplicitComponents(input);
+        FluidStackTemplate fluid = input.get(FluidNetwork.TANK_CONTENTS.get());
+        if (fluid != null) restore(fluid.create());
+    }
+
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder builder) {
+        super.collectImplicitComponents(builder);
+        FluidStack fluid = storedFluid();
+        if (!fluid.isEmpty()) builder.set(FluidNetwork.TANK_CONTENTS.get(), FluidStackTemplate.fromNonEmptyStack(fluid));
+    }
+
+    @Override
+    public void removeComponentsFromTag(ValueOutput output) {
+        super.removeComponentsFromTag(output);
+        output.discard(CONTENTS_KEY);
+    }
+
+    private FluidStack storedFluid() {
+        return contents.getResource(0).toStack(contents.getAmountAsInt(0));
+    }
+
+    private void restore(FluidStack fluid) {
+        contents.set(0, FluidResource.of(fluid), Math.min(fluid.getAmount(), CAPACITY));
+    }
+}

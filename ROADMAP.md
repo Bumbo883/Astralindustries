@@ -1,6 +1,6 @@
 # Roadmap
 
-Consulte o [roadmap da versão ativa](Astral-Industries-0.9.0-alpha.18/ROADMAP.md) para ver a progressão atual.
+Consulte o [roadmap da versão ativa](Astral-Industries-0.9.0-alpha.24/ROADMAP.md) para ver a progressão atual.
 
 ## Planejamento inicial
 - 0.1 alpha.1: registro, materiais e receitas.

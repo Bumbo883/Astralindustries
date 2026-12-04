@@ -1,0 +1,85 @@
+package dev.astralindustries.client;
+
+import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.orbit.CargoMission.Route;
+import dev.astralindustries.orbit.CargoMission.Status;
+import dev.astralindustries.registry.Machines;
+import dev.astralindustries.rocket.CargoLaunchMenu;
+import java.util.Locale;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+
+@EventBusSubscriber(modid = AstralIndustries.MOD_ID, value = Dist.CLIENT)
+public final class CargoLaunchScreen extends LaunchConsoleScreen<CargoLaunchMenu> {
+    private Button launch;
+    private Button abort;
+    private Button target;
+
+    public CargoLaunchScreen(CargoLaunchMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title, 224, "cargo_control");
+    }
+
+    @SubscribeEvent public static void register(RegisterMenuScreensEvent event) {
+        event.register(Machines.CARGO_LAUNCH_MENU.get(), CargoLaunchScreen::new);
+    }
+
+    @Override protected void init() {
+        super.init();
+        launch = button("launch", CargoLaunchMenu.LAUNCH, 215, 63);
+        abort = button("abort", CargoLaunchMenu.ABORT, 131, 66);
+        target = addRenderableWidget(new ConsoleButton(leftPos + 176, topPos + 35, 19, 14,
+                Component.literal("›"), button -> buttonAction(CargoLaunchMenu.SELECT_TARGET), CYAN));
+        target.setTooltip(Tooltip.create(label("target_next")));
+        updateButtons();
+    }
+
+    private Button button(String key, int id, int x, int width) {
+        return addRenderableWidget(new ConsoleButton(leftPos + x, topPos + 105, width, 18, label(key),
+                button -> buttonAction(id), id == CargoLaunchMenu.ABORT ? CYAN : AMBER));
+    }
+
+    @Override protected void containerTick() {
+        super.containerTick();
+        updateButtons();
+    }
+
+    private void updateButtons() {
+        launch.active = menu.status() == Status.READY;
+        abort.active = menu.status() == Status.COUNTDOWN;
+        target.visible = menu.target() != null || menu.sector() > 0;
+        target.active = switch (menu.status()) {
+            case COUNTDOWN, ASCENT, RETURNING, NO_ROCKET -> false;
+            default -> true;
+        };
+    }
+
+    @Override protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+        g.text(font, title, 47, 7, WHITE, false);
+        g.text(font, label("route"), 130, 37, WHITE, false);
+        g.text(font, label("payload"), 231, 27, WHITE, false);
+        var route = menu.sector() > 0 ? label(menu.route() == Route.BLACK_HOLE ? "black_hole_sector" : "dyson_sector", menu.sector())
+                : menu.target() != null ? label(switch (menu.route()) {
+            case MOON_ORBIT -> "target_orbit";
+            case PLANETARY_STATION -> "target_station";
+            default -> "target_surface";
+        }, menu.target().label())
+                : menu.route() == null ? label("route_empty")
+                : label("route_" + menu.route().name().toLowerCase(Locale.ROOT));
+        wrapped(g, route, 130, 53, 64, CYAN);
+        wrapped(g, label(menu.cryogenic() ? "cryo_fuel" : "fuel", menu.fuel(), menu.cost()), 211, 57, 66, WHITE);
+        var status = label("status_" + menu.status().name().toLowerCase(Locale.ROOT), menu.seconds());
+        wrapped(g, status, 18, 104, 96, AMBER);
+        inventoryLabel(g);
+    }
+
+    private static Component label(String key, Object... args) {
+        return Component.translatable("screen.astral_industries.cargo_" + key, args);
+    }
+}

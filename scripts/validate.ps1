@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$ProjectPath = (Join-Path $PSScriptRoot '..\Astral-Industries-0.9.0-alpha.18'),
+    [string]$ProjectPath = (Join-Path $PSScriptRoot '..\Astral-Industries-0.9.0-alpha.24'),
     [switch]$Offline
 )
 

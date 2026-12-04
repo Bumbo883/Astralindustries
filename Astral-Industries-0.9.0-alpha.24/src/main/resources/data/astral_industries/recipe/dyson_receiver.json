@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RTR",
+    "POP",
+    "RFR"
+  ],
+  "key": {
+    "R": "astral_industries:refined_martian_crystal",
+    "T": "astral_industries:triton_crystal",
+    "P": "astral_industries:structural_alloy_plate",
+    "O": "astral_industries:orbital_receiver",
+    "F": "astral_industries:industrial_frame"
+  },
+  "result": {
+    "id": "astral_industries:dyson_receiver"
+  }
+}

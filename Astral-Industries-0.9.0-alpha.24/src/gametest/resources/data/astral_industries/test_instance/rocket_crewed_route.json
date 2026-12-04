@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:rocket_crewed_route",
+  "max_ticks": 330,
+  "required": true,
+  "structure": "minecraft:empty"
+}

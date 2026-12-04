@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "astral_industries:block/dark_energy_receiver"
+    },
+    "lit=true": {
+      "model": "astral_industries:block/dark_energy_receiver_on"
+    }
+  }
+}
