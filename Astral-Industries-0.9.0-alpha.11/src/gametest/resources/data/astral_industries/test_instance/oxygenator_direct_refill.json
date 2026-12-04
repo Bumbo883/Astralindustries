@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:function",
-  "environment": "minecraft:default",
-  "function": "astral_industries:oxygenator_direct_refill",
-  "max_ticks": 40,
-  "required": true,
-  "structure": "minecraft:empty"
-}

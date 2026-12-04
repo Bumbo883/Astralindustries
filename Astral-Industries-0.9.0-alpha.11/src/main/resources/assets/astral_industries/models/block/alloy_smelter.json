@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "astral_industries:block/alloy_smelter_side",
-    "top": "astral_industries:block/alloy_smelter_top",
-    "bottom": "astral_industries:block/alloy_smelter_top"
-  }
-}
