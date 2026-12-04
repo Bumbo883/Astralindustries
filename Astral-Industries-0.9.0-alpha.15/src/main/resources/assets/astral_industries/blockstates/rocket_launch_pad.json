@@ -1,9 +1,0 @@
-{
-  "multipart": [
-    { "apply": { "model": "astral_industries:block/rocket_launch_pad" } },
-    { "when": { "north": "false" }, "apply": { "model": "astral_industries:block/rocket_launch_pad_edge" } },
-    { "when": { "east": "false" }, "apply": { "model": "astral_industries:block/rocket_launch_pad_edge", "y": 90 } },
-    { "when": { "south": "false" }, "apply": { "model": "astral_industries:block/rocket_launch_pad_edge", "y": 180 } },
-    { "when": { "west": "false" }, "apply": { "model": "astral_industries:block/rocket_launch_pad_edge", "y": 270 } }
-  ]
-}

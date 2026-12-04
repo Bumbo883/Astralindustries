@@ -1,7 +1,0 @@
-{
-  "parent": "astral_industries:item/station_expansion_kit",
-  "textures": {
-    "accent": "astral_industries:item/rocket_material/ceramic",
-    "screen": "astral_industries:item/rocket_material/ceramic"
-  }
-}

@@ -1,6 +1,0 @@
-{
-  "parent": "astral_industries:item/survey_satellite",
-  "textures": {
-    "accent": "astral_industries:item/rocket_material/stripe"
-  }
-}
