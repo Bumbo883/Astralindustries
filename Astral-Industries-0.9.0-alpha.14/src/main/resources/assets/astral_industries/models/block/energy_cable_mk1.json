@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "side": "minecraft:block/cut_copper",
-    "end": "astral_industries:block/energy_battery_top"
-  }
-}
