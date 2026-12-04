@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:function",
-  "environment": "minecraft:default",
-  "function": "astral_industries:rocket_sneak_binding",
-  "max_ticks": 40,
-  "required": true,
-  "structure": "minecraft:empty"
-}

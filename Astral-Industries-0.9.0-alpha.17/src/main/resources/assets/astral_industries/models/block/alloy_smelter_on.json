@@ -1,6 +1,0 @@
-{
-  "parent": "astral_industries:block/alloy_smelter",
-  "textures": {
-    "activity": "astral_industries:block/approved_industry/industry_08_09_activity_active"
-  }
-}

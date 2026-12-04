@@ -1,6 +1,0 @@
-{
-  "parent": "astral_industries:block/pressure_controller",
-  "textures": {
-    "screen": "astral_industries:block/approved_industry/industry_10_screen_active"
-  }
-}
