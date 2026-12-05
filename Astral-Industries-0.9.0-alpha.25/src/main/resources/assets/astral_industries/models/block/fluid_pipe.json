@@ -1,0 +1,148 @@
+{
+  "textures": {
+    "particle": "minecraft:block/iron_block",
+    "metal": "minecraft:block/iron_block",
+    "socket": "minecraft:block/polished_deepslate",
+    "output": "minecraft:block/copper_block"
+  },
+  "elements": [
+    {
+      "from": [5, 5, 2],
+      "to": [11, 11, 5],
+      "faces": {
+        "down": { "texture": "#metal" },
+        "up": { "texture": "#metal" },
+        "north": { "texture": "#metal" },
+        "west": { "texture": "#metal" },
+        "east": { "texture": "#metal" }
+      }
+    },
+    {
+      "from": [5, 5, 0],
+      "to": [11, 11, 2],
+      "faces": {
+        "down": { "texture": "#output" },
+        "up": { "texture": "#output" },
+        "north": { "texture": "#output" },
+        "south": { "texture": "#output" },
+        "west": { "texture": "#output" },
+        "east": { "texture": "#output" }
+      }
+    },
+    {
+      "from": [5, 5, 11],
+      "to": [11, 11, 14],
+      "faces": {
+        "down": { "texture": "#metal" },
+        "up": { "texture": "#metal" },
+        "south": { "texture": "#metal" },
+        "west": { "texture": "#metal" },
+        "east": { "texture": "#metal" }
+      }
+    },
+    {
+      "from": [2, 5, 5],
+      "to": [5, 11, 11],
+      "faces": {
+        "down": { "texture": "#metal" },
+        "up": { "texture": "#metal" },
+        "north": { "texture": "#metal" },
+        "south": { "texture": "#metal" },
+        "west": { "texture": "#metal" }
+      }
+    },
+    {
+      "from": [11, 5, 5],
+      "to": [14, 11, 11],
+      "faces": {
+        "down": { "texture": "#metal" },
+        "up": { "texture": "#metal" },
+        "north": { "texture": "#metal" },
+        "south": { "texture": "#metal" },
+        "east": { "texture": "#metal" }
+      }
+    },
+    {
+      "from": [5, 2, 5],
+      "to": [11, 5, 11],
+      "faces": {
+        "down": { "texture": "#metal" },
+        "north": { "texture": "#metal" },
+        "south": { "texture": "#metal" },
+        "west": { "texture": "#metal" },
+        "east": { "texture": "#metal" }
+      }
+    },
+    {
+      "from": [5, 11, 5],
+      "to": [11, 14, 11],
+      "faces": {
+        "up": { "texture": "#metal" },
+        "north": { "texture": "#metal" },
+        "south": { "texture": "#metal" },
+        "west": { "texture": "#metal" },
+        "east": { "texture": "#metal" }
+      }
+    },
+    {
+      "from": [5, 5, 14],
+      "to": [11, 11, 16],
+      "faces": {
+        "down": { "texture": "#socket" },
+        "up": { "texture": "#socket" },
+        "north": { "texture": "#socket" },
+        "south": { "texture": "#socket" },
+        "west": { "texture": "#socket" },
+        "east": { "texture": "#socket" }
+      }
+    },
+    {
+      "from": [0, 5, 5],
+      "to": [2, 11, 11],
+      "faces": {
+        "down": { "texture": "#socket" },
+        "up": { "texture": "#socket" },
+        "north": { "texture": "#socket" },
+        "south": { "texture": "#socket" },
+        "west": { "texture": "#socket" },
+        "east": { "texture": "#socket" }
+      }
+    },
+    {
+      "from": [14, 5, 5],
+      "to": [16, 11, 11],
+      "faces": {
+        "down": { "texture": "#socket" },
+        "up": { "texture": "#socket" },
+        "north": { "texture": "#socket" },
+        "south": { "texture": "#socket" },
+        "west": { "texture": "#socket" },
+        "east": { "texture": "#socket" }
+      }
+    },
+    {
+      "from": [5, 0, 5],
+      "to": [11, 2, 11],
+      "faces": {
+        "down": { "texture": "#socket" },
+        "up": { "texture": "#socket" },
+        "north": { "texture": "#socket" },
+        "south": { "texture": "#socket" },
+        "west": { "texture": "#socket" },
+        "east": { "texture": "#socket" }
+      }
+    },
+    {
+      "from": [5, 14, 5],
+      "to": [11, 16, 11],
+      "faces": {
+        "down": { "texture": "#socket" },
+        "up": { "texture": "#socket" },
+        "north": { "texture": "#socket" },
+        "south": { "texture": "#socket" },
+        "west": { "texture": "#socket" },
+        "east": { "texture": "#socket" }
+      }
+    }
+  ]
+}

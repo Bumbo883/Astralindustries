@@ -1,0 +1,142 @@
+package dev.astralindustries.orbit;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.registry.Machines;
+import dev.astralindustries.rocket.FlightSite;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
+
+public final class DysonArray extends SavedData {
+    public static final int SECTORS = 6;
+    public static final int COLLECTORS_PER_SECTOR = 2;
+    public static final int SEGMENTS_PER_SECTOR = 2;
+    public static final int STANDARD_CAPACITY = 64;
+    public static final int ADVANCED_CAPACITY = 256;
+    private static final int FE_PER_COLLECTOR = 8;
+    private static final int FE_PER_SECTOR = 8;
+    private static final int COMPLETION_BONUS = 48;
+
+    public enum Part implements StringRepresentable {
+        COLLECTOR("collector", 14, 240), SEGMENT("segment", 20, 360);
+        private final String id;
+        private final int fuel;
+        private final int duration;
+
+        Part(String id, int fuel, int duration) {
+            this.id = id;
+            this.fuel = fuel;
+            this.duration = duration;
+        }
+
+        @Override public String getSerializedName() { return id; }
+        public int fuel() { return fuel; }
+        public int duration() { return duration; }
+    }
+
+    public enum Readiness { READY, BUSY, FULL, NEEDS_COLLECTORS }
+
+    private record Shipment(Part part, long arrival) {
+        private static final Codec<Shipment> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                StringRepresentable.fromEnum(Part::values).fieldOf("part").forGetter(Shipment::part),
+                Codec.LONG.fieldOf("arrival").forGetter(Shipment::arrival)
+        ).apply(instance, Shipment::new));
+    }
+
+    private record Sector(int collectors, int segments, Optional<Shipment> pending) {
+        private static final Codec<Sector> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                Codec.intRange(0, COLLECTORS_PER_SECTOR).fieldOf("collectors").forGetter(Sector::collectors),
+                Codec.intRange(0, SEGMENTS_PER_SECTOR).fieldOf("segments").forGetter(Sector::segments),
+                Shipment.CODEC.optionalFieldOf("pending").forGetter(Sector::pending)
+        ).apply(instance, Sector::new));
+
+        boolean complete() { return collectors == COLLECTORS_PER_SECTOR && segments == SEGMENTS_PER_SECTOR; }
+    }
+
+    static final Codec<DysonArray> CODEC = Sector.CODEC.listOf(SECTORS, SECTORS).fieldOf("sectors").codec()
+            .xmap(DysonArray::new, array -> List.copyOf(array.sectors));
+    private static final SavedDataType<DysonArray> TYPE = new SavedDataType<>(
+            Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "dyson_array"),
+            DysonArray::new, CODEC);
+
+    private final List<Sector> sectors;
+
+    DysonArray() { this(Collections.nCopies(SECTORS, new Sector(0, 0, Optional.empty()))); }
+    private DysonArray(List<Sector> sectors) { this.sectors = new ArrayList<>(sectors); }
+
+    public static DysonArray get(ServerLevel source) {
+        return source.getServer().overworld().getDataStorage().computeIfAbsent(TYPE);
+    }
+
+    public void deliver(long now) {
+        for (int index = 0; index < SECTORS; index++) {
+            Sector sector = sectors.get(index);
+            Shipment payload = sector.pending().orElse(null);
+            if (payload == null || payload.arrival() > now) continue;
+            int collectors = sector.collectors() + (payload.part() == Part.COLLECTOR ? 1 : 0);
+            int segments = sector.segments() + (payload.part() == Part.SEGMENT ? 1 : 0);
+            sectors.set(index, new Sector(collectors, segments, Optional.empty()));
+            setDirty();
+        }
+    }
+
+    Readiness readiness(int index, Part part, long now) {
+        deliver(now);
+        if (index < 0 || index >= SECTORS) return Readiness.FULL;
+        Sector sector = sectors.get(index);
+        if (sector.pending().isPresent()) return Readiness.BUSY;
+        if (part == Part.COLLECTOR) return sector.collectors() < COLLECTORS_PER_SECTOR ? Readiness.READY : Readiness.FULL;
+        if (sector.collectors() < COLLECTORS_PER_SECTOR) return Readiness.NEEDS_COLLECTORS;
+        return sector.segments() < SEGMENTS_PER_SECTOR ? Readiness.READY : Readiness.FULL;
+    }
+
+    boolean dispatch(int index, Part part, long now) {
+        if (readiness(index, part, now) != Readiness.READY) return false;
+        Sector sector = sectors.get(index);
+        sectors.set(index, new Sector(sector.collectors(), sector.segments(),
+                Optional.of(new Shipment(part, now + part.duration()))));
+        setDirty();
+        return true;
+    }
+
+    public int collectors(int index) { return sectors.get(index).collectors(); }
+    public int segments(int index) { return sectors.get(index).segments(); }
+
+    public int remainingSeconds(int index, long now) {
+        return sectors.get(index).pending().map(shipment -> (int) Math.clamp((shipment.arrival() - now + 19) / 20, 0, 60)).orElse(0);
+    }
+
+    public int collectorCount() { return sectors.stream().mapToInt(Sector::collectors).sum(); }
+    public int completedSectors() { return (int) sectors.stream().filter(Sector::complete).count(); }
+    public int generation(int legacy) {
+        return legacy + FE_PER_COLLECTOR * collectorCount() + FE_PER_SECTOR * completedSectors()
+                + (completedSectors() == SECTORS ? COMPLETION_BONUS : 0);
+    }
+
+    public static int receiverCapacity(ServerLevel source) {
+        var station = source.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, FlightSite.STATION.dimension()));
+        if (station == null) return 0;
+        var port = OrbitalStation.SOLAR_RECEIVER;
+        if (station.getChunkSource().getChunkNow(port.getX() >> 4, port.getZ() >> 4) == null) return -1;
+        return receiverCapacityAtStation(station);
+    }
+
+    public static int receiverCapacityAtStation(ServerLevel station) {
+        var pos = OrbitalStation.SOLAR_RECEIVER;
+        var state = station.getBlockState(pos);
+        if (!state.is(Machines.ORBITAL_RECEIVER.get()) && !state.is(Machines.DYSON_RECEIVER.get())) return 0;
+        if (station.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) > pos.getY() + 1) return 0;
+        return state.is(Machines.DYSON_RECEIVER.get()) ? ADVANCED_CAPACITY : STANDARD_CAPACITY;
+    }
+}

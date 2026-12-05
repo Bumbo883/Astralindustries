@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "astral_industries:block/equipment/underside",
+    "side": "astral_industries:block/antimatter_synthesizer",
+    "top": "astral_industries:block/antimatter_synthesizer_top"
+  }
+}

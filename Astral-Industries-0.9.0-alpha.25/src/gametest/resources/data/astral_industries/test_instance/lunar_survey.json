@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:lunar_survey",
+  "max_ticks": 40,
+  "required": true,
+  "structure": "minecraft:empty"
+}

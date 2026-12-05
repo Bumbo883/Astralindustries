@@ -1,0 +1,204 @@
+package dev.astralindustries.registry;
+import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.industrial.*;
+import dev.astralindustries.rocket.RocketAssemblyBlock;
+import dev.astralindustries.rocket.RocketAssemblyMenu;
+import dev.astralindustries.rocket.FlightMapMenu;
+import dev.astralindustries.rocket.LaunchFuelModuleBlock;
+import dev.astralindustries.rocket.LaunchFuelModuleEntity;
+import dev.astralindustries.rocket.LaunchFuelMenu;
+import dev.astralindustries.rocket.RocketLaunchPadBlock;
+import dev.astralindustries.rocket.BoardableRocketEntity;
+import dev.astralindustries.rocket.CargoLaunchControlBlock;
+import dev.astralindustries.rocket.CargoLaunchMenu;
+import dev.astralindustries.orbit.MiningDroneBlock;
+import dev.astralindustries.orbit.InterferometerBlock;
+import dev.astralindustries.orbit.InterferometerMenu;
+import dev.astralindustries.orbit.MiningDroneEntity;
+import dev.astralindustries.orbit.MiningDroneItem;
+import dev.astralindustries.orbit.PlanetaryControllerBlock;
+import dev.astralindustries.orbit.PlanetaryControllerMenu;
+import dev.astralindustries.orbit.StationRefuelerBlock;
+import dev.astralindustries.orbit.StationRefuelerMenu;
+import dev.astralindustries.orbit.CryogenicRefuelerBlock;
+import net.minecraft.world.level.block.Block;
+import dev.astralindustries.moon.LunarAlienEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.*;
+import net.neoforged.neoforge.capabilities.*;
+public final class Machines {
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(AstralIndustries.MOD_ID);
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, AstralIndustries.MOD_ID);
+    private static final DeferredRegister.Entities MOBILE_ENTITIES = DeferredRegister.createEntities(AstralIndustries.MOD_ID);
+    public static final DeferredHolder<EntityType<?>, EntityType<BoardableRocketEntity>> BOARDABLE_ROCKET =
+            MOBILE_ENTITIES.registerEntityType("boardable_rocket", BoardableRocketEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.95F, 2.75F).clientTrackingRange(8).updateInterval(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<LunarAlienEntity>> LUNAR_ALIEN =
+            MOBILE_ENTITIES.registerEntityType("lunar_alien", LunarAlienEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.8F, 1.5F).clientTrackingRange(8));
+    public static final DeferredBlock<MachineBlock> GENERATOR = BLOCKS.registerBlock("coal_generator", MachineBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> DARK_ENERGY_BATTERY = BLOCKS.registerBlock("dark_energy_battery", MachineBlock::new,
+            p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> BATTERY = BLOCKS.registerBlock("energy_battery", MachineBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> PRESS = BLOCKS.registerBlock("industrial_press", MachineBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> ALLOY_SMELTER = BLOCKS.registerBlock("alloy_smelter", MachineBlock::new,
+            p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> OXYGENATOR = BLOCKS.registerBlock("oxygenator", MachineBlock::new,
+            p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> PRESSURE_CONTROLLER = BLOCKS.registerBlock("pressure_controller", MachineBlock::new,
+            p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> ORBITAL_RECEIVER = BLOCKS.registerBlock("orbital_receiver", MachineBlock::new,
+            p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> DYSON_RECEIVER = BLOCKS.registerBlock("dyson_receiver", MachineBlock::new,
+            p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> DARK_ENERGY_RECEIVER = BLOCKS.registerBlock("dark_energy_receiver", MachineBlock::new,
+            p -> p.strength(4.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> ANTIMATTER_SYNTHESIZER = BLOCKS.registerBlock("antimatter_synthesizer", MachineBlock::new,
+            p -> p.strength(4.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<MachineBlock> ORBITAL_REFINER = BLOCKS.registerBlock("orbital_refiner", MachineBlock::new,
+            p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<MachineBlock> OIL_PUMP = BLOCKS.registerBlock("oil_pump", MachineBlock::new,
+            p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<MachineBlock> OIL_REFINERY = BLOCKS.registerBlock("oil_refinery", MachineBlock::new,
+            p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<Block> OIL_RESERVOIR = BLOCKS.registerSimpleBlock("oil_reservoir",
+            p -> p.strength(2.5f, 6.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<MiningDroneBlock> MINING_DRONE = BLOCKS.registerBlock("mining_drone", MiningDroneBlock::new,
+            p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<PlanetaryControllerBlock> PLANETARY_CONTROLLER = BLOCKS.registerBlock(
+            "planetary_controller", PlanetaryControllerBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<InterferometerBlock> HORIZON_INTERFEROMETER = BLOCKS.registerBlock(
+            "horizon_interferometer", InterferometerBlock::new,
+            p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MachineEntity>> ENTITY = ENTITIES.register("machine",
+            () -> new BlockEntityType<>(MachineEntity::new, GENERATOR.get(), BATTERY.get(), DARK_ENERGY_BATTERY.get(), PRESS.get(), ALLOY_SMELTER.get(),
+                    OXYGENATOR.get(), PRESSURE_CONTROLLER.get(), ORBITAL_RECEIVER.get(), DYSON_RECEIVER.get(), ANTIMATTER_SYNTHESIZER.get(), DARK_ENERGY_RECEIVER.get(), ORBITAL_REFINER.get(), OIL_PUMP.get(), OIL_REFINERY.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MiningDroneEntity>> DRONE_ENTITY = ENTITIES.register("mining_drone",
+            () -> new BlockEntityType<>(MiningDroneEntity::new, MINING_DRONE.get()));
+    private static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS =
+            DeferredRegister.create(Registries.MENU, AstralIndustries.MOD_ID);
+    public static final DeferredHolder<net.minecraft.world.inventory.MenuType<?>, net.minecraft.world.inventory.MenuType<MachineMenu>> MENU =
+            MENUS.register("machine", () -> net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create(MachineMenu::new));
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> CABLE =
+            BLOCKS.registerBlock("energy_cable_mk1", net.minecraft.world.level.block.Block::new,
+                    p -> p.strength(1.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<CargoLaunchControlBlock> CARGO_LAUNCH_CONTROL =
+            BLOCKS.registerBlock("cargo_launch_control", CargoLaunchControlBlock::new,
+                    p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredHolder<MenuType<?>, MenuType<CargoLaunchMenu>> CARGO_LAUNCH_MENU =
+            MENUS.register("cargo_launch_control", () -> new MenuType<>(CargoLaunchMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredBlock<LaunchFuelModuleBlock> LAUNCH_FUEL_MODULE =
+            BLOCKS.registerBlock("launch_fuel_module", LaunchFuelModuleBlock::new,
+                    p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LaunchFuelModuleEntity>> LAUNCH_FUEL_MODULE_ENTITY =
+            ENTITIES.register("launch_fuel_module", () -> new BlockEntityType<>(LaunchFuelModuleEntity::new, LAUNCH_FUEL_MODULE.get()));
+    public static final DeferredBlock<RocketAssemblyBlock> ROCKET_ASSEMBLY_BENCH =
+            BLOCKS.registerBlock("rocket_assembly_bench", RocketAssemblyBlock::new,
+                    p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<RocketLaunchPadBlock> ROCKET_LAUNCH_PAD =
+            BLOCKS.registerBlock("rocket_launch_pad", RocketLaunchPadBlock::new,
+                    p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> MOONSTONE =
+            BLOCKS.registerBlock("moonstone", net.minecraft.world.level.block.Block::new,
+                    p -> p.strength(2.5f, 6.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<CryogenicRefuelerBlock> CRYOGENIC_REFUELER =
+            BLOCKS.registerBlock("cryogenic_refueler", CryogenicRefuelerBlock::new,
+                    p -> p.strength(4.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<Block> ASTERITE_ORE =
+            BLOCKS.registerSimpleBlock("asterite_ore", p -> p.strength(4.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<Block> EUROPA_SALT_ORE =
+            BLOCKS.registerSimpleBlock("europa_salt_ore", p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<Block> PROXIMA_CRYSTAL_ORE = BLOCKS.registerSimpleBlock("proxima_crystal_ore",
+            p -> p.strength(4.0f, 6.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<Block> TRITON_CRYSTAL_ORE =
+            BLOCKS.registerSimpleBlock("triton_crystal_ore", p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<Block> TITAN_COMPOUND_ORE =
+            BLOCKS.registerSimpleBlock("titan_compound_ore", p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<StationRefuelerBlock> STATION_REFUELER =
+            BLOCKS.registerBlock("station_refueler", StationRefuelerBlock::new,
+                    p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> MARTIAN_HEMATITE_ORE =
+            BLOCKS.registerSimpleBlock("martian_hematite_ore", p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> MARTIAN_CRYSTAL_ORE =
+            BLOCKS.registerSimpleBlock("martian_crystal_ore", p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> EUROPA_ICE =
+            BLOCKS.registerSimpleBlock("europa_ice", p -> p.strength(2.0f).friction(0.98f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> LUNAR_IRON_ORE =
+            BLOCKS.registerBlock("lunar_iron_ore", net.minecraft.world.level.block.Block::new,
+                    p -> p.strength(3.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> LUNAR_CRYSTAL_ORE =
+            BLOCKS.registerBlock("lunar_crystal_ore", net.minecraft.world.level.block.Block::new,
+                    p -> p.strength(3.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> LUNAR_ICE_ORE =
+            BLOCKS.registerBlock("lunar_ice_ore", net.minecraft.world.level.block.Block::new,
+                    p -> p.strength(3.0f).requiresCorrectToolForDrops());
+    public static final DeferredHolder<MenuType<?>, MenuType<LaunchFuelMenu>> LAUNCH_FUEL_MENU =
+            MENUS.register("launch_fuel_module", () -> new MenuType<>(LaunchFuelMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<StationRefuelerMenu>> STATION_REFUELER_MENU =
+            MENUS.register("station_refueler", () -> new MenuType<>(StationRefuelerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<FlightMapMenu>> FLIGHT_MAP_MENU =
+            MENUS.register("flight_map", () -> new MenuType<>(FlightMapMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RocketAssemblyMenu>> ROCKET_ASSEMBLY_MENU =
+            MENUS.register("rocket_assembly_bench", () -> new MenuType<>(RocketAssemblyMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<PlanetaryControllerMenu>> PLANETARY_CONTROLLER_MENU =
+            MENUS.register("planetary_controller", () -> new MenuType<>(PlanetaryControllerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<InterferometerMenu>> HORIZON_INTERFEROMETER_MENU =
+            MENUS.register("horizon_interferometer", () -> new MenuType<>(InterferometerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
+    public static void register(IEventBus bus) {
+        BLOCKS.register(bus); ENTITIES.register(bus); MENUS.register(bus); MOBILE_ENTITIES.register(bus);
+        AstralContent.ITEMS.registerSimpleBlockItem(GENERATOR, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(BATTERY, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(DARK_ENERGY_BATTERY, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(PRESS, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(ALLOY_SMELTER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(OXYGENATOR, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(PRESSURE_CONTROLLER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(ORBITAL_RECEIVER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(DYSON_RECEIVER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(ORBITAL_REFINER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(ANTIMATTER_SYNTHESIZER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(DARK_ENERGY_RECEIVER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(OIL_PUMP, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(OIL_REFINERY, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(CABLE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(ROCKET_ASSEMBLY_BENCH, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(LAUNCH_FUEL_MODULE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(CARGO_LAUNCH_CONTROL, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(ROCKET_LAUNCH_PAD, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(PLANETARY_CONTROLLER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(HORIZON_INTERFEROMETER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(MOONSTONE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(STATION_REFUELER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(CRYOGENIC_REFUELER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(ASTERITE_ORE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(EUROPA_SALT_ORE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(TITAN_COMPOUND_ORE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(TRITON_CRYSTAL_ORE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(PROXIMA_CRYSTAL_ORE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(MARTIAN_HEMATITE_ORE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(MARTIAN_CRYSTAL_ORE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(EUROPA_ICE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(LUNAR_IRON_ORE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(LUNAR_CRYSTAL_ORE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(LUNAR_ICE_ORE, p -> p);
+        AstralContent.ITEMS.registerItem("mining_drone", p -> new MiningDroneItem(MINING_DRONE.get(), p), p -> p.stacksTo(16));
+        bus.addListener(Machines::capabilities);
+    }
+    private static void capabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, LAUNCH_FUEL_MODULE_ENTITY.get(),
+                (module, side) -> side == module.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING)
+                        ? null : module.fluidInput());
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ENTITY.get(), (be, side) -> side == null ? null : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be.inventory(), side));
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ENTITY.get(), (be, side) -> be.energy());
+        event.registerBlockEntity(Capabilities.Item.BLOCK, DRONE_ENTITY.get(), (be, side) -> side == null ? null : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be.inventory(), side));
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, DRONE_ENTITY.get(), (be, side) -> be.energy());
+    }
+}

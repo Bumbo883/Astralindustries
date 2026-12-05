@@ -1,0 +1,98 @@
+package dev.astralindustries.orbit;
+
+import dev.astralindustries.registry.Machines;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.DataSlot;
+import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.item.ItemStack;
+
+public final class InterferometerMenu extends AbstractContainerMenu {
+    public static final int COMMISSION = 0;
+    private static final int FIELDS_PER_ORBIT = 5;
+    private static final int COLLECTORS = 0;
+    private static final int STABILIZERS = 1;
+    private static final int SECONDS = 2;
+    private static final int SHIPMENT = 3;
+    private static final int SHIPMENT_COUNT = 4;
+
+    private final Player owner;
+    private final ContainerLevelAccess access;
+    private final SimpleContainerData orbits = new SimpleContainerData(BlackHoleArray.ORBITS * FIELDS_PER_ORBIT);
+    private final DataSlot commissioned = DataSlot.standalone();
+    private final DataSlot installedPairs = DataSlot.standalone();
+    private final DataSlot activePairs = DataSlot.standalone();
+
+    public InterferometerMenu(int id, Inventory inventory) {
+        this(id, inventory, ContainerLevelAccess.NULL);
+    }
+
+    public InterferometerMenu(int id, Inventory inventory, ContainerLevelAccess access) {
+        super(Machines.HORIZON_INTERFEROMETER_MENU.get(), id);
+        this.owner = inventory.player;
+        this.access = access;
+        addDataSlots(orbits);
+        addDataSlot(commissioned);
+        addDataSlot(installedPairs);
+        addDataSlot(activePairs);
+        updateStatus();
+    }
+
+    public int collectors(int orbit) { return orbits.get(orbit * FIELDS_PER_ORBIT + COLLECTORS); }
+    public int stabilizers(int orbit) { return orbits.get(orbit * FIELDS_PER_ORBIT + STABILIZERS); }
+    public int remainingSeconds(int orbit) { return orbits.get(orbit * FIELDS_PER_ORBIT + SECONDS); }
+    public int pendingCount(int orbit) { return orbits.get(orbit * FIELDS_PER_ORBIT + SHIPMENT_COUNT); }
+    public boolean commissioned() { return commissioned.get() != 0; }
+    public int installedPairs() { return installedPairs.get(); }
+    public int activePairs() { return activePairs.get(); }
+
+    public BlackHoleArray.Part pending(int orbit) {
+        int part = orbits.get(orbit * FIELDS_PER_ORBIT + SHIPMENT);
+        return part == 0 ? null : BlackHoleArray.Part.values()[part - 1];
+    }
+
+    private void updateStatus() {
+        access.execute((level, pos) -> {
+            if (!(level instanceof ServerLevel server)) return;
+            BlackHoleArray array = BlackHoleArray.get(server);
+            long now = OrbitalLogistics.clock(server);
+            commissioned.set(array.isCommissioned(now) ? 1 : 0);
+            installedPairs.set(array.pairedCount());
+            activePairs.set(array.activePairs());
+            for (int orbit = 0; orbit < BlackHoleArray.ORBITS; orbit++) {
+                int offset = orbit * FIELDS_PER_ORBIT;
+                orbits.set(offset + COLLECTORS, array.collectors(orbit));
+                orbits.set(offset + STABILIZERS, array.stabilizers(orbit));
+                orbits.set(offset + SECONDS, array.remainingSeconds(orbit, now));
+                BlackHoleArray.Part pending = array.pending(orbit);
+                orbits.set(offset + SHIPMENT, pending == null ? 0 : pending.ordinal() + 1);
+                orbits.set(offset + SHIPMENT_COUNT, array.pendingCount(orbit));
+            }
+        });
+    }
+
+    @Override public void broadcastChanges() {
+        updateStatus();
+        super.broadcastChanges();
+    }
+
+    @Override public ItemStack quickMoveStack(Player player, int slot) { return ItemStack.EMPTY; }
+
+    @Override public boolean stillValid(Player player) {
+        return player == owner && !player.isSpectator() && InterferometerBlock.canOperate(player.level())
+                && stillValid(access, player, Machines.HORIZON_INTERFEROMETER.get());
+    }
+
+    @Override public boolean clickMenuButton(Player player, int button) {
+        if (button != COMMISSION || !stillValid(player)) return false;
+        boolean changed = access.evaluate((level, pos) -> {
+            if (!(level instanceof ServerLevel server) || server != player.level()) return false;
+            return BlackHoleArray.get(server).commission(OrbitalLogistics.clock(server));
+        }, false);
+        updateStatus();
+        return changed;
+    }
+}

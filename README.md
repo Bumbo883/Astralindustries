@@ -2,7 +2,7 @@
 
 Mod de progressão industrial e exploração espacial para Minecraft 26.1.2 com NeoForge.
 
-A versão ativa é a [Alpha 24](Astral-Industries-0.9.0-alpha.24/README.md). Ela reúne a progressão da Lua até Próxima b, as plataformas por tier e as proteções ambientais. Veja as [pré-releases e JARs](https://github.com/Bumbo883/Astralindustries/releases) e o [roadmap atualizado](Astral-Industries-0.9.0-alpha.24/ROADMAP.md).
+A versão ativa é a [Alpha 25](Astral-Industries-0.9.0-alpha.25/README.md). O Anel de Acreção ganhou um controlador próprio e produção de energia escura que cresce com as duplas instaladas. Veja as [pré-releases e JARs](https://github.com/Bumbo883/Astralindustries/releases) e o [roadmap atualizado](Astral-Industries-0.9.0-alpha.25/ROADMAP.md).
 
 Para compilar e rodar os GameTests no Windows, use Java 25 e execute `.\scripts\validate.ps1` na raiz.
 

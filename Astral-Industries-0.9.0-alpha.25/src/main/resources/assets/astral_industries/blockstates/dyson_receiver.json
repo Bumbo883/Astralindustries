@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "astral_industries:block/dyson_receiver"
+    },
+    "lit=true": {
+      "model": "astral_industries:block/dyson_receiver_on"
+    }
+  }
+}

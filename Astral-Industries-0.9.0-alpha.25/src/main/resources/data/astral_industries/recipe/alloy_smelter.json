@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "CFC",
+    "PBP"
+  ],
+  "key": {
+    "P": "astral_industries:aerospace_plate",
+    "C": "astral_industries:basic_circuit",
+    "F": "astral_industries:industrial_frame",
+    "B": "minecraft:blast_furnace"
+  },
+  "result": {
+    "id": "astral_industries:alloy_smelter"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astral_industries:navigation_core",
+    "astral_industries:lunar_crystal",
+    "astral_industries:lunar_survey_data"
+  ],
+  "result": {
+    "id": "astral_industries:calibrated_navigation_core"
+  }
+}

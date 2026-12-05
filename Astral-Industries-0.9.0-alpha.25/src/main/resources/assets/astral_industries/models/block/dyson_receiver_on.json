@@ -1,0 +1,7 @@
+{
+  "parent": "astral_industries:block/dyson_receiver",
+  "textures": {
+    "panel": "astral_industries:block/approved_energy/energy_dyson_panel_on",
+    "window": "astral_industries:block/approved_energy/energy_dyson_window_on"
+  }
+}

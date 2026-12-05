@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:rocket_launch_deck_revalidation",
+  "max_ticks": 120,
+  "required": true,
+  "structure": "minecraft:empty"
+}

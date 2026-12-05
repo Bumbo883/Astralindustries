@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["A A", "TCT", "AAA"],
+  "key": {
+    "A": "astral_industries:aerospace_plate",
+    "T": "astral_industries:thermal_plate",
+    "C": "astral_industries:carbon_fiber"
+  },
+  "result": { "id": "astral_industries:thermal_chestplate" }
+}

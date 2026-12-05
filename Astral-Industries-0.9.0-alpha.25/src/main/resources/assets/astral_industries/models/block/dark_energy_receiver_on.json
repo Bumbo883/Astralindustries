@@ -1,0 +1,7 @@
+{
+  "parent": "astral_industries:block/dark_energy_receiver",
+  "textures": {
+    "field": "astral_industries:block/approved_energy/energy_dark_field_on",
+    "status": "astral_industries:block/approved_energy/energy_dark_led_on"
+  }
+}

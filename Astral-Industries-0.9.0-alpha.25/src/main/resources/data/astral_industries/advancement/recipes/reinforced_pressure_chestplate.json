@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_refined_compound": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "astral_industries:refined_titan_compound" }] }
+    }
+  },
+  "rewards": { "recipes": ["astral_industries:reinforced_pressure_chestplate"] }
+}

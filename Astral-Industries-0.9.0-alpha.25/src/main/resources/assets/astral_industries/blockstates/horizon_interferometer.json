@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astral_industries:block/horizon_interferometer"
+    },
+    "facing=east": {
+      "model": "astral_industries:block/horizon_interferometer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astral_industries:block/horizon_interferometer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astral_industries:block/horizon_interferometer",
+      "y": 270
+    }
+  }
+}

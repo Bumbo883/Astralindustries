@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_component": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "astral_industries:proxima_stabilization_component"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "astral_industries:horizon_interferometer"
+    ]
+  }
+}

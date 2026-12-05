@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:fluid_production_line",
+  "max_ticks": 650,
+  "required": true,
+  "structure": "minecraft:empty"
+}

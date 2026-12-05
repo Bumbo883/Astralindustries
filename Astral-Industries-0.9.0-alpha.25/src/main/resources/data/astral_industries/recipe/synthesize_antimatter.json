@@ -1,0 +1,10 @@
+{
+  "type": "astral_industries:antimatter_synthesis",
+  "ingredients": [
+    "astral_industries:triton_crystal",
+    "astral_industries:containment_capsule"
+  ],
+  "result": {
+    "id": "astral_industries:antimatter_capsule"
+  }
+}

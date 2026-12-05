@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:finite_petroleum",
+  "max_ticks": 220,
+  "required": true,
+  "structure": "minecraft:empty"
+}

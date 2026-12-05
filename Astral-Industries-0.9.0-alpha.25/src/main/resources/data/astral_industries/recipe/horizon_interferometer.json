@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ASA",
+    "CPC",
+    "AFA"
+  ],
+  "key": {
+    "A": "astral_industries:structural_alloy_plate",
+    "S": "minecraft:amethyst_shard",
+    "C": "astral_industries:advanced_circuit",
+    "P": "astral_industries:proxima_stabilization_component",
+    "F": "astral_industries:industrial_frame"
+  },
+  "result": {
+    "id": "astral_industries:horizon_interferometer"
+  }
+}

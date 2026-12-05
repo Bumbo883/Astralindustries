@@ -1,0 +1,6 @@
+{
+  "type": "astral_industries:oxygenating",
+  "category": "misc",
+  "ingredient": "astral_industries:lunar_ice",
+  "result": { "id": "astral_industries:oxygen_canister" }
+}

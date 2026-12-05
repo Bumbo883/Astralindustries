@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "SSS"
+  ],
+  "key": {
+    "C": "minecraft:coal",
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "astral_industries:carbon_fiber",
+    "count": 2
+  }
+}
