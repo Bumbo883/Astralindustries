@@ -249,6 +249,9 @@ public final class RocketLaunchPadBlock extends Block {
             if (destinationPos == null) {
                 destinationPos = OrbitalStation.prepareDock(destinationLevel, to != FlightSite.STATION, deckSize(profile));
             }
+            if (to == FlightSite.STATION && destinationPos != null && player instanceof ServerPlayer pilot) {
+                dev.astralindustries.orbit.EarthStationRegistry.get(destinationLevel).adopt(pilot.getUUID());
+            }
         }
         LandingApproach approach = LandingApproach.deck(destinationLevel, destinationPos, profile);
         if (approach == null && crossDimension && !to.isStation()) {

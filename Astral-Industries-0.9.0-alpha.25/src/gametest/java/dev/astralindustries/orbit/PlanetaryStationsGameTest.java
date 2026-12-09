@@ -82,6 +82,14 @@ public final class PlanetaryStationsGameTest {
         helper.assertValueEqual(PlanetaryStations.moduleGate(pilot.getUUID(), true, StationModule.STORAGE.mask(), pilot.getUUID(), StationModule.STORAGE),
                 PlanetaryStations.ModuleResult.INSTALLED, "Duplicate module must be rejected");
 
+        var earth = EarthStationRegistry.get(level);
+        helper.assertTrue(earth.owner() == null, "Earth station must start unowned in a fresh world");
+        helper.assertTrue(earth.adopt(pilot.getUUID()), "First pilot must adopt the Earth station");
+        helper.assertFalse(earth.adopt(outsider.getUUID()), "Second pilot must not steal the Earth station");
+        helper.assertTrue(earth.owns(pilot.getUUID()), "Adopting pilot must own the Earth station");
+        helper.assertFalse(earth.owns(outsider.getUUID()), "Outsider must not own the Earth station");
+        helper.assertValueEqual(earth.dock(), OrbitalStation.DOCK, "Earth station dock must default to the legacy position");
+
         for (var target : SurveyTarget.values()) {
             var surface = target.site();
             var orbit = surface.orbit();
