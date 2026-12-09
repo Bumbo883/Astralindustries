@@ -76,6 +76,14 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Astral Sky in the Overworld with independent toggle (A04 inc. 4 / AS-02+08.2) — next build, not in the published jar
+
+> **Graphic change — patch notes.** Before: the Overworld always used the vanilla sky. After: an opt-in client config (`astral_industries-client.toml`, defaults preserve current behavior) enables the celestial sky in the Overworld; with it off, or with the master toggle off, the vanilla sky renders unchanged everywhere (fallback). Implementation: the mod ships a byte-identical copy of the vanilla 26.1.2 `minecraft:overworld` dimension type plus the `neoforge:custom_skybox` attribute, so the custom renderer can engage in the Overworld; in-dimension behavior for custom dimensions already shipped in inc. 2 is unchanged except the toggles. Moon visual radius reduced 1.6 → 0.9 (≈26° → ≈15° diameter from Earth, stylized). No textures created; no save-format changes (dimension type content gains one attribute).
+
+- New client config (`ClientSkyConfig`, registered only as CLIENT): `celestialSkyEnabled` (master, default true) and `overworldCelestialSky` (default false). The renderer returns false (vanilla fallback) when disabled or in the Overworld without its toggle; the star floor does not apply in the Overworld.
+- Evidence (`docs/release/a04-inc4/`): `overworld-vanilla-default.png` (night, default config — vanilla sky, stars and clouds untouched), `overworld-celestial-on.png` (toggle on — custom starfield, phased Moon disc, catalog bodies; captured before the Moon radius tweak).
+- Validation: `build --offline` successful; `runGameTestServer` 51/51 (dedicated-side run also proves the CLIENT config registration is server-safe); in-game captures above with 0 errors in the client log after the final build.
+
 ### Astral Sky stars, moon phases and observer profiles (A04 inc. 3 / AS-02/03) — next build, not in the published jar
 
 > **Graphic change — patch notes.** Before (inc. 2): catalog discs only, no starfield, moons always fully lit. After: deterministic starfield (520 seeded stars, denser galactic band), stylized moon phases from Sun–body–observer geometry (dark disc offset by the unlit fraction), and per-observer atmosphere profiles (star attenuation/floor: Moon bright, Mars dim, Titan weakest). Earth visual radius reduced 5 → 2.5 so its disc from the Moon is proportionate. No new textures (vertex-color fans; final art gated by VO). No save changes.

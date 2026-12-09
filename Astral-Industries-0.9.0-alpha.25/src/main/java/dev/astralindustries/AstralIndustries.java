@@ -37,5 +37,7 @@ public final class AstralIndustries {
         dev.astralindustries.industrial.DarkEnergyExtractionRecipe.register(bus);
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,
                 dev.astralindustries.industrial.IndustrialConfig.SPEC);
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT,
+                dev.astralindustries.client.ClientSkyConfig.SPEC);
     }
 }

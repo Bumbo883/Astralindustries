@@ -112,6 +112,9 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
     public boolean renderSky(LevelRenderState state, SkyRenderState sky, Matrix4fc modelView, Runnable setupFog) {
         var mc = Minecraft.getInstance();
         if (mc.level == null) return false;
+        if (!ClientSkyConfig.CELESTIAL_ENABLED.get()) return false;
+        boolean overworldDimension = mc.level.dimension() == net.minecraft.world.level.Level.OVERWORLD;
+        if (overworldDimension && !ClientSkyConfig.OVERWORLD_CELESTIAL.get()) return false;
         String observer = CelestialCatalog.observerBody(FlightSite.at(mc.level));
         if (observer == null) return false;
 
@@ -147,7 +150,8 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         }
 
         var profile = PROFILES.getOrDefault(observer, PROFILES.get("earth"));
-        float starAlpha = Math.max(sky.starBrightness * profile.starScale(), profile.starFloor());
+        float starFloor = mc.level.dimension() == net.minecraft.world.level.Level.OVERWORLD ? 0.0F : profile.starFloor();
+        float starAlpha = Math.max(sky.starBrightness * profile.starScale(), starFloor);
         if (starAlpha > 0.02F) {
             int alpha = (int) (255 * Math.min(1.0F, starAlpha));
             for (var star : STARS) {
