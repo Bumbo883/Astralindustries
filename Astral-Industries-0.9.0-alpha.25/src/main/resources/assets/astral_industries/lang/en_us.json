@@ -362,7 +362,7 @@
   "screen.astral_industries.cargo_stock_unload": "Unstow",
   "screen.astral_industries.cargo_batch": "Batch ×%s",
   "screen.astral_industries.cargo_stock_load_tip": "Move matching payloads from your inventory into the route stock.",
-  "screen.astral_industries.cargo_stock_unload_tip": "Return the route stock to your inventory."
+  "screen.astral_industries.cargo_stock_unload_tip": "Return the route stock to your inventory.",
   "screen.astral_industries.cargo_payload": "Cargo",
   "screen.astral_industries.cargo_route": "Route",
   "screen.astral_industries.cargo_fuel": "Fuel %s / cost %s",
