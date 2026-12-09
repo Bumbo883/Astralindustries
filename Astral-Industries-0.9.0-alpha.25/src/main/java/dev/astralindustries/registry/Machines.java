@@ -151,6 +151,8 @@ public final class Machines {
             MENUS.register("planetary_controller", () -> new MenuType<>(PlanetaryControllerMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<InterferometerMenu>> HORIZON_INTERFEROMETER_MENU =
             MENUS.register("horizon_interferometer", () -> new MenuType<>(InterferometerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<dev.astralindustries.orbit.CelestialDiscoveryMenu>> CELESTIAL_DISCOVERY_MENU =
+            MENUS.register("celestial_discovery", () -> new MenuType<>(dev.astralindustries.orbit.CelestialDiscoveryMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     public static void register(IEventBus bus) {
         BLOCKS.register(bus); ENTITIES.register(bus); MENUS.register(bus); MOBILE_ENTITIES.register(bus);

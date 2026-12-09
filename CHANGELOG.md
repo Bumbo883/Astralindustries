@@ -76,6 +76,15 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Optical telescope and discovery recording (A05 inc. 1 / AS-08) — next build, not in the published jar
+
+> **Graphic change — patch notes.** New item `astral_industries:optical_telescope` (shaped recipe: copper, amethyst shard, spyglass; placeholder model reusing the vanilla spyglass texture until the VO art gate) and a new observation screen (dark panel UI, no texture assets). No existing textures/models changed. Discovery state is new server-side SavedData (`celestial_discoveries`); removing the mod leaves saves readable (unknown data file ignored by vanilla).
+
+- Using the telescope opens the celestial observation sheet: all 13 catalog bodies with type, parent, local elevation, angular size and rocket tier (where applicable), plus per-player discovery checkmarks synced from the server.
+- Recording is server-authoritative: the server re-checks that the player holds the telescope, that the body is above the observer's horizon at the current epoch, and that it is not already recorded; the black hole stays locked until the Eventide arc (A07). Discoveries persist per player in `CelestialDiscoveryData`.
+- Evidence (`docs/release/a05-inc1/`): `observation-screen.png` (sheet with body list and horizon data), `discovery-recorded-moon.png` ("Descoberta registrada: Lua" confirmation, checkmark on the Moon row, record button disabled).
+- Validation: `build --offline` successful; `runGameTestServer` 52/51+1 (new `celestial_discovery` test: duplicate rejection, per-player isolation by construction, codec round trip); in-game record flow captured above with 0 errors in the log after the final build.
+
 ### Astral Sky in the Overworld with independent toggle (A04 inc. 4 / AS-02+08.2) — next build, not in the published jar
 
 > **Graphic change — patch notes.** Before: the Overworld always used the vanilla sky. After: an opt-in client config (`astral_industries-client.toml`, defaults preserve current behavior) enables the celestial sky in the Overworld; with it off, or with the master toggle off, the vanilla sky renders unchanged everywhere (fallback). Implementation: the mod ships a byte-identical copy of the vanilla 26.1.2 `minecraft:overworld` dimension type plus the `neoforge:custom_skybox` attribute, so the custom renderer can engage in the Overworld; in-dimension behavior for custom dimensions already shipped in inc. 2 is unchanged except the toggles. Moon visual radius reduced 1.6 → 0.9 (≈26° → ≈15° diameter from Earth, stylized). No textures created; no save-format changes (dimension type content gains one attribute).

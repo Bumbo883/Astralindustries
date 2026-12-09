@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CAC",
+    " S ",
+    "C C"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "A": "minecraft:amethyst_shard",
+    "S": "minecraft:spyglass"
+  },
+  "result": {
+    "id": "astral_industries:optical_telescope",
+    "count": 1
+  }
+}

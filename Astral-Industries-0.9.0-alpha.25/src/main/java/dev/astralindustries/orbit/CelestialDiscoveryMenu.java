@@ -1,0 +1,77 @@
+package dev.astralindustries.orbit;
+
+import dev.astralindustries.registry.AstralContent;
+import dev.astralindustries.registry.Machines;
+import dev.astralindustries.rocket.FlightSite;
+import java.util.Comparator;
+import java.util.List;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.item.ItemStack;
+
+/** A05 inc. 1 (AS-08): observation list + server-validated discovery recording. */
+public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
+    public static final int RECORD_BASE = 100;
+    /** Deterministic on client and server (catalog map order is not). */
+    public static final List<CelestialBody> BODIES = CelestialCatalog.DEFAULT.bodies().stream()
+            .sorted(Comparator.comparing(CelestialBody::id)).toList();
+
+    private final Player owner;
+    private final SimpleContainerData data = new SimpleContainerData(1);
+
+    public CelestialDiscoveryMenu(int id, Inventory inventory) {
+        super(Machines.CELESTIAL_DISCOVERY_MENU.get(), id);
+        owner = inventory.player;
+        addDataSlots(data);
+        if (owner.level() instanceof ServerLevel level) refresh(level);
+    }
+
+    public boolean discovered(int index) { return (data.get(0) & (1 << index)) != 0; }
+
+    private void refresh(ServerLevel level) {
+        var discovered = CelestialDiscoveryData.get(level).discovered(owner.getUUID());
+        int mask = 0;
+        for (int i = 0; i < BODIES.size(); i++) {
+            if (discovered.contains(BODIES.get(i).id())) mask |= 1 << i;
+        }
+        data.set(0, mask);
+    }
+
+    @Override public boolean stillValid(Player player) { return player == owner; }
+
+    @Override public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
+
+    @Override public boolean clickMenuButton(Player player, int button) {
+        if (player != owner || !(owner.level() instanceof ServerLevel level)) return false;
+        int index = button - RECORD_BASE;
+        if (index < 0 || index >= BODIES.size()) return false;
+        var body = BODIES.get(index);
+        if (!owner.getMainHandItem().is(AstralContent.OPTICAL_TELESCOPE.get())) {
+            owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_need_telescope"));
+            return true;
+        }
+        if (body.type() == CelestialBody.Type.BLACK_HOLE) {
+            owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_locked"));
+            return true;
+        }
+        var dataStore = CelestialDiscoveryData.get(level);
+        if (dataStore.isDiscovered(owner.getUUID(), body.id())) {
+            owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_already", Component.translatable(body.nameKey())));
+            return true;
+        }
+        String observer = CelestialCatalog.observerBody(FlightSite.at(level));
+        if (observer == null || observer.equals(body.id())
+                || CelestialCatalog.DEFAULT.elevation(observer, body.id(), level.getGameTime()) <= 0.02) {
+            owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_too_low", Component.translatable(body.nameKey())));
+            return true;
+        }
+        dataStore.record(owner.getUUID(), body.id());
+        owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_discovered", Component.translatable(body.nameKey())));
+        refresh(level);
+        return true;
+    }
+}

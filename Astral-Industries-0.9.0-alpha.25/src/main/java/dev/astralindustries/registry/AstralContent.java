@@ -133,6 +133,8 @@ public final class AstralContent {
     public static final DeferredItem<Item> CRYOGENIC_TANK = ITEMS.registerSimpleItem("cryogenic_tank", p -> p);
     public static final DeferredItem<Item> CRYOGENIC_FUEL = ITEMS.registerSimpleItem("cryogenic_fuel", p -> p);
     public static final DeferredItem<Item> EUROPA_CHART = ITEMS.registerSimpleItem("europa_chart", p -> p.stacksTo(1));
+    public static final DeferredItem<Item> OPTICAL_TELESCOPE = ITEMS.registerItem("optical_telescope",
+            dev.astralindustries.orbit.OpticalTelescopeItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<Item> MARTIAN_CRYSTAL = ITEMS.registerSimpleItem("martian_crystal", p -> p);
     public static final DeferredItem<Item> REFINED_MARTIAN_CRYSTAL = ITEMS.registerSimpleItem("refined_martian_crystal", p -> p);
     public static final DeferredItem<Item> ORBITAL_NAVIGATION_CORE = ITEMS.registerSimpleItem("orbital_navigation_core", p -> p);
@@ -211,6 +213,7 @@ public final class AstralContent {
             output.accept(ORBITAL_CHART.get());
             output.accept(MARS_CHART.get());
             output.accept(EUROPA_CHART.get());
+            output.accept(OPTICAL_TELESCOPE.get());
             output.accept(TITAN_CHART.get());
             output.accept(TRITON_CHART.get());
             output.accept(PROXIMA_CHART.get());
