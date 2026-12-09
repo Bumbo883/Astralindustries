@@ -1,5 +1,6 @@
 package dev.astralindustries.orbit;
 
+import dev.astralindustries.industrial.IndustrialConfig;
 import dev.astralindustries.moon.MoonSurvival;
 import dev.astralindustries.registry.AstralContent;
 import dev.astralindustries.registry.Machines;
@@ -20,11 +21,8 @@ import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 
 public final class MiningDroneEntity extends BlockEntity {
-    public static final int ENERGY_CAPACITY = 48_000;
-    public static final int FE_PER_TICK = 20;
-    public static final int MINING_TICKS = 100;
     private final DroneInventory inventory = new DroneInventory();
-    private final SimpleEnergyHandler energy = new SimpleEnergyHandler(ENERGY_CAPACITY, 1_000, 0) {
+    private final SimpleEnergyHandler energy = new SimpleEnergyHandler(energyCapacity(), 1_000, 0) {
         @Override protected void onEnergyChanged(int previous) { MiningDroneEntity.this.setChanged(); }
     };
     private BlockPos target;
@@ -35,6 +33,13 @@ public final class MiningDroneEntity extends BlockEntity {
     public MiningDroneEntity(BlockPos pos, BlockState state) {
         super(Machines.DRONE_ENTITY.get(), pos, state);
     }
+
+    /** Configured energy buffer (TA-04); applied when the handler is created. */
+    public static int energyCapacity() { return IndustrialConfig.MINING_DRONE_CAPACITY.get(); }
+    /** Configured FE consumed per extraction tick (TA-04). */
+    public static int fePerTick() { return IndustrialConfig.MINING_DRONE_FE_PER_TICK.get(); }
+    /** Configured ticks per extracted block (TA-04). */
+    public static int miningTicks() { return IndustrialConfig.MINING_DRONE_WORK_TICKS.get(); }
 
     public WorldlyContainer inventory() { return inventory; }
     public EnergyHandler energy() { return energy; }
@@ -64,13 +69,13 @@ public final class MiningDroneEntity extends BlockEntity {
                     scanCountdown = 20;
                 }
             }
-            if (target != null && isOre(world.getBlockState(target)) && storedEnergy() >= FE_PER_TICK
+            if (target != null && isOre(world.getBlockState(target)) && storedEnergy() >= fePerTick()
                     && moduleAllows(world, world.getBlockState(target))
                     && canStore(dropFor(world.getBlockState(target)))) {
-                energy.set(storedEnergy() - FE_PER_TICK);
+                energy.set(storedEnergy() - fePerTick());
                 progress++;
                 active = true;
-                if (progress >= MINING_TICKS) mineTarget(world);
+                if (progress >= miningTicks()) mineTarget(world);
                 setChanged();
             }
         }
@@ -121,7 +126,7 @@ public final class MiningDroneEntity extends BlockEntity {
         BlockState state = world.getBlockState(target);
         if (!moduleAllows(world, state)) { progress = 0; return; }
         ItemStack result = dropFor(state);
-        if (result.isEmpty() || !canStore(result)) { progress = MINING_TICKS - 1; return; }
+        if (result.isEmpty() || !canStore(result)) { progress = miningTicks() - 1; return; }
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
             ItemStack current = inventory.getItem(slot);
             if (current.isEmpty()) { inventory.setItem(slot, result); break; }
@@ -150,8 +155,8 @@ public final class MiningDroneEntity extends BlockEntity {
 
     @Override protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
-        energy.set(Math.clamp(in.getIntOr("energy", 0), 0, ENERGY_CAPACITY));
-        progress = Math.clamp(in.getIntOr("progress", 0), 0, MINING_TICKS - 1);
+        energy.set(Math.clamp(in.getIntOr("energy", 0), 0, energyCapacity()));
+        progress = Math.clamp(in.getIntOr("progress", 0), 0, miningTicks() - 1);
         miningTier = Math.clamp(in.getIntOr("mining_tier", 1), 1, 3);
         for (int slot = 0; slot < inventory.getContainerSize(); slot++)
             inventory.setItem(slot, in.read("slot_" + slot, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));

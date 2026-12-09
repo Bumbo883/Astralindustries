@@ -60,9 +60,14 @@
 - Síntese de antimatéria: 76.800 FE/operação ≈ 0,6 carvão — auditar ciclo síntese/aniquilação no TA-03 antes de qualquer buff.
 - Receptor avançado (256 FE/t) equivale à potência bruta de 3,2 geradores contínuos, sem custo de carvão, mas exige a esfera completa.
 
+## A01 inc. 2 — configs TA-04 (defaults inalterados) e medição TA-02
+
+- Novas chaves server-side com defaults iguais aos valores praticados: `generatorFuelTicks=1600`, `miningDroneFePerTick=20`, `miningDroneCapacity=48000`, `miningDroneWorkTicks=100` (além de `cableSearchLimit=128` do inc. 1). Verificado no arquivo gerado `astral_industries-server.toml` em cliente dev.
+- Medição de escala em GameTest (`energy_scale`): 90 blocos (30 geradores + 30 cabos + 30 baterias) por 120 ticks → 4.718 buscas, 38.184 visitas a cabos, máximo de 10 cabos por busca (teto 128), MSPT ≈ 20,6 ms no ambiente GameTest com lotes concorrentes. Perfil isolado com 500/1.000 máquinas ainda pendente.
+
 ## Decisões pendentes de aprovação (TA-03/TA-04)
 
 1. Escala de geração proposta na auditoria (carvão 80 → escura 1M FE/t) é hipótese, **não** aprovada; não aplicar sem aval.
 2. Proposta da prensa (manual 2→1) e eventual prensa avançada 1→2: impacto em T1/saves a avaliar.
 3. Expansão de configs server-side (TA-04): armazenamentos, taxas por máquina, custos de missão/combustível, limites de rede — defaults iguais aos atuais, validação por faixa.
-4. Medição de escala (TA-02 item 6): cenários com 100/500/1.000 máquinas e MSPT comparado ao baseline — ainda não executado; contadores já disponíveis.
+4. Medição de escala (TA-02 item 6): cenário GameTest com 90 máquinas executado no inc. 2; perfil isolado com 100/500/1.000 máquinas e MSPT comparado ao baseline ainda pendente.

@@ -1,6 +1,7 @@
 package dev.astralindustries.orbit;
 
 import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.industrial.IndustrialConfig;
 import dev.astralindustries.registry.AstralContent;
 import dev.astralindustries.registry.Machines;
 import java.util.function.Consumer;
@@ -42,6 +43,7 @@ public final class MiningTierGameTest {
 
         secondaryDeposits(helper);
         droneModules(helper);
+        droneConfigDefaults(helper);
         vanillaOverworld(helper);
         enchantedTools(helper);
         explosionProtection(helper);
@@ -85,6 +87,15 @@ public final class MiningTierGameTest {
         helper.assertValueEqual(PlanetaryMiningRules.requiredModuleTier(SurveyTarget.MOON), 2, "Moon drone module");
         helper.assertValueEqual(PlanetaryMiningRules.requiredModuleTier(SurveyTarget.TITAN), 2, "Titan drone module");
         helper.assertValueEqual(PlanetaryMiningRules.requiredModuleTier(SurveyTarget.TRITON), 3, "Triton drone module");
+    }
+
+    private static void droneConfigDefaults(GameTestHelper helper) {
+        helper.assertValueEqual(IndustrialConfig.MINING_DRONE_FE_PER_TICK.get(), 20, "Default drone FE per tick");
+        helper.assertValueEqual(IndustrialConfig.MINING_DRONE_CAPACITY.get(), 48_000, "Default drone capacity");
+        helper.assertValueEqual(IndustrialConfig.MINING_DRONE_WORK_TICKS.get(), 100, "Default drone work ticks");
+        helper.assertValueEqual(IndustrialConfig.GENERATOR_FUEL_TICKS.get(), 1600, "Default generator fuel ticks");
+        var drone = new MiningDroneEntity(BlockPos.ZERO, Machines.MINING_DRONE.get().defaultBlockState());
+        helper.assertValueEqual(drone.energy().getCapacityAsInt(), 48_000, "Drone handler capacity");
     }
 
     private static void vanillaOverworld(GameTestHelper helper) {

@@ -214,7 +214,7 @@ public final class MachineEntity extends BlockEntity {
         if (kind == Kind.GENERATOR && stored <= kind.capacity - IndustrialConfig.GENERATOR_FE_PER_TICK.get()) {
             if (burn == 0 && kind.accepts(0, inventory.getItem(0))) {
                 inventory.removeItem(0, 1);
-                burn = 1600;
+                burn = IndustrialConfig.GENERATOR_FUEL_TICKS.get();
             }
             if (burn > 0) {
                 active = true;
@@ -551,7 +551,7 @@ public final class MachineEntity extends BlockEntity {
     @Override protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
         energy.set(Math.clamp(in.getIntOr("energy", 0), 0, kind.capacity));
-        burn = Math.clamp(in.getIntOr("burn", 0), 0, 1600);
+        burn = Math.clamp(in.getIntOr("burn", 0), 0, IndustrialConfig.GENERATOR_FUEL_TICKS.get());
         int savedProgress = in.getIntOr("progress", 0);
         if (kind == Kind.DARK_ENERGY_RECEIVER && !in.getBooleanOr("dark_energy_work_units", false)) {
             // Old receivers stored progress in a 400-tick cycle.
