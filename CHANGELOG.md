@@ -76,6 +76,14 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Astral Sky catalog and orbital model (A04 inc. 1 / AS-01+03) — next build, not in the published jar
+
+> Data/model only: no textures, models, sounds or rendering changes in this increment, so there are no screenshots to take yet. Visual increments will ship with in-game prints per the owner's reminder.
+
+- New shared celestial catalog (`CelestialCatalog`/`CelestialBody`): Sun, Earth, Moon, Mars, Jupiter, Europa, Saturn (ringed), Titan, Neptune, Triton (retrograde), Proxima Centauri + Proxima b, and the black hole — with stable ids, parentage, stylized orbit radii/periods/inclinations/phases, axial tilt and local day. Catalog validation rejects duplicate ids, missing parents, cycles and invalid values.
+- Orbital model derives positions from the common world epoch (circular inclined orbits, parent-chain sums), apparent directions and angular radii per observer body (flight sites and their orbits map to the correct body). Local-horizon elevation accounts for the observer's rotating tilted spin axis; the test fixture confirms Earth rises above Mars' horizon within two local days.
+- Validation: `build --offline` successful; `runGameTestServer` 51/51 (new `celestial_catalog` test: integrity, observer mapping, constant Moon distance, Sun direction coherence, Earth-from-Mars fixture, rejection of broken catalogs).
+
 ### Free-form station modules (A03 inc. 5 / TA-07) — next build, not in the published jar
 
 - Station module kits now also work on **any iron block** at a commissioned station you own: the module footprint extends from the clicked mount along the direction you are facing. The three legacy mounts keep their original orientation and footprints, and the owner gate is unchanged (non-owners still get `station_module_not_owner`, kit not consumed).
