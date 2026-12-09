@@ -93,6 +93,9 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
         if (observer != null) {
             graphics.text(font, label("observer", Component.translatable(CelestialCatalog.DEFAULT.body(observer).nameKey())), 8, 16, CYAN, false);
         }
+        int stellarData = 0;
+        for (int i = 0; i < CelestialDiscoveryMenu.BODIES.size(); i++) if (menu.discovered(i)) stellarData++;
+        graphics.text(font, label("stellar_data", stellarData), 152, 16, AMBER, false);
         if (selected < 0 || selected >= CelestialDiscoveryMenu.BODIES.size()) return;
         var body = CelestialDiscoveryMenu.BODIES.get(selected);
         long epoch = minecraft.level.getGameTime();

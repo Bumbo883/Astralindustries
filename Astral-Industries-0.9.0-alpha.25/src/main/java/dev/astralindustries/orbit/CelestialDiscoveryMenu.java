@@ -21,11 +21,20 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
             .sorted(Comparator.comparing(CelestialBody::id)).toList();
 
     private final Player owner;
+    private final RadioObservatoryEntity observatory;
+    private final net.minecraft.world.inventory.ContainerLevelAccess access;
     private final SimpleContainerData data = new SimpleContainerData(1);
 
     public CelestialDiscoveryMenu(int id, Inventory inventory) {
+        this(id, inventory, null);
+    }
+
+    public CelestialDiscoveryMenu(int id, Inventory inventory, RadioObservatoryEntity observatory) {
         super(Machines.CELESTIAL_DISCOVERY_MENU.get(), id);
         owner = inventory.player;
+        this.observatory = observatory;
+        access = observatory == null ? net.minecraft.world.inventory.ContainerLevelAccess.NULL
+                : net.minecraft.world.inventory.ContainerLevelAccess.create(owner.level(), observatory.getBlockPos());
         addDataSlots(data);
         if (owner.level() instanceof ServerLevel level) refresh(level);
     }
@@ -41,7 +50,10 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
         data.set(0, mask);
     }
 
-    @Override public boolean stillValid(Player player) { return player == owner; }
+    @Override public boolean stillValid(Player player) {
+        return observatory == null ? player == owner
+                : stillValid(access, player, Machines.RADIO_OBSERVATORY.get());
+    }
 
     @Override public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
 
@@ -50,7 +62,7 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
         int index = button - RECORD_BASE;
         if (index < 0 || index >= BODIES.size()) return false;
         var body = BODIES.get(index);
-        if (!owner.getMainHandItem().is(AstralContent.OPTICAL_TELESCOPE.get())) {
+        if (observatory == null && !owner.getMainHandItem().is(AstralContent.OPTICAL_TELESCOPE.get())) {
             owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_need_telescope"));
             return true;
         }
@@ -63,11 +75,19 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
             owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_already", Component.translatable(body.nameKey())));
             return true;
         }
-        String observer = CelestialCatalog.observerBody(FlightSite.at(level));
-        if (observer == null || observer.equals(body.id())
-                || CelestialCatalog.DEFAULT.elevation(observer, body.id(), level.getGameTime()) <= 0.02) {
-            owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_too_low", Component.translatable(body.nameKey())));
-            return true;
+        if (observatory != null) {
+            // Radio mode (AS-08): signal scan needs FE, no horizon requirement.
+            if (!observatory.trySpendForScan()) {
+                owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_insufficient_energy"));
+                return true;
+            }
+        } else {
+            String observer = CelestialCatalog.observerBody(FlightSite.at(level));
+            if (observer == null || observer.equals(body.id())
+                    || CelestialCatalog.DEFAULT.elevation(observer, body.id(), level.getGameTime()) <= 0.02) {
+                owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_too_low", Component.translatable(body.nameKey())));
+                return true;
+            }
         }
         dataStore.record(owner.getUUID(), body.id());
         owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_discovered", Component.translatable(body.nameKey())));

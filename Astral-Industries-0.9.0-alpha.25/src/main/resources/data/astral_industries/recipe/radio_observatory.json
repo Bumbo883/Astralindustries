@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ICI",
+    "CCC"
+  ],
+  "key": {
+    "A": "astral_industries:advanced_circuit",
+    "I": "astral_industries:industrial_frame",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "astral_industries:radio_observatory",
+    "count": 1
+  }
+}

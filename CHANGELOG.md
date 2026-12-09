@@ -76,6 +76,14 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Radio observatory and stellar data (A05 inc. 2 / AS-08) — next build, not in the published jar
+
+> **Graphic change — patch notes.** New block `astral_industries:radio_observatory` (placeholder copper-block model/texture until the VO art gate) with its item model definitions; no existing assets changed. The observation screen gains a stellar-data counter (discovery count, synced from the existing bitmask).
+
+- The Radio Observatory is an FE-powered block (48,000 FE buffer, connects to the cable network like the mining drone). Opening it shows the same observation sheet in radio mode: recording spends 4,000 FE per scan on the server and waives the horizon requirement (signals), while the telescope mode keeps its horizon rule. Already-recorded and black-hole cases are rejected before any energy is spent.
+- The screen now shows the player's stellar data total (one per recorded discovery), persisted from inc. 1 — the foundation for the research lines of §5 (unlocks land in a later increment).
+- Validation: `build --offline` successful; `runGameTestServer` 52/52 (observatory charge/spend assertions added to `celestial_discovery`); in-game: block placed and GUI opened from it, stellar-data counter shows the inc. 1 Moon discovery persisted, item-model warnings resolved (0 in the client log). Block-face visual check from a submerged test angle was inconclusive — owner manual look recommended.
+
 ### Optical telescope and discovery recording (A05 inc. 1 / AS-08) — next build, not in the published jar
 
 > **Graphic change — patch notes.** New item `astral_industries:optical_telescope` (shaped recipe: copper, amethyst shard, spyglass; placeholder model reusing the vanilla spyglass texture until the VO art gate) and a new observation screen (dark panel UI, no texture assets). No existing textures/models changed. Discovery state is new server-side SavedData (`celestial_discoveries`); removing the mod leaves saves readable (unknown data file ignored by vanilla).
