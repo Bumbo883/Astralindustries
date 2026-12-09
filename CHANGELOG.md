@@ -47,7 +47,9 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 
 - Server configs with unchanged defaults: `pressWorkTicks=100`, `alloySmelterWorkTicks=160`, `oxygenatorWorkTicks=300`, `orbitalRefinerWorkTicks=200`, `oilPumpWorkTicks=80`, `oilRefineryWorkTicks=100`, `antimatterSynthesisWorkTicks=600`, `darkEnergyWorkPerCell=60000`. In-flight progress is clamped to the new total on reload.
 
-### Tests
+### Logistics idempotency (A02 inc. 1 / TA-06)
+
+- New GameTest `logistics_idempotency`: a concurrent second dispatch for the same destination/player while a satellite mission is in flight is rejected; the rejected payload count and rocket fuel are untouched and only one mission is in flight. No production-code change — existing `putIfAbsent`/BUSY guards verified.
 
 - New GameTests: `mining_tiers` (10 exclusive ores × wood/stone/copper/iron/gold/diamond/netherite, secondary deposits, Fortune/Silk Touch interactions, explosion immunity, Overworld non-regression), `energy_distribution` (conservation, fairness, persisted cursor, bounded searches), `energy_scale` (90 machines/120 ticks, bounded searches, MSPT recorded).
 - Updated: `DarkEnergyProgressionGameTest` (Proxima ore now netherite-gated), `TitanProgressionGameTest` (diamond/netherite tag assertions).
