@@ -1,0 +1,48 @@
+# Changelog — Astral Industries
+
+All notable changes are documented here. Format based on "Keep a Changelog"; versions follow the mod version folder (`Astral-Industries-0.9.0-alpha.25`).
+
+## [Unreleased] — post-alpha.25 development (A00 + TA-01/PE-01, A01 inc. 1–3)
+
+### Planetary mining tiers (TA-01 / PE-01) — commit `37414ec`
+
+- **Exclusive ores now require diamond pickaxes** on Moon, Mars, Europa and Titan (previously iron): `lunar_iron_ore`, `lunar_crystal_ore`, `lunar_ice_ore`, `martian_crystal_ore`, `martian_hematite_ore` (newly classified; previously in no tier tag), `europa_salt_ore`, `titan_compound_ore`, `asterite_ore`. Example: an iron pickaxe now breaks `lunar_iron_ore` with **no drop**; a diamond pickaxe drops raw iron (verified manually in a test client).
+- **Triton and Proxima b ores now require netherite** (`triton_crystal_ore`, `proxima_crystal_ore`) via the new NeoForge tag `data/neoforge/tags/block/needs_netherite_tool.json`. Example: a diamond pickaxe breaks `triton_crystal_ore` with no drop; a netherite pickaxe drops Triton Crystal.
+- `needs_iron_tool` no longer lists ores (machines keep their iron requirement). Vanilla Overworld mining is unchanged.
+- **Vanilla secondary deposits are dimension-gated server-side**: copper ore on Mars/Titan, iron ore on Titan, nether quartz ore on Triton and amethyst block on Proxima b require the planet's tier without changing Overworld/Nether ore mining (`PlanetaryMiningRules` + `PlayerEvent.HarvestCheck`).
+- **Explosions can no longer destroy gated ores** (TNT bypass closed).
+- **Local mining drone**: gained a persisted mining-module tier. On the Moon it only extracts with a tier 2+ module; install by using a tier 2/3 drone item on the drone block. Pre-existing tier 1 drones idle until upgraded.
+- **Remote drone missions**: launch now blocked with "Mining drone module tier too low" below the required tier; missions launched before the rule complete on claim **without resources** (legacy-save handling).
+- Recipes: `mining_drone_tier_2` now consumes a **diamond pickaxe** (was iron); `mining_drone_tier_3` now consumes a **netherite pickaxe** (was diamond).
+- **UI (only visual change in this batch)**: the flight map now shows a "Diamond/Netherite pickaxe required for mining" line for the selected destination. No textures, models, sounds or block/machine artwork were created or modified.
+
+### Energy network fairness + instrumentation (A01 inc. 1 / TA-02) — commit `fdf992c`
+
+- Machine energy distribution is now **fair**: eligible receivers get equal shares of the 1.000 FE/t budget in round-robin order (persistent `transfer_cursor`), instead of the first BFS target taking the whole budget every tick. Transactional conservation is preserved; battery-to-battery looping remains blocked.
+- Cable route search limit is now the server config `cableSearchLimit` (default 128, range 16–2048) and route searches are counted (`EnergyRoutes` stats) for profiling.
+
+### Server configs (A01 inc. 2 / TA-04) — commit `8bb747f`
+
+- New server-side options with **unchanged defaults**: `generatorFuelTicks=1600`, `miningDroneFePerTick=20`, `miningDroneCapacity=48000`, `miningDroneWorkTicks=100`. Verified in the generated `astral_industries-server.toml`. No gameplay values changed.
+
+### Scale profiling + visual baseline (A01 inc. 3 / TA-02 + VO-00) — commit `1c7642a`
+
+- Isolated profile with 1.020 machines (340 generators + 340 cables + 340 batteries) in a test world sustained **20,03 TPS** over 461 ticks (`/debug`); the temporary datapack used for the profile was removed and the test area cleaned.
+- Visual inventory baseline (`VO00_VISUAL_INVENTORY.md`): 328 PNGs by family (167 block, 127 item, 12 entity, 24 GUI), 153 models, 40 blockstates, 9 client screens; gaps recorded (no own audio, no own particle textures, duplicated `pressure_suit.png` path to verify). **No artwork was created or modified.**
+
+### Tests
+
+- New GameTests: `mining_tiers` (10 exclusive ores × wood/stone/copper/iron/gold/diamond/netherite, secondary deposits, Fortune/Silk Touch interactions, explosion immunity, Overworld non-regression), `energy_distribution` (conservation, fairness, persisted cursor, bounded searches), `energy_scale` (90 machines/120 ticks, bounded searches, MSPT recorded).
+- Updated: `DarkEnergyProgressionGameTest` (Proxima ore now netherite-gated), `TitanProgressionGameTest` (diamond/netherite tag assertions).
+- Suite: **46/46 GameTests passing**; manual client checks (mining-tier matrix, config generation, isolated scale profile) executed in the dev client/QA world.
+
+### Documentation
+
+- Consolidated the eight official design documents under `docs/design/` (master roadmap A00–A10 with PE between A06/A07 and VO between A09/A10, PE-00/01 anticipated into A00/A01), project context in `AGENTS.md`, energy ledger (`A01_INDUSTRIAL_LEDGER.md`) and implementation status.
+- No block/item IDs changed; existing saves keep working (tier tags/rules apply to already-placed blocks).
+
+### Pending owner decisions
+
+- TA-03 rebalance values (generation scale, press proposal) — ledger lists hypotheses, none applied.
+- Fine-grained MSPT benchmark on a dedicated server (`perf` requires owners-level permission).
+- Per-batch visual approvals starting at VO-02.
