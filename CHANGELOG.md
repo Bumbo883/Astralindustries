@@ -66,6 +66,16 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 
 - Server configs with unchanged defaults: `dysonCollectorFuel=14`, `dysonCollectorDuration=240`, `dysonSegmentFuel=20`, `dysonSegmentDuration=360`, `blackHoleCollectorFuel=24`, `blackHoleCollectorDuration=600`, `blackHoleStabilizerFuel=32`, `blackHoleStabilizerDuration=800`. `DysonArray.Part` and `BlackHoleArray.Part` read the config; existing tests kept passing unmodified (they already use `Part.duration()` dynamically).
 
+### Cargo console layout fixes (A02 UI, after the alpha.26 jar) — not in the published jar
+
+> Found during in-game validation of the published alpha.26 build. Ships in the next build; the `.jar` attached to v0.9.0-alpha.26 is unchanged.
+
+- **Route toggle label**: the button is wider (104 → 116 px), so `Auto route: OFF` / `Rota auto: DESLIGADA` is no longer clipped on the left. Text unchanged.
+- **Status message**: moved up (y 104 → 97) and widened (96 → 108 px), so two-line messages such as "Refuel the rocket on deck" no longer overlap the Stow/Unstow buttons.
+- **Batch line**: the separate "Batch ×N" line overlapped the second line of the fuel text. In batch mode (N > 1) the panel now shows one two-line label, `Batch ×N · cost X` (PT-BR: `Lote ×N · custo X`), replacing the `cargo_batch` key (EN-US and PT-BR). Trade-off: the tank value ("Tank X /") is hidden while a batch is projected; single-part display is unchanged.
+- Text and layout only: no textures, models, sounds or artwork were created or modified.
+- Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
+
 ### Logistics baseline (A02 inc. 2)
 
 - New doc `docs/design/A02_LOGISTICS_BASELINE.md`: single mission engines reused per destination (no duplicate classes), idempotency guards, claim rules without silent loss, restart recovery, costs/durations now in config, and the 6-item backlog (permanent routes, minimum stocks, Dyson/ring batch delivery, `Part` fuel/duration to config, territorial protection, dedicated MSPT).
