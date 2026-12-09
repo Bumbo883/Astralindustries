@@ -131,7 +131,7 @@ public final class MachineEntity extends BlockEntity {
         inventory = new Inventory();
         fluidTanks = kind.handlesFluids() ? new MachineFluidTanks(this) : null;
         // The refinery draws at most 1 FE/t, leaving capacity for the habitat on a single collector.
-        int receiveLimit = kind == Kind.ORBITAL_REFINER ? OrbitalRefiningRecipe.FE_PER_TICK : 1000;
+        int receiveLimit = kind == Kind.ORBITAL_REFINER ? IndustrialConfig.ORBITAL_REFINER_FE_PER_TICK.get() : 1000;
         energy = new SimpleEnergyHandler(kind.capacity(), kind.generatesEnergy() ? 0 : receiveLimit,
                 kind.generatesEnergy() || kind.storesEnergyForDistribution() ? 1000 : 0) {
             @Override protected void onEnergyChanged(int previous) {
@@ -244,7 +244,7 @@ public final class MachineEntity extends BlockEntity {
         if (kind == Kind.ORBITAL_REFINER && FlightSite.at(world) != null && FlightSite.at(world).isStation()) {
             var input = new SingleRecipeInput(inventory.getItem(0));
             var recipe = world.recipeAccess().getRecipeFor(OrbitalRefiningRecipe.TYPE.get(), input, world).orElse(null);
-            active = process(recipe, input, stored, OrbitalRefiningRecipe.FE_PER_TICK);
+            active = process(recipe, input, stored, IndustrialConfig.ORBITAL_REFINER_FE_PER_TICK.get());
         }
         if ((kind.generatesEnergy() || kind.storesEnergyForDistribution()) && stored() > 0) {
             if (distributeEnergy(world)) active = true;
@@ -327,7 +327,7 @@ public final class MachineEntity extends BlockEntity {
         }
         habitatPressurized = habitatSealed && stored > 0;
         if (!habitatPressurized) return false;
-        energy.set(stored - HabitatPressure.FE_PER_TICK);
+        energy.set(stored - IndustrialConfig.HABITAT_PRESSURE_FE_PER_TICK.get());
         for (ServerPlayer player : world.players()) {
             BlockPos feet = player.blockPosition();
             if (habitatAir.contains(feet) && habitatAir.contains(feet.above())) {
@@ -339,7 +339,7 @@ public final class MachineEntity extends BlockEntity {
     }
 
     private boolean tickOilPump(ServerLevel world, int stored) {
-        int cost = 6;
+        int cost = IndustrialConfig.OIL_PUMP_FE_PER_TICK.get();
         int batch = PropellantFluids.MILLIBUCKETS_PER_BUCKET;
         var crude = FluidResource.of(OilFluids.STILL.get());
         boolean useCanister = kind.accepts(0, inventory.getItem(0));
@@ -383,11 +383,11 @@ public final class MachineEntity extends BlockEntity {
         var input = new SingleRecipeInput(inventory.getItem(0));
         var recipe = world.recipeAccess().getRecipeFor(OilRefiningRecipe.TYPE.get(), input, world).orElse(null);
         if (recipe != null || fluidTanks.getAmountAsInt(MachineFluidTanks.INPUT) == 0) {
-            return process(recipe, input, stored, OilRefiningRecipe.FE_PER_TICK);
+            return process(recipe, input, stored, IndustrialConfig.OIL_REFINERY_FE_PER_TICK.get());
         }
         int bucket = PropellantFluids.MILLIBUCKETS_PER_BUCKET;
         return processFluid(FLUID_OIL_REFINING, PropellantFluids.REFINED_OIL.get(), bucket, bucket, stored,
-                OilRefiningRecipe.FE_PER_TICK);
+                IndustrialConfig.OIL_REFINERY_FE_PER_TICK.get());
     }
 
     static BlockPos oilBelow(ServerLevel world, BlockPos pump) {
@@ -416,14 +416,14 @@ public final class MachineEntity extends BlockEntity {
             if (fluid == PropellantFluids.REFINED_OIL.get() && inventory.getItem(0).isEmpty()) {
                 int bucket = PropellantFluids.MILLIBUCKETS_PER_BUCKET;
                 return processFluid(FLUID_ROCKET_FUEL, PropellantFluids.ROCKET_FUEL.get(), bucket, bucket, stored,
-                        AlloyRecipe.FE_PER_TICK, 1);
+                        IndustrialConfig.ALLOY_SMELTER_FE_PER_TICK.get(), 1);
             }
             if (fluid == PropellantFluids.ROCKET_FUEL.get() && inventory.getItem(0).is(Machines.EUROPA_ICE.get().asItem())) {
                 return processFluid(FLUID_CRYOGENIC_FUEL, PropellantFluids.CRYOGENIC_FUEL.get(), fuelUnit,
-                        CRYOGENIC_FUEL_UNITS_PER_BATCH * fuelUnit, stored, AlloyRecipe.FE_PER_TICK, 0, 1);
+                        CRYOGENIC_FUEL_UNITS_PER_BATCH * fuelUnit, stored, IndustrialConfig.ALLOY_SMELTER_FE_PER_TICK.get(), 0, 1);
             }
         }
-        return process(recipe, input, stored, AlloyRecipe.FE_PER_TICK);
+        return process(recipe, input, stored, IndustrialConfig.ALLOY_SMELTER_FE_PER_TICK.get());
     }
 
     private boolean processFluid(Identifier id, Fluid product, int required, int produced, int stored, int cost,
@@ -453,7 +453,7 @@ public final class MachineEntity extends BlockEntity {
         ItemStack input = inventory.getItem(0);
         var recipeInput = new SingleRecipeInput(input);
         var recipe = world.recipeAccess().getRecipeFor(OxygenRecipe.TYPE.get(), recipeInput, world).orElse(null);
-        return process(recipe, recipeInput, stored, OxygenRecipe.FE_PER_TICK);
+        return process(recipe, recipeInput, stored, IndustrialConfig.OXYGENATOR_FE_PER_TICK.get());
     }
 
     private boolean tickDarkEnergy(ServerLevel world, int stored) {
@@ -471,7 +471,7 @@ public final class MachineEntity extends BlockEntity {
         if (cell.isEmpty()) return false;
         var input = new SingleRecipeInput(cell);
         var recipe = world.recipeAccess().getRecipeFor(DarkEnergyExtractionRecipe.TYPE.get(), input, world).orElse(null);
-        return process(recipe, input, darkEnergyPairs > 0 ? stored : 0, 1, ring, now);
+        return process(recipe, input, darkEnergyPairs > 0 ? stored : 0, IndustrialConfig.DARK_ENERGY_FE_PER_WORK_UNIT.get(), ring, now);
     }
 
     private boolean tickSynthesis(ServerLevel world, int stored) {
@@ -479,7 +479,7 @@ public final class MachineEntity extends BlockEntity {
         var input = CraftingInput.of(2, 1, List.of(inventory.getItem(0), inventory.getItem(1)));
         var recipe = world.recipeAccess().getRecipeFor(AntimatterSynthesisRecipe.TYPE.get(), input, world).orElse(null);
         return process(recipe, input, synthesisLink == SynthesisLink.READY ? stored : 0,
-                AntimatterSynthesisRecipe.FE_PER_TICK);
+                IndustrialConfig.ANTIMATTER_SYNTHESIS_FE_PER_TICK.get());
     }
 
     private static SynthesisLink checkSynthesisLink(ServerLevel world) {

@@ -34,6 +34,14 @@ public final class EnergyDistributionGameTest {
         helper.assertValueEqual(IndustrialConfig.SATELLITE_DURATION.get(), 200, "Default satellite duration");
         helper.assertValueEqual(IndustrialConfig.ROVER_DURATION.get(), 400, "Default rover duration");
         helper.assertValueEqual(IndustrialConfig.DRONE_DURATION.get(), 600, "Default drone duration");
+        helper.assertValueEqual(IndustrialConfig.ALLOY_SMELTER_FE_PER_TICK.get(), 40, "Default alloy smelter FE/tick");
+        helper.assertValueEqual(IndustrialConfig.OXYGENATOR_FE_PER_TICK.get(), 40, "Default oxygenator FE/tick");
+        helper.assertValueEqual(IndustrialConfig.ORBITAL_REFINER_FE_PER_TICK.get(), 1, "Default orbital refiner FE/tick");
+        helper.assertValueEqual(IndustrialConfig.OIL_REFINERY_FE_PER_TICK.get(), 8, "Default oil refinery FE/tick");
+        helper.assertValueEqual(IndustrialConfig.OIL_PUMP_FE_PER_TICK.get(), 6, "Default oil pump FE/tick");
+        helper.assertValueEqual(IndustrialConfig.ANTIMATTER_SYNTHESIS_FE_PER_TICK.get(), 128, "Default synthesis FE/tick");
+        helper.assertValueEqual(IndustrialConfig.DARK_ENERGY_FE_PER_WORK_UNIT.get(), 1, "Default dark energy FE/work unit");
+        helper.assertValueEqual(IndustrialConfig.HABITAT_PRESSURE_FE_PER_TICK.get(), 1, "Default habitat pressure FE/tick");
         BlockPos westBatteryPos = new BlockPos(0, 2, 2);
         BlockPos generatorPos = new BlockPos(1, 2, 2);
         BlockPos cablePos = new BlockPos(2, 2, 2);

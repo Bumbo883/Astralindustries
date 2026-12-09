@@ -21,6 +21,14 @@ public final class IndustrialConfig {
     public static final ModConfigSpec.IntValue SATELLITE_DURATION;
     public static final ModConfigSpec.IntValue ROVER_DURATION;
     public static final ModConfigSpec.IntValue DRONE_DURATION;
+    public static final ModConfigSpec.IntValue ALLOY_SMELTER_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue OXYGENATOR_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue ORBITAL_REFINER_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue OIL_REFINERY_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue OIL_PUMP_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue ANTIMATTER_SYNTHESIS_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue DARK_ENERGY_FE_PER_WORK_UNIT;
+    public static final ModConfigSpec.IntValue HABITAT_PRESSURE_FE_PER_TICK;
 
     static {
         var builder = new ModConfigSpec.Builder();
@@ -69,6 +77,30 @@ public final class IndustrialConfig {
         DRONE_DURATION = builder
                 .comment("Duration in ticks of one remote mining drone mission (before destination surcharge).")
                 .defineInRange("droneDuration", 600, 20, 100_000);
+        ALLOY_SMELTER_FE_PER_TICK = builder
+                .comment("FE consumed per tick by the alloy smelter while working.")
+                .defineInRange("alloySmelterFePerTick", 40, 1, 10_000);
+        OXYGENATOR_FE_PER_TICK = builder
+                .comment("FE consumed per tick by the oxygenator while working.")
+                .defineInRange("oxygenatorFePerTick", 40, 1, 10_000);
+        ORBITAL_REFINER_FE_PER_TICK = builder
+                .comment("FE consumed per tick by the orbital refiner while working (also its receive limit).")
+                .defineInRange("orbitalRefinerFePerTick", 1, 1, 10_000);
+        OIL_REFINERY_FE_PER_TICK = builder
+                .comment("FE consumed per tick by the oil refinery while working.")
+                .defineInRange("oilRefineryFePerTick", 8, 1, 10_000);
+        OIL_PUMP_FE_PER_TICK = builder
+                .comment("FE consumed per tick by the oil pump while extracting.")
+                .defineInRange("oilPumpFePerTick", 6, 1, 10_000);
+        ANTIMATTER_SYNTHESIS_FE_PER_TICK = builder
+                .comment("FE consumed per tick by the antimatter synthesizer while working.")
+                .defineInRange("antimatterSynthesisFePerTick", 128, 1, 100_000);
+        DARK_ENERGY_FE_PER_WORK_UNIT = builder
+                .comment("FE consumed per work unit by dark energy receivers (60.000 work units per cell).")
+                .defineInRange("darkEnergyFePerWorkUnit", 1, 1, 1000);
+        HABITAT_PRESSURE_FE_PER_TICK = builder
+                .comment("FE consumed per tick by an active habitat pressure controller.")
+                .defineInRange("habitatPressureFePerTick", 1, 0, 1000);
         SPEC = builder.build();
     }
 

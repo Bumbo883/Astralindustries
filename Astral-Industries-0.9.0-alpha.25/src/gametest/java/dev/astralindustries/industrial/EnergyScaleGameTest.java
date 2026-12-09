@@ -39,6 +39,7 @@ public final class EnergyScaleGameTest {
 
     private static void runScale(GameTestHelper helper, int bands, int width, String label) {
         var level = helper.getLevel();
+        var server = level.getServer();
         var lookup = level.registryAccess();
         var batteries = new ArrayList<BlockPos>();
         for (int band = 0; band < bands; band++) {
@@ -58,10 +59,17 @@ public final class EnergyScaleGameTest {
         }
 
         EnergyRoutes.resetStats();
+        server.startTimeProfiler();
         long start = System.nanoTime();
         helper.runAfterDelay(TICKS, () -> {
             double mspt = (System.nanoTime() - start) / 1_000_000.0 / TICKS;
             var stats = EnergyRoutes.snapshot();
+            var profile = server.stopTimeProfiler();
+            var top = profile.getTimes("").stream()
+                    .filter(field -> !"root".equals(field.name) && !"unspecified".equals(field.name))
+                    .max(java.util.Comparator.comparingDouble(field -> field.globalPercentage))
+                    .map(field -> field.name + " " + String.format(java.util.Locale.ROOT, "%.1f", field.globalPercentage) + "%")
+                    .orElse("n/a");
             boolean anyCharged = batteries.stream()
                     .anyMatch(pos -> ((MachineEntity) level.getBlockEntity(pos)).stored() > 0);
             helper.assertTrue(anyCharged, "No battery charged in the scale scenario");
@@ -69,7 +77,7 @@ public final class EnergyScaleGameTest {
             helper.assertTrue(stats.maxCablesVisited() <= IndustrialConfig.CABLE_SEARCH_LIMIT.get(),
                     "Cable search exceeded the configured bound at scale");
             System.out.println("[A01-SCALE] machines=" + label + " ticks=" + TICKS
-                    + " mspt~" + String.format(java.util.Locale.ROOT, "%.2f", mspt) + " stats=" + stats);
+                    + " mspt~" + String.format(java.util.Locale.ROOT, "%.2f", mspt) + " top=" + top + " stats=" + stats);
             helper.succeed();
         });
     }

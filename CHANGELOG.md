@@ -38,6 +38,11 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - **D4 — Antimatter cycle audited**: capsules are only consumed as material (advanced propulsion core); no path converts them back into energy, so no free-energy cycle exists. Invariant recorded: any future annihilation-for-energy must cost more than synthesis (76.800 FE).
 - **D5 — Config expansion (unchanged defaults)**: `generatorCapacity=40000`, `batteryCapacity=1000000`, `darkEnergyBatteryCapacity=8000000`, `satelliteFuel=8`, `roverFuel=12`, `droneFuel=16`, `satelliteDuration=200`, `roverDuration=400`, `droneDuration=600`, all range-validated server-side.
 
+### Per-machine FE/t configs + verified common tag (A01 inc. 5)
+
+- Server configs with unchanged defaults: `alloySmelterFePerTick=40`, `oxygenatorFePerTick=40`, `orbitalRefinerFePerTick=1` (cost and receive limit), `oilRefineryFePerTick=8`, `oilPumpFePerTick=6`, `antimatterSynthesisFePerTick=128`, `darkEnergyFePerWorkUnit=1`, `habitatPressureFePerTick=1`.
+- Common tag verified against NeoForge 26.1.2 conventions: only `lunar_iron_ore` (drops vanilla raw iron) joined `c:ores/iron`. Custom materials (martian hematite, aerospace steel, alloys) were deliberately not declared equivalent to common materials.
+
 ### Tests
 
 - New GameTests: `mining_tiers` (10 exclusive ores × wood/stone/copper/iron/gold/diamond/netherite, secondary deposits, Fortune/Silk Touch interactions, explosion immunity, Overworld non-regression), `energy_distribution` (conservation, fairness, persisted cursor, bounded searches), `energy_scale` (90 machines/120 ticks, bounded searches, MSPT recorded).
