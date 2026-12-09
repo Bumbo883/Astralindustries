@@ -21,14 +21,18 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 public final class EarthStationRegistry extends SavedData {
     private UUID owner;
     private BlockPos dock = OrbitalStation.DOCK;
+    private java.util.Map<UUID, Integer> slots = new java.util.LinkedHashMap<>();
 
     private static final Codec<EarthStationRegistry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             UUIDUtil.STRING_CODEC.optionalFieldOf("owner").forGetter(registry -> Optional.ofNullable(registry.owner)),
-            BlockPos.CODEC.fieldOf("dock").forGetter(registry -> registry.dock)
-    ).apply(instance, (owner, dock) -> {
+            BlockPos.CODEC.fieldOf("dock").forGetter(registry -> registry.dock),
+            Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.INT).optionalFieldOf("slots")
+                    .forGetter(registry -> Optional.of(registry.slots))
+    ).apply(instance, (owner, dock, slots) -> {
         var registry = new EarthStationRegistry();
         registry.owner = owner.orElse(null);
         registry.dock = dock;
+        registry.slots = new java.util.LinkedHashMap<>(slots.orElse(java.util.Map.of()));
         return registry;
     }));
 
@@ -49,7 +53,28 @@ public final class EarthStationRegistry extends SavedData {
     public boolean adopt(UUID id) {
         if (owner != null || id == null) return false;
         owner = id;
+        slots.putIfAbsent(id, 0);
         setDirty();
         return true;
+    }
+
+    /** A03 inc. 4: per-player station slot. Slot 0 is the legacy layout; others are offset along +X. */
+    public int slotOf(UUID id) {
+        if (id == null) return 0;
+        if (id.equals(owner)) {
+            if (!slots.containsKey(id)) { slots.put(id, 0); setDirty(); }
+            return 0;
+        }
+        Integer slot = slots.get(id);
+        if (slot != null) return slot;
+        int next = slots.values().stream().mapToInt(Integer::intValue).max().orElse(-1) + 1;
+        if (owner == null && next == 0) { owner = id; }
+        slots.put(id, next);
+        setDirty();
+        return next;
+    }
+
+    public OrbitalStation.Layout layoutOf(UUID id) {
+        return new OrbitalStation.Layout(OrbitalStation.DEFAULT.origin().offset(slotOf(id) * 64, 0, 0));
     }
 }

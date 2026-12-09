@@ -65,9 +65,9 @@ public final class PlanetaryStationsGameTest {
         var data = PlanetaryStations.get(level);
         var restored = PlanetaryStations.CODEC.parse(JsonOps.INSTANCE,
                 PlanetaryStations.CODEC.encodeStart(JsonOps.INSTANCE, data).getOrThrow()).getOrThrow();
-        helper.assertTrue(restored.inTransit(FlightSite.MARS_ORBIT), "Pending mission did not survive save and load");
-        helper.assertFalse(restored.commissioned(FlightSite.MARS_ORBIT), "An in-transit station is routable");
-        helper.assertFalse(restored.finishDelivery(SurveyTarget.MARS, Long.MAX_VALUE, level),
+        helper.assertTrue(restored.inTransit(FlightSite.MARS_ORBIT, pilot.getUUID()), "Pending mission did not survive save and load");
+        helper.assertFalse(restored.commissioned(FlightSite.MARS_ORBIT, pilot.getUUID()), "An in-transit station is routable");
+        helper.assertFalse(restored.finishDelivery(PlanetaryStations.StationKey.legacy(SurveyTarget.MARS), Long.MAX_VALUE, level),
                 "Deployment built a station in the wrong dimension");
 
         var outsider = helper.makeMockServerPlayerInLevel();
@@ -89,6 +89,14 @@ public final class PlanetaryStationsGameTest {
         helper.assertTrue(earth.owns(pilot.getUUID()), "Adopting pilot must own the Earth station");
         helper.assertFalse(earth.owns(outsider.getUUID()), "Outsider must not own the Earth station");
         helper.assertValueEqual(earth.dock(), OrbitalStation.DOCK, "Earth station dock must default to the legacy position");
+        helper.assertValueEqual(earth.slotOf(outsider.getUUID()), 1, "Second Earth pilot must take slot 1");
+        helper.assertValueEqual(earth.layoutOf(outsider.getUUID()).dock(), new BlockPos(69, 80, 5), "Slot 1 Earth dock position");
+
+        helper.assertTrue(data.dispatch(SurveyTarget.MARS, outsider.getUUID(), 0), "Second player must get an own planetary station");
+        helper.assertTrue(data.reserved(SurveyTarget.MARS, outsider.getUUID()), "Own dispatch must reserve the destination");
+        helper.assertTrue(data.ownsStation(outsider.getUUID(), SurveyTarget.MARS), "Second player must own their station");
+        helper.assertValueEqual(data.layoutFor(level, outsider.getUUID(), SurveyTarget.MARS), OrbitalStation.DEFAULT,
+                "Uncommissioned own station must still use the legacy layout");
 
         for (var target : SurveyTarget.values()) {
             var surface = target.site();

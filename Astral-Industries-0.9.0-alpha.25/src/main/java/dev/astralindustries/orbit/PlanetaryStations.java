@@ -4,7 +4,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.astralindustries.AstralIndustries;
 import dev.astralindustries.rocket.FlightSite;
-import java.util.EnumMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.UUIDUtil;
@@ -35,15 +36,39 @@ public final class PlanetaryStations extends SavedData {
         Station with(StationModule module) { return new Station(sender, arrival, true, modules | module.mask()); }
     }
 
-    static final Codec<PlanetaryStations> CODEC = Codec.unboundedMap(SurveyTarget.CODEC, Station.CODEC)
+    /** A03 inc. 4: station identity is (target, owner); owner null is the legacy shared station. */
+    record StationKey(SurveyTarget target, UUID owner) {
+        static final Codec<StationKey> CODEC = Codec.STRING.xmap(StationKey::parse, StationKey::format);
+
+        static StationKey parse(String text) {
+            int split = text.indexOf(':');
+            String name = split < 0 ? text : text.substring(0, split);
+            for (var target : SurveyTarget.values()) {
+                if (target.getSerializedName().equals(name)) {
+                    return new StationKey(target, split < 0 ? null : UUID.fromString(text.substring(split + 1)));
+                }
+            }
+            throw new IllegalArgumentException("Unknown station key: " + text);
+        }
+
+        static String format(StationKey key) {
+            return key.owner == null ? key.target.getSerializedName()
+                    : key.target.getSerializedName() + ":" + key.owner;
+        }
+
+        static StationKey legacy(SurveyTarget target) { return new StationKey(target, null); }
+        static StationKey own(SurveyTarget target, UUID owner) { return new StationKey(target, owner); }
+    }
+
+    static final Codec<PlanetaryStations> CODEC = Codec.unboundedMap(StationKey.CODEC, Station.CODEC)
             .xmap(PlanetaryStations::new, data -> data.stations);
     private static final SavedDataType<PlanetaryStations> TYPE = new SavedDataType<>(
             Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "planetary_stations"),
             () -> new PlanetaryStations(Map.of()), CODEC);
 
-    private final Map<SurveyTarget, Station> stations = new EnumMap<>(SurveyTarget.class);
+    private final Map<StationKey, Station> stations = new LinkedHashMap<>();
 
-    private PlanetaryStations(Map<SurveyTarget, Station> stations) { this.stations.putAll(stations); }
+    private PlanetaryStations(Map<StationKey, Station> stations) { this.stations.putAll(stations); }
 
     public static PlanetaryStations get(ServerLevel level) {
         return level.getServer().overworld().getDataStorage().computeIfAbsent(TYPE);
@@ -64,34 +89,63 @@ public final class PlanetaryStations extends SavedData {
         return saved.getBooleanOr(visitKey(target.site()), false);
     }
 
-    public boolean commissioned(FlightSite orbit) {
-        Station station = stations.get(SurveyTarget.at(orbit.surface()));
-        return station != null && station.commissioned();
+    private Station stationFor(SurveyTarget target, UUID owner) {
+        Station own = stations.get(StationKey.own(target, owner));
+        return own != null ? own : stations.get(StationKey.legacy(target));
     }
 
-    public boolean inTransit(FlightSite orbit) {
-        Station station = stations.get(SurveyTarget.at(orbit.surface()));
-        return station != null && !station.commissioned();
+    public boolean commissioned(FlightSite orbit, UUID player) {
+        var target = SurveyTarget.at(orbit.surface());
+        Station own = target == null ? null : stations.get(StationKey.own(target, player));
+        if (own != null && own.commissioned()) return true;
+        Station legacy = target == null ? null : stations.get(StationKey.legacy(target));
+        return legacy != null && legacy.commissioned();
     }
 
-    boolean reserved(SurveyTarget target) { return stations.containsKey(target); }
+    public boolean inTransit(FlightSite orbit, UUID player) {
+        var target = SurveyTarget.at(orbit.surface());
+        if (target == null) return false;
+        Station own = stations.get(StationKey.own(target, player));
+        if (own != null) return !own.commissioned();
+        Station legacy = stations.get(StationKey.legacy(target));
+        return legacy != null && !legacy.commissioned() && legacy.sender().equals(player);
+    }
+
+    boolean reserved(SurveyTarget target, UUID owner) {
+        if (stations.containsKey(StationKey.own(target, owner))) return true;
+        Station legacy = stations.get(StationKey.legacy(target));
+        return legacy != null && legacy.sender().equals(owner);
+    }
 
     boolean dispatch(SurveyTarget target, UUID sender, long arrival) {
-        if (reserved(target)) return false;
-        stations.put(target, new Station(sender, arrival, false, 0));
+        if (reserved(target, sender)) return false;
+        var key = stations.containsKey(StationKey.legacy(target)) ? StationKey.own(target, sender) : StationKey.legacy(target);
+        stations.put(key, new Station(sender, arrival, false, 0));
         setDirty();
         return true;
     }
 
-    boolean finishDelivery(SurveyTarget target, long now, ServerLevel level) {
-        Station station = stations.get(target);
-        if (station == null || station.commissioned() || station.arrival() > now || FlightSite.at(level) != target.site().orbit()
-                || OrbitalStation.preparePlanetary(level) == null) return false;
-        stations.put(target, station.commissionedStation());
+    boolean finishDelivery(StationKey key, long now, ServerLevel level) {
+        Station station = stations.get(key);
+        if (station == null || station.commissioned() || station.arrival() > now
+                || FlightSite.at(level) != key.target().site().orbit()
+                || OrbitalStation.preparePlanetary(level, layoutFor(key, level)) == null) return false;
+        stations.put(key, station.commissionedStation());
         setDirty();
         ServerPlayer sender = level.getServer().getPlayerList().getPlayer(station.sender());
-        if (sender != null) sender.sendSystemMessage(Component.translatable("message.astral_industries.planetary_station_online", target.label()));
+        if (sender != null) sender.sendSystemMessage(Component.translatable("message.astral_industries.planetary_station_online", key.target().label()));
         return true;
+    }
+
+    OrbitalStation.Layout layoutFor(StationKey key, ServerLevel level) {
+        return key.owner() == null ? OrbitalStation.DEFAULT : EarthStationRegistry.get(level).layoutOf(key.owner());
+    }
+
+    /** Arrival layout for a player: own slot once their station is commissioned, otherwise the legacy shared dock. */
+    public OrbitalStation.Layout layoutFor(ServerLevel level, UUID player, SurveyTarget target) {
+        Station own = stations.get(StationKey.own(target, player));
+        if (own != null && own.commissioned()) return EarthStationRegistry.get(level).layoutOf(player);
+        return OrbitalStation.DEFAULT;
     }
 
     enum ModuleResult { NO_STATION, NOT_OWNER, INSTALLED, BLOCKED, SUCCESS }
@@ -105,19 +159,22 @@ public final class PlanetaryStations extends SavedData {
     }
 
     boolean ownsStation(UUID player, SurveyTarget target) {
-        Station station = stations.get(target);
+        Station station = stationFor(target, player);
         return station != null && station.sender().equals(player);
     }
 
     ModuleResult installModule(ServerLevel level, UUID installer, StationModule module) {
         var orbit = FlightSite.at(level);
         var target = orbit == null ? null : SurveyTarget.at(orbit.surface());
-        var station = target == null ? null : stations.get(target);
+        if (target == null) return ModuleResult.NO_STATION;
+        var key = stations.containsKey(StationKey.own(target, installer))
+                ? StationKey.own(target, installer) : StationKey.legacy(target);
+        var station = stations.get(key);
         if (station == null) return ModuleResult.NO_STATION;
         var gate = moduleGate(station.sender(), station.commissioned(), station.modules(), installer, module);
         if (gate != null) return gate;
-        if (!module.build(level)) return ModuleResult.BLOCKED;
-        stations.put(target, station.with(module));
+        if (!module.build(level, layoutFor(key, level))) return ModuleResult.BLOCKED;
+        stations.put(key, station.with(module));
         setDirty();
         return ModuleResult.SUCCESS;
     }
@@ -128,14 +185,15 @@ public final class PlanetaryStations extends SavedData {
         long now = OrbitalLogistics.clock(overworld);
         if (now % 20 != 0) return;
         var data = get(overworld);
-        for (SurveyTarget target : SurveyTarget.values()) {
-            Station station = data.stations.get(target);
-            if (station == null || station.commissioned() || station.arrival() > now) continue;
-            var level = event.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, target.site().orbit().dimension()));
-            if (level != null && !data.finishDelivery(target, now, level) && now % 200 == 0) {
+        for (var entry : List.copyOf(data.stations.entrySet())) {
+            Station station = entry.getValue();
+            if (station.commissioned() || station.arrival() > now) continue;
+            var key = entry.getKey();
+            var level = event.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, key.target().site().orbit().dimension()));
+            if (level != null && !data.finishDelivery(key, now, level) && now % 200 == 0) {
                 ServerPlayer sender = event.getServer().getPlayerList().getPlayer(station.sender());
                 if (sender != null) sender.sendOverlayMessage(Component.translatable(
-                        "message.astral_industries.planetary_station_blocked", target.label()));
+                        "message.astral_industries.planetary_station_blocked", key.target().label()));
             }
         }
     }

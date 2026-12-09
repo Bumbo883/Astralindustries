@@ -76,6 +76,12 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Per-player station slots (A03 inc. 4 / TA-07) — next build, not in the published jar
+
+- **Earth station dock slots**: each pilot gets a station slot (slot 0 = legacy layout; further slots offset +64 blocks in X) assigned on first docking and persisted in `EarthStationRegistry`. First arrival without a registered pad now prepares the pilot's own layout; returning pilots keep using their registered pad.
+- **Planetary stations per player**: station identity is now `(target, owner)`. The first station at a target keeps the legacy shared slot (keys without owner, same fixed position, readable from pre-existing saves); additional players dispatch their own station at their Earth-registry slot offset once commissioned. Flight gates and the flight map now evaluate the player's own station plus the commissioned legacy one, so existing worlds keep working unchanged.
+- Validation: `build --offline` successful; `runGameTestServer` 49/49 (second-player dispatch/reservation/ownership and Earth slot assertions in `planetary_station_dispatch`, codec round trip with legacy key format); dev-client load of the QA world with 0 errors in the log. Two-player in-game arrival at separate slots still pending (single-player client).
+
 ### Orbital station layout parameterization (A03 inc. 3 / TA-07) — next build, not in the published jar
 
 - Internal refactor with **no behavior change**: `OrbitalStation` positions are now derived from a `Layout(origin)` record; `DEFAULT` reproduces the legacy fixed station exactly (same dock, wing, habitat box, battery and module mounts — existing saves and landing code untouched). `StationModule` origins are now layout-relative, with legacy signatures delegating to `DEFAULT`. This is the foundation for per-player station slots in a later increment.

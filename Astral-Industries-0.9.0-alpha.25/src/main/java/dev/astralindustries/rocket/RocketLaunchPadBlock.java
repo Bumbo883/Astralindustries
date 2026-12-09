@@ -210,7 +210,7 @@ public final class RocketLaunchPadBlock extends Block {
             rejectTier(player, from, to);
             return null;
         }
-        if (to.surface() != null && !dev.astralindustries.orbit.PlanetaryStations.get(serverLevel).commissioned(to)) {
+        if (to.surface() != null && !dev.astralindustries.orbit.PlanetaryStations.get(serverLevel).commissioned(to, player.getUUID())) {
             player.sendOverlayMessage(Component.translatable("screen.astral_industries.flight_map.station_required"));
             return null;
         }
@@ -247,7 +247,11 @@ public final class RocketLaunchPadBlock extends Block {
         } else if (destination.pos().equals(BlockPos.ZERO)) {
             destinationPos = registeredPad(player, to);
             if (destinationPos == null) {
-                destinationPos = OrbitalStation.prepareDock(destinationLevel, to != FlightSite.STATION, deckSize(profile));
+                var layout = to == FlightSite.STATION
+                        ? dev.astralindustries.orbit.EarthStationRegistry.get(destinationLevel).layoutOf(player.getUUID())
+                        : dev.astralindustries.orbit.PlanetaryStations.get(destinationLevel)
+                                .layoutFor(destinationLevel, player.getUUID(), dev.astralindustries.orbit.SurveyTarget.at(to.surface()));
+                destinationPos = OrbitalStation.prepareDock(destinationLevel, to != FlightSite.STATION, deckSize(profile), layout);
             }
             if (to == FlightSite.STATION && destinationPos != null && player instanceof ServerPlayer pilot) {
                 dev.astralindustries.orbit.EarthStationRegistry.get(destinationLevel).adopt(pilot.getUUID());

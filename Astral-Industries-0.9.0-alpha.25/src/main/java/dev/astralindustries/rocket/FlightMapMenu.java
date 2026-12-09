@@ -77,8 +77,8 @@ public final class FlightMapMenu extends AbstractContainerMenu {
         for (FlightSite site : SITES) {
             Status status = site == origin ? Status.HERE
                     : !FlightSite.canFly(profile, origin, site) ? Status.TIER
-                    : site.surface() != null ? stations.commissioned(site) ? Status.READY
-                        : stations.inTransit(site) ? Status.STATION_TRANSIT : Status.STATION_REQUIRED
+                    : site.surface() != null ? stations.commissioned(site, player.getUUID()) ? Status.READY
+                        : stations.inTransit(site, player.getUUID()) ? Status.STATION_TRANSIT : Status.STATION_REQUIRED
                     : linked == site || (site == FlightSite.EARTH ? RocketLaunchPadBlock.registeredPad(player, site) != null : carriesChart(player, site)) ? Status.READY
                     : site == FlightSite.EARTH ? Status.NEEDS_DECK : Status.CHART;
             data.set(FIRST_STATUS + site.ordinal(), status.ordinal());
@@ -86,7 +86,7 @@ public final class FlightMapMenu extends AbstractContainerMenu {
         }
         Status linkedStatus = linked == null ? Status.NEEDS_DECK
                 : !FlightSite.canFly(profile, origin, linked) ? Status.TIER
-                : linked.surface() != null && !stations.commissioned(linked) ? status(linked.ordinal()) : Status.READY;
+                : linked.surface() != null && !stations.commissioned(linked, player.getUUID()) ? status(linked.ordinal()) : Status.READY;
         data.set(FIRST_STATUS + LINKED, linkedStatus.ordinal());
         updateDepartureFuel(player, LINKED, linkedStatus, linked, profile);
         data.set(FIRST_STATUS + PRACTICE, linked == null && !rocket.isLandingModule() && RocketItem.destination(stack).isEmpty()

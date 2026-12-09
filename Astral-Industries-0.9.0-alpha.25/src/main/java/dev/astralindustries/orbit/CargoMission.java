@@ -85,7 +85,7 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
         if ((usesCryogenicFuel() ? RocketItem.cryogenicFuel(rocket) : RocketItem.fuelLevel(rocket)) < fuel) return Status.FUEL;
         if (route == Route.PLANETARY_STATION) {
             if (!PlanetaryStations.hasVisited(owner, target)) return Status.VISIT_REQUIRED;
-            return PlanetaryStations.get(level).reserved(target) ? Status.STATION_RESERVED : Status.READY;
+            return PlanetaryStations.get(level).reserved(target, owner.getUUID()) ? Status.STATION_RESERVED : Status.READY;
         }
         long now = OrbitalLogistics.clock(level);
         if (solarPart != null) return sectorStatus(DysonArray.get(level).readiness(sector, solarPart, batch, now));
