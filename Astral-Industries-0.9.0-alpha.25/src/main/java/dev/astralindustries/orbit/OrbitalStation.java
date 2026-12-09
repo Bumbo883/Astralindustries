@@ -14,13 +14,21 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 public final class OrbitalStation {
-    public static final BlockPos DOCK = new BlockPos(5, 80, 5);
+    /** A03 inc. 3: station layout relative to an origin; DEFAULT reproduces the legacy fixed station exactly. */
+    public record Layout(BlockPos origin) {
+        public BlockPos core() { return origin; }
+        public BlockPos dock() { return origin.offset(4, 1, 4); }
+        public BlockPos end() { return origin.offset(13, 5, 13); }
+        public BlockPos battery() { return origin.offset(12, 3, 10); }
+        public BlockPos wingStart() { return origin.offset(1, 0, 14); }
+        public BlockPos solarReceiver() { return wingStart().offset(11, 3, 9); }
+    }
+
+    public static final Layout DEFAULT = new Layout(new BlockPos(1, 79, 1));
+    public static final BlockPos DOCK = DEFAULT.dock();
     private static final int DOCK_RADIUS = 3;
-    static final BlockPos WING_START = new BlockPos(2, 79, 15);
-    public static final BlockPos SOLAR_RECEIVER = WING_START.offset(11, 3, 9);
-    private static final BlockPos CORE = new BlockPos(1, 79, 1);
-    private static final BlockPos END = new BlockPos(14, 84, 14);
-    private static final BlockPos BATTERY = new BlockPos(13, 82, 11);
+    static final BlockPos WING_START = DEFAULT.wingStart();
+    public static final BlockPos SOLAR_RECEIVER = DEFAULT.solarReceiver();
 
     /** Provision the initial station only on an untouched site inside a single chunk. */
     public static BlockPos prepare(ServerLevel level) { return prepare(level, false); }
@@ -28,38 +36,44 @@ public final class OrbitalStation {
     static BlockPos preparePlanetary(ServerLevel level) { return prepare(level, true); }
 
     public static BlockPos prepareDock(ServerLevel level, boolean planetary, int requiredSide) {
-        BlockPos pos = planetary ? DOCK : prepare(level);
-        if (pos != null && requiredSide > 3 && level.getBlockState(CORE).is(Blocks.BEDROCK)) {
-            expandLegacyDock(level, planetary);
+        return prepareDock(level, planetary, requiredSide, DEFAULT);
+    }
+
+    public static BlockPos prepareDock(ServerLevel level, boolean planetary, int requiredSide, Layout layout) {
+        BlockPos pos = planetary ? layout.dock() : prepare(level, layout);
+        if (pos != null && requiredSide > 3 && level.getBlockState(layout.core()).is(Blocks.BEDROCK)) {
+            expandLegacyDock(level, planetary, layout);
         }
         return pos;
     }
 
-    private static void expandLegacyDock(ServerLevel level, boolean planetary) {
+    private static void expandLegacyDock(ServerLevel level, boolean planetary, Layout layout) {
         var pad = Machines.ROCKET_LAUNCH_PAD.get();
-        for (BlockPos pos : BlockPos.betweenClosed(DOCK.offset(-1, 0, -1), DOCK.offset(1, 0, 1))) {
+        BlockPos dock = layout.dock();
+        for (BlockPos pos : BlockPos.betweenClosed(dock.offset(-1, 0, -1), dock.offset(1, 0, 1))) {
             if (!level.getBlockState(pos).is(pad)) return;
         }
-        BlockPos oldFixture = planetary ? DOCK.offset(-3, 0, 2) : DOCK.south(3);
-        BlockPos newFixture = planetary ? StationModule.STORAGE.mount() : DOCK.south(4);
+        BlockPos oldFixture = planetary ? dock.offset(-3, 0, 2) : dock.south(3);
+        BlockPos newFixture = planetary ? StationModule.STORAGE.mount(layout) : dock.south(4);
         var originalFixture = level.getBlockState(oldFixture);
         boolean moveFixture = originalFixture.is(planetary ? Blocks.IRON_BLOCK : Machines.STATION_REFUELER.get());
         if (moveFixture && !level.getBlockState(newFixture).isAir()) return;
 
         // Only fill unused deck space and relocate the one known fixture in the original layout.
-        for (BlockPos pos : BlockPos.betweenClosed(DOCK.offset(-DOCK_RADIUS, 0, -DOCK_RADIUS),
-                DOCK.offset(DOCK_RADIUS, 0, DOCK_RADIUS))) {
+        for (BlockPos pos : BlockPos.betweenClosed(dock.offset(-DOCK_RADIUS, 0, -DOCK_RADIUS),
+                dock.offset(DOCK_RADIUS, 0, DOCK_RADIUS))) {
             var state = level.getBlockState(pos);
             if (!state.isAir() && !state.is(pad) && !(moveFixture && pos.equals(oldFixture))) return;
             if (!level.getBlockState(pos.above()).isAir()) return;
         }
         if (moveFixture) place(level, newFixture, originalFixture);
-        fillDock(level);
+        fillDock(level, layout);
     }
 
-    private static void fillDock(ServerLevel level) {
-        for (BlockPos pos : BlockPos.betweenClosed(DOCK.offset(-DOCK_RADIUS, 0, -DOCK_RADIUS),
-                DOCK.offset(DOCK_RADIUS, 0, DOCK_RADIUS))) {
+    private static void fillDock(ServerLevel level, Layout layout) {
+        BlockPos dock = layout.dock();
+        for (BlockPos pos : BlockPos.betweenClosed(dock.offset(-DOCK_RADIUS, 0, -DOCK_RADIUS),
+                dock.offset(DOCK_RADIUS, 0, DOCK_RADIUS))) {
             if (!level.getBlockState(pos).is(Machines.ROCKET_LAUNCH_PAD.get())) {
                 place(level, pos, Machines.ROCKET_LAUNCH_PAD.get().defaultBlockState());
             }
@@ -67,36 +81,49 @@ public final class OrbitalStation {
     }
 
     private static BlockPos prepare(ServerLevel level, boolean planetary) {
-        if (level.getBlockState(CORE).is(Blocks.BEDROCK)) {
-            return level.getBlockState(DOCK).is(Machines.ROCKET_LAUNCH_PAD.get()) ? DOCK : null;
-        }
-        if (!free(level, CORE, END)) return null;
+        return prepare(level, planetary, DEFAULT);
+    }
 
-        for (BlockPos pos : BlockPos.betweenClosed(CORE, new BlockPos(14, 79, 14))) {
-            boolean perimeter = pos.getX() == 1 || pos.getX() == 14 || pos.getZ() == 1 || pos.getZ() == 14;
+    private static BlockPos prepare(ServerLevel level, Layout layout) {
+        return prepare(level, false, layout);
+    }
+
+    private static BlockPos prepare(ServerLevel level, boolean planetary, Layout layout) {
+        BlockPos origin = layout.origin();
+        if (level.getBlockState(layout.core()).is(Blocks.BEDROCK)) {
+            return level.getBlockState(layout.dock()).is(Machines.ROCKET_LAUNCH_PAD.get()) ? layout.dock() : null;
+        }
+        if (!free(level, layout.core(), layout.end())) return null;
+
+        for (BlockPos pos : BlockPos.betweenClosed(layout.core(), origin.offset(13, 0, 13))) {
+            boolean perimeter = pos.getX() == origin.getX() || pos.getX() == origin.getX() + 13
+                    || pos.getZ() == origin.getZ() || pos.getZ() == origin.getZ() + 13;
             place(level, pos, perimeter ? Blocks.POLISHED_DEEPSLATE.defaultBlockState()
                     : Blocks.SMOOTH_STONE.defaultBlockState());
         }
-        fillDock(level);
+        fillDock(level, layout);
         if (planetary) {
-            for (var module : StationModule.values()) place(level, module.mount(), Blocks.IRON_BLOCK.defaultBlockState());
-            for (BlockPos light : new BlockPos[]{new BlockPos(3, 79, 3), new BlockPos(7, 79, 3), new BlockPos(10, 79, 8)}) {
+            for (var module : StationModule.values()) place(level, module.mount(layout), Blocks.IRON_BLOCK.defaultBlockState());
+            for (BlockPos light : new BlockPos[]{origin.offset(2, 0, 2), origin.offset(6, 0, 2), origin.offset(9, 0, 9)}) {
                 place(level, light, Blocks.SEA_LANTERN.defaultBlockState());
             }
         } else {
-            place(level, DOCK.south(DOCK_RADIUS + 1), Machines.STATION_REFUELER.get().defaultBlockState());
+            place(level, layout.dock().south(DOCK_RADIUS + 1), Machines.STATION_REFUELER.get().defaultBlockState());
         }
-        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(8, 80, 9), new BlockPos(12, 84, 13))) {
-            boolean rim = pos.getX() == 8 || pos.getX() == 12 || pos.getZ() == 9 || pos.getZ() == 13;
-            if (pos.getY() == 80 || pos.getY() == 84 || rim) {
-                place(level, pos, rim && pos.getY() == 82 ? Blocks.CYAN_STAINED_GLASS.defaultBlockState()
+        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(7, 1, 8), origin.offset(11, 5, 12))) {
+            int relX = pos.getX() - origin.getX();
+            int relY = pos.getY() - origin.getY();
+            int relZ = pos.getZ() - origin.getZ();
+            boolean rim = relX == 7 || relX == 11 || relZ == 8 || relZ == 12;
+            if (relY == 1 || relY == 5 || rim) {
+                place(level, pos, rim && relY == 3 ? Blocks.CYAN_STAINED_GLASS.defaultBlockState()
                         : Blocks.SMOOTH_QUARTZ.defaultBlockState());
             }
         }
-        place(level, new BlockPos(10, 83, 11), Blocks.SEA_LANTERN.defaultBlockState());
-        place(level, new BlockPos(12, 82, 11), Machines.PRESSURE_CONTROLLER.get().defaultBlockState());
-        place(level, BATTERY, Machines.BATTERY.get().defaultBlockState());
-        if (level.getBlockEntity(BATTERY) instanceof MachineEntity battery) {
+        place(level, origin.offset(9, 4, 10), Blocks.SEA_LANTERN.defaultBlockState());
+        place(level, origin.offset(11, 3, 10), Machines.PRESSURE_CONTROLLER.get().defaultBlockState());
+        place(level, layout.battery(), Machines.BATTERY.get().defaultBlockState());
+        if (level.getBlockEntity(layout.battery()) instanceof MachineEntity battery) {
             int remaining = 16_000;
             while (remaining > 0) {
                 try (Transaction tx = Transaction.openRoot()) {
@@ -107,9 +134,9 @@ public final class OrbitalStation {
                 }
             }
         }
-        installDoor(level, new BlockPos(10, 81, 9));
-        place(level, CORE, Blocks.BEDROCK.defaultBlockState());
-        return DOCK;
+        installDoor(level, origin.offset(9, 2, 8));
+        place(level, layout.core(), Blocks.BEDROCK.defaultBlockState());
+        return layout.dock();
     }
 
     static boolean buildWing(ServerLevel level, BlockPos anchor) {

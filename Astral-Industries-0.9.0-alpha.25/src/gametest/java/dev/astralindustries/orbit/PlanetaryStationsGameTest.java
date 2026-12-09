@@ -167,6 +167,14 @@ public final class PlanetaryStationsGameTest {
         helper.assertTrue(level.getBlockState(new BlockPos(18, 80, 5)).is(Machines.STATION_REFUELER.get()), "Standard fuel terminal missing");
         helper.assertTrue(level.getBlockState(new BlockPos(18, 80, 9)).is(Machines.CRYOGENIC_REFUELER.get()), "Cryogenic fuel terminal missing");
         helper.assertTrue(level.getBlockState(new BlockPos(9, 80, 19)).is(Machines.ORBITAL_REFINER.get()), "Laboratory missing");
+
+        var shifted = new OrbitalStation.Layout(new BlockPos(33, 79, 1));
+        helper.assertValueEqual(OrbitalStation.DEFAULT.dock(), OrbitalStation.DOCK, "Default layout must match the legacy dock");
+        helper.assertValueEqual(shifted.dock(), new BlockPos(37, 80, 5), "Shifted layout dock");
+        helper.assertValueEqual(shifted.solarReceiver(), new BlockPos(45, 82, 24), "Shifted solar receiver");
+        helper.assertValueEqual(StationModule.STORAGE.mount(shifted), new BlockPos(33, 80, 7), "Shifted storage mount");
+        helper.assertTrue(StationModule.STORAGE.isMount(new BlockPos(34, 80, 7), shifted), "Shifted storage origin must accept kits");
+        helper.assertValueEqual(StationModule.STORAGE.origin(), new BlockPos(2, 80, 7), "Legacy storage origin must be unchanged");
         helper.succeed();
     }
 }

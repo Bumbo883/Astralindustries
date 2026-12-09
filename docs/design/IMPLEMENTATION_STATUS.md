@@ -21,5 +21,6 @@
 - Pendente: teste manual em jogo do portão de dono (2º jogador) e da não-busca sem energia; A02 pode ser fechado após isso.
 - A03 inc. 1 (TA-07): instalação de módulos de estação planetária restrita ao dono (`Station.sender` já persistido); novo resultado `NOT_OWNER` + mensagens EN/PT, kit não consumido em recusa. Asserções no GameTest `planetary_station_dispatch`; suíte 49/49 (flakes de timing em testes de foguete, aprovados no rerun). Estação única por alvo e posições fixas da estação terrestre inalteradas (passos seguintes do A03).
 - A03 inc. 2 (TA-07): `EarthStationRegistry` (SavedData `earth_station`) com dono + posição da doca da estação terrestre; primeiro piloto que doca adota (legado sem arquivo começa sem dono, sem migração); estruturas e posições físicas inalteradas. Suíte 49/49.
-- Próximo passo: A03 inc. 3 — estações por jogador (chave alvo+dono nas planetárias / doca própria na terrestre) ou módulos livres; marco A03 em andamento.
+- A03 inc. 3 (TA-07): `OrbitalStation.Layout(origin)` parametriza todas as posições (doca, habitat, bateria, asa, módulos); `DEFAULT` = layout legado exato, constantes públicas preservadas. Sem mudança de comportamento ou de saves. Suíte 49/49 (4 rodadas; flakes rotativos de timing em testes de foguete).
+- Próximo passo: A03 inc. 4 — slots de estação por jogador usando o layout deslocado (chave alvo+dono nas planetárias; doca própria na terrestre via `EarthStationRegistry`); marco A03 em andamento.
 - Bloqueios: nenhum técnico (Git CLI instalado via winget, escopo do instalador em Program Files).

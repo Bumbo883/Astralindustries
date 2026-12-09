@@ -76,6 +76,11 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Orbital station layout parameterization (A03 inc. 3 / TA-07) — next build, not in the published jar
+
+- Internal refactor with **no behavior change**: `OrbitalStation` positions are now derived from a `Layout(origin)` record; `DEFAULT` reproduces the legacy fixed station exactly (same dock, wing, habitat box, battery and module mounts — existing saves and landing code untouched). `StationModule` origins are now layout-relative, with legacy signatures delegating to `DEFAULT`. This is the foundation for per-player station slots in a later increment.
+- Validation: `build --offline` successful; `runGameTestServer` 49/49 (layout assertions added to `planetary_station_structure`; rotating rocket timing flakes in unrelated tests passed on rerun).
+
 ### Earth station identity registry (A03 inc. 2 / TA-07) — next build, not in the published jar
 
 - New server-side registry (`EarthStationRegistry`, SavedData `earth_station`) recording the Earth orbital station's owner and dock position. The first pilot to dock at the Earth station adopts it; legacy saves without the file simply start unowned (no migration, no structure changes — the station stays at its legacy fixed position for now). Per-player station positions remain a later A03 step.
