@@ -4,8 +4,12 @@ import dev.astralindustries.industrial.IndustrialConfig;
 import dev.astralindustries.moon.MoonSurvival;
 import dev.astralindustries.registry.AstralContent;
 import dev.astralindustries.registry.Machines;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.WorldlyContainer;
@@ -29,6 +33,7 @@ public final class MiningDroneEntity extends BlockEntity {
     private int progress;
     private int scanCountdown;
     private int miningTier = 1;
+    private UUID owner;
 
     public MiningDroneEntity(BlockPos pos, BlockState state) {
         super(Machines.DRONE_ENTITY.get(), pos, state);
@@ -46,6 +51,20 @@ public final class MiningDroneEntity extends BlockEntity {
     public int storedEnergy() { return energy.getAmountAsInt(); }
     public int progress() { return progress; }
     public int miningTier() { return miningTier; }
+    public UUID owner() { return owner; }
+
+    /** First player to place/use a legacy drone becomes its owner (TA-06 territorial protection). */
+    public boolean setOwnerIfAbsent(UUID id) {
+        if (owner != null || id == null) return false;
+        owner = id;
+        setChanged();
+        return true;
+    }
+
+    /** Only the owner may open or modify this drone; unowned legacy drones adopt the caller. */
+    public boolean canInteract(Player player) {
+        return owner == null || owner.equals(player.getUUID());
+    }
 
     /** Installs a mining module; modules can be replaced by a higher tier but never downgraded. */
     public boolean installModule(int tier) {
@@ -59,10 +78,19 @@ public final class MiningDroneEntity extends BlockEntity {
         return miningTier >= PlanetaryMiningRules.requiredModuleTier(world.dimension().identifier());
     }
 
+    /** TA-06: energy, module and output are verified before any ore search runs. */
+    private boolean readyToWork(ServerLevel world) {
+        if (storedEnergy() < fePerTick()) return false;
+        if (miningTier < PlanetaryMiningRules.requiredModuleTier(world.dimension().identifier())) return false;
+        return canStore(dropFor(Machines.LUNAR_IRON_ORE.get().defaultBlockState()))
+                || canStore(dropFor(Machines.LUNAR_CRYSTAL_ORE.get().defaultBlockState()))
+                || canStore(dropFor(Machines.LUNAR_ICE_ORE.get().defaultBlockState()));
+    }
+
     public void tick() {
         if (!(getLevel() instanceof ServerLevel world)) return;
         boolean active = false;
-        if (MoonSurvival.isMoon(world)) {
+        if (MoonSurvival.isMoon(world) && readyToWork(world)) {
             if (target == null || !isOre(world.getBlockState(target))) {
                 if (scanCountdown-- <= 0) {
                     target = findOre(world);
@@ -87,16 +115,36 @@ public final class MiningDroneEntity extends BlockEntity {
 
     private BlockPos findOre(ServerLevel world) {
         BlockPos origin = getBlockPos();
+        // TA-06 territorial split: another drone keeps the ore closer to it than to this one.
+        List<BlockPos> others = new ArrayList<>();
+        for (int x = -3; x <= 3; x++) for (int y = -3; y <= 3; y++) for (int z = -3; z <= 3; z++) {
+            BlockPos pos = origin.offset(x, y, z);
+            if (pos.equals(origin)) continue;
+            if (pos.getX() >> 4 != origin.getX() >> 4 || pos.getZ() >> 4 != origin.getZ() >> 4) continue;
+            if (world.getBlockState(pos).is(Machines.MINING_DRONE.get())) others.add(pos.immutable());
+        }
         for (int radius = 0; radius <= 3; radius++) {
             for (int x = -radius; x <= radius; x++) for (int y = -radius; y <= radius; y++)
                 for (int z = -radius; z <= radius; z++) {
                     if (Math.max(Math.max(Math.abs(x), Math.abs(y)), Math.abs(z)) != radius) continue;
                     BlockPos pos = origin.offset(x, y, z);
                     if (pos.getX() >> 4 != origin.getX() >> 4 || pos.getZ() >> 4 != origin.getZ() >> 4) continue;
+                    if (closerToOther(pos, origin, others)) continue;
                     if (!world.getBlockState(pos).isAir() && isOre(world.getBlockState(pos))) return pos.immutable();
                 }
         }
         return null;
+    }
+
+    private static boolean closerToOther(BlockPos pos, BlockPos origin, List<BlockPos> others) {
+        int mine = chebyshev(pos, origin);
+        for (BlockPos other : others) if (chebyshev(pos, other) < mine) return true;
+        return false;
+    }
+
+    private static int chebyshev(BlockPos a, BlockPos b) {
+        return Math.max(Math.max(Math.abs(a.getX() - b.getX()), Math.abs(a.getY() - b.getY())),
+                Math.abs(a.getZ() - b.getZ()));
     }
 
     private boolean isOre(BlockState state) {
@@ -145,6 +193,7 @@ public final class MiningDroneEntity extends BlockEntity {
         out.putInt("energy", storedEnergy());
         out.putInt("progress", progress);
         out.putInt("mining_tier", miningTier);
+        if (owner != null) out.store("owner", UUIDUtil.CODEC, owner);
         for (int slot = 0; slot < inventory.getContainerSize(); slot++)
             out.store("slot_" + slot, ItemStack.OPTIONAL_CODEC, inventory.getItem(slot));
         out.putBoolean("has_target", target != null);
@@ -158,6 +207,7 @@ public final class MiningDroneEntity extends BlockEntity {
         energy.set(Math.clamp(in.getIntOr("energy", 0), 0, energyCapacity()));
         progress = Math.clamp(in.getIntOr("progress", 0), 0, miningTicks() - 1);
         miningTier = Math.clamp(in.getIntOr("mining_tier", 1), 1, 3);
+        owner = in.read("owner", UUIDUtil.CODEC).orElse(null);
         for (int slot = 0; slot < inventory.getContainerSize(); slot++)
             inventory.setItem(slot, in.read("slot_" + slot, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
         target = in.getBooleanOr("has_target", false)

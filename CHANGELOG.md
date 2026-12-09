@@ -76,6 +76,13 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Local mining drone territorial protection (A02 remaining / TA-06) — next build, not in the published jar
+
+- **Ownership**: the local mining drone now records the player who placed it (persisted `owner` UUID). Only the owner can open its inventory or install mining modules; others get "Only the drone owner can do that." (EN-US/PT-BR). Pre-existing drones without an owner are adopted by the first player who uses them — no save migration needed, no IDs changed.
+- **Checks before searching**: the drone now verifies stored energy, installed module tier for the dimension and output space *before* scanning for ore (previously the scan ran first). No ore search happens while unpowered, under-modulled or with a full output.
+- **Territorial split between drones**: when scanning, a drone ignores ore that is closer (Chebyshev distance) to another mining drone than to itself, so neighbouring drones do not fight over the same vein.
+- Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 49/49 (new `mining_drone_territory` test for owner adoption, outsider block and save round trip; one `rocket_boarding` timing flake on the first run, passed on rerun); both lang JSONs parsed. In-game manual check of the owner gate still pending.
+
 ### Logistics baseline (A02 inc. 2)
 
 - New doc `docs/design/A02_LOGISTICS_BASELINE.md`: single mission engines reused per destination (no duplicate classes), idempotency guards, claim rules without silent loss, restart recovery, costs/durations now in config, and the 6-item backlog (permanent routes, minimum stocks, Dyson/ring batch delivery, `Part` fuel/duration to config, territorial protection, dedicated MSPT).

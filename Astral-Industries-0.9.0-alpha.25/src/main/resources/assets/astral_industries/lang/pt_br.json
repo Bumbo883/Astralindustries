@@ -393,6 +393,7 @@
   "screen.astral_industries.cargo_status_target_tier": "Tier da carga insuficiente",
   "screen.astral_industries.cargo_status_module_tier": "Módulo do drone de mineração insuficiente",
   "message.astral_industries.drone_module_installed": "Módulo de mineração nível %s instalado.",
+  "message.astral_industries.drone_not_owner": "Apenas o dono do drone pode fazer isso.",
   "screen.astral_industries.cargo_target_next": "Próximo destino",
   "screen.astral_industries.planet_short_overworld": "Te",
   "screen.astral_industries.planet_short_moon": "Lu",

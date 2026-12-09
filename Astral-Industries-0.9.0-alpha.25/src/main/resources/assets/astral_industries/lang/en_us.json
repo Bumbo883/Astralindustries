@@ -393,6 +393,7 @@
   "screen.astral_industries.cargo_status_target_tier": "Payload tier too low",
   "screen.astral_industries.cargo_status_module_tier": "Mining drone module tier too low",
   "message.astral_industries.drone_module_installed": "Mining module tier %s installed.",
+  "message.astral_industries.drone_not_owner": "Only the drone owner can do that.",
   "screen.astral_industries.cargo_target_next": "Next destination",
   "screen.astral_industries.planet_short_overworld": "Ea",
   "screen.astral_industries.planet_short_moon": "Mo",
