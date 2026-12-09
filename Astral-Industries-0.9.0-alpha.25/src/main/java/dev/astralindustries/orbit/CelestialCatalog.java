@@ -108,7 +108,7 @@ public final class CelestialCatalog {
 
     public static final CelestialCatalog DEFAULT = new CelestialCatalog(List.of(
             CelestialBody.root("sun", "celestial.astral_industries.sun", CelestialBody.Type.STAR, Vec3.ZERO, 18),
-            new CelestialBody("earth", "celestial.astral_industries.earth", CelestialBody.Type.PLANET, "sun", 100, 365 * DAY, 0.7, 0.0, 5),
+            new CelestialBody("earth", "celestial.astral_industries.earth", CelestialBody.Type.PLANET, "sun", 100, 365 * DAY, 0.7, 0.0, 2.5),
             new CelestialBody("moon", "celestial.astral_industries.moon", CelestialBody.Type.MOON, "earth", 7, 655_200, 2.1, 0.09, 1.6),
             new CelestialBody("mars", "celestial.astral_industries.mars", CelestialBody.Type.PLANET, "sun", 152, 687 * DAY, 3.4, 0.03, 3.4),
             new CelestialBody("jupiter", "celestial.astral_industries.jupiter", CelestialBody.Type.PLANET, "sun", 520, 4333 * DAY, 5.1, 0.02, 14),

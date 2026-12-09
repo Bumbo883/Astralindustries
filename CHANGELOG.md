@@ -76,6 +76,13 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Astral Sky stars, moon phases and observer profiles (A04 inc. 3 / AS-02/03) — next build, not in the published jar
+
+> **Graphic change — patch notes.** Before (inc. 2): catalog discs only, no starfield, moons always fully lit. After: deterministic starfield (520 seeded stars, denser galactic band), stylized moon phases from Sun–body–observer geometry (dark disc offset by the unlit fraction), and per-observer atmosphere profiles (star attenuation/floor: Moon bright, Mars dim, Titan weakest). Earth visual radius reduced 5 → 2.5 so its disc from the Moon is proportionate. No new textures (vertex-color fans; final art gated by VO). No save changes.
+
+- Evidence (`docs/release/a04-inc3/`): `mars-moon-phase.png` (Sun+halo, Earth, and the Moon with its dark phase offset, from Mars), `moon-stars-earth.png` (starfield over the Moon with Earth and its moon phase companion at the horizon).
+- Validation: `build --offline` successful; `runGameTestServer` 51/51; in-game captures above with 0 errors in the log. Bring-up fixes along the way: `draw(firstVertex, vertexCount)` argument order, `POSITION`/`TRIANGLE_FAN` pipeline format, pre-written dynamic transforms, and star span aggregation bug.
+
 ### Astral Sky rendering for custom dimensions (A04 inc. 2 / AS-02/04/05) — next build, not in the published jar
 
 > **Graphic change — patch notes.** Before: custom dimensions used the vanilla skybox only (synthetic sun/moon discs, no catalog bodies). After: client-side celestial renderer draws catalog bodies as flat stylized discs (placeholder art, final textures gated by VO) in the Moon, Mars, Europa, Titan, Triton, Proxima b and orbital-station dimension types via the `neoforge:custom_skybox` environment attribute. Overworld keeps the vanilla sky (fallback). No textures created or modified; no save-format changes (attribute is read-only presentation; removing it restores the previous sky).

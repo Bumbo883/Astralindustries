@@ -19,6 +19,7 @@ import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -61,6 +62,47 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
     // Retained one frame: closing the GPU buffer in the same frame the draw is recorded can drop the draw.
     private static com.mojang.blaze3d.buffers.GpuBuffer previousBuffer;
 
+    /** A04 inc. 3 per-observer atmosphere attenuation for the starfield (AS-02 profiles). */
+    private record Profile(float starScale, float starFloor) {}
+
+    private static final Map<String, Profile> PROFILES = Map.of(
+            "earth", new Profile(1.0F, 0.15F),
+            "moon", new Profile(1.6F, 0.4F),
+            "mars", new Profile(0.45F, 0.0F),
+            "europa", new Profile(0.8F, 0.05F),
+            "titan", new Profile(0.25F, 0.0F),
+            "triton", new Profile(0.7F, 0.05F),
+            "proxima_b", new Profile(1.2F, 0.3F));
+
+    private record Star(Vector3f dir, float size) {}
+
+    private static final List<Star> STARS = generateStars();
+
+    private static List<Star> generateStars() {
+        var random = RandomSource.create(1337L);
+        var normal = new Vector3f(0.3F, 0.8F, 0.5F).normalize();
+        var tangent = new Vector3f(normal).cross(new Vector3f(0, 0, 1)).normalize();
+        var tangent2 = new Vector3f(normal).cross(tangent).normalize();
+        var stars = new ArrayList<Star>();
+        for (int i = 0; i < 520; i++) {
+            Vector3f dir;
+            if (random.nextFloat() < 0.35F) {
+                double angle = random.nextDouble() * 2 * Math.PI;
+                float off = (random.nextFloat() + random.nextFloat() + random.nextFloat() - 1.5F) * 0.07F;
+                dir = new Vector3f(tangent).mul((float) Math.cos(angle))
+                        .add(new Vector3f(tangent2).mul((float) Math.sin(angle)))
+                        .add(new Vector3f(normal).mul(off)).normalize();
+            } else {
+                dir = new Vector3f(random.nextFloat() * 2 - 1, random.nextFloat() * 2 - 1, random.nextFloat() * 2 - 1);
+                if (dir.lengthSquared() < 0.01F || dir.lengthSquared() > 1) dir = new Vector3f(0, 1, 0);
+                dir.normalize();
+            }
+            float size = 0.22F + random.nextFloat() * random.nextFloat() * 0.75F;
+            stars.add(new Star(dir, size));
+        }
+        return List.copyOf(stars);
+    }
+
     @SubscribeEvent
     public static void register(RegisterCustomEnvironmentEffectRendererEvent event) {
         event.registerSkyboxRenderer(ID, new CelestialSkyRenderer());
@@ -98,6 +140,19 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             } else {
                 if (body.ringed()) fan(builder, spans, cursor, dir, radius * 2.1F, 0xFFE8D8B0, 1.5F);
                 fan(builder, spans, cursor, dir, radius, color, 0);
+                if (body.type() == dev.astralindustries.orbit.CelestialBody.Type.MOON) {
+                    phaseShadow(builder, spans, cursor, catalog, observer, body.id(), dir, radius, epoch);
+                }
+            }
+        }
+
+        var profile = PROFILES.getOrDefault(observer, PROFILES.get("earth"));
+        float starAlpha = Math.max(sky.starBrightness * profile.starScale(), profile.starFloor());
+        if (starAlpha > 0.02F) {
+            int alpha = (int) (255 * Math.min(1.0F, starAlpha));
+            for (var star : STARS) {
+                if (star.dir.y < -0.05F) continue;
+                fan(builder, spans, cursor, star.dir, star.size() * 1.6F, alpha << 24 | 0xFFFFFF, 0, 4, new Vector3f());
             }
         }
 
@@ -138,15 +193,19 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
     }
 
     private static void fan(BufferBuilder builder, List<Span> spans, int[] cursor, Vector3f dir, float radius, int argb, float distanceOffset) {
-        var center = new Vector3f(dir).mul(DISTANCE + distanceOffset);
+        fan(builder, spans, cursor, dir, radius, argb, distanceOffset, SEGMENTS, new Vector3f());
+    }
+
+    private static void fan(BufferBuilder builder, List<Span> spans, int[] cursor, Vector3f dir, float radius, int argb, float distanceOffset, int segments, Vector3f centerOffset) {
+        var center = new Vector3f(dir).mul(DISTANCE + distanceOffset).add(centerOffset);
         var helper = Math.abs(dir.y) > 0.9F ? new Vector3f(1, 0, 0) : new Vector3f(0, 1, 0);
         var u = new Vector3f(helper).cross(dir).normalize();
         var v = new Vector3f(dir).cross(u).normalize();
         int first = cursor[0];
         vertex(builder, center);
         cursor[0]++;
-        for (int i = 0; i <= SEGMENTS; i++) {
-            float angle = -(float) (2 * Math.PI * i / SEGMENTS);
+        for (int i = 0; i <= segments; i++) {
+            float angle = -(float) (2 * Math.PI * i / segments);
             float cos = (float) Math.cos(angle) * radius;
             float sin = (float) Math.sin(angle) * radius;
             vertex(builder, new Vector3f(
@@ -156,6 +215,30 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             cursor[0]++;
         }
         spans.add(new Span(first, cursor[0] - first, argb));
+    }
+
+    /** Stylized moon phase (AS-03): dark disc offset away from the sun side by the unlit fraction. */
+    private static void phaseShadow(BufferBuilder builder, List<Span> spans, int[] cursor,
+                                    CelestialCatalog catalog, String observer, String moonId,
+                                    Vector3f dir, float radius, long epoch) {
+        String star = moonId;
+        var body = catalog.body(moonId);
+        while (body != null && body.type() != dev.astralindustries.orbit.CelestialBody.Type.STAR && body.parentId() != null) {
+            star = body.parentId();
+            body = catalog.body(star);
+        }
+        if (body == null || body.type() != dev.astralindustries.orbit.CelestialBody.Type.STAR) return;
+        Vec3 toSunVec = catalog.apparentDirection(moonId, star, epoch);
+        var toSun = new Vector3f((float) toSunVec.x, (float) toSunVec.y, (float) toSunVec.z).normalize();
+        var toObserver = new Vector3f(dir).mul(-1);
+        double lit = Math.clamp((1 - toSun.dot(toObserver)) / 2, 0, 1);
+        if (lit > 0.98) return;
+        float sunAlongView = toSun.dot(dir);
+        var inPlane = new Vector3f(toSun.x - dir.x * sunAlongView, toSun.y - dir.y * sunAlongView, toSun.z - dir.z * sunAlongView);
+        if (inPlane.lengthSquared() < 1.0E-6F) return;
+        inPlane.normalize();
+        var offset = inPlane.mul((float) (-(1 - lit) * 2 * radius));
+        fan(builder, spans, cursor, dir, radius, 0xFF23232E, -0.5F, SEGMENTS, offset);
     }
 
     private static void vertex(BufferBuilder builder, Vector3f pos) {
