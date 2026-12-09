@@ -42,6 +42,14 @@ public final class EnergyDistributionGameTest {
         helper.assertValueEqual(IndustrialConfig.ANTIMATTER_SYNTHESIS_FE_PER_TICK.get(), 128, "Default synthesis FE/tick");
         helper.assertValueEqual(IndustrialConfig.DARK_ENERGY_FE_PER_WORK_UNIT.get(), 1, "Default dark energy FE/work unit");
         helper.assertValueEqual(IndustrialConfig.HABITAT_PRESSURE_FE_PER_TICK.get(), 1, "Default habitat pressure FE/tick");
+        helper.assertValueEqual(MachineEntity.Kind.PRESS.workTicks(), 100, "Default press work ticks");
+        helper.assertValueEqual(MachineEntity.Kind.ALLOY_SMELTER.workTicks(), 160, "Default alloy work ticks");
+        helper.assertValueEqual(MachineEntity.Kind.OXYGENATOR.workTicks(), 300, "Default oxygenator work ticks");
+        helper.assertValueEqual(MachineEntity.Kind.ORBITAL_REFINER.workTicks(), 200, "Default orbital refiner work ticks");
+        helper.assertValueEqual(MachineEntity.Kind.OIL_PUMP.workTicks(), 80, "Default oil pump work ticks");
+        helper.assertValueEqual(MachineEntity.Kind.OIL_REFINERY.workTicks(), 100, "Default oil refinery work ticks");
+        helper.assertValueEqual(MachineEntity.Kind.ANTIMATTER_SYNTHESIZER.workTicks(), 600, "Default synthesis work ticks");
+        helper.assertValueEqual(MachineEntity.Kind.DARK_ENERGY_RECEIVER.workTicks(), 60_000, "Default dark energy work per cell");
         BlockPos westBatteryPos = new BlockPos(0, 2, 2);
         BlockPos generatorPos = new BlockPos(1, 2, 2);
         BlockPos cablePos = new BlockPos(2, 2, 2);

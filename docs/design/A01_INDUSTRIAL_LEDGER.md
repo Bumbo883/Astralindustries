@@ -76,7 +76,7 @@
 
 ## Pendências restantes do A01
 
-1. Externalizar durações de trabalho (ticks por receita) — taxas FE/t já configuráveis no inc. 5; tags comuns além de `c:ores/iron` somente com equivalência verificada (TA-04 restante).
+1. ~~Externalizar durações de trabalho (ticks por receita) — taxas FE/t já configuráveis no inc. 5~~ concluído no inc. 6 (8 chaves de duração); tags comuns além de `c:ores/iron` somente com equivalência verificada.
 2. MSPT fino em servidor dedicado via comando `perf` (exige nível owners) para o perfil de 1.020 máquinas.
 3. Aplicar os tiers da escala-alvo (D1) quando líquido/nuclear/fusão/orbital/Dyson forem construídos (A06), sem reatores criados só para preencher a tabela.
 
@@ -85,3 +85,7 @@
 - Novas chaves server-side (defaults = valores atuais): `alloySmelterFePerTick=40`, `oxygenatorFePerTick=40`, `orbitalRefinerFePerTick=1` (custo e limite de recebimento), `oilRefineryFePerTick=8`, `oilPumpFePerTick=6`, `antimatterSynthesisFePerTick=128`, `darkEnergyFePerWorkUnit=1`, `habitatPressureFePerTick=1`. As constantes das classes de receita permanecem como defaults documentados; os pontos de consumo leem a config.
 - Tag comum verificada contra o NeoForge 26.1.2: apenas `astral_industries:lunar_iron_ore` entrou em `c:ores/iron` (dropa ferro bruto vanilla — equivalência exata). Hematita (item próprio), aço aeroespacial e ligas próprias **não** foram declarados equivalentes a materiais comuns.
 - MSPT no GameTest de escala passou a usar o profiler do servidor (`startTimeProfiler/stopTimeProfiler`); as seções por path não são populadas pelo runner de GameTest (`top=n/a`), então o valor registrado segue o relógio de parede da janela (observado ~11–49 ms conforme concorrência de lotes/cliente aberto).
+
+## A01 inc. 6 — durações configuráveis (TA-04 restante → concluído)
+
+- Novas chaves server-side (defaults = valores atuais): `pressWorkTicks=100`, `alloySmelterWorkTicks=160`, `oxygenatorWorkTicks=300`, `orbitalRefinerWorkTicks=200`, `oilPumpWorkTicks=80`, `oilRefineryWorkTicks=100`, `antimatterSynthesisWorkTicks=600`, `darkEnergyWorkPerCell=60000`. `Kind.workTicks()` lê a config; o construtor mantém os defaults para dimensionar slots; progresso em voo é clampado ao novo total no reload (sem crash, pode encurtar/alongar a operação corrente).

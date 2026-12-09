@@ -43,6 +43,10 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Server configs with unchanged defaults: `alloySmelterFePerTick=40`, `oxygenatorFePerTick=40`, `orbitalRefinerFePerTick=1` (cost and receive limit), `oilRefineryFePerTick=8`, `oilPumpFePerTick=6`, `antimatterSynthesisFePerTick=128`, `darkEnergyFePerWorkUnit=1`, `habitatPressureFePerTick=1`.
 - Common tag verified against NeoForge 26.1.2 conventions: only `lunar_iron_ore` (drops vanilla raw iron) joined `c:ores/iron`. Custom materials (martian hematite, aerospace steel, alloys) were deliberately not declared equivalent to common materials.
 
+### Work durations configurable (A01 inc. 6)
+
+- Server configs with unchanged defaults: `pressWorkTicks=100`, `alloySmelterWorkTicks=160`, `oxygenatorWorkTicks=300`, `orbitalRefinerWorkTicks=200`, `oilPumpWorkTicks=80`, `oilRefineryWorkTicks=100`, `antimatterSynthesisWorkTicks=600`, `darkEnergyWorkPerCell=60000`. In-flight progress is clamped to the new total on reload.
+
 ### Tests
 
 - New GameTests: `mining_tiers` (10 exclusive ores × wood/stone/copper/iron/gold/diamond/netherite, secondary deposits, Fortune/Silk Touch interactions, explosion immunity, Overworld non-regression), `energy_distribution` (conservation, fairness, persisted cursor, bounded searches), `energy_scale` (90 machines/120 ticks, bounded searches, MSPT recorded).

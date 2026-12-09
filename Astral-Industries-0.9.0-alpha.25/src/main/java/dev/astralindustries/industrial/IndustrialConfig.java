@@ -29,6 +29,14 @@ public final class IndustrialConfig {
     public static final ModConfigSpec.IntValue ANTIMATTER_SYNTHESIS_FE_PER_TICK;
     public static final ModConfigSpec.IntValue DARK_ENERGY_FE_PER_WORK_UNIT;
     public static final ModConfigSpec.IntValue HABITAT_PRESSURE_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue PRESS_WORK_TICKS;
+    public static final ModConfigSpec.IntValue ALLOY_SMELTER_WORK_TICKS;
+    public static final ModConfigSpec.IntValue OXYGENATOR_WORK_TICKS;
+    public static final ModConfigSpec.IntValue ORBITAL_REFINER_WORK_TICKS;
+    public static final ModConfigSpec.IntValue OIL_PUMP_WORK_TICKS;
+    public static final ModConfigSpec.IntValue OIL_REFINERY_WORK_TICKS;
+    public static final ModConfigSpec.IntValue ANTIMATTER_SYNTHESIS_WORK_TICKS;
+    public static final ModConfigSpec.IntValue DARK_ENERGY_WORK_PER_CELL;
 
     static {
         var builder = new ModConfigSpec.Builder();
@@ -101,6 +109,30 @@ public final class IndustrialConfig {
         HABITAT_PRESSURE_FE_PER_TICK = builder
                 .comment("FE consumed per tick by an active habitat pressure controller.")
                 .defineInRange("habitatPressureFePerTick", 1, 0, 1000);
+        PRESS_WORK_TICKS = builder
+                .comment("Ticks per press operation. Applies to progress already in flight on reload.")
+                .defineInRange("pressWorkTicks", 100, 20, 2000);
+        ALLOY_SMELTER_WORK_TICKS = builder
+                .comment("Ticks per alloy smelter operation. Applies to progress already in flight on reload.")
+                .defineInRange("alloySmelterWorkTicks", 160, 20, 2000);
+        OXYGENATOR_WORK_TICKS = builder
+                .comment("Ticks per oxygenator operation. Applies to progress already in flight on reload.")
+                .defineInRange("oxygenatorWorkTicks", 300, 20, 2000);
+        ORBITAL_REFINER_WORK_TICKS = builder
+                .comment("Ticks per orbital refiner operation. Applies to progress already in flight on reload.")
+                .defineInRange("orbitalRefinerWorkTicks", 200, 20, 2000);
+        OIL_PUMP_WORK_TICKS = builder
+                .comment("Ticks per oil pump extraction. Applies to progress already in flight on reload.")
+                .defineInRange("oilPumpWorkTicks", 80, 20, 2000);
+        OIL_REFINERY_WORK_TICKS = builder
+                .comment("Ticks per oil refinery operation. Applies to progress already in flight on reload.")
+                .defineInRange("oilRefineryWorkTicks", 100, 20, 2000);
+        ANTIMATTER_SYNTHESIS_WORK_TICKS = builder
+                .comment("Ticks per antimatter synthesis operation. Applies to progress already in flight on reload.")
+                .defineInRange("antimatterSynthesisWorkTicks", 600, 20, 5000);
+        DARK_ENERGY_WORK_PER_CELL = builder
+                .comment("Work units per dark energy cell. Applies to progress already in flight on reload.")
+                .defineInRange("darkEnergyWorkPerCell", 60_000, 1000, 500_000);
         SPEC = builder.build();
     }
 

@@ -67,7 +67,7 @@ public final class MachineEntity extends BlockEntity {
             this.workTicks = workTicks;
         }
 
-        boolean processesRecipes() { return workTicks > 0; }
+        boolean processesRecipes() { return workTicks() > 0; }
         /** Effective capacity: storage kinds read the server config (TA-04), others use the built-in default. */
         int capacity() {
             return switch (this) {
@@ -75,6 +75,20 @@ public final class MachineEntity extends BlockEntity {
                 case BATTERY -> IndustrialConfig.BATTERY_CAPACITY.get();
                 case DARK_ENERGY_BATTERY -> IndustrialConfig.DARK_ENERGY_BATTERY_CAPACITY.get();
                 default -> capacity;
+            };
+        }
+        /** Effective work ticks: recipe kinds read the server config (TA-04), others use the built-in default. */
+        int workTicks() {
+            return switch (this) {
+                case PRESS -> IndustrialConfig.PRESS_WORK_TICKS.get();
+                case ALLOY_SMELTER -> IndustrialConfig.ALLOY_SMELTER_WORK_TICKS.get();
+                case OXYGENATOR -> IndustrialConfig.OXYGENATOR_WORK_TICKS.get();
+                case ORBITAL_REFINER -> IndustrialConfig.ORBITAL_REFINER_WORK_TICKS.get();
+                case OIL_PUMP -> IndustrialConfig.OIL_PUMP_WORK_TICKS.get();
+                case OIL_REFINERY -> IndustrialConfig.OIL_REFINERY_WORK_TICKS.get();
+                case ANTIMATTER_SYNTHESIZER -> IndustrialConfig.ANTIMATTER_SYNTHESIS_WORK_TICKS.get();
+                case DARK_ENERGY_RECEIVER -> IndustrialConfig.DARK_ENERGY_WORK_PER_CELL.get();
+                default -> workTicks;
             };
         }
         boolean storesEnergyForDistribution() { return this == BATTERY || this == DARK_ENERGY_BATTERY; }
@@ -356,7 +370,7 @@ public final class MachineEntity extends BlockEntity {
             }
             return false;
         }
-        if (progress + 1 == kind.workTicks) {
+        if (progress + 1 == kind.workTicks()) {
             var spent = world.getBlockState(deposit).is(Machines.OIL_RESERVOIR.get())
                     ? (deposit.getY() < 0 ? Blocks.DEEPSLATE : Blocks.STONE) : Blocks.AIR;
             if (useCanister) {
@@ -432,7 +446,7 @@ public final class MachineEntity extends BlockEntity {
         var output = FluidResource.of(product);
         if (stored < cost || fluidTanks.getAmountAsInt(MachineFluidTanks.INPUT) < required
                 || !fluidTanks.canProduce(output, produced)) return false;
-        if (progress + 1 >= kind.workTicks) {
+        if (progress + 1 >= kind.workTicks()) {
             var input = fluidTanks.getResource(MachineFluidTanks.INPUT);
             try (Transaction tx = Transaction.openRoot()) {
                 if (fluidTanks.consume(input, required, tx) != required
@@ -518,11 +532,11 @@ public final class MachineEntity extends BlockEntity {
         int count = output.getCount() + result.getCount();
         if (count > result.getMaxStackSize()
                 || (!output.isEmpty() && !ItemStack.isSameItemSameComponents(output, result))) return false;
-        int work = ring == null ? 1 : ring.claimWork(now, Math.min(stored, kind.workTicks - progress));
+        int work = ring == null ? 1 : ring.claimWork(now, Math.min(stored, kind.workTicks() - progress));
         if (work == 0) return false;
         energy.set(stored - cost * work);
         progress += work;
-        if (progress >= kind.workTicks) {
+        if (progress >= kind.workTicks()) {
             progress = 0;
             for (int slot = 0; slot < outputSlot; slot++) inventory.removeItem(slot, 1);
             inventory.setItem(outputSlot, result.copyWithCount(count));
@@ -564,9 +578,9 @@ public final class MachineEntity extends BlockEntity {
         int savedProgress = in.getIntOr("progress", 0);
         if (kind == Kind.DARK_ENERGY_RECEIVER && !in.getBooleanOr("dark_energy_work_units", false)) {
             // Old receivers stored progress in a 400-tick cycle.
-            savedProgress = Math.clamp(savedProgress, 0, 399) * kind.workTicks / 400;
+            savedProgress = Math.clamp(savedProgress, 0, 399) * kind.workTicks() / 400;
         }
-        progress = Math.clamp(savedProgress, 0, Math.max(0, kind.workTicks - 1));
+        progress = Math.clamp(savedProgress, 0, Math.max(0, kind.workTicks() - 1));
         transferCursor = Math.max(0, in.getIntOr("transfer_cursor", 0));
         activeRecipe = in.read(recipeSaveKey(), Identifier.CODEC).orElseGet(() ->
                 kind == Kind.PRESS && progress > 0 && in.getIntOr("input", 0) > 0
