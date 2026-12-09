@@ -3,6 +3,7 @@ package dev.astralindustries.industrial;
 import dev.astralindustries.AstralIndustries;
 import dev.astralindustries.registry.AstralContent;
 import dev.astralindustries.registry.Machines;
+import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -14,6 +15,8 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -44,6 +47,13 @@ public final class IndustrialGameTest {
         helper.setBlock(output, Blocks.HOPPER);
         helper.getBlockEntity(source.above(), HopperBlockEntity.class).setItem(0, new ItemStack(Items.COAL));
         helper.getBlockEntity(press.above(), HopperBlockEntity.class).setItem(0, new ItemStack(AstralContent.AEROSPACE_STEEL.get()));
+        var steel = new ItemStack(AstralContent.AEROSPACE_STEEL.get());
+        var manualInput = CraftingInput.of(2, 1, List.of(steel, steel));
+        var manualRecipe = helper.getLevel().recipeAccess()
+                .getRecipeFor(RecipeType.CRAFTING, manualInput, helper.getLevel())
+                .orElseThrow(() -> helper.assertionException("Manual aerospace plate recipe did not load"));
+        helper.assertValueEqual(manualRecipe.value().assemble(manualInput).getCount(), 1,
+                "Manual plate recipe must yield 1 plate from 2 steel (D2 approved)");
         helper.succeedWhen(() -> {
             helper.assertContainerContains(output, AstralContent.AEROSPACE_PLATE.get());
             var storage = helper.getBlockEntity(battery, MachineEntity.class);

@@ -30,6 +30,14 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Isolated profile with 1.020 machines (340 generators + 340 cables + 340 batteries) in a test world sustained **20,03 TPS** over 461 ticks (`/debug`); the temporary datapack used for the profile was removed and the test area cleaned.
 - Visual inventory baseline (`VO00_VISUAL_INVENTORY.md`): 328 PNGs by family (167 block, 127 item, 12 entity, 24 GUI), 153 models, 40 blockstates, 9 client screens; gaps recorded (no own audio, no own particle textures, duplicated `pressure_suit.png` path to verify). **No artwork was created or modified.**
 
+### Owner-approved balance decisions + config expansion (A01 inc. 4)
+
+- **D1 — Target generation scale approved as direction** (coal 80; liquid 320; nuclear 2.000; orbital 8.000; fusion 32.000; Dyson 128.000; dark-energy generation 1.000.000 FE/t). Applied now only where a system exists (coal 80 already in effect); the remaining tiers enter when their systems are built (A06) — no placeholder reactors created. Dark energy remains a synthesis/material chain, not FE generation.
+- **D2 — Press proposal applied**: manual crafting of aerospace plate is now **2 steel → 1 plate** (was 2 plates); the industrial press stays 1 → 1 at 4.000 FE/operation. No advanced press exists, so none was added.
+- **D3 — Dyson kept**: sphere bonus 192 FE/t and advanced receiver 256 FE/t unchanged until the A06 rework.
+- **D4 — Antimatter cycle audited**: capsules are only consumed as material (advanced propulsion core); no path converts them back into energy, so no free-energy cycle exists. Invariant recorded: any future annihilation-for-energy must cost more than synthesis (76.800 FE).
+- **D5 — Config expansion (unchanged defaults)**: `generatorCapacity=40000`, `batteryCapacity=1000000`, `darkEnergyBatteryCapacity=8000000`, `satelliteFuel=8`, `roverFuel=12`, `droneFuel=16`, `satelliteDuration=200`, `roverDuration=400`, `droneDuration=600`, all range-validated server-side.
+
 ### Tests
 
 - New GameTests: `mining_tiers` (10 exclusive ores × wood/stone/copper/iron/gold/diamond/netherite, secondary deposits, Fortune/Silk Touch interactions, explosion immunity, Overworld non-regression), `energy_distribution` (conservation, fairness, persisted cursor, bounded searches), `energy_scale` (90 machines/120 ticks, bounded searches, MSPT recorded).

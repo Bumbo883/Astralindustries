@@ -25,6 +25,15 @@ public final class EnergyDistributionGameTest {
     }
 
     private static void distribution(GameTestHelper helper) {
+        helper.assertValueEqual(MachineEntity.Kind.GENERATOR.capacity(), 40_000, "Default generator capacity");
+        helper.assertValueEqual(MachineEntity.Kind.BATTERY.capacity(), 1_000_000, "Default battery capacity");
+        helper.assertValueEqual(MachineEntity.Kind.DARK_ENERGY_BATTERY.capacity(), 8_000_000, "Default dark battery capacity");
+        helper.assertValueEqual(IndustrialConfig.SATELLITE_FUEL.get(), 8, "Default satellite fuel");
+        helper.assertValueEqual(IndustrialConfig.ROVER_FUEL.get(), 12, "Default rover fuel");
+        helper.assertValueEqual(IndustrialConfig.DRONE_FUEL.get(), 16, "Default drone fuel");
+        helper.assertValueEqual(IndustrialConfig.SATELLITE_DURATION.get(), 200, "Default satellite duration");
+        helper.assertValueEqual(IndustrialConfig.ROVER_DURATION.get(), 400, "Default rover duration");
+        helper.assertValueEqual(IndustrialConfig.DRONE_DURATION.get(), 600, "Default drone duration");
         BlockPos westBatteryPos = new BlockPos(0, 2, 2);
         BlockPos generatorPos = new BlockPos(1, 2, 2);
         BlockPos cablePos = new BlockPos(2, 2, 2);

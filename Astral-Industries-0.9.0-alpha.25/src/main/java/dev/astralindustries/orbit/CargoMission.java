@@ -1,5 +1,6 @@
 package dev.astralindustries.orbit;
 
+import dev.astralindustries.industrial.IndustrialConfig;
 import dev.astralindustries.orbit.OrbitalLogistics.Payload;
 import dev.astralindustries.orbit.PlanetaryMissionData.MissionStatus;
 import dev.astralindustries.orbit.PlanetaryMissionData.MissionType;
@@ -55,13 +56,13 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
         }
         int tier = tier(cargo, AstralContent.ORBITAL_SATELLITE.get(), AstralContent.ORBITAL_SATELLITE_TIER_2.get(),
                 AstralContent.ORBITAL_SATELLITE_TIER_3.get());
-        if (tier > 0) return new CargoMission(Route.MOON_ORBIT, null, MissionType.SATELLITE, target, tier, SATELLITE_FUEL + target.fuelSurcharge(), SATELLITE_DURATION + target.fuelSurcharge() * 20);
+        if (tier > 0) return new CargoMission(Route.MOON_ORBIT, null, MissionType.SATELLITE, target, tier, IndustrialConfig.SATELLITE_FUEL.get() + target.fuelSurcharge(), IndustrialConfig.SATELLITE_DURATION.get() + target.fuelSurcharge() * 20);
         tier = tier(cargo, AstralContent.LUNAR_ROVER.get(), AstralContent.LUNAR_ROVER_TIER_2.get(),
                 AstralContent.LUNAR_ROVER_TIER_3.get());
-        if (tier > 0) return new CargoMission(Route.MOON_SURFACE, null, MissionType.ROVER, target, tier, ROVER_FUEL + target.fuelSurcharge(), ROVER_DURATION + target.fuelSurcharge() * 20);
+        if (tier > 0) return new CargoMission(Route.MOON_SURFACE, null, MissionType.ROVER, target, tier, IndustrialConfig.ROVER_FUEL.get() + target.fuelSurcharge(), IndustrialConfig.ROVER_DURATION.get() + target.fuelSurcharge() * 20);
         tier = tier(cargo, Machines.MINING_DRONE.get(), AstralContent.MINING_DRONE_TIER_2.get(),
                 AstralContent.MINING_DRONE_TIER_3.get());
-        return tier == 0 ? null : new CargoMission(Route.MOON_SURFACE, null, MissionType.DRONE, target, tier, DRONE_FUEL + target.fuelSurcharge(), DRONE_DURATION + target.fuelSurcharge() * 20);
+        return tier == 0 ? null : new CargoMission(Route.MOON_SURFACE, null, MissionType.DRONE, target, tier, IndustrialConfig.DRONE_FUEL.get() + target.fuelSurcharge(), IndustrialConfig.DRONE_DURATION.get() + target.fuelSurcharge() * 20);
     }
 
     private static int tier(ItemStack stack, ItemLike first, ItemLike second, ItemLike third) {

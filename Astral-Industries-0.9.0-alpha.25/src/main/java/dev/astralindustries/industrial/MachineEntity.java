@@ -68,6 +68,15 @@ public final class MachineEntity extends BlockEntity {
         }
 
         boolean processesRecipes() { return workTicks > 0; }
+        /** Effective capacity: storage kinds read the server config (TA-04), others use the built-in default. */
+        int capacity() {
+            return switch (this) {
+                case GENERATOR -> IndustrialConfig.GENERATOR_CAPACITY.get();
+                case BATTERY -> IndustrialConfig.BATTERY_CAPACITY.get();
+                case DARK_ENERGY_BATTERY -> IndustrialConfig.DARK_ENERGY_BATTERY_CAPACITY.get();
+                default -> capacity;
+            };
+        }
         boolean storesEnergyForDistribution() { return this == BATTERY || this == DARK_ENERGY_BATTERY; }
         boolean generatesEnergy() { return this == GENERATOR || this == ORBITAL_RECEIVER; }
         boolean handlesFluids() { return this == OIL_PUMP || this == OIL_REFINERY || this == ALLOY_SMELTER; }
@@ -123,7 +132,7 @@ public final class MachineEntity extends BlockEntity {
         fluidTanks = kind.handlesFluids() ? new MachineFluidTanks(this) : null;
         // The refinery draws at most 1 FE/t, leaving capacity for the habitat on a single collector.
         int receiveLimit = kind == Kind.ORBITAL_REFINER ? OrbitalRefiningRecipe.FE_PER_TICK : 1000;
-        energy = new SimpleEnergyHandler(kind.capacity, kind.generatesEnergy() ? 0 : receiveLimit,
+        energy = new SimpleEnergyHandler(kind.capacity(), kind.generatesEnergy() ? 0 : receiveLimit,
                 kind.generatesEnergy() || kind.storesEnergyForDistribution() ? 1000 : 0) {
             @Override protected void onEnergyChanged(int previous) {
                 MachineEntity.this.setChanged();
@@ -211,7 +220,7 @@ public final class MachineEntity extends BlockEntity {
         if (!(getLevel() instanceof ServerLevel world)) return;
         int stored = stored();
         boolean active = false;
-        if (kind == Kind.GENERATOR && stored <= kind.capacity - IndustrialConfig.GENERATOR_FE_PER_TICK.get()) {
+        if (kind == Kind.GENERATOR && stored <= kind.capacity() - IndustrialConfig.GENERATOR_FE_PER_TICK.get()) {
             if (burn == 0 && kind.accepts(0, inventory.getItem(0))) {
                 inventory.removeItem(0, 1);
                 burn = IndustrialConfig.GENERATOR_FUEL_TICKS.get();
@@ -304,8 +313,8 @@ public final class MachineEntity extends BlockEntity {
         logistics.update(now);
         dyson.deliver(now);
         int rate = Math.min(dyson.generation(logistics.solarRate()), capacity);
-        if (rate == 0 || stored == kind.capacity) return false;
-        energy.set(Math.min(kind.capacity, stored + rate));
+        if (rate == 0 || stored == kind.capacity()) return false;
+        energy.set(Math.min(kind.capacity(), stored + rate));
         return true;
     }
 
@@ -550,7 +559,7 @@ public final class MachineEntity extends BlockEntity {
 
     @Override protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
-        energy.set(Math.clamp(in.getIntOr("energy", 0), 0, kind.capacity));
+        energy.set(Math.clamp(in.getIntOr("energy", 0), 0, kind.capacity()));
         burn = Math.clamp(in.getIntOr("burn", 0), 0, IndustrialConfig.GENERATOR_FUEL_TICKS.get());
         int savedProgress = in.getIntOr("progress", 0);
         if (kind == Kind.DARK_ENERGY_RECEIVER && !in.getBooleanOr("dark_energy_work_units", false)) {

@@ -66,9 +66,16 @@
 - Medição de escala em GameTest (`energy_scale`): 90 blocos (30 geradores + 30 cabos + 30 baterias) por 120 ticks → ~4.700 buscas, ~38 mil visitas a cabos, máximo de 10 cabos por busca (teto 128); MSPT medido entre ~11 e ~21 ms conforme concorrência dos lotes no servidor de teste.
 - Perfil isolado com 1.020 máquinas (340 geradores + 340 cabos + 340 baterias) em mundo dedicado via datapack + `/debug`: 461 ticks em 23,02 s = **20,03 TPS sustentados** (sem queda). O `/debug` do 26.1 não expõe MSPT fino e o `perf` exige nível owners; benchmark MSPT isolado em servidor dedicado continua pendente. O cenário de 1.020 no GameTest foi removido por colidir com estruturas de outros testes na grade compartilhada.
 
-## Decisões pendentes de aprovação (TA-03/TA-04)
+## Decisões do proprietário (TA-03/TA-04) — aprovadas
 
-1. Escala de geração proposta na auditoria (carvão 80 → escura 1M FE/t) é hipótese, **não** aprovada; não aplicar sem aval.
-2. Proposta da prensa (manual 2→1) e eventual prensa avançada 1→2: impacto em T1/saves a avaliar.
-3. Expansão de configs server-side (TA-04): armazenamentos, taxas por máquina, custos de missão/combustível, limites de rede — defaults iguais aos atuais, validação por faixa.
-4. Medição de escala (TA-02 item 6): GameTest com 90 máquinas + perfil isolado com 1.020 (20,03 TPS via `/debug`) concluídos; MSPT fino em servidor dedicado (comando `perf`) ainda pendente.
+- **D1 — Escala-alvo oficial aprovada** (carvão 80; líquido 320; nuclear 2.000; orbital 8.000; fusão 32.000; Dyson 128.000; escura 1M FE/t) como **direção**, não como retcon imediato: aplica-se agora apenas o que já existe sem criar reator novo (carvão 80 já vigente). Líquido/nuclear/fusão/orbital-8k/Dyson-128k/geração-escura entram somente quando os respectivos sistemas forem construídos (A06), respeitando a regra do documento industrial de não converter síntese de energia escura em geração de FE sem design próprio.
+- **D2 — Prensa (proposta da auditoria aplicada)**: receita manual `aerospace_plate.json` passou de 2 aço → **2 placas** para 2 aço → **1 placa**; prensa segue 1 → 1 (4.000 FE/operação); prensa avançada não existe e ficou fora. Impacto: manual vira caminho de emergência; a prensa passa a render o dobro de placas por aço.
+- **D3 — Dyson mantido**: esfera/receptor seguem nos valores atuais (bônus 192 FE/t; receptor avançado 256 FE/t) até o rework do A06.
+- **D4 — Antimatéria sem ciclo gratuito (invariante aprovada)**: auditoria do ciclo concluiu que hoje **não existe** caminho de conversão de cápsula em FE/combustível — a cápsula só é consumida como material no núcleo de propulsão avançado. Síntese: cristal de Tritão + cápsula de contenção → cápsula de antimatéria a 76.800 FE/operação. Qualquer uso futuro por aniquilação deve custar mais que a síntese (sem ganho líquido).
+- **D5 — Expansão de configs aprovada (defaults atuais)**: inc. 4 adiciona `generatorCapacity=40000`, `batteryCapacity=1000000`, `darkEnergyBatteryCapacity=8000000`, `satelliteFuel=8`, `roverFuel=12`, `droneFuel=16`, `satelliteDuration=200`, `roverDuration=400`, `droneDuration=600`.
+
+## Pendências restantes do A01
+
+1. Externalizar taxas FE/t por máquina/receita (hoje constantes nas classes de receita) e tags comuns `c` verificadas (TA-04 restante).
+2. MSPT fino em servidor dedicado via comando `perf` (exige nível owners) para o perfil de 1.020 máquinas.
+3. Aplicar os tiers da escala-alvo (D1) quando líquido/nuclear/fusão/orbital/Dyson forem construídos (A06), sem reatores criados só para preencher a tabela.

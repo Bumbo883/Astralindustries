@@ -12,6 +12,15 @@ public final class IndustrialConfig {
     public static final ModConfigSpec.IntValue MINING_DRONE_FE_PER_TICK;
     public static final ModConfigSpec.IntValue MINING_DRONE_CAPACITY;
     public static final ModConfigSpec.IntValue MINING_DRONE_WORK_TICKS;
+    public static final ModConfigSpec.IntValue GENERATOR_CAPACITY;
+    public static final ModConfigSpec.IntValue BATTERY_CAPACITY;
+    public static final ModConfigSpec.IntValue DARK_ENERGY_BATTERY_CAPACITY;
+    public static final ModConfigSpec.IntValue SATELLITE_FUEL;
+    public static final ModConfigSpec.IntValue ROVER_FUEL;
+    public static final ModConfigSpec.IntValue DRONE_FUEL;
+    public static final ModConfigSpec.IntValue SATELLITE_DURATION;
+    public static final ModConfigSpec.IntValue ROVER_DURATION;
+    public static final ModConfigSpec.IntValue DRONE_DURATION;
 
     static {
         var builder = new ModConfigSpec.Builder();
@@ -33,6 +42,33 @@ public final class IndustrialConfig {
         MINING_DRONE_WORK_TICKS = builder
                 .comment("Ticks a mining drone needs to extract one ore block.")
                 .defineInRange("miningDroneWorkTicks", 100, 20, 2000);
+        GENERATOR_CAPACITY = builder
+                .comment("Coal generator energy buffer in FE. Applies when a generator block entity is created.")
+                .defineInRange("generatorCapacity", 40_000, 1000, 10_000_000);
+        BATTERY_CAPACITY = builder
+                .comment("Standard energy battery capacity in FE. Applies when a battery block entity is created.")
+                .defineInRange("batteryCapacity", 1_000_000, 10_000, 100_000_000);
+        DARK_ENERGY_BATTERY_CAPACITY = builder
+                .comment("Dark energy battery capacity in FE. Applies when a battery block entity is created.")
+                .defineInRange("darkEnergyBatteryCapacity", 8_000_000, 10_000, 100_000_000);
+        SATELLITE_FUEL = builder
+                .comment("Rocket fuel consumed by one orbital satellite mission (before destination surcharge).")
+                .defineInRange("satelliteFuel", 8, 1, 1000);
+        ROVER_FUEL = builder
+                .comment("Rocket fuel consumed by one rover deployment mission (before destination surcharge).")
+                .defineInRange("roverFuel", 12, 1, 1000);
+        DRONE_FUEL = builder
+                .comment("Rocket fuel consumed by one remote mining drone mission (before destination surcharge).")
+                .defineInRange("droneFuel", 16, 1, 1000);
+        SATELLITE_DURATION = builder
+                .comment("Duration in ticks of one orbital satellite mission (before destination surcharge).")
+                .defineInRange("satelliteDuration", 200, 20, 100_000);
+        ROVER_DURATION = builder
+                .comment("Duration in ticks of one rover deployment mission (before destination surcharge).")
+                .defineInRange("roverDuration", 400, 20, 100_000);
+        DRONE_DURATION = builder
+                .comment("Duration in ticks of one remote mining drone mission (before destination surcharge).")
+                .defineInRange("droneDuration", 600, 20, 100_000);
         SPEC = builder.build();
     }
 
