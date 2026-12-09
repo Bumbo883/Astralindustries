@@ -48,10 +48,11 @@ public final class BlackHoleArray extends SavedData {
         }
     }
 
-    private record Shipment(Part part, long arrival) {
+    private record Shipment(Part part, long arrival, int count) {
         private static final Codec<Shipment> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 StringRepresentable.fromEnum(Part::values).fieldOf("part").forGetter(Shipment::part),
-                Codec.LONG.fieldOf("arrival").forGetter(Shipment::arrival)
+                Codec.LONG.fieldOf("arrival").forGetter(Shipment::arrival),
+                Codec.intRange(1, 4).optionalFieldOf("count", 1).forGetter(Shipment::count)
         ).apply(instance, Shipment::new));
     }
 
@@ -161,29 +162,64 @@ public final class BlackHoleArray extends SavedData {
             Pair pair = pairs.get(index);
             Shipment shipment = pair.pending().orElse(null);
             if (shipment == null || shipment.arrival() > now) continue;
-            pairs.set(index, new Pair(pair.collector() || shipment.part() == Part.COLLECTOR,
-                    pair.stabilizer() || shipment.part() == Part.STABILIZER, Optional.empty()));
-            if (shipment.part() == Part.STABILIZER) pairedCount++;
+            pairs.set(index, new Pair(pair.collector(), pair.stabilizer(), Optional.empty()));
+            int remaining = shipment.count();
+            int orbitEnd = (index / PAIRS_PER_ORBIT + 1) * PAIRS_PER_ORBIT;
+            for (int slot = index; slot < orbitEnd && remaining > 0; slot++) {
+                Pair target = pairs.get(slot);
+                if (!target.accepts(shipment.part())) continue;
+                pairs.set(slot, new Pair(target.collector() || shipment.part() == Part.COLLECTOR,
+                        target.stabilizer() || shipment.part() == Part.STABILIZER, Optional.empty()));
+                if (shipment.part() == Part.STABILIZER) pairedCount++;
+                remaining--;
+            }
             setDirty();
         }
     }
 
+    private int acceptingCount(int orbit, Part part) {
+        int count = 0;
+        for (Pair pair : orbitPairs(orbit)) if (pair.accepts(part)) count++;
+        return count;
+    }
+
+    /** Accepting pairs in an orbit (0 while a shipment is in transit there). */
+    public int acceptingPairs(int orbit, Part part, long now) {
+        deliver(now);
+        if (orbit < 0 || orbit >= ORBITS || pendingCount(orbit) > 0) return 0;
+        return acceptingCount(orbit, part);
+    }
+
     public Readiness readiness(int orbit, Part part, long now) {
+        return readiness(orbit, part, 1, now);
+    }
+
+    /** Batch readiness: the orbit must accept the whole batch and hold no pending shipment. */
+    public Readiness readiness(int orbit, Part part, int count, long now) {
         if (orbit < 0 || orbit >= ORBITS || part == null) return Readiness.FULL;
         deliver(now);
         if (pendingCount(orbit) > 0) return Readiness.BUSY;
-        if (orbitPairs(orbit).stream().anyMatch(pair -> pair.accepts(part))) return Readiness.READY;
-        return part == Part.STABILIZER && stabilizers(orbit) < PAIRS_PER_ORBIT ? Readiness.NEEDS_COLLECTORS : Readiness.FULL;
+        if (!orbitPairs(orbit).stream().anyMatch(pair -> pair.accepts(part))) {
+            return part == Part.STABILIZER && stabilizers(orbit) < PAIRS_PER_ORBIT ? Readiness.NEEDS_COLLECTORS : Readiness.FULL;
+        }
+        if (acceptingCount(orbit, part) < Math.clamp(count, 1, 4)) return Readiness.FULL;
+        return Readiness.READY;
     }
 
     public boolean dispatch(int orbit, Part part, long now) {
-        if (readiness(orbit, part, now) != Readiness.READY) return false;
+        return dispatch(orbit, part, 1, now);
+    }
+
+    /** One flight delivering `count` identical parts across the orbit's pairs (fuel × count). */
+    public boolean dispatch(int orbit, Part part, int count, long now) {
+        count = Math.clamp(count, 1, 4);
+        if (readiness(orbit, part, count, now) != Readiness.READY) return false;
         var orbitPairs = orbitPairs(orbit);
         for (int slot = 0; slot < PAIRS_PER_ORBIT; slot++) {
             Pair pair = orbitPairs.get(slot);
             if (!pair.accepts(part)) continue;
             orbitPairs.set(slot, new Pair(pair.collector(), pair.stabilizer(),
-                    Optional.of(new Shipment(part, now + part.duration()))));
+                    Optional.of(new Shipment(part, now + part.duration(), count))));
             setDirty();
             return true;
         }

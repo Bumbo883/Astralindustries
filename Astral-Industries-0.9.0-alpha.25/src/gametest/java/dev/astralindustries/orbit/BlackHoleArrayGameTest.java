@@ -28,6 +28,16 @@ public final class BlackHoleArrayGameTest {
         helper.assertValueEqual(Part.COLLECTOR.duration(), 600, "Default black hole collector duration");
         helper.assertValueEqual(Part.STABILIZER.fuel(), 32, "Default black hole stabilizer fuel");
         helper.assertValueEqual(Part.STABILIZER.duration(), 800, "Default black hole stabilizer duration");
+        var batch = new BlackHoleArray();
+        helper.assertTrue(batch.dispatch(0, Part.COLLECTOR, 4, 0), "Batch of 4 collectors must fit an empty orbit");
+        helper.assertFalse(batch.dispatch(0, Part.COLLECTOR, 1, 0), "Batch must reserve its orbit while in transit");
+        helper.assertValueEqual(batch.readiness(0, Part.COLLECTOR, Part.COLLECTOR.duration()), Readiness.READY,
+                "Delivered batch must free its orbit");
+        helper.assertValueEqual(batch.collectors(0), 4, "Batched delivery must apply its full count");
+        helper.assertTrue(batch.dispatch(0, Part.COLLECTOR, 4, Part.COLLECTOR.duration()), "Second batch must fit the remaining pairs");
+        helper.assertFalse(batch.dispatch(0, Part.COLLECTOR, 4, Part.COLLECTOR.duration() * 2),
+                "Batch over orbit capacity must be rejected");
+        helper.assertTrue(batch.dispatch(0, Part.COLLECTOR, 2, Part.COLLECTOR.duration() * 2), "Fitting remainder must still dispatch");
         firstPair(helper);
         fullRing(helper);
         legacyMigration(helper);

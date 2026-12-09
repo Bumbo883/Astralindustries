@@ -52,6 +52,12 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Per-rocket route stock (persisted, cap 8, only payloads valid for the current target/sector): LOAD_STOCK moves matching payloads from the player inventory (drains whole stacks), CLEAR_STOCK returns them (leftovers stay queued, never voided). Console shows count + first 3 payload names. After each delivery+return with auto-route ON, the next stocked payload moves into the empty bay and the countdown auto-starts when READY — unattended multi-cycle routes while fuel lasts. Restart-safe (no spurious launch from idle or from NBT restore).
 - Payloads still stack to 1 and the bay still holds 1, so stock is the multi-cycle mechanism (no multi-payload bay UI needed).
 
+### Batch delivery for megastructures (A02 inc. 6, decision 2: 4 parts, fuel xN)
+
+- One flight delivers up to 4 identical parts (`Shipment.count`, 1–4, backward-compatible default 1): Dyson sectors validate the whole batch against remaining slots; ring orbits validate against accepting pairs and fill them in order on arrival. 1 pending per sector/orbit kept; over-capacity batches rejected as FULL with nothing consumed. `CargoMission` carries `batch` (fuel × batch, same duration); the console projects the batch from bay + identical route-stock prefix (capped by stock, 4/flight and destination room) and shows cost total + "Batch ×N".
+- Physical dispatch consumes bay (1) + stock extras after a successful dispatch; in-memory only, so a crash before save rolls everything back consistently.
+- During implementation, caught and fixed a real regression (batch capacity check shadowing NEEDS_COLLECTORS) via the pre-existing ring test.
+
 - New auto-route toggle on the Cargo Launch Control: with the flag ON (persisted per rocket, `cargo_auto_route`), loading a valid payload onto a fueled, parked rocket starts the countdown without pressing LAUNCH; every cycle still passes full `readiness`, fuel and payload checks. Toggling OFF, aborting, or restarting mid-countdown behaves as before; loading during entity NBT restore never auto-launches. New console button + EN-US/PT-BR strings (no texture/model changes — text only).
 - New GameTest `auto_route`: toggle on → load → COUNTDOWN without LAUNCH; toggle off → READY waits for LAUNCH; flag survives save/load.
 - Limitation (by design, payloads stack to 1 and the bay holds 1): each cycle still needs the player to load the next payload + fuel. A multi-payload bay/stock for unattended cycles is the explicit next step.

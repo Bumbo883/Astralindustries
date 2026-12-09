@@ -94,6 +94,7 @@ public final class CargoLaunchScreen extends LaunchConsoleScreen<CargoLaunchMenu
                 : label("route_" + menu.route().name().toLowerCase(Locale.ROOT));
         wrapped(g, route, 130, 53, 64, CYAN);
         wrapped(g, label(menu.cryogenic() ? "cryo_fuel" : "fuel", menu.fuel(), menu.cost()), 211, 57, 66, WHITE);
+        if (menu.batch() > 1) g.text(font, label("batch", menu.batch()), 211, 69, CYAN, false);
         String statusKey = menu.route() == Route.BLACK_HOLE && menu.status() == Status.COLLECTORS_REQUIRED
                 ? "status_ring_collector_required" : "status_" + menu.status().name().toLowerCase(Locale.ROOT);
         var status = label(statusKey, menu.seconds());

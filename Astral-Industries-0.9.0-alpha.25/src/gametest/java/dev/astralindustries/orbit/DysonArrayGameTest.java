@@ -31,6 +31,16 @@ public final class DysonArrayGameTest {
         helper.assertValueEqual(DysonArray.Part.COLLECTOR.duration(), 240, "Default Dyson collector duration");
         helper.assertValueEqual(DysonArray.Part.SEGMENT.fuel(), 20, "Default Dyson segment fuel");
         helper.assertValueEqual(DysonArray.Part.SEGMENT.duration(), 360, "Default Dyson segment duration");
+        var batchArray = new DysonArray();
+        helper.assertTrue(batchArray.dispatch(3, DysonArray.Part.COLLECTOR, 2, 0), "Batch of 2 collectors must fit an empty sector");
+        helper.assertFalse(batchArray.dispatch(3, DysonArray.Part.SEGMENT, 1, 0), "Batch must reserve its sector while in transit");
+        helper.assertFalse(batchArray.dispatch(4, DysonArray.Part.COLLECTOR, 3, 0), "Batch over sector capacity must be rejected");
+        batchArray.deliver(DysonArray.Part.COLLECTOR.duration());
+        helper.assertValueEqual(batchArray.collectors(3), 2, "Batched delivery must apply its full count");
+        helper.assertTrue(batchArray.dispatch(3, DysonArray.Part.SEGMENT, 2, DysonArray.Part.COLLECTOR.duration()),
+                "Batched segments must follow delivered collectors");
+        batchArray.deliver(DysonArray.Part.COLLECTOR.duration() + DysonArray.Part.SEGMENT.duration());
+        helper.assertValueEqual(batchArray.segments(3), 2, "Batched segments must arrive together");
         var level = helper.getLevel();
         var sender = helper.makeMockPlayer(GameType.SURVIVAL);
         var rocket = new ItemStack(AstralContent.CARGO_ROCKET.get());

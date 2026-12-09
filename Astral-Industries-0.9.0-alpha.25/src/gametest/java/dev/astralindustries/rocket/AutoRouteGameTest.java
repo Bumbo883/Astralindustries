@@ -95,7 +95,7 @@ public final class AutoRouteGameTest {
         helper.assertTrue(restored.autoRoute(), "Toggle must work after a reload");
 
         // Route stock (1b): queue payloads, chain one into the empty bay, persist, clear.
-        helper.assertTrue(menu.clickMenuButton(owner, CargoLaunchMenu.AUTO_ROUTE), "Route must stay ON for chaining");
+        helper.assertTrue(menu.clickMenuButton(owner, CargoLaunchMenu.AUTO_ROUTE), "Route must be ON for chaining");
         rocket.cargo().setItem(0, ItemStack.EMPTY);
         owner.getInventory().setItem(1, new ItemStack(AstralContent.SURVEY_SATELLITE_TIER_2.get(), 2));
         helper.assertTrue(menu.clickMenuButton(owner, CargoLaunchMenu.LOAD_STOCK), "Stock must accept route payloads");
@@ -116,6 +116,21 @@ public final class AutoRouteGameTest {
         helper.assertValueEqual(menu.stockCount(), 0, "Stock must empty after clearing");
         helper.assertTrue(owner.getInventory().countItem(AstralContent.SURVEY_SATELLITE_TIER_2.get()) >= 1,
                 "Cleared stock must return its payloads");
+
+        // Batch display (2): Dyson collectors project fuel x batch from the bay + stock.
+        helper.assertTrue(menu.clickMenuButton(owner, CargoLaunchMenu.ABORT), "Abort must park before the batch phase");
+        rocket.cargo().setItem(0, ItemStack.EMPTY);
+        for (int slot = 0; slot < owner.getInventory().getContainerSize(); slot++) {
+            owner.getInventory().setItem(slot, ItemStack.EMPTY);
+        }
+        owner.getInventory().setItem(3, new ItemStack(AstralContent.SOLAR_COLLECTOR.get(), 4));
+        helper.assertTrue(menu.clickMenuButton(owner, CargoLaunchMenu.LOAD_STOCK), "Stock must accept Dyson collectors");
+        menu.getSlot(0).setByPlayer(new ItemStack(AstralContent.SOLAR_COLLECTOR.get()));
+        menu.broadcastChanges();
+        int batch = menu.batch();
+        helper.assertTrue(batch >= 1 && batch <= 2, "Batch must fit the sector's remaining slots, got " + batch);
+        helper.assertValueEqual(menu.cost(), 14 * batch, "Console must show fuel x batch");
+        helper.assertValueEqual(menu.stockCount(), 4, "Batch projection must not consume stock");
         helper.succeed();
     }
 }

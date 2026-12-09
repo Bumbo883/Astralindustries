@@ -5,6 +5,7 @@ import dev.astralindustries.orbit.CargoMission;
 import dev.astralindustries.orbit.CargoMission.Route;
 import dev.astralindustries.orbit.CargoMission.Status;
 import dev.astralindustries.orbit.DysonArray;
+import dev.astralindustries.orbit.OrbitalLogistics;
 import dev.astralindustries.orbit.SurveyTarget;
 import java.util.ArrayList;
 import java.util.List;
@@ -215,6 +216,35 @@ public final class BoardableRocketEntity extends ItemEntity {
 
     CargoMission cargoMission() { return CargoMission.of(cargo.getItem(0), cargoTarget, solarSector, blackHoleOrbit); }
 
+    /** Batched mission view (bay + identical route stock, cap 4/flight) for cost/readiness display. */
+    CargoMission cargoMission(ServerLevel level) {
+        return CargoMission.ofBatch(cargo.getItem(0), cargoTarget, solarSector, blackHoleOrbit, projectedBatchCount(level));
+    }
+
+    /**
+     * Projects the batch for the next launch: bay plus the identical prefix of route stock,
+     * capped at 4 per flight and at the destination's remaining capacity (Dyson/ring only).
+     */
+    int projectedBatchCount(ServerLevel level) {
+        ItemStack bay = cargo.getItem(0);
+        if (bay.isEmpty()) return 1;
+        CargoMission unit = CargoMission.of(bay, cargoTarget, solarSector, blackHoleOrbit);
+        if (unit == null || (unit.route() != Route.DYSON && unit.route() != Route.BLACK_HOLE)) return 1;
+        int identical = 1;
+        for (ItemStack stock : routeStock) {
+            if (identical >= 4 || !ItemStack.isSameItemSameComponents(stock, bay)) break;
+            identical++;
+        }
+        long now = OrbitalLogistics.clock(level);
+        int remaining;
+        if (unit.route() == Route.DYSON) {
+            remaining = DysonArray.get(level).remainingSlots(unit.sector(), unit.solarPart(), now);
+        } else {
+            remaining = BlackHoleArray.get(level).acceptingPairs(unit.sector(), unit.blackHolePart(), now);
+        }
+        return Math.max(1, Math.min(identical, Math.min(4, remaining)));
+    }
+
     private void updateCargoVisual() {
         CargoMission mission = cargoMission();
         entityData.set(BLACK_HOLE_CARGO, mission != null && mission.route() == Route.BLACK_HOLE);
@@ -258,7 +288,7 @@ public final class BoardableRocketEntity extends ItemEntity {
                 || !RocketLaunchPadBlock.hasCrewedClearance(level, pad, CARGO_FLIGHT_HEIGHT + 4)) {
             return Status.OBSTRUCTED;
         }
-        CargoMission mission = cargoMission();
+        CargoMission mission = cargoMission(level);
         return mission == null ? Status.EMPTY : mission.readiness(level, owner, getItem());
     }
 
@@ -281,6 +311,17 @@ public final class BoardableRocketEntity extends ItemEntity {
     boolean canAutoLaunch(ServerLevel level, Player owner) {
         return autoRoute && cargoDeparture == null && !cargoReturning
                 && cargoMission() != null && cargoStatus(level, owner) == Status.READY;
+    }
+
+    /** Removes the batched extras (bay holds the first) after a successful dispatch. */
+    private void consumeStockForBatch(int batch) {
+        ItemStack bay = cargo.getItem(0);
+        int needed = Math.max(0, batch - 1);
+        while (needed > 0 && !routeStock.isEmpty()
+                && ItemStack.isSameItemSameComponents(routeStock.get(0), bay)) {
+            routeStock.remove(0);
+            needed--;
+        }
     }
 
     public int routeStockCount() { return routeStock.size(); }
@@ -388,13 +429,15 @@ public final class BoardableRocketEntity extends ItemEntity {
             return;
         }
         if (climbed >= CARGO_FLIGHT_HEIGHT) {
-            CargoMission mission = cargoMission();
+            int batch = projectedBatchCount(level);
+            CargoMission mission = CargoMission.ofBatch(cargo.getItem(0), cargoTarget, solarSector, blackHoleOrbit, batch);
             ItemStack rocket = getItem().copy();
-            if (checkCargo(level, owner, cargoDeparture) != Status.READY
-                    || !CargoMission.dispatch(level, owner, rocket, cargo.getItem(0), cargoTarget, mission.sector())) {
+            if (mission == null || checkCargo(level, owner, cargoDeparture) != Status.READY
+                    || !CargoMission.dispatch(level, owner, rocket, cargo.getItem(0), cargoTarget, mission.sector(), batch)) {
                 abortCargo(level, owner);
                 return;
             }
+            consumeStockForBatch(batch);
             setItem(rocket);
             cargo.setItem(0, ItemStack.EMPTY);
             cargoReturning = true;

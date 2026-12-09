@@ -54,10 +54,11 @@ public final class DysonArray extends SavedData {
 
     public enum Readiness { READY, BUSY, FULL, NEEDS_COLLECTORS }
 
-    private record Shipment(Part part, long arrival) {
+    private record Shipment(Part part, long arrival, int count) {
         private static final Codec<Shipment> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 StringRepresentable.fromEnum(Part::values).fieldOf("part").forGetter(Shipment::part),
-                Codec.LONG.fieldOf("arrival").forGetter(Shipment::arrival)
+                Codec.LONG.fieldOf("arrival").forGetter(Shipment::arrival),
+                Codec.intRange(1, 4).optionalFieldOf("count", 1).forGetter(Shipment::count)
         ).apply(instance, Shipment::new));
     }
 
@@ -91,34 +92,64 @@ public final class DysonArray extends SavedData {
             Sector sector = sectors.get(index);
             Shipment payload = sector.pending().orElse(null);
             if (payload == null || payload.arrival() > now) continue;
-            int collectors = sector.collectors() + (payload.part() == Part.COLLECTOR ? 1 : 0);
-            int segments = sector.segments() + (payload.part() == Part.SEGMENT ? 1 : 0);
+            int collectors = sector.collectors() + (payload.part() == Part.COLLECTOR ? payload.count() : 0);
+            int segments = sector.segments() + (payload.part() == Part.SEGMENT ? payload.count() : 0);
             sectors.set(index, new Sector(collectors, segments, Optional.empty()));
             setDirty();
         }
     }
 
     Readiness readiness(int index, Part part, long now) {
+        return readiness(index, part, 1, now);
+    }
+
+    /** Batch readiness: the whole batch must fit the sector's remaining slots. */
+    Readiness readiness(int index, Part part, int count, long now) {
         deliver(now);
         if (index < 0 || index >= SECTORS) return Readiness.FULL;
         Sector sector = sectors.get(index);
         if (sector.pending().isPresent()) return Readiness.BUSY;
-        if (part == Part.COLLECTOR) return sector.collectors() < COLLECTORS_PER_SECTOR ? Readiness.READY : Readiness.FULL;
+        int room = part == Part.COLLECTOR
+                ? COLLECTORS_PER_SECTOR - sector.collectors()
+                : SEGMENTS_PER_SECTOR - sector.segments();
+        if (room <= 0) return Readiness.FULL;
+        if (part == Part.COLLECTOR) return Readiness.READY;
         if (sector.collectors() < COLLECTORS_PER_SECTOR) return Readiness.NEEDS_COLLECTORS;
-        return sector.segments() < SEGMENTS_PER_SECTOR ? Readiness.READY : Readiness.FULL;
+        return Readiness.READY;
     }
 
     boolean dispatch(int index, Part part, long now) {
-        if (readiness(index, part, now) != Readiness.READY) return false;
+        return dispatch(index, part, 1, now);
+    }
+
+    /** One flight delivering `count` identical parts (fuel × count); capped at 4 per flight. */
+    boolean dispatch(int index, Part part, int count, long now) {
+        count = Math.clamp(count, 1, 4);
+        if (readiness(index, part, count, now) != Readiness.READY) return false;
         Sector sector = sectors.get(index);
+        int room = part == Part.COLLECTOR
+                ? COLLECTORS_PER_SECTOR - sector.collectors()
+                : SEGMENTS_PER_SECTOR - sector.segments();
+        if (count > room) return false;
         sectors.set(index, new Sector(sector.collectors(), sector.segments(),
-                Optional.of(new Shipment(part, now + part.duration()))));
+                Optional.of(new Shipment(part, now + part.duration(), count))));
         setDirty();
         return true;
     }
 
     public int collectors(int index) { return sectors.get(index).collectors(); }
     public int segments(int index) { return sectors.get(index).segments(); }
+
+    /** Remaining slots for `part` in a sector (0 when a shipment is already in transit there). */
+    public int remainingSlots(int index, Part part, long now) {
+        deliver(now);
+        if (index < 0 || index >= SECTORS) return 0;
+        Sector sector = sectors.get(index);
+        if (sector.pending().isPresent()) return 0;
+        return part == Part.COLLECTOR
+                ? COLLECTORS_PER_SECTOR - sector.collectors()
+                : SEGMENTS_PER_SECTOR - sector.segments();
+    }
 
     public int remainingSeconds(int index, long now) {
         return sectors.get(index).pending().map(shipment -> (int) Math.clamp((shipment.arrival() - now + 19) / 20, 0, 60)).orElse(0);

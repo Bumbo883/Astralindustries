@@ -30,7 +30,7 @@
 
 1. Rotas permanentes (etapa 1 pronta no inc. 4: auto-início ao carregar com rota persistida; etapa 2 pronta no inc. 5: estoque da rota com encadeamento pós-entrega, botões guardar/retirar, lista dos 3 próximos no console).
 2. Estoques mínimos por destino — NÃO (decisão do proprietário: operador decide).
-3. Entrega em lote para Dyson/anel (múltiplos `Part` por voo) — hoje 1 peça por despacho; `DysonArray.dispatch` aceita 1 `pending` por setor.
+3. Entrega em lote para Dyson/anel (pronta no inc. 6: até 4 peças idênticas por voo, custo ×N, 1 pending por setor/órbita; excedente rejeitado sem perda).
 4. ~~`DysonArray.Part` combustível/duração ainda em constantes (não em config) — externalizar como foi feito nas máquinas.~~ concluído no A02 inc. 3 (8 chaves, defaults atuais).
 5. Proteção territorial/claims na mineração local (TA-06 restante, integra A02).
 6. MSPT fino dedicado do perfil de 1.020 máquinas (comando `perf`, nível owners).

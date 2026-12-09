@@ -360,6 +360,7 @@
   "screen.astral_industries.cargo_stock_count": "Estoque: %s/8",
   "screen.astral_industries.cargo_stock_load": "Guardar",
   "screen.astral_industries.cargo_stock_unload": "Retirar",
+  "screen.astral_industries.cargo_batch": "Lote ×%s",
   "screen.astral_industries.cargo_stock_load_tip": "Move payloads compatíveis do seu inventário para o estoque da rota.",
   "screen.astral_industries.cargo_stock_unload_tip": "Devolve o estoque da rota para o seu inventário."
   "screen.astral_industries.cargo_payload": "Carga",

@@ -15,9 +15,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 
-public record CargoMission(Route route, Payload orbital, MissionType planetary, SurveyTarget target, int tier, int fuel, int duration, DysonArray.Part solarPart, BlackHoleArray.Part blackHolePart, int sector) {
+public record CargoMission(Route route, Payload orbital, MissionType planetary, SurveyTarget target, int tier, int fuel, int duration, DysonArray.Part solarPart, BlackHoleArray.Part blackHolePart, int sector, int batch) {
     private CargoMission(Route route, Payload orbital, MissionType planetary, SurveyTarget target, int tier, int fuel, int duration) {
-        this(route, orbital, planetary, target, tier, fuel, duration, null, null, -1);
+        this(route, orbital, planetary, target, tier, fuel, duration, null, null, -1, 1);
     }
     public static final int SATELLITE_FUEL = 8, ROVER_FUEL = 12, DRONE_FUEL = 16;
     public static final int SATELLITE_DURATION = 200, ROVER_DURATION = 400, DRONE_DURATION = 600;
@@ -34,16 +34,22 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
     }
 
     public static CargoMission of(ItemStack cargo, SurveyTarget target, int solarSector, int blackHoleOrbit) {
+        return ofBatch(cargo, target, solarSector, blackHoleOrbit, 1);
+    }
+
+    /** Batch-aware factory: one flight delivering `batch` identical megastructure parts (fuel × batch). */
+    public static CargoMission ofBatch(ItemStack cargo, SurveyTarget target, int solarSector, int blackHoleOrbit, int batch) {
+        batch = Math.clamp(batch, 1, 4);
         BlackHoleArray.Part ringPart = cargo.is(AstralContent.BLACK_HOLE_COLLECTOR.get()) ? BlackHoleArray.Part.COLLECTOR
                 : cargo.is(AstralContent.BLACK_HOLE_STABILIZER.get()) ? BlackHoleArray.Part.STABILIZER : null;
         if (ringPart != null) return new CargoMission(Route.BLACK_HOLE, null, null, null, 0,
-                ringPart.fuel(), ringPart.duration(), null, ringPart, blackHoleOrbit == -1 ? 0 : blackHoleOrbit);
+                ringPart.fuel() * batch, ringPart.duration(), null, ringPart, blackHoleOrbit == -1 ? 0 : blackHoleOrbit, batch);
         DysonArray.Part part = cargo.is(AstralContent.DYSON_SEGMENT.get()) ? DysonArray.Part.SEGMENT
                 : solarSector >= 0 && cargo.is(AstralContent.SOLAR_COLLECTOR.get()) ? DysonArray.Part.COLLECTOR : null;
-        if (part != null) return new CargoMission(Route.DYSON, null, null, null, 0, part.fuel(), part.duration(), part, null, Math.max(0, solarSector));
+        if (part != null) return new CargoMission(Route.DYSON, null, null, null, 0, part.fuel() * batch, part.duration(), part, null, Math.max(0, solarSector), batch);
         if (cargo.is(AstralContent.PLANETARY_STATION_KIT.get())) {
             return new CargoMission(Route.PLANETARY_STATION, null, null, target, 0,
-                    12 + target.fuelSurcharge(), 240 + target.fuelSurcharge() * 20);
+                    12 + target.fuelSurcharge(), 240 + target.fuelSurcharge() * 20, null, null, -1, 1);
         }
         Payload orbital = Payload.of(cargo);
         if (orbital != null) {
@@ -52,17 +58,17 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
                 case SOLAR -> Route.SOLAR_ORBIT;
                 default -> Route.EARTH_ORBIT;
             };
-            return new CargoMission(route, orbital, null, null, 0, OrbitalLogistics.FUEL, 0);
+            return new CargoMission(route, orbital, null, null, 0, OrbitalLogistics.FUEL, 0, null, null, -1, 1);
         }
         int tier = tier(cargo, AstralContent.ORBITAL_SATELLITE.get(), AstralContent.ORBITAL_SATELLITE_TIER_2.get(),
                 AstralContent.ORBITAL_SATELLITE_TIER_3.get());
-        if (tier > 0) return new CargoMission(Route.MOON_ORBIT, null, MissionType.SATELLITE, target, tier, IndustrialConfig.SATELLITE_FUEL.get() + target.fuelSurcharge(), IndustrialConfig.SATELLITE_DURATION.get() + target.fuelSurcharge() * 20);
+        if (tier > 0) return new CargoMission(Route.MOON_ORBIT, null, MissionType.SATELLITE, target, tier, IndustrialConfig.SATELLITE_FUEL.get() + target.fuelSurcharge(), IndustrialConfig.SATELLITE_DURATION.get() + target.fuelSurcharge() * 20, null, null, -1, 1);
         tier = tier(cargo, AstralContent.LUNAR_ROVER.get(), AstralContent.LUNAR_ROVER_TIER_2.get(),
                 AstralContent.LUNAR_ROVER_TIER_3.get());
-        if (tier > 0) return new CargoMission(Route.MOON_SURFACE, null, MissionType.ROVER, target, tier, IndustrialConfig.ROVER_FUEL.get() + target.fuelSurcharge(), IndustrialConfig.ROVER_DURATION.get() + target.fuelSurcharge() * 20);
+        if (tier > 0) return new CargoMission(Route.MOON_SURFACE, null, MissionType.ROVER, target, tier, IndustrialConfig.ROVER_FUEL.get() + target.fuelSurcharge(), IndustrialConfig.ROVER_DURATION.get() + target.fuelSurcharge() * 20, null, null, -1, 1);
         tier = tier(cargo, Machines.MINING_DRONE.get(), AstralContent.MINING_DRONE_TIER_2.get(),
                 AstralContent.MINING_DRONE_TIER_3.get());
-        return tier == 0 ? null : new CargoMission(Route.MOON_SURFACE, null, MissionType.DRONE, target, tier, IndustrialConfig.DRONE_FUEL.get() + target.fuelSurcharge(), IndustrialConfig.DRONE_DURATION.get() + target.fuelSurcharge() * 20);
+        return tier == 0 ? null : new CargoMission(Route.MOON_SURFACE, null, MissionType.DRONE, target, tier, IndustrialConfig.DRONE_FUEL.get() + target.fuelSurcharge(), IndustrialConfig.DRONE_DURATION.get() + target.fuelSurcharge() * 20, null, null, -1, 1);
     }
 
     private static int tier(ItemStack stack, ItemLike first, ItemLike second, ItemLike third) {
@@ -82,8 +88,8 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
             return PlanetaryStations.get(level).reserved(target) ? Status.STATION_RESERVED : Status.READY;
         }
         long now = OrbitalLogistics.clock(level);
-        if (solarPart != null) return sectorStatus(DysonArray.get(level).readiness(sector, solarPart, now));
-        if (blackHolePart != null) return sectorStatus(BlackHoleArray.get(level).readiness(sector, blackHolePart, now));
+        if (solarPart != null) return sectorStatus(DysonArray.get(level).readiness(sector, solarPart, batch, now));
+        if (blackHolePart != null) return sectorStatus(BlackHoleArray.get(level).readiness(sector, blackHolePart, batch, now));
         var logistics = OrbitalLogistics.get(level);
         logistics.update(now);
         var data = PlanetaryMissionData.get(level);
@@ -127,15 +133,20 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
     }
 
     public static boolean dispatch(ServerLevel level, Player owner, ItemStack rocket, ItemStack cargo, SurveyTarget target, int sector) {
-        CargoMission mission = of(cargo, target, sector);
+        return dispatch(level, owner, rocket, cargo, target, sector, 1);
+    }
+
+    /** Batch-aware dispatch: one flight delivering `batch` identical parts (fuel × batch). */
+    public static boolean dispatch(ServerLevel level, Player owner, ItemStack rocket, ItemStack cargo, SurveyTarget target, int sector, int batch) {
+        CargoMission mission = ofBatch(cargo, target, sector, sector, batch);
         if (mission == null || mission.readiness(level, owner, rocket) != Status.READY) return false;
         var logistics = OrbitalLogistics.get(level);
         long now = OrbitalLogistics.clock(level);
         boolean started;
         if (mission.solarPart != null) {
-            started = DysonArray.get(level).dispatch(mission.sector, mission.solarPart, now);
+            started = DysonArray.get(level).dispatch(mission.sector, mission.solarPart, mission.batch, now);
         } else if (mission.blackHolePart != null) {
-            started = BlackHoleArray.get(level).dispatch(mission.sector, mission.blackHolePart, now);
+            started = BlackHoleArray.get(level).dispatch(mission.sector, mission.blackHolePart, mission.batch, now);
         } else if (mission.route == Route.PLANETARY_STATION) {
             started = PlanetaryStations.get(level).dispatch(target, owner.getUUID(), now + mission.duration);
         } else if (mission.orbital != null) {

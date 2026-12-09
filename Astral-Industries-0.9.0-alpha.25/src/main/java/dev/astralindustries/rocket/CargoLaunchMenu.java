@@ -38,7 +38,8 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
     private static final int STOCK_FIRST_1 = 10;
     private static final int STOCK_FIRST_2 = 11;
     private static final int STOCK_FIRST_3 = 12;
-    private final SimpleContainerData data = new SimpleContainerData(13);
+    private static final int BATCH = 13;
+    private final SimpleContainerData data = new SimpleContainerData(14);
 
     public CargoLaunchMenu(int id, Inventory inventory) {
         this(id, inventory, ContainerLevelAccess.NULL, null);
@@ -80,7 +81,7 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
 
     private void refresh() {
         if (!(owner.level() instanceof ServerLevel level)) return;
-        CargoMission mission = rocket == null ? null : rocket.cargoMission();
+        CargoMission mission = rocket == null ? null : rocket.cargoMission(level);
         data.set(STATUS, (rocket == null ? Status.NO_ROCKET : rocket.cargoStatus(level, owner)).ordinal());
         data.set(ROUTE, mission == null ? 0 : mission.route().ordinal() + 1);
         ItemStack vehicle = rocket == null ? ItemStack.EMPTY : rocket.getItem();
@@ -97,6 +98,7 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
         data.set(STOCK_FIRST_1, stockItemId(stock, 0));
         data.set(STOCK_FIRST_2, stockItemId(stock, 1));
         data.set(STOCK_FIRST_3, stockItemId(stock, 2));
+        data.set(BATCH, mission == null ? 0 : mission.batch());
     }
 
     @Override public void broadcastChanges() {
@@ -158,4 +160,5 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
             default -> 0;
         };
     }
+    public int batch() { return data.get(BATCH); }
 }
