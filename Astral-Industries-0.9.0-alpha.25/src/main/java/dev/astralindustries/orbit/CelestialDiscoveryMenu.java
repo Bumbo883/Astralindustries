@@ -16,6 +16,9 @@ import net.minecraft.world.item.ItemStack;
 /** A05 inc. 1 (AS-08): observation list + server-validated discovery recording. */
 public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
     public static final int RECORD_BASE = 100;
+    public static final int UNLOCK_BASE = 200;
+    public static final int RADIO_ARRAY_COST = 3;
+    public static final int DEEP_FIELD_COST = 6;
     /** Deterministic on client and server (catalog map order is not). */
     public static final List<CelestialBody> BODIES = CelestialCatalog.DEFAULT.bodies().stream()
             .sorted(Comparator.comparing(CelestialBody::id)).toList();
@@ -23,7 +26,7 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
     private final Player owner;
     private final RadioObservatoryEntity observatory;
     private final net.minecraft.world.inventory.ContainerLevelAccess access;
-    private final SimpleContainerData data = new SimpleContainerData(1);
+    private final SimpleContainerData data = new SimpleContainerData(3);
 
     public CelestialDiscoveryMenu(int id, Inventory inventory) {
         this(id, inventory, null);
@@ -40,14 +43,23 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
     }
 
     public boolean discovered(int index) { return (data.get(0) & (1 << index)) != 0; }
+    public int stellarData() { return data.get(1); }
+    public boolean hasUnlock(int slot) { return (data.get(2) & (1 << slot)) != 0; }
 
     private void refresh(ServerLevel level) {
-        var discovered = CelestialDiscoveryData.get(level).discovered(owner.getUUID());
+        var discoveries = CelestialDiscoveryData.get(level);
+        var discovered = discoveries.discovered(owner.getUUID());
         int mask = 0;
         for (int i = 0; i < BODIES.size(); i++) {
             if (discovered.contains(BODIES.get(i).id())) mask |= 1 << i;
         }
         data.set(0, mask);
+        var research = CelestialResearchData.get(level);
+        data.set(1, research.balance(owner.getUUID(), discoveries));
+        int unlockMask = 0;
+        if (research.hasUnlock(owner.getUUID(), CelestialResearchData.RADIO_ARRAY)) unlockMask |= 1;
+        if (research.hasUnlock(owner.getUUID(), CelestialResearchData.DEEP_FIELD)) unlockMask |= 2;
+        data.set(2, unlockMask);
     }
 
     @Override public boolean stillValid(Player player) {
@@ -59,6 +71,28 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
 
     @Override public boolean clickMenuButton(Player player, int button) {
         if (player != owner || !(owner.level() instanceof ServerLevel level)) return false;
+        if (button >= UNLOCK_BASE) {
+            String unlockId = switch (button - UNLOCK_BASE) {
+                case 0 -> CelestialResearchData.RADIO_ARRAY;
+                case 1 -> CelestialResearchData.DEEP_FIELD;
+                default -> null;
+            };
+            int cost = button - UNLOCK_BASE == 0 ? RADIO_ARRAY_COST : DEEP_FIELD_COST;
+            if (unlockId == null) return false;
+            var research = CelestialResearchData.get(level);
+            if (research.hasUnlock(owner.getUUID(), unlockId)) {
+                owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_already_recorded"));
+                return true;
+            }
+            if (!research.purchase(owner.getUUID(), unlockId, cost, CelestialDiscoveryData.get(level))) {
+                owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_insufficient_data", cost));
+                return true;
+            }
+            owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_unlocked",
+                    Component.translatable("screen.astral_industries.celestial_discovery.research_" + unlockId)));
+            refresh(level);
+            return true;
+        }
         int index = button - RECORD_BASE;
         if (index < 0 || index >= BODIES.size()) return false;
         var body = BODIES.get(index);
@@ -75,16 +109,20 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
             owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_already", Component.translatable(body.nameKey())));
             return true;
         }
+        var research = CelestialResearchData.get(level);
         if (observatory != null) {
             // Radio mode (AS-08): signal scan needs FE, no horizon requirement.
-            if (!observatory.trySpendForScan()) {
+            int scanCost = research.hasUnlock(owner.getUUID(), CelestialResearchData.RADIO_ARRAY)
+                    ? RadioObservatoryEntity.SCAN_COST_FE / 2 : RadioObservatoryEntity.SCAN_COST_FE;
+            if (!observatory.trySpendForScan(scanCost)) {
                 owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_insufficient_energy"));
                 return true;
             }
         } else {
             String observer = CelestialCatalog.observerBody(FlightSite.at(level));
+            double threshold = research.hasUnlock(owner.getUUID(), CelestialResearchData.DEEP_FIELD) ? -0.10 : 0.02;
             if (observer == null || observer.equals(body.id())
-                    || CelestialCatalog.DEFAULT.elevation(observer, body.id(), level.getGameTime()) <= 0.02) {
+                    || CelestialCatalog.DEFAULT.elevation(observer, body.id(), level.getGameTime()) <= threshold) {
                 owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_too_low", Component.translatable(body.nameKey())));
                 return true;
             }

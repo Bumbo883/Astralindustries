@@ -76,6 +76,15 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Stellar research unlocks (A05 inc. 3 / §5 Stellar line) — next build, not in the published jar
+
+> **Graphic change — patch notes.** The observation screen gains two research buttons and the screen height grows (196 → 224) to fit them; no textures changed. Saves gain a new `celestial_research` data file (per-player unlocks/spent); old saves simply start with no unlocks.
+
+- New `CelestialResearchData`: per-player unlocks bought with stellar data (discoveries − spent, recomputed server-side). Two Stellar-line unlocks: **Radio Array** (3 data — radio scans cost 2,000 instead of 4,000 FE) and **Deep Field** (6 data — telescope recording accepts bodies down to −0.10 elevation instead of above-horizon only). Purchases are server-validated and reject duplicates/insufficient balance without side effects.
+- The observation screen shows the available stellar-data balance (synced in menu data slot 1) and disables research buttons that are owned or unaffordable.
+- Evidence (`docs/release/a05-inc3/research-screen.png`): balance 1 from the persisted Moon discovery, both research buttons correctly disabled below cost, black hole still locked despite being above the horizon.
+- Validation: `build --offline` successful; `runGameTestServer` 52/52 (purchase/insufficient/duplicate assertions added to `celestial_discovery`); in-game screen capture above.
+
 ### Radio observatory and stellar data (A05 inc. 2 / AS-08) — next build, not in the published jar
 
 > **Graphic change — patch notes.** New block `astral_industries:radio_observatory` (placeholder copper-block model/texture until the VO art gate) with its item model definitions; no existing assets changed. The observation screen gains a stellar-data counter (discovery count, synced from the existing bitmask).

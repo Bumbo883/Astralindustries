@@ -54,6 +54,16 @@ public final class CelestialDiscoveryGameTest {
         helper.assertValueEqual(observatory.storedEnergy(), RadioObservatoryEntity.SCAN_COST_FE, "Observatory charge");
         helper.assertTrue(observatory.trySpendForScan(), "Charged observatory must scan");
         helper.assertValueEqual(observatory.storedEnergy(), 0, "Scan must spend exactly the scan cost");
+
+        var research = CelestialResearchData.get(level);
+        helper.assertFalse(research.purchase(id, CelestialResearchData.RADIO_ARRAY, 3, data), "Unaffordable unlock must be rejected");
+        data.record(id, "mars");
+        data.record(id, "europa");
+        helper.assertValueEqual(research.balance(id, data), 3, "Stellar balance after three discoveries");
+        helper.assertTrue(research.purchase(id, CelestialResearchData.RADIO_ARRAY, 3, data), "Affordable unlock must succeed");
+        helper.assertFalse(research.purchase(id, CelestialResearchData.RADIO_ARRAY, 3, data), "Duplicate unlock must be rejected");
+        helper.assertValueEqual(research.balance(id, data), 0, "Balance after purchase");
+        helper.assertTrue(research.hasUnlock(id, CelestialResearchData.RADIO_ARRAY), "Unlock must persist in state");
         helper.succeed();
     }
 }

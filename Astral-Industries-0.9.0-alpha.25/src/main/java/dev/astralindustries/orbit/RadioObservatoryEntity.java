@@ -24,10 +24,12 @@ public final class RadioObservatoryEntity extends BlockEntity {
     public EnergyHandler energy() { return energy; }
     public int storedEnergy() { return energy.getAmountAsInt(); }
 
-    public boolean trySpendForScan() {
+    public boolean trySpendForScan() { return trySpendForScan(SCAN_COST_FE); }
+
+    public boolean trySpendForScan(int cost) {
         int stored = storedEnergy();
-        if (stored < SCAN_COST_FE) return false;
-        energy.set(stored - SCAN_COST_FE);
+        if (stored < cost) return false;
+        energy.set(stored - cost);
         return true;
     }
 

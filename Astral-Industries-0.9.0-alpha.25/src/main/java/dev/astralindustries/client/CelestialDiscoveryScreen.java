@@ -27,10 +27,12 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
 
     private final List<Button> rows = new ArrayList<>();
     private Button record;
+    private Button researchRadio;
+    private Button researchDeep;
     private int selected;
 
     public CelestialDiscoveryScreen(CelestialDiscoveryMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 292, 196);
+        super(menu, inventory, title, 292, 224);
         inventoryLabelY = imageHeight + 4;
     }
 
@@ -52,12 +54,22 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
         }
         record = addRenderableWidget(Button.builder(label("record"), pressed -> record())
                 .bounds(leftPos + 8, topPos + 168, 120, 20).build());
+        researchRadio = addRenderableWidget(Button.builder(label("research_radio_array"), pressed -> research(0))
+                .bounds(leftPos + 8, topPos + 196, 136, 20).build());
+        researchDeep = addRenderableWidget(Button.builder(label("research_deep_field"), pressed -> research(1))
+                .bounds(leftPos + 148, topPos + 196, 136, 20).build());
         refreshRows();
     }
 
     private void select(int index) {
         selected = index;
         refreshRows();
+    }
+
+    private void research(int slot) {
+        if (minecraft != null && minecraft.gameMode != null) {
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, CelestialDiscoveryMenu.UNLOCK_BASE + slot);
+        }
     }
 
     private void record() {
@@ -73,6 +85,14 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
             rows.get(i).setMessage(Component.translatable(body.nameKey()).append(Component.literal(marker)));
         }
         if (record != null) record.active = selected >= 0 && !menu.discovered(selected);
+        if (researchRadio != null) {
+            researchRadio.setMessage(label("research_radio_array").append(Component.literal(menu.hasUnlock(0) ? " ✓" : "")));
+            researchRadio.active = !menu.hasUnlock(0) && menu.stellarData() >= CelestialDiscoveryMenu.RADIO_ARRAY_COST;
+        }
+        if (researchDeep != null) {
+            researchDeep.setMessage(label("research_deep_field").append(Component.literal(menu.hasUnlock(1) ? " ✓" : "")));
+            researchDeep.active = !menu.hasUnlock(1) && menu.stellarData() >= CelestialDiscoveryMenu.DEEP_FIELD_COST;
+        }
     }
 
     @Override protected void containerTick() {
@@ -93,9 +113,7 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
         if (observer != null) {
             graphics.text(font, label("observer", Component.translatable(CelestialCatalog.DEFAULT.body(observer).nameKey())), 8, 16, CYAN, false);
         }
-        int stellarData = 0;
-        for (int i = 0; i < CelestialDiscoveryMenu.BODIES.size(); i++) if (menu.discovered(i)) stellarData++;
-        graphics.text(font, label("stellar_data", stellarData), 152, 16, AMBER, false);
+        graphics.text(font, label("stellar_data", menu.stellarData()), 152, 16, AMBER, false);
         if (selected < 0 || selected >= CelestialDiscoveryMenu.BODIES.size()) return;
         var body = CelestialDiscoveryMenu.BODIES.get(selected);
         long epoch = minecraft.level.getGameTime();
@@ -122,7 +140,7 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
         graphics.text(font, tierText, 152, 186, WHITE, false);
     }
 
-    private static Component label(String key, Object... args) {
+    private static net.minecraft.network.chat.MutableComponent label(String key, Object... args) {
         return Component.translatable("screen.astral_industries.celestial_discovery." + key, args);
     }
 }
