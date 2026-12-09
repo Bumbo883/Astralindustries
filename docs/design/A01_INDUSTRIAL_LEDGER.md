@@ -63,11 +63,12 @@
 ## A01 inc. 2 — configs TA-04 (defaults inalterados) e medição TA-02
 
 - Novas chaves server-side com defaults iguais aos valores praticados: `generatorFuelTicks=1600`, `miningDroneFePerTick=20`, `miningDroneCapacity=48000`, `miningDroneWorkTicks=100` (além de `cableSearchLimit=128` do inc. 1). Verificado no arquivo gerado `astral_industries-server.toml` em cliente dev.
-- Medição de escala em GameTest (`energy_scale`): 90 blocos (30 geradores + 30 cabos + 30 baterias) por 120 ticks → 4.718 buscas, 38.184 visitas a cabos, máximo de 10 cabos por busca (teto 128), MSPT ≈ 20,6 ms no ambiente GameTest com lotes concorrentes. Perfil isolado com 500/1.000 máquinas ainda pendente.
+- Medição de escala em GameTest (`energy_scale`): 90 blocos (30 geradores + 30 cabos + 30 baterias) por 120 ticks → ~4.700 buscas, ~38 mil visitas a cabos, máximo de 10 cabos por busca (teto 128); MSPT medido entre ~11 e ~21 ms conforme concorrência dos lotes no servidor de teste.
+- Perfil isolado com 1.020 máquinas (340 geradores + 340 cabos + 340 baterias) em mundo dedicado via datapack + `/debug`: 461 ticks em 23,02 s = **20,03 TPS sustentados** (sem queda). O `/debug` do 26.1 não expõe MSPT fino e o `perf` exige nível owners; benchmark MSPT isolado em servidor dedicado continua pendente. O cenário de 1.020 no GameTest foi removido por colidir com estruturas de outros testes na grade compartilhada.
 
 ## Decisões pendentes de aprovação (TA-03/TA-04)
 
 1. Escala de geração proposta na auditoria (carvão 80 → escura 1M FE/t) é hipótese, **não** aprovada; não aplicar sem aval.
 2. Proposta da prensa (manual 2→1) e eventual prensa avançada 1→2: impacto em T1/saves a avaliar.
 3. Expansão de configs server-side (TA-04): armazenamentos, taxas por máquina, custos de missão/combustível, limites de rede — defaults iguais aos atuais, validação por faixa.
-4. Medição de escala (TA-02 item 6): cenário GameTest com 90 máquinas executado no inc. 2; perfil isolado com 100/500/1.000 máquinas e MSPT comparado ao baseline ainda pendente.
+4. Medição de escala (TA-02 item 6): GameTest com 90 máquinas + perfil isolado com 1.020 (20,03 TPS via `/debug`) concluídos; MSPT fino em servidor dedicado (comando `perf`) ainda pendente.
