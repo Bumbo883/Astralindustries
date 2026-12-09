@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.industrial.IndustrialConfig;
 import dev.astralindustries.orbit.DysonArray.Readiness;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -37,8 +38,14 @@ public final class BlackHoleArray extends SavedData {
         }
 
         @Override public String getSerializedName() { return id; }
-        public int fuel() { return fuel; }
-        public int duration() { return duration; }
+        public int fuel() {
+            return this == COLLECTOR ? IndustrialConfig.BLACK_HOLE_COLLECTOR_FUEL.get()
+                    : IndustrialConfig.BLACK_HOLE_STABILIZER_FUEL.get();
+        }
+        public int duration() {
+            return this == COLLECTOR ? IndustrialConfig.BLACK_HOLE_COLLECTOR_DURATION.get()
+                    : IndustrialConfig.BLACK_HOLE_STABILIZER_DURATION.get();
+        }
     }
 
     private record Shipment(Part part, long arrival) {

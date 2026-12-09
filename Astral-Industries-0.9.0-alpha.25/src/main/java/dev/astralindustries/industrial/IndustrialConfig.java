@@ -37,6 +37,14 @@ public final class IndustrialConfig {
     public static final ModConfigSpec.IntValue OIL_REFINERY_WORK_TICKS;
     public static final ModConfigSpec.IntValue ANTIMATTER_SYNTHESIS_WORK_TICKS;
     public static final ModConfigSpec.IntValue DARK_ENERGY_WORK_PER_CELL;
+    public static final ModConfigSpec.IntValue DYSON_COLLECTOR_FUEL;
+    public static final ModConfigSpec.IntValue DYSON_COLLECTOR_DURATION;
+    public static final ModConfigSpec.IntValue DYSON_SEGMENT_FUEL;
+    public static final ModConfigSpec.IntValue DYSON_SEGMENT_DURATION;
+    public static final ModConfigSpec.IntValue BLACK_HOLE_COLLECTOR_FUEL;
+    public static final ModConfigSpec.IntValue BLACK_HOLE_COLLECTOR_DURATION;
+    public static final ModConfigSpec.IntValue BLACK_HOLE_STABILIZER_FUEL;
+    public static final ModConfigSpec.IntValue BLACK_HOLE_STABILIZER_DURATION;
 
     static {
         var builder = new ModConfigSpec.Builder();
@@ -133,6 +141,30 @@ public final class IndustrialConfig {
         DARK_ENERGY_WORK_PER_CELL = builder
                 .comment("Work units per dark energy cell. Applies to progress already in flight on reload.")
                 .defineInRange("darkEnergyWorkPerCell", 60_000, 1000, 500_000);
+        DYSON_COLLECTOR_FUEL = builder
+                .comment("Rocket fuel for one Dyson collector shipment (before destination surcharge).")
+                .defineInRange("dysonCollectorFuel", 14, 1, 1000);
+        DYSON_COLLECTOR_DURATION = builder
+                .comment("Duration in ticks of one Dyson collector shipment.")
+                .defineInRange("dysonCollectorDuration", 240, 20, 100_000);
+        DYSON_SEGMENT_FUEL = builder
+                .comment("Rocket fuel for one Dyson segment shipment (before destination surcharge).")
+                .defineInRange("dysonSegmentFuel", 20, 1, 1000);
+        DYSON_SEGMENT_DURATION = builder
+                .comment("Duration in ticks of one Dyson segment shipment.")
+                .defineInRange("dysonSegmentDuration", 360, 20, 100_000);
+        BLACK_HOLE_COLLECTOR_FUEL = builder
+                .comment("Rocket fuel for one black hole collector shipment (before destination surcharge).")
+                .defineInRange("blackHoleCollectorFuel", 24, 1, 1000);
+        BLACK_HOLE_COLLECTOR_DURATION = builder
+                .comment("Duration in ticks of one black hole collector shipment.")
+                .defineInRange("blackHoleCollectorDuration", 600, 20, 100_000);
+        BLACK_HOLE_STABILIZER_FUEL = builder
+                .comment("Rocket fuel for one black hole stabilizer shipment (before destination surcharge).")
+                .defineInRange("blackHoleStabilizerFuel", 32, 1, 1000);
+        BLACK_HOLE_STABILIZER_DURATION = builder
+                .comment("Duration in ticks of one black hole stabilizer shipment.")
+                .defineInRange("blackHoleStabilizerDuration", 800, 20, 100_000);
         SPEC = builder.build();
     }
 

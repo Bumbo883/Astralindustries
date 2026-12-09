@@ -3,6 +3,7 @@ package dev.astralindustries.orbit;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.industrial.IndustrialConfig;
 import dev.astralindustries.registry.Machines;
 import dev.astralindustries.rocket.FlightSite;
 import java.util.ArrayList;
@@ -41,8 +42,14 @@ public final class DysonArray extends SavedData {
         }
 
         @Override public String getSerializedName() { return id; }
-        public int fuel() { return fuel; }
-        public int duration() { return duration; }
+        public int fuel() {
+            return this == COLLECTOR ? IndustrialConfig.DYSON_COLLECTOR_FUEL.get()
+                    : IndustrialConfig.DYSON_SEGMENT_FUEL.get();
+        }
+        public int duration() {
+            return this == COLLECTOR ? IndustrialConfig.DYSON_COLLECTOR_DURATION.get()
+                    : IndustrialConfig.DYSON_SEGMENT_DURATION.get();
+        }
     }
 
     public enum Readiness { READY, BUSY, FULL, NEEDS_COLLECTORS }

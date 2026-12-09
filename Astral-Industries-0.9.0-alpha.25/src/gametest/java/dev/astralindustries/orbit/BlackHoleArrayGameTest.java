@@ -24,6 +24,10 @@ public final class BlackHoleArrayGameTest {
     }
 
     private static void progression(GameTestHelper helper) {
+        helper.assertValueEqual(Part.COLLECTOR.fuel(), 24, "Default black hole collector fuel");
+        helper.assertValueEqual(Part.COLLECTOR.duration(), 600, "Default black hole collector duration");
+        helper.assertValueEqual(Part.STABILIZER.fuel(), 32, "Default black hole stabilizer fuel");
+        helper.assertValueEqual(Part.STABILIZER.duration(), 800, "Default black hole stabilizer duration");
         firstPair(helper);
         fullRing(helper);
         legacyMigration(helper);

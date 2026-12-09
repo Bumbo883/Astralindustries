@@ -27,6 +27,10 @@ public final class DysonArrayGameTest {
     }
 
     private static void check(GameTestHelper helper) {
+        helper.assertValueEqual(DysonArray.Part.COLLECTOR.fuel(), 14, "Default Dyson collector fuel");
+        helper.assertValueEqual(DysonArray.Part.COLLECTOR.duration(), 240, "Default Dyson collector duration");
+        helper.assertValueEqual(DysonArray.Part.SEGMENT.fuel(), 20, "Default Dyson segment fuel");
+        helper.assertValueEqual(DysonArray.Part.SEGMENT.duration(), 360, "Default Dyson segment duration");
         var level = helper.getLevel();
         var sender = helper.makeMockPlayer(GameType.SURVIVAL);
         var rocket = new ItemStack(AstralContent.CARGO_ROCKET.get());
