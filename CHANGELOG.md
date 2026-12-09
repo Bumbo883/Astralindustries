@@ -2,7 +2,9 @@
 
 All notable changes are documented here. Format based on "Keep a Changelog"; versions follow the mod version folder (`Astral-Industries-0.9.0-alpha.25`).
 
-## [Unreleased] — post-alpha.25 development (A00 + TA-01/PE-01, A01 inc. 1–3)
+## [0.9.0-alpha.26] — Industrial Rebalance + logistics (A00 + TA-01/PE-01, A01 inc. 1–6, A02 inc. 1–6)
+
+> Release candidate. MC 26.1.2 / NeoForge 26.1.2.130 / Java 25. JEI opcional.
 
 ### Planetary mining tiers (TA-01 / PE-01) — commit `37414ec`
 

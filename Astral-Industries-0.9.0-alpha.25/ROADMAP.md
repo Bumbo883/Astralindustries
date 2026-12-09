@@ -33,6 +33,7 @@
 - **0.9.0-alpha.23 — Progressão Titã–Tritão:** frio na superfície de Tritão, preparação do T5 e validação da reserva para pouso sem doca no Mapa Estelar.
 - **0.9.0-alpha.24 — Progressão Tritão–Próxima b:** proteção pressurizada reforçada na superfície, aviso no mapa estelar e preparação do primeiro voo T6.
 - **0.9.0-alpha.25 — Anel de Acreção:** Interferômetro de Horizonte dedicado, comissionamento com uma dupla, cinco órbitas com dez duplas cada, limite de produção compartilhado pelos receptores e migração das instalações existentes.
+- **0.9.0-alpha.26 — Rebalance Industrial e logística:** tiers de mineração diamante (T1–T4) e netherita (T5–T6) com regra dimensional e proteção contra explosão; distribuição justa de energia com cursor round-robin e buscas limitadas; receitas, capacidades, taxas, durações, missões e peças de megaestrutura em configs server-side; receita manual de placas 2 aço → 1; rotas automáticas de carga com estoque e encadeamento; entrega em lote Dyson/anel de até 4 peças por voo.
 - **1.0 — preparação de versão:** revisar sons, mecânicas e balanceamento em sobrevivência. Testar atualização de mundos existentes, multiplayer e compatibilidade com e sem JEI.
 
 O JEI permanece opcional. As receitas novas são receitas vanilla de bancada, salvo indicação explícita de receita industrial, e aparecem automaticamente no JEI quando instalado.
