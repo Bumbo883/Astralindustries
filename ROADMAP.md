@@ -2,6 +2,8 @@
 
 Consulte o [roadmap da versão ativa](Astral-Industries-0.9.0-alpha.25/ROADMAP.md) para ver a progressão atual.
 
+O planejamento oficial da Alpha até a Beta está em [docs/design/ALPHA_MASTER_ROADMAP.md](docs/design/ALPHA_MASTER_ROADMAP.md), com o pacote de oito especificações em [docs/design](docs/design) e a continuidade em [IMPLEMENTATION_STATUS.md](docs/design/IMPLEMENTATION_STATUS.md).
+
 ## Planejamento inicial
 - 0.1 alpha.1: registro, materiais e receitas.
 - 0.1 alpha.2: primeira máquina (prensa), armazenamento e transferência energética, persistência, GUI e testes.

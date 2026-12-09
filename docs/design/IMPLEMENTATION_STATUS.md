@@ -1,0 +1,18 @@
+# Implementation status
+
+- HEAD / branch: `f6b23cd20d3fa6e2e536eef2506ba0d5111214b1` / `main` (metadados de `.git`; CLI do Git indisponível no PATH); alterações não commitadas.
+- Versão / raiz ativa: `0.9.0-alpha.25` em `Astral-Industries-0.9.0-alpha.25/` (JAR `build/libs/astral_industries-0.9.0-alpha.25.jar`); `alpha.26` é cópia obsoleta e não deve ser usada.
+- Modo: ECONÔMICO.
+- Marco autorizado / subetapa: A00 + correções TA-01/PE-01 de tiers de mineração planetária.
+- Estado: implementação concluída na cópia de trabalho; aguardando revisão/autorização do proprietário antes de commit ou próximo marco.
+- Seções consultadas: PE §3 (matriz, compatibilidade, drones e testes obrigatórios); auditoria técnica TA-01; AGENTS §§13–14.
+- Alterações: tags `needs_diamond_tool`/`neoforge:needs_netherite_tool` e limpeza de `needs_iron_tool`; `PlanetaryMiningRules` (regra dimensional server-side para depósitos vanilla secundários + proteção contra explosões); listener em `AstralIndustries`; módulo persistido no drone local e instalação pela UI do bloco; gate de módulo em `CargoMission.readiness` e em `PlanetaryControllerMenu.claim` (missões legadas retornam sem recursos); receitas dos módulos tier 2/3 com picaretas de diamante/netherita; aviso de tier no mapa de voo; lang PT-BR/EN-US; testes atualizados e novo `MiningTierGameTest`.
+- Decisões: diamante mínimo Lua/Marte/Europa/Titã; netherita em Tritão/Próxima b (e Eventide quando existir); asterita = diamante; mapa módulo↔ferramenta: tier 2 = diamante, tier 3 = netherita; sem alteração da mineração vanilla do Overworld.
+- Cobertura de teste: 10 minérios exclusivos × madeira/pedra/cobre/ferro/ouro/diamante/netherita; depósitos secundários (cobre Marte/Titã, ferro Titã, quartzo Tritão, ametista Próxima b); ferramentas encantadas não furam o tier; Silk Touch da asterita e loot Fortune vanilla; explosão não destrói minério gated; não-regressão do Overworld.
+- Testes reais (após a última edição): `compileJava --offline` SUCCESS; `runGameTestServer -PindustrialTests` — 44 GAME TESTS COMPLETE, todos aprovados; `build --offline` SUCCESS; JSONs alterados validados por parse; teste manual em cliente dev (`runClient`, MC 26.1.2/NeoForge .130, 5 mods) no mundo QA `AI QA Astral 0.7` via automação de mouse/teclado: ferro quebra `lunar_iron_ore` sem drop e diamante dropa ferro bruto; diamante quebra `triton_crystal_ore` sem drop e netherita dropa cristal de Tritão. Sem ERROR/FATAL no log do cliente.
+- Artes: nenhuma arte nova produzida ou aprovada; gate VO-00/artes pendente e inalterado.
+- Migração/rollback: sem troca de IDs; tags/regra valem para blocos antigos em saves; drone local tier 1 antigo só volta a minerar após instalar módulo tier 2; missão remota legada abaixo do tier completa sem entregar recursos. Rollback = restaurar arquivos da lista de alterações (Git CLI indisponível).
+- Riscos/limitações: proteção territorial/claims de drones locais não existe no sistema atual (integração A02/TA-06 pendente); automação de terceiros que remova blocos sem passar por harvest/drop do vanilla não é auditável aqui; tabelas de loot dos minérios do mod não têm bônus Fortune na baseline (o gate por tier foi testado com ferramentas Fortune, sem alterar o balanceamento); explosão e drone local foram validados por GameTest/lógica, não em teste manual completo de viagem/rocket.
+- Pendências: revisão do proprietário; confirmar commit/tag; playthrough completo de viagem/rocket/drone opcional; TA-06 (proteção territorial) quando A02 for autorizado.
+- Próximo passo: aguardar autorização explícita. Não avançar para A01 automaticamente.
+- Bloqueios: nenhum técnico de build/teste; Git CLI indisponível impede apenas status/commit nesta máquina.

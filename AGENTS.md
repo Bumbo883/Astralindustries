@@ -154,24 +154,58 @@ Fórmula operacional:
 
 ## 13. Contexto Específico do Projeto
 
-### Stack e Runtime
+> Fatos verificados em 2026-12-09. Revalidar HEAD, versão ativa e comandos antes de cada marco.
 
-Java 25, Minecraft 26.1.2, NeoForge 26.1.2.130 e Gradle Wrapper 9.2.1 na Alpha 25. Confira os manifests quando mudar a versão. A integração com JEI é opcional.
+### Stack e Runtime
+- Minecraft 26.1.2 / NeoForge 26.1.2.130 (`neo_version`) / Java 25 (toolchain) / Gradle 9.2.1 (wrapper) / NeoForge ModDev 2.0.148.
+- JEI é `compileOnly` (`mezz.jei:jei-26.1.2-neoforge-api:29.54.0.123`); não é dependência obrigatória em runtime.
+- Projeto compilável fica em `Astral-Industries-0.9.0-alpha.25/` (HEAD e tag `v0.9.0-alpha.25`, versão `0.9.0-alpha.25`). A cópia `Astral-Industries-0.9.0-alpha.26/` tem os mesmos 1.093 arquivos de `src`, ainda com versão `0.9.0-alpha.25` e sem build; confirmar com o proprietário qual pasta é a raiz ativa antes de editar código.
+- A raiz do repositório não possui `src`; seu `build.gradle` (`0.1.0-alpha.1`) é obsoleto e não representa o mod. Não compilar a partir da raiz.
 
 ### Mapa do Repositório
-
-A versão ativa é Astral-Industries-0.9.0-alpha.25. Cada pasta de versão contém um projeto Gradle independente. Preserve as versões anteriores como snapshots. A versão ativa contém src/main/java, src/main/resources, src/gametest, README.md e ROADMAP.md.
+- `docs/design/`: oito especificações oficiais + `IMPLEMENTATION_STATUS.md` (continuidade).
+- `AGENTS.md`, `ROADMAP.md`, `README.md`, `scripts/validate.ps1`; `.codex/agents/` com subagents `arquitetura`, `progressao`, `validacao`.
+- Por versão: `src/main/java/dev/astralindustries/` (industrial, orbit, rocket, fauna e correlatos), `src/main/resources/` (assets/data, tags, receitas, lang), `src/gametest/java/` (27 arquivos de GameTest), `gradle.properties`, `COMPILAR.bat`.
+- Pastas `Astral-Industries-0.9.0-alpha.19/.24/.25` são snapshots de release; `.26` é cópia de trabalho não rastreada. Não editar versões antigas por engano.
 
 ### Comandos Oficiais de Validação
-
-- Rápida: execute gradlew.bat build dentro da versão ativa.
-- Padrão: execute .\scripts\validate.ps1 a partir da raiz. Use -Offline quando as dependências estiverem disponíveis no cache local.
-- Antes de publicar: valide o fluxo alterado em um cliente de teste isolado. Ajuste soundCategory_master:0.0 no run/options.txt do cliente de teste. Para mudanças na interface e receitas, verifique com JEI, se disponível.
+Executar dentro da pasta da versão ativa:
+- Rápida (pós-edição): `gradlew.bat compileJava --console=plain`
+- Padrão (antes de concluir): `gradlew.bat build --console=plain`
+- GameTests: `gradlew.bat runGameTestServer -PindustrialTests --project-cache-dir .gradle/industrial-tests --console=plain`
+- Wrapper: `./scripts/validate.ps1 -ProjectPath ./Astral-Industries-0.9.0-alpha.25 [-Offline]`
+- Crítica (alto risco/release): build limpo + GameTests + cliente + servidor dedicado + sobrevivência + migração/saves + desempenho, com evidência registrada.
 
 ### Arquitetura, Contratos e Regras de Negócio
+- Servidor é autoridade de energia, inventários, missões, viagens, permissões e custos; cliente apenas renderiza/interage.
+- Contratos existentes: `EnergyRoutes` (busca em cabos, `MAX_CABLES = 128`), `MachineEntity` (limite de 1.000 FE/t por emissor, exceto refinaria orbital), `SavedData` de missões, registries de dimensões/planetas/fauna, `RocketAssemblyRecipe`, `DysonArray`, `BlackHoleArray`, `HabitatPressure`, `StationModule`, `PlanetSpecies`, `SurveySiteFeature`.
+- Baseline de conteúdo: 12 dimensões, progressão Terra→Próxima b, T1–T6 e Cargo; 27 arquivos com 42 registros de GameTest; IDs e saves publicados devem ser preservados com migração.
+- Mineração planetária ainda usa `needs_iron_tool` para quase todos os minérios exclusivos; apenas `proxima_crystal_ore` está em `needs_diamond_tool`. PE-01/TA-01 pendente. Classes de Eventide e A.R.I.S. ainda não existem.
+- Achados da auditoria Alpha 25 seguem abertos na HEAD (rede de energia com busca de 128 cabos e limite de 1.000 FE/t); confirmar antes de alterar.
 
-Registros ficam em registry, máquinas em industrial, foguetes em rocket, órbitas e missões em orbit e telas em client. Mantenha lançamentos, consumo, energia e persistência no servidor. Preserve IDs de conteúdo e compatibilidade com mundos anteriores.
+### Segurança, Dados Sensíveis e Limites Operacionais
+- Não há autenticação própria; autoridade e permissões vêm do servidor/NeoForge. Validar propriedade, anti-duplicação e isolamento entre jogadores em toda operação persistente.
+- Nunca expor segredos, tokens, caminhos pessoais ou dados de `.env` em código, logs, commits ou respostas. Nenhum `.env` rastreado foi observado; não criar nem publicar credenciais.
+- Evitar chunk loaders implícitos, varreduras globais por tick e simulação massiva; medir MSPT/TPS, memória, entidades e tráfego.
+- Testes usam mundos isolados e backups; mudanças de save exigem migração e rollback documentados.
 
-### Publicação de etapas
+### Infraestrutura de IA do Repositório
+- Subagents em `.codex/agents/`: `arquitetura` (src/main/java), `progressao` (conteúdo/dados) e `validacao` (GameTests, somente leitura salvo pedido explícito).
+- Gate determinístico: `scripts/validate.ps1` executa build + GameTests isolados; usar log completo em arquivo e resumo na resposta.
+- Continuidade em `docs/design/IMPLEMENTATION_STATUS.md`; modo ECONÔMICO por padrão conforme `CODEX_TOKEN_ECONOMY.md`.
 
-O usuário autorizou publicar cada etapa concluída no repositório Bumbo883/Astralindustries no GitHub. Depois da validação, faça commit da versão correspondente e dos arquivos do projeto relacionados, envie ao repositório e publique uma pré-release versionada. Anexe o JAR testado e inclua notas em português com os recursos, o fluxo de uso, requisitos, verificações realizadas e capturas reais da implementação. Verifique a publicação e o arquivo anexado. Mantenha mundos, logs, credenciais, caches e configurações pessoais fora da publicação.
+## 14. Astral Industries — Road to Beta: diretrizes permanentes
+
+1. **Documentos oficiais:** os oito arquivos em `docs/design` são a fonte de especificação. `EVENT_HORIZON_EXPANSION_DESIGN.md` substitui integralmente o antigo `BETA_EXPANSION_DESIGN.md`. O roadmap mestre define ordem e gates; as especificações de domínio definem comportamento e testes.
+2. **Fase:** todas as funcionalidades principais — incluindo Eventide e A.R.I.S. MK I–V — são implementadas na Alpha. A Beta é dedicada a estabilidade, otimização, compatibilidade, balanceamento, refinamento e feedback. Não existe número fixo de versões Alpha.
+3. **Ordem:** preservar A00–A10 e submarcos. PE fica entre A06 e A07, com PE-00/PE-01 antecipados em A00/A01. VO fica entre A09 e A10, com VO-00/VO-01 e a aprovação artística contínuos desde o início. Não renumerar IDs.
+4. **Economia de contexto:** modo ECONÔMICO é o padrão; ler apenas o marco autorizado, dependências e critérios de aceite. Ativar COMPLETO para arquitetura, segurança, migração, worldgen, integração transversal, desempenho ou diagnóstico difícil. Economia nunca reduz testes, segurança ou qualidade.
+5. **Mineração planetária:** diamante é o piso para minérios exclusivos (Lua–Titã); netherite a partir de Tritão, incluindo Próxima b e Eventide, sujeito à validação da progressão. Verificar o mecanismo real de tool tier/drop na versão; alterar apenas tags não basta. Validar madeira/pedra/ouro/ferro/diamante/netherite, Fortune, Silk Touch, ferramentas de outros mods, drones e módulos. Não alterar a mineração vanilla global do Overworld. Garantir a ferramenta antes da viagem, sem dependência circular.
+6. **Aprovação de artes:** ideias aprovadas não aprovam artes. Produzir originais, apresentar prévias em lotes pequenos com IDs/caminhos/revisão e capturas reais quando possível, aguardar aprovação explícita e registrar. Não declarar arte aprovada sem confirmação do proprietário; não repetir pedidos de assets inalterados; mudanças visuais relevantes reabrem o gate. Placeholders só em teste interno.
+7. **Dependências:** reutilizar sistemas existentes; não criar duplicação. Sem dependências externas obrigatórias (incluindo APIs externas de IA para o A.R.I.S.). Manter separação cliente/servidor, autoridade do servidor e compatibilidade multiplayer.
+8. **Autorização:** trabalhar somente no marco autorizado; não avançar automaticamente. Não executar commit, push, tag, release, deploy ou migração destrutiva sem autorização explícita. Não alterar Minecraft, NeoForge ou Java sem autorização.
+9. **Qualidade:** manter o projeto compilável entre marcos; testes proporcionais ao risco; nunca inventar resultado, métrica ou aprovação. Registrar limitações quando um teste não puder ser executado. Preservar IDs, saves e mundos existentes com migração e rollback.
+10. **Conteúdo e publicação:** PT-BR e EN-US ativos; changelogs em inglês; dados/receitas/configurações editáveis sempre que possível; sem valores fixos desnecessários. Não publicar material promocional ou builds sem autorização.
+11. **Continuidade:** manter um único `docs/design/IMPLEMENTATION_STATUS.md`, curto (10–25 linhas), com HEAD/branch/versão, marco, estado, seções consultadas, alterações, decisões, testes reais, artes aprovadas/pendentes, riscos, próximo passo e bloqueios. Consultar antes de retomar; não reconstruir histórico já registrado.
+12. **Conflitos:** em caso de conflito, prevalece a decisão mais recente explicitamente aprovada pelo proprietário; preservar requisitos anteriores não conflitantes. Propostas técnicas superiores devem ser apresentadas de forma compacta com benefícios, riscos e impacto antes de mudar decisões aprovadas.
+13. **Relatório de marco:** usar o formato compacto (marco, versão, implementações, arquivos, compilação, testes e resultados, artes, problemas, próximo marco) e aguardar autorização para avançar.
