@@ -357,6 +357,11 @@
   "screen.astral_industries.cargo_auto_route_on": "Auto route: ON",
   "screen.astral_industries.cargo_auto_route_off": "Auto route: OFF",
   "screen.astral_industries.cargo_auto_route_tip": "Loading a valid payload onto a fueled rocket starts the countdown automatically.",
+  "screen.astral_industries.cargo_stock_count": "Stock: %s/8",
+  "screen.astral_industries.cargo_stock_load": "Stow",
+  "screen.astral_industries.cargo_stock_unload": "Unstow",
+  "screen.astral_industries.cargo_stock_load_tip": "Move matching payloads from your inventory into the route stock.",
+  "screen.astral_industries.cargo_stock_unload_tip": "Return the route stock to your inventory."
   "screen.astral_industries.cargo_payload": "Cargo",
   "screen.astral_industries.cargo_route": "Route",
   "screen.astral_industries.cargo_fuel": "Fuel %s / cost %s",

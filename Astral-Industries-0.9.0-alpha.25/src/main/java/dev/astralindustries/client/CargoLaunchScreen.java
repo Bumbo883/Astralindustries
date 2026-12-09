@@ -22,6 +22,8 @@ public final class CargoLaunchScreen extends LaunchConsoleScreen<CargoLaunchMenu
     private Button abort;
     private Button target;
     private Button auto;
+    private Button loadStock;
+    private Button unloadStock;
 
     public CargoLaunchScreen(CargoLaunchMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 224, "cargo_control");
@@ -41,6 +43,12 @@ public final class CargoLaunchScreen extends LaunchConsoleScreen<CargoLaunchMenu
         auto = addRenderableWidget(new ConsoleButton(leftPos + 11, topPos + 82, 104, 14,
                 label("auto_route_off"), button -> buttonAction(CargoLaunchMenu.AUTO_ROUTE), CYAN));
         auto.setTooltip(Tooltip.create(label("auto_route_tip")));
+        loadStock = addRenderableWidget(new ConsoleButton(leftPos + 11, topPos + 122, 50, 14,
+                label("stock_load"), button -> buttonAction(CargoLaunchMenu.LOAD_STOCK), CYAN));
+        loadStock.setTooltip(Tooltip.create(label("stock_load_tip")));
+        unloadStock = addRenderableWidget(new ConsoleButton(leftPos + 65, topPos + 122, 50, 14,
+                label("stock_unload"), button -> buttonAction(CargoLaunchMenu.CLEAR_STOCK), CYAN));
+        unloadStock.setTooltip(Tooltip.create(label("stock_unload_tip")));
         updateButtons();
     }
 
@@ -64,6 +72,12 @@ public final class CargoLaunchScreen extends LaunchConsoleScreen<CargoLaunchMenu
         };
         auto.setMessage(label(menu.autoRoute() ? "auto_route_on" : "auto_route_off"));
         auto.active = menu.status() != Status.NO_ROCKET;
+        boolean parked = switch (menu.status()) {
+            case COUNTDOWN, ASCENT, RETURNING, NO_ROCKET -> false;
+            default -> true;
+        };
+        loadStock.active = parked;
+        unloadStock.active = parked && menu.stockCount() > 0;
     }
 
     @Override protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
@@ -84,7 +98,21 @@ public final class CargoLaunchScreen extends LaunchConsoleScreen<CargoLaunchMenu
                 ? "status_ring_collector_required" : "status_" + menu.status().name().toLowerCase(Locale.ROOT);
         var status = label(statusKey, menu.seconds());
         wrapped(g, status, 18, 104, 96, AMBER);
+        g.text(font, label("stock_count", menu.stockCount()), 11, 38, CYAN, false);
+        for (int line = 0; line < 3; line++) {
+            Component name = stockName(line);
+            if (name == null) break;
+            g.text(font, name, 11, 48 + line * 10, WHITE, false);
+        }
         inventoryLabel(g);
+    }
+
+    private Component stockName(int line) {
+        int id = menu.stockItemId(line);
+        if (id <= 0) return null;
+        var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.byId(id - 1);
+        if (item == net.minecraft.world.item.Items.AIR) return null;
+        return item.getDefaultInstance().getHoverName();
     }
 
     private static Component label(String key, Object... args) {

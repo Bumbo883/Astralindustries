@@ -47,7 +47,10 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 
 - Server configs with unchanged defaults: `pressWorkTicks=100`, `alloySmelterWorkTicks=160`, `oxygenatorWorkTicks=300`, `orbitalRefinerWorkTicks=200`, `oilPumpWorkTicks=80`, `oilRefineryWorkTicks=100`, `antimatterSynthesisWorkTicks=600`, `darkEnergyWorkPerCell=60000`. In-flight progress is clamped to the new total on reload.
 
-### Automatic routes, stage 1 (A02 inc. 4)
+### Route stock and chaining (A02 inc. 5, decisions 1b)
+
+- Per-rocket route stock (persisted, cap 8, only payloads valid for the current target/sector): LOAD_STOCK moves matching payloads from the player inventory (drains whole stacks), CLEAR_STOCK returns them (leftovers stay queued, never voided). Console shows count + first 3 payload names. After each delivery+return with auto-route ON, the next stocked payload moves into the empty bay and the countdown auto-starts when READY — unattended multi-cycle routes while fuel lasts. Restart-safe (no spurious launch from idle or from NBT restore).
+- Payloads still stack to 1 and the bay still holds 1, so stock is the multi-cycle mechanism (no multi-payload bay UI needed).
 
 - New auto-route toggle on the Cargo Launch Control: with the flag ON (persisted per rocket, `cargo_auto_route`), loading a valid payload onto a fueled, parked rocket starts the countdown without pressing LAUNCH; every cycle still passes full `readiness`, fuel and payload checks. Toggling OFF, aborting, or restarting mid-countdown behaves as before; loading during entity NBT restore never auto-launches. New console button + EN-US/PT-BR strings (no texture/model changes — text only).
 - New GameTest `auto_route`: toggle on → load → COUNTDOWN without LAUNCH; toggle off → READY waits for LAUNCH; flag survives save/load.

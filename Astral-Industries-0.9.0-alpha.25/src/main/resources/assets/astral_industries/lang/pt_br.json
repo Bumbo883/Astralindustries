@@ -357,6 +357,11 @@
   "screen.astral_industries.cargo_auto_route_on": "Rota auto: LIGADA",
   "screen.astral_industries.cargo_auto_route_off": "Rota auto: DESLIGADA",
   "screen.astral_industries.cargo_auto_route_tip": "Carregar um payload válido com combustível inicia a contagem sozinho.",
+  "screen.astral_industries.cargo_stock_count": "Estoque: %s/8",
+  "screen.astral_industries.cargo_stock_load": "Guardar",
+  "screen.astral_industries.cargo_stock_unload": "Retirar",
+  "screen.astral_industries.cargo_stock_load_tip": "Move payloads compatíveis do seu inventário para o estoque da rota.",
+  "screen.astral_industries.cargo_stock_unload_tip": "Devolve o estoque da rota para o seu inventário."
   "screen.astral_industries.cargo_payload": "Carga",
   "screen.astral_industries.cargo_route": "Rota",
   "screen.astral_industries.cargo_fuel": "Tanque %s / custo %s",

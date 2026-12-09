@@ -20,6 +20,8 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
     public static final int ABORT = 1;
     public static final int SELECT_TARGET = 2;
     public static final int AUTO_ROUTE = 3;
+    public static final int LOAD_STOCK = 4;
+    public static final int CLEAR_STOCK = 5;
     private static final int STATUS = 0;
     private static final int ROUTE = 1;
     private static final int FUEL = 2;
@@ -32,7 +34,11 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
     private final ContainerLevelAccess access;
     private final BoardableRocketEntity rocket;
     private static final int AUTO_ROUTE_STATE = 8;
-    private final SimpleContainerData data = new SimpleContainerData(9);
+    private static final int STOCK_COUNT = 9;
+    private static final int STOCK_FIRST_1 = 10;
+    private static final int STOCK_FIRST_2 = 11;
+    private static final int STOCK_FIRST_3 = 12;
+    private final SimpleContainerData data = new SimpleContainerData(13);
 
     public CargoLaunchMenu(int id, Inventory inventory) {
         this(id, inventory, ContainerLevelAccess.NULL, null);
@@ -86,6 +92,11 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
         data.set(SECTOR, mission == null ? 0 : mission.sector() + 1);
         data.set(SECONDS, rocket == null ? 0 : rocket.cargoSeconds());
         data.set(AUTO_ROUTE_STATE, rocket != null && rocket.autoRoute() ? 1 : 0);
+        data.set(STOCK_COUNT, rocket == null ? 0 : rocket.routeStockCount());
+        var stock = rocket == null ? java.util.List.<ItemStack>of() : rocket.routeStockView();
+        data.set(STOCK_FIRST_1, stockItemId(stock, 0));
+        data.set(STOCK_FIRST_2, stockItemId(stock, 1));
+        data.set(STOCK_FIRST_3, stockItemId(stock, 2));
     }
 
     @Override public void broadcastChanges() {
@@ -93,6 +104,10 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
         super.broadcastChanges();
     }
 
+    private static int stockItemId(java.util.List<ItemStack> stock, int index) {
+        if (index >= stock.size()) return 0;
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getId(stock.get(index).getItem()) + 1;
+    }
     @Override public boolean clickMenuButton(Player player, int button) {
         if (rocket == null || !(player.level() instanceof ServerLevel level) || !stillValid(player)) return false;
         boolean changed = switch (button) {
@@ -103,6 +118,8 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
                 rocket.toggleAutoRoute(player);
                 yield true;
             }
+            case LOAD_STOCK -> rocket.loadRouteStock(player) > 0;
+            case CLEAR_STOCK -> rocket.clearRouteStock(player);
             default -> false;
         };
         refresh();
@@ -132,4 +149,13 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
     public int cost() { return data.get(COST); }
     public int seconds() { return data.get(SECONDS); }
     public boolean autoRoute() { return data.get(AUTO_ROUTE_STATE) != 0; }
+    public int stockCount() { return data.get(STOCK_COUNT); }
+    public int stockItemId(int index) {
+        return switch (index) {
+            case 0 -> data.get(STOCK_FIRST_1);
+            case 1 -> data.get(STOCK_FIRST_2);
+            case 2 -> data.get(STOCK_FIRST_3);
+            default -> 0;
+        };
+    }
 }

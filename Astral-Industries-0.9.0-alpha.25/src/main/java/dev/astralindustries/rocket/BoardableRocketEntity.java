@@ -6,6 +6,8 @@ import dev.astralindustries.orbit.CargoMission.Route;
 import dev.astralindustries.orbit.CargoMission.Status;
 import dev.astralindustries.orbit.DysonArray;
 import dev.astralindustries.orbit.SurveyTarget;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import net.minecraft.world.SimpleContainer;
 import dev.astralindustries.registry.Machines;
@@ -66,6 +68,9 @@ public final class BoardableRocketEntity extends ItemEntity {
     private int cargoCountdown;
     private boolean cargoReturning;
     private boolean autoRoute;
+    /** Queued payloads for automatic routes (1b): consumed one per cycle after each delivery. */
+    private static final int MAX_ROUTE_STOCK = 8;
+    private final List<ItemStack> routeStock = new ArrayList<>();
     /** Suppresses automatic launches while the payload is being restored from disk. */
     private transient boolean suppressAutoBegin;
     private boolean recoverCargoAfterLoad;
@@ -117,6 +122,7 @@ public final class BoardableRocketEntity extends ItemEntity {
             output.store("cargo_payload", ItemStack.OPTIONAL_CODEC, cargo.getItem(0));
             if (cargoDeparture != null) output.store("cargo_departure", BlockPos.CODEC, cargoDeparture);
             output.putBoolean("cargo_auto_route", autoRoute);
+            output.store("cargo_route_stock", ItemStack.OPTIONAL_CODEC.listOf(), List.copyOf(routeStock));
         }
         if (departure != null) output.store("flight_departure", BlockPos.CODEC, departure);
         output.putBoolean("landing_module", isLandingModule());
@@ -135,6 +141,10 @@ public final class BoardableRocketEntity extends ItemEntity {
             cargo.setItem(0, input.read("cargo_payload", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
             suppressAutoBegin = false;
             autoRoute = input.getBooleanOr("cargo_auto_route", false);
+            routeStock.clear();
+            for (ItemStack stock : input.read("cargo_route_stock", ItemStack.OPTIONAL_CODEC.listOf()).orElse(List.of())) {
+                if (!stock.isEmpty() && routeStock.size() < MAX_ROUTE_STOCK) routeStock.add(stock.copy());
+            }
             cargoDeparture = input.read("cargo_departure", BlockPos.CODEC).orElse(null);
             recoverCargoAfterLoad = cargoDeparture != null;
             updateCargoVisual();
@@ -273,6 +283,55 @@ public final class BoardableRocketEntity extends ItemEntity {
                 && cargoMission() != null && cargoStatus(level, owner) == Status.READY;
     }
 
+    public int routeStockCount() { return routeStock.size(); }
+
+    public List<ItemStack> routeStockView() { return List.copyOf(routeStock); }
+
+    /**
+     * Moves valid route payloads from the player's inventory into route stock (1b).
+     * Only payloads valid for the rocket's current target/sector are accepted.
+     */
+    public int loadRouteStock(Player player) {
+        if (!ownsCargo(player) || !(player.level() instanceof ServerLevel)) return 0;
+        int moved = 0;
+        var inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.getContainerSize() && routeStock.size() < MAX_ROUTE_STOCK; slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            if (stack.isEmpty()
+                    || CargoMission.of(stack, cargoTarget, solarSector, blackHoleOrbit) == null) continue;
+            while (!stack.isEmpty() && routeStock.size() < MAX_ROUTE_STOCK) {
+                routeStock.add(stack.copyWithCount(1));
+                stack.shrink(1);
+                moved++;
+            }
+        }
+        return moved;
+    }
+
+    /** Returns route stock to the player's inventory; leftovers stay queued, never voided. */
+    public boolean clearRouteStock(Player player) {
+        if (!ownsCargo(player)) return false;
+        boolean changed = false;
+        var remaining = new ArrayList<ItemStack>();
+        for (ItemStack stock : routeStock) {
+            if (!player.getInventory().add(stock.copy())) remaining.add(stock);
+            else changed = true;
+        }
+        routeStock.clear();
+        routeStock.addAll(remaining);
+        return changed;
+    }
+
+    /**
+     * Pulls the next stocked payload into the (empty) bay after a delivery (1b chaining).
+     * The container hook then auto-begins the countdown when the route stays READY.
+     */
+    boolean autoChainStep(ServerLevel level) {
+        if (routeStock.isEmpty() || !cargo.getItem(0).isEmpty()) return false;
+        cargo.setItem(0, routeStock.remove(0));
+        return true;
+    }
+
     private void maybeAutoBegin(ServerLevel level) {
         // Never launch while the entity is still being loaded from disk.
         if (suppressAutoBegin) return;
@@ -289,8 +348,10 @@ public final class BoardableRocketEntity extends ItemEntity {
     private void tickCargo(ServerLevel level) {
         double deckY = cargoDeparture.getY() + RocketLaunchPadBlock.DECK_HEIGHT + 0.01;
         if (cargoReturning) {
-            if (getY() - deckY <= 0.08 || verticalCollision) parkCargo(level);
-            else {
+            if (getY() - deckY <= 0.08 || verticalCollision) {
+                parkCargo(level);
+                if (autoRoute) autoChainStep(level);
+            } else {
                 setDeltaMovement(0, -Math.min(0.8, Math.max(0.08, (getY() - deckY) * 0.13)), 0);
                 needsSync = true;
             }

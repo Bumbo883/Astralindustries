@@ -93,6 +93,29 @@ public final class AutoRouteGameTest {
         helper.assertFalse(restored.autoRoute(), "Save round trip must preserve auto route OFF");
         restored.toggleAutoRoute(owner);
         helper.assertTrue(restored.autoRoute(), "Toggle must work after a reload");
+
+        // Route stock (1b): queue payloads, chain one into the empty bay, persist, clear.
+        helper.assertTrue(menu.clickMenuButton(owner, CargoLaunchMenu.AUTO_ROUTE), "Route must stay ON for chaining");
+        rocket.cargo().setItem(0, ItemStack.EMPTY);
+        owner.getInventory().setItem(1, new ItemStack(AstralContent.SURVEY_SATELLITE_TIER_2.get(), 2));
+        helper.assertTrue(menu.clickMenuButton(owner, CargoLaunchMenu.LOAD_STOCK), "Stock must accept route payloads");
+        menu.broadcastChanges();
+        helper.assertValueEqual(menu.stockCount(), 2, "Route stock must hold both payloads");
+        helper.assertValueEqual(menu.status(), Status.EMPTY, "Empty bay must not launch from stock alone");
+        helper.assertTrue(rocket.autoChainStep(level), "Chain step must pull stock into the empty bay");
+        menu.broadcastChanges();
+        helper.assertValueEqual(menu.status(), Status.COUNTDOWN, "Chained payload must auto-start the countdown");
+        helper.assertValueEqual(menu.stockCount(), 1, "Chain step must consume one stocked payload");
+        var savedStock = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
+        rocket.saveWithoutId(savedStock);
+        var restoredStock = Machines.BOARDABLE_ROCKET.get().create(level, EntitySpawnReason.TRIGGERED);
+        restoredStock.load(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), savedStock.buildResult()));
+        helper.assertValueEqual(restoredStock.routeStockCount(), 1, "Save round trip must preserve route stock");
+        helper.assertTrue(menu.clickMenuButton(owner, CargoLaunchMenu.CLEAR_STOCK), "Clear must return the stock");
+        menu.broadcastChanges();
+        helper.assertValueEqual(menu.stockCount(), 0, "Stock must empty after clearing");
+        helper.assertTrue(owner.getInventory().countItem(AstralContent.SURVEY_SATELLITE_TIER_2.get()) >= 1,
+                "Cleared stock must return its payloads");
         helper.succeed();
     }
 }
