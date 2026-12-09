@@ -28,7 +28,7 @@
 
 ## O que falta (próximos incrementos do A02)
 
-1. Rotas permanentes (ida/volta programada sem novo foguete a cada ciclo) — hoje cada missão exige novo despacho manual.
+1. Rotas permanentes (primeira etapa pronta no inc. 4: auto-início ao carregar com rota persistida; falta baia multi-payload/estoque para ciclos sem intervenção).
 2. Estoques mínimos por destino (gatilho automático de reabastecimento) — não existe; operador decide.
 3. Entrega em lote para Dyson/anel (múltiplos `Part` por voo) — hoje 1 peça por despacho; `DysonArray.dispatch` aceita 1 `pending` por setor.
 4. ~~`DysonArray.Part` combustível/duração ainda em constantes (não em config) — externalizar como foi feito nas máquinas.~~ concluído no A02 inc. 3 (8 chaves, defaults atuais).

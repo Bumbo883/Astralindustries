@@ -56,12 +56,18 @@ public final class BoardableRocketEntity extends ItemEntity {
         public void setChanged() {
             super.setChanged();
             // Keep the mission livery through descent, even after the payload has been delivered.
-            if (level() instanceof ServerLevel && cargoDeparture == null) updateCargoVisual();
+            if (level() instanceof ServerLevel server && cargoDeparture == null) {
+                updateCargoVisual();
+                maybeAutoBegin(server);
+            }
         }
     };
     private BlockPos cargoDeparture;
     private int cargoCountdown;
     private boolean cargoReturning;
+    private boolean autoRoute;
+    /** Suppresses automatic launches while the payload is being restored from disk. */
+    private transient boolean suppressAutoBegin;
     private boolean recoverCargoAfterLoad;
     private int ignitionTicks;
     private LandingApproach approach;
@@ -110,6 +116,7 @@ public final class BoardableRocketEntity extends ItemEntity {
             output.putInt("black_hole_orbit", blackHoleOrbit);
             output.store("cargo_payload", ItemStack.OPTIONAL_CODEC, cargo.getItem(0));
             if (cargoDeparture != null) output.store("cargo_departure", BlockPos.CODEC, cargoDeparture);
+            output.putBoolean("cargo_auto_route", autoRoute);
         }
         if (departure != null) output.store("flight_departure", BlockPos.CODEC, departure);
         output.putBoolean("landing_module", isLandingModule());
@@ -124,7 +131,10 @@ public final class BoardableRocketEntity extends ItemEntity {
             solarSector = Math.clamp(savedSector, 0, DysonArray.SECTORS - 1);
             blackHoleOrbit = Math.clamp(input.getIntOr("black_hole_orbit", BlackHoleArray.orbitFromLegacySector(savedSector)),
                     0, BlackHoleArray.ORBITS - 1);
+            suppressAutoBegin = true;
             cargo.setItem(0, input.read("cargo_payload", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
+            suppressAutoBegin = false;
+            autoRoute = input.getBooleanOr("cargo_auto_route", false);
             cargoDeparture = input.read("cargo_departure", BlockPos.CODEC).orElse(null);
             recoverCargoAfterLoad = cargoDeparture != null;
             updateCargoVisual();
@@ -248,6 +258,26 @@ public final class BoardableRocketEntity extends ItemEntity {
         cargoCountdown = COUNTDOWN_TICKS;
         entityData.set(FLIGHT_STAGE, -cargoCountdown);
         return true;
+    }
+
+    /** Persistent automatic route: when ON, loading a valid payload onto a fueled, parked rocket starts the countdown without pressing LAUNCH. */
+    public boolean autoRoute() { return autoRoute; }
+
+    public void toggleAutoRoute(Player player) {
+        if (ownsCargo(player)) autoRoute = !autoRoute;
+    }
+
+    /** Pure eligibility check for an automatic launch (no state change). */
+    boolean canAutoLaunch(ServerLevel level, Player owner) {
+        return autoRoute && cargoDeparture == null && !cargoReturning
+                && cargoMission() != null && cargoStatus(level, owner) == Status.READY;
+    }
+
+    private void maybeAutoBegin(ServerLevel level) {
+        // Never launch while the entity is still being loaded from disk.
+        if (suppressAutoBegin) return;
+        Player owner = level.getPlayerByUUID(getTarget());
+        if (owner != null && canAutoLaunch(level, owner)) beginCargo(level, owner);
     }
 
     boolean cancelCargo(ServerLevel level, Player owner) {

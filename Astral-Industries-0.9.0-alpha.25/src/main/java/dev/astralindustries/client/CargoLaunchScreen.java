@@ -21,6 +21,7 @@ public final class CargoLaunchScreen extends LaunchConsoleScreen<CargoLaunchMenu
     private Button launch;
     private Button abort;
     private Button target;
+    private Button auto;
 
     public CargoLaunchScreen(CargoLaunchMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 224, "cargo_control");
@@ -37,6 +38,9 @@ public final class CargoLaunchScreen extends LaunchConsoleScreen<CargoLaunchMenu
         target = addRenderableWidget(new ConsoleButton(leftPos + 176, topPos + 35, 19, 14,
                 Component.literal("›"), button -> buttonAction(CargoLaunchMenu.SELECT_TARGET), CYAN));
         target.setTooltip(Tooltip.create(label("target_next")));
+        auto = addRenderableWidget(new ConsoleButton(leftPos + 11, topPos + 82, 104, 14,
+                label("auto_route_off"), button -> buttonAction(CargoLaunchMenu.AUTO_ROUTE), CYAN));
+        auto.setTooltip(Tooltip.create(label("auto_route_tip")));
         updateButtons();
     }
 
@@ -58,6 +62,8 @@ public final class CargoLaunchScreen extends LaunchConsoleScreen<CargoLaunchMenu
             case COUNTDOWN, ASCENT, RETURNING, NO_ROCKET -> false;
             default -> true;
         };
+        auto.setMessage(label(menu.autoRoute() ? "auto_route_on" : "auto_route_off"));
+        auto.active = menu.status() != Status.NO_ROCKET;
     }
 
     @Override protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {

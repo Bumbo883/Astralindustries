@@ -19,6 +19,7 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
     public static final int LAUNCH = 0;
     public static final int ABORT = 1;
     public static final int SELECT_TARGET = 2;
+    public static final int AUTO_ROUTE = 3;
     private static final int STATUS = 0;
     private static final int ROUTE = 1;
     private static final int FUEL = 2;
@@ -30,7 +31,8 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
     private final Player owner;
     private final ContainerLevelAccess access;
     private final BoardableRocketEntity rocket;
-    private final SimpleContainerData data = new SimpleContainerData(8);
+    private static final int AUTO_ROUTE_STATE = 8;
+    private final SimpleContainerData data = new SimpleContainerData(9);
 
     public CargoLaunchMenu(int id, Inventory inventory) {
         this(id, inventory, ContainerLevelAccess.NULL, null);
@@ -83,6 +85,7 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
         data.set(TARGET, mission == null || mission.target() == null ? 0 : mission.target().ordinal() + 1);
         data.set(SECTOR, mission == null ? 0 : mission.sector() + 1);
         data.set(SECONDS, rocket == null ? 0 : rocket.cargoSeconds());
+        data.set(AUTO_ROUTE_STATE, rocket != null && rocket.autoRoute() ? 1 : 0);
     }
 
     @Override public void broadcastChanges() {
@@ -96,6 +99,10 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
             case LAUNCH -> rocket.beginCargo(level, player);
             case ABORT -> rocket.cancelCargo(level, player);
             case SELECT_TARGET -> rocket.nextCargoTarget(player);
+            case AUTO_ROUTE -> {
+                rocket.toggleAutoRoute(player);
+                yield true;
+            }
             default -> false;
         };
         refresh();
@@ -124,4 +131,5 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
     public int fuel() { return data.get(FUEL); }
     public int cost() { return data.get(COST); }
     public int seconds() { return data.get(SECONDS); }
+    public boolean autoRoute() { return data.get(AUTO_ROUTE_STATE) != 0; }
 }

@@ -47,7 +47,11 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 
 - Server configs with unchanged defaults: `pressWorkTicks=100`, `alloySmelterWorkTicks=160`, `oxygenatorWorkTicks=300`, `orbitalRefinerWorkTicks=200`, `oilPumpWorkTicks=80`, `oilRefineryWorkTicks=100`, `antimatterSynthesisWorkTicks=600`, `darkEnergyWorkPerCell=60000`. In-flight progress is clamped to the new total on reload.
 
-### Megastructure shipment costs/durations to config (A02 inc. 3)
+### Automatic routes, stage 1 (A02 inc. 4)
+
+- New auto-route toggle on the Cargo Launch Control: with the flag ON (persisted per rocket, `cargo_auto_route`), loading a valid payload onto a fueled, parked rocket starts the countdown without pressing LAUNCH; every cycle still passes full `readiness`, fuel and payload checks. Toggling OFF, aborting, or restarting mid-countdown behaves as before; loading during entity NBT restore never auto-launches. New console button + EN-US/PT-BR strings (no texture/model changes — text only).
+- New GameTest `auto_route`: toggle on → load → COUNTDOWN without LAUNCH; toggle off → READY waits for LAUNCH; flag survives save/load.
+- Limitation (by design, payloads stack to 1 and the bay holds 1): each cycle still needs the player to load the next payload + fuel. A multi-payload bay/stock for unattended cycles is the explicit next step.
 
 - Server configs with unchanged defaults: `dysonCollectorFuel=14`, `dysonCollectorDuration=240`, `dysonSegmentFuel=20`, `dysonSegmentDuration=360`, `blackHoleCollectorFuel=24`, `blackHoleCollectorDuration=600`, `blackHoleStabilizerFuel=32`, `blackHoleStabilizerDuration=800`. `DysonArray.Part` and `BlackHoleArray.Part` read the config; existing tests kept passing unmodified (they already use `Part.duration()` dynamically).
 
