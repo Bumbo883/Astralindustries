@@ -76,6 +76,15 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Astral Sky rendering for custom dimensions (A04 inc. 2 / AS-02/04/05) — next build, not in the published jar
+
+> **Graphic change — patch notes.** Before: custom dimensions used the vanilla skybox only (synthetic sun/moon discs, no catalog bodies). After: client-side celestial renderer draws catalog bodies as flat stylized discs (placeholder art, final textures gated by VO) in the Moon, Mars, Europa, Titan, Triton, Proxima b and orbital-station dimension types via the `neoforge:custom_skybox` environment attribute. Overworld keeps the vanilla sky (fallback). No textures created or modified; no save-format changes (attribute is read-only presentation; removing it restores the previous sky).
+
+- New `CelestialSkyRenderer` (client-only, registered through `RegisterCustomEnvironmentEffectRendererEvent`): per-frame geometry from the inc. 1 catalog — Sun with halo, ringed Saturn (ring disc), black hole (dark disc + orange annulus), planets/moons at catalog angular sizes, drawn with the vanilla `SKY` pipeline (`POSITION` triangle fans, per-body `DynamicTransforms` color). Epoch is the dimension's authoritative game time, so all clients agree without extra traffic.
+- Dimension types gain `"neoforge:custom_skybox": "astral_industries:celestial"`; unknown/absent observer bodies fall back to the vanilla sky (`renderSky` returns false).
+- Evidence (dev client, full-resolution captures in `docs/release/a04-inc2/`): `mars-sun-earth-moon.png` (Sun+halo on the horizon with blue Earth and Moon beside it, seen from Mars), `moon-earth-sun.png` (giant Earth at right, Sun+halo left, Mars on the halo, seen from the Moon), `europa-sky.png` (catalog bodies over Europa ice). Overworld daytime capture with the untouched vanilla sky also verified, 0 errors in the client log after the final build.
+- Validation: `build --offline` successful; `runGameTestServer` 51/51 (server-side run confirms the client-only renderer classes never load on a dedicated server); in-game captures above.
+
 ### Astral Sky catalog and orbital model (A04 inc. 1 / AS-01+03) — next build, not in the published jar
 
 > Data/model only: no textures, models, sounds or rendering changes in this increment, so there are no screenshots to take yet. Visual increments will ship with in-game prints per the owner's reminder.

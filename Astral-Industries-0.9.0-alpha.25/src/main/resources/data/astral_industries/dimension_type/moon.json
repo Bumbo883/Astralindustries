@@ -1,6 +1,7 @@
 {
   "ambient_light": 0.04,
   "attributes": {
+    "neoforge:custom_skybox": "astral_industries:celestial",
     "minecraft:audio/ambient_sounds": {
       "mood": {
         "block_search_extent": 8,
