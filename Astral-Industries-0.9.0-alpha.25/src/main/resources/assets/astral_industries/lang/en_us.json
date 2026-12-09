@@ -435,6 +435,7 @@
   "message.astral_industries.station_module_mount_fuel": "Use this kit on the east iron mount.",
   "message.astral_industries.station_module_mount_laboratory": "Use this kit on the south iron mount.",
   "message.astral_industries.station_module_no_station": "The station is not operational yet.",
+  "message.astral_industries.station_module_not_owner": "Only the station owner can install modules.",
   "message.astral_industries.station_module_installed": "This module is already installed.",
   "message.astral_industries.station_module_blocked": "Clear the exterior space before installing the module.",
   "message.astral_industries.station_kit_dispatched": "Station kit on its way. Check the orbit on the Star Chart.",

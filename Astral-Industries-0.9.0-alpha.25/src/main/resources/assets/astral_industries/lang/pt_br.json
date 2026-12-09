@@ -435,6 +435,7 @@
   "message.astral_industries.station_module_mount_fuel": "Use o kit no encaixe de ferro do lado leste.",
   "message.astral_industries.station_module_mount_laboratory": "Use o kit no encaixe de ferro do lado sul.",
   "message.astral_industries.station_module_no_station": "A estação ainda não está operacional.",
+  "message.astral_industries.station_module_not_owner": "Apenas o dono da estação pode instalar módulos.",
   "message.astral_industries.station_module_installed": "Este módulo já está instalado.",
   "message.astral_industries.station_module_blocked": "Libere o espaço externo antes de instalar o módulo.",
   "message.astral_industries.station_kit_dispatched": "Kit a caminho. Consulte o destino na aba de órbitas do mapa de voo.",

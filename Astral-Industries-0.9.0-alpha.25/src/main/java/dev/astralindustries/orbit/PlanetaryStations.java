@@ -94,14 +94,28 @@ public final class PlanetaryStations extends SavedData {
         return true;
     }
 
-    enum ModuleResult { NO_STATION, INSTALLED, BLOCKED, SUCCESS }
+    enum ModuleResult { NO_STATION, NOT_OWNER, INSTALLED, BLOCKED, SUCCESS }
 
-    ModuleResult installModule(ServerLevel level, StationModule module) {
+    /** TA-07/A03: only the player who dispatched the station kit may expand it. Null means building may proceed. */
+    static ModuleResult moduleGate(UUID sender, boolean commissioned, int modules, UUID installer, StationModule module) {
+        if (!commissioned) return ModuleResult.NO_STATION;
+        if (!sender.equals(installer)) return ModuleResult.NOT_OWNER;
+        if ((modules & module.mask()) != 0) return ModuleResult.INSTALLED;
+        return null;
+    }
+
+    boolean ownsStation(UUID player, SurveyTarget target) {
+        Station station = stations.get(target);
+        return station != null && station.sender().equals(player);
+    }
+
+    ModuleResult installModule(ServerLevel level, UUID installer, StationModule module) {
         var orbit = FlightSite.at(level);
         var target = orbit == null ? null : SurveyTarget.at(orbit.surface());
         var station = target == null ? null : stations.get(target);
-        if (station == null || !station.commissioned()) return ModuleResult.NO_STATION;
-        if ((station.modules() & module.mask()) != 0) return ModuleResult.INSTALLED;
+        if (station == null) return ModuleResult.NO_STATION;
+        var gate = moduleGate(station.sender(), station.commissioned(), station.modules(), installer, module);
+        if (gate != null) return gate;
         if (!module.build(level)) return ModuleResult.BLOCKED;
         stations.put(target, station.with(module));
         setDirty();

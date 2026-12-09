@@ -27,7 +27,7 @@ public final class StationModuleKitItem extends Item {
             return InteractionResult.FAIL;
         }
         if (!(context.getLevel() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
-        var result = PlanetaryStations.get(level).installModule(level, module);
+        var result = PlanetaryStations.get(level).installModule(level, player.getUUID(), module);
         player.sendOverlayMessage(Component.translatable("message.astral_industries.station_module_" + result.name().toLowerCase(Locale.ROOT)));
         if (result != PlanetaryStations.ModuleResult.SUCCESS) return InteractionResult.FAIL;
         context.getItemInHand().consume(1, player);

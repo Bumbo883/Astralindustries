@@ -76,6 +76,11 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Planetary station module ownership (A03 inc. 1 / TA-07) — next build, not in the published jar
+
+- Only the player who dispatched a planetary station kit (`Station.sender`, already persisted) may install station modules on it. Other players now get "station_module_not_owner" (EN-US/PT-BR) and the kit is not consumed. The dispatch/reservation flow is unchanged; single-station-per-target behavior is unchanged (multiple stations per target remain a later A03 step).
+- Validation: `build --offline` successful; `runGameTestServer` 49/49 (owner-gate assertions added to `planetary_station_dispatch`; timing flakes in unrelated rocket tests passed on rerun); both lang JSONs parsed. In-game two-player check pending.
+
 ### Local mining drone territorial protection (A02 remaining / TA-06) — next build, not in the published jar
 
 - **Ownership**: the local mining drone now records the player who placed it (persisted `owner` UUID). Only the owner can open its inventory or install mining modules; others get "Only the drone owner can do that." (EN-US/PT-BR). Pre-existing drones without an owner are adopted by the first player who uses them — no save migration needed, no IDs changed.

@@ -70,6 +70,18 @@ public final class PlanetaryStationsGameTest {
         helper.assertFalse(restored.finishDelivery(SurveyTarget.MARS, Long.MAX_VALUE, level),
                 "Deployment built a station in the wrong dimension");
 
+        var outsider = helper.makeMockServerPlayerInLevel();
+        helper.assertTrue(restored.ownsStation(pilot.getUUID(), SurveyTarget.MARS), "Sender must own the dispatched station");
+        helper.assertFalse(restored.ownsStation(outsider.getUUID(), SurveyTarget.MARS), "Outsider must not own the station");
+        helper.assertValueEqual(PlanetaryStations.moduleGate(pilot.getUUID(), false, 0, pilot.getUUID(), StationModule.STORAGE),
+                PlanetaryStations.ModuleResult.NO_STATION, "Uncommissioned station must reject installs");
+        helper.assertValueEqual(PlanetaryStations.moduleGate(pilot.getUUID(), true, 0, outsider.getUUID(), StationModule.STORAGE),
+                PlanetaryStations.ModuleResult.NOT_OWNER, "Non-owner must not install station modules");
+        helper.assertTrue(PlanetaryStations.moduleGate(pilot.getUUID(), true, 0, pilot.getUUID(), StationModule.STORAGE) == null,
+                "Owner install must be allowed to build");
+        helper.assertValueEqual(PlanetaryStations.moduleGate(pilot.getUUID(), true, StationModule.STORAGE.mask(), pilot.getUUID(), StationModule.STORAGE),
+                PlanetaryStations.ModuleResult.INSTALLED, "Duplicate module must be rejected");
+
         for (var target : SurveyTarget.values()) {
             var surface = target.site();
             var orbit = surface.orbit();
