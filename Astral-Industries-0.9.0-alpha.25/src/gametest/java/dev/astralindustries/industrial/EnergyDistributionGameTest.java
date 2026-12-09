@@ -1,0 +1,77 @@
+package dev.astralindustries.industrial;
+
+import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.registry.Machines;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+@EventBusSubscriber(modid = AstralIndustries.MOD_ID)
+public final class EnergyDistributionGameTest {
+    @SubscribeEvent
+    public static void register(RegisterEvent event) {
+        event.register(Registries.TEST_FUNCTION, registry -> registry.register(
+                Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "energy_distribution"),
+                (Consumer<GameTestHelper>) EnergyDistributionGameTest::distribution));
+    }
+
+    private static void distribution(GameTestHelper helper) {
+        BlockPos westBatteryPos = new BlockPos(0, 2, 2);
+        BlockPos generatorPos = new BlockPos(1, 2, 2);
+        BlockPos cablePos = new BlockPos(2, 2, 2);
+        BlockPos eastBatteryPos = new BlockPos(3, 2, 2);
+        helper.setBlock(westBatteryPos, Machines.BATTERY.get());
+        helper.setBlock(generatorPos, Machines.GENERATOR.get());
+        helper.setBlock(cablePos, Machines.CABLE.get());
+        helper.setBlock(eastBatteryPos, Machines.BATTERY.get());
+
+        var lookup = helper.getLevel().registryAccess();
+        var generator = helper.getBlockEntity(generatorPos, MachineEntity.class);
+        var charge = new CompoundTag();
+        charge.putInt("energy", 10_000);
+        generator.loadAdditional(TagValueInput.create(ProblemReporter.DISCARDING, lookup, charge));
+        helper.assertValueEqual(generator.stored(), 10_000, "Generator charge setup");
+
+        var west = helper.getBlockEntity(westBatteryPos, MachineEntity.class);
+        var east = helper.getBlockEntity(eastBatteryPos, MachineEntity.class);
+        EnergyRoutes.resetStats();
+        for (int tick = 0; tick < 10; tick++) {
+            generator.tick();
+            west.tick();
+            east.tick();
+        }
+
+        helper.assertValueEqual(generator.stored() + west.stored() + east.stored(), 10_000,
+                "Energy must be conserved during distribution");
+        helper.assertTrue(west.stored() > 0, "West battery received nothing");
+        helper.assertTrue(east.stored() > 0, "East battery (via cable) received nothing");
+        int imbalance = Math.abs(west.stored() - east.stored());
+        helper.assertTrue(imbalance <= IndustrialConfig.TRANSFER_FE_PER_TICK.get(),
+                "Distribution must stay fair within one transfer budget, imbalance=" + imbalance);
+        helper.assertTrue(generator.transferCursor() > 0, "Round-robin cursor must advance");
+
+        var stats = EnergyRoutes.snapshot();
+        helper.assertTrue(stats.searches() >= 10, "Route searches must be counted");
+        helper.assertTrue(stats.cableVisits() >= 10, "Cable traversal must be counted");
+        helper.assertTrue(stats.maxCablesVisited() <= IndustrialConfig.CABLE_SEARCH_LIMIT.get(),
+                "Cable search exceeded the configured bound");
+
+        var saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, lookup);
+        generator.saveAdditional(saved);
+        var restored = new MachineEntity(BlockPos.ZERO, Machines.GENERATOR.get().defaultBlockState());
+        restored.loadAdditional(TagValueInput.create(ProblemReporter.DISCARDING, lookup, saved.buildResult()));
+        helper.assertValueEqual(restored.transferCursor(), generator.transferCursor(),
+                "Transfer cursor must persist");
+
+        helper.succeed();
+    }
+}

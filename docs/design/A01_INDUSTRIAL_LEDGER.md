@@ -1,0 +1,68 @@
+# A01 — Industrial ledger (baseline HEAD alpha.25, pre-rebalance)
+
+> Ledger energético/industrial medido no código da HEAD `f6b23cd` (+ TA-01/PE-01).
+> Nenhum valor abaixo foi alterado por este documento. Mudanças de valores do TA-03
+> exigem aprovação prévia do responsável (auditoria TA-03, item 2).
+
+## Geração
+
+| Fonte | Potência | Custo | Buffer | Observação |
+|---|---|---|---|---|
+| Gerador a carvão | 80 FE/t (config `generatorFePerTick`) | 1 carvão = 1.600 ticks → 128.000 FE/carvão | 40.000 FE | 3 geradores = 240 FE/t brutos (custo contínuo de carvão) |
+| Receptor orbital padrão | 64 FE/t (`DysonArray.STANDARD_CAPACITY`) | — (orbital) | 8.000 FE | Entrega limitada pela capacidade do receptor |
+| Receptor Dyson avançado | 256 FE/t (`ADVANCED_CAPACITY`) | — | 8.000 FE | Requer esfera completa |
+| Bônus Dyson | +8 FE/t por coletor, +8 FE/t por setor, +48 FE/t ao completar | 12 coletores máx. | — | Esfera completa: 96 + 48 + 48 = 192 FE/t sobre o legado |
+
+## Armazenamento
+
+| Item | Capacidade |
+|---|---|
+| Bateria MK I | 1.000.000 FE |
+| Bateria de energia escura | 8.000.000 FE |
+| Gerador (buffer) | 40.000 FE |
+| Prensa / Fundidor de liga | 20.000 FE cada |
+| Oxigenador / Controlador de pressão | 24.000 FE cada |
+| Refinaria orbital | 2.000 FE (recebimento limitado a 1 FE/t) |
+| Bomba de petróleo | 12.000 FE |
+| Refinaria de petróleo | 16.000 FE |
+| Sintetizador de antimatéria | 32.768 FE |
+| Receptor orbital | 8.000 FE |
+| Receptor de energia escura | 65.536 FE |
+| Drone de mineração local (buffer) | 48.000 FE |
+
+## Consumo (FE/operação = FE/t × ticks)
+
+| Processo | FE/t | Ticks | FE/operação |
+|---|---|---|---|
+| Prensa industrial | 40 (config `pressFePerTick`) | 100 | 4.000 |
+| Fundidor de liga | 40 | 160 | 6.400 |
+| Oxigenador | 40 | 300 | 12.000 |
+| Refinaria orbital | 1 | 200 | 200 |
+| Bomba de petróleo | 6 | 80 | 480 / balde de petróleo bruto |
+| Refinaria de petróleo | 8 | 100 | 800 |
+| Síntese de antimatéria | 128 | 600 | 76.800 |
+| Receptor de energia escura | 1 por unidade de trabalho | 60.000/célula | 60.000/célula (limitado pelo cap compartilhado do anel, 1–50 FE/t) |
+| Drone de mineração local | 20 | 100 | 2.000 / bloco |
+| Controlador de pressão (habitat ativo) | 1 | contínuo | 1 FE/t |
+
+## Transferência e rede (TA-02)
+
+- Teto por emissor: `transferFePerTick` = 1.000 FE/t (config, faixa 1–1000); handlers de gerador/bateria extraem no máximo 1.000 FE/t.
+- Busca de rota: BFS limitada por `cableSearchLimit` = 128 cabos (config, faixa 16–2048; antes constante fixa 128).
+- Antes do A01 inc. 1: o primeiro destino da ordem BFS recebia todo o orçamento do tick (ganancioso, sem rodízio).
+- A01 inc. 1 (valores inalterados): cotas iguais por destino com cursor round-robin persistente (`transfer_cursor` no BE), segunda passagem redistribui sobras; contadores de busca em `EnergyRoutes` (buscas, cabos visitados, destinos, máximo) para medição antes de qualquer cache de topologia.
+- Conservação: transferência transacional existente preservada (debita exatamente o aceito; battery↔battery continua bloqueado).
+
+## Leituras de ROI (sanidade, sem alteração)
+
+- 1 carvão (128.000 FE) ≈ 32 operações de prensa, 20 de fundidor ou 1,67 de síntese de antimatéria.
+- Bateria MK I (1M FE) ≈ 7,8 carvões de energia armazenada; bateria escura (8M) ≈ 62,5 carvões.
+- Síntese de antimatéria: 76.800 FE/operação ≈ 0,6 carvão — auditar ciclo síntese/aniquilação no TA-03 antes de qualquer buff.
+- Receptor avançado (256 FE/t) equivale à potência bruta de 3,2 geradores contínuos, sem custo de carvão, mas exige a esfera completa.
+
+## Decisões pendentes de aprovação (TA-03/TA-04)
+
+1. Escala de geração proposta na auditoria (carvão 80 → escura 1M FE/t) é hipótese, **não** aprovada; não aplicar sem aval.
+2. Proposta da prensa (manual 2→1) e eventual prensa avançada 1→2: impacto em T1/saves a avaliar.
+3. Expansão de configs server-side (TA-04): armazenamentos, taxas por máquina, custos de missão/combustível, limites de rede — defaults iguais aos atuais, validação por faixa.
+4. Medição de escala (TA-02 item 6): cenários com 100/500/1.000 máquinas e MSPT comparado ao baseline — ainda não executado; contadores já disponíveis.

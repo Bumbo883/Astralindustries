@@ -9,6 +9,7 @@ import dev.astralindustries.orbit.DysonArray;
 import dev.astralindustries.orbit.BlackHoleArray;
 import dev.astralindustries.orbit.OrbitalStation;
 import dev.astralindustries.rocket.FlightSite;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
@@ -92,6 +93,7 @@ public final class MachineEntity extends BlockEntity {
     private final MachineFluidTanks fluidTanks;
     private int burn;
     private int progress;
+    private int transferCursor;
     private Identifier activeRecipe;
     private Set<BlockPos> habitatAir = Set.of();
     private int habitatScanCountdown;
@@ -175,6 +177,7 @@ public final class MachineEntity extends BlockEntity {
     SynthesisLink synthesisLink() { return synthesisLink; }
     public EnergyHandler energy() { return energy; }
     int stored() { return energy.getAmountAsInt(); }
+    int transferCursor() { return transferCursor; }
     int workRemaining() {
         return switch (kind) {
             case GENERATOR -> burn;
@@ -235,27 +238,59 @@ public final class MachineEntity extends BlockEntity {
             active = process(recipe, input, stored, OrbitalRefiningRecipe.FE_PER_TICK);
         }
         if ((kind.generatesEnergy() || kind.storesEnergyForDistribution()) && stored() > 0) {
-            int budget = Math.min(IndustrialConfig.TRANSFER_FE_PER_TICK.get(), stored());
-            for (EnergyRoutes.Target target : EnergyRoutes.find(world, getBlockPos())) {
-                if (budget == 0) break;
-                if (kind.storesEnergyForDistribution() && world.getBlockEntity(target.pos()) instanceof MachineEntity other
-                        && other.kind.storesEnergyForDistribution()) continue;
-                EnergyHandler receiver = world.getCapability(Capabilities.Energy.BLOCK, target.pos(), target.face());
-                if (receiver == null || receiver == energy) continue;
-                try (Transaction tx = Transaction.openRoot()) {
-                    int moved = receiver.insert(budget, tx);
-                    if (moved > 0 && energy.extract(moved, tx) == moved) {
-                        tx.commit();
-                        budget -= moved;
-                        active = true;
-                    }
-                }
-            }
+            if (distributeEnergy(world)) active = true;
         }
         BlockState state = getBlockState();
         if (state.getValue(MachineBlock.ACTIVE) != active) {
             world.setBlock(getBlockPos(), state.setValue(MachineBlock.ACTIVE, active), Block.UPDATE_CLIENTS);
         }
+    }
+
+    /**
+     * Moves up to the per-tick transfer budget to reachable receivers (TA-02 fairness).
+     *
+     * <p>Eligible receivers first receive an equal share of the budget in round-robin order starting at a
+     * persistent cursor; a second pass redistributes whatever full or skipped receivers did not take.
+     * Every move runs in a transaction, so energy is conserved exactly: the source is debited precisely
+     * what the destination accepted, and uncommitted inserts roll back.
+     */
+    private boolean distributeEnergy(ServerLevel world) {
+        int budget = Math.min(IndustrialConfig.TRANSFER_FE_PER_TICK.get(), stored());
+        if (budget <= 0) return false;
+        var receivers = new ArrayList<EnergyHandler>();
+        for (EnergyRoutes.Target target : EnergyRoutes.find(world, getBlockPos())) {
+            if (kind.storesEnergyForDistribution() && world.getBlockEntity(target.pos()) instanceof MachineEntity other
+                    && other.kind.storesEnergyForDistribution()) continue;
+            EnergyHandler receiver = world.getCapability(Capabilities.Energy.BLOCK, target.pos(), target.face());
+            if (receiver == null || receiver == energy) continue;
+            receivers.add(receiver);
+        }
+        int count = receivers.size();
+        if (count == 0) return false;
+        int start = Math.floorMod(transferCursor, count);
+        int share = Math.max(1, budget / count);
+        boolean movedAny = false;
+        int lastServed = -1;
+        for (int pass = 0; pass < 2 && budget > 0; pass++) {
+            for (int i = 0; i < count && budget > 0; i++) {
+                int index = (start + i) % count;
+                int offer = pass == 0 ? Math.min(share, budget) : budget;
+                try (Transaction tx = Transaction.openRoot()) {
+                    int moved = receivers.get(index).insert(offer, tx);
+                    if (moved > 0 && energy.extract(moved, tx) == moved) {
+                        tx.commit();
+                        budget -= moved;
+                        movedAny = true;
+                        lastServed = index;
+                    }
+                }
+            }
+        }
+        if (lastServed >= 0) {
+            transferCursor = lastServed + 1;
+            setChanged();
+        }
+        return movedAny;
     }
 
     private boolean tickOrbitalReceiver(ServerLevel world, int stored) {
@@ -504,6 +539,7 @@ public final class MachineEntity extends BlockEntity {
         out.putInt("energy", stored());
         out.putInt("burn", burn);
         out.putInt("progress", progress);
+        out.putInt("transfer_cursor", transferCursor);
         if (kind == Kind.DARK_ENERGY_RECEIVER) out.putBoolean("dark_energy_work_units", true);
         out.storeNullable(recipeSaveKey(), Identifier.CODEC, activeRecipe);
         if (fluidTanks != null) fluidTanks.save(out);
@@ -522,6 +558,7 @@ public final class MachineEntity extends BlockEntity {
             savedProgress = Math.clamp(savedProgress, 0, 399) * kind.workTicks / 400;
         }
         progress = Math.clamp(savedProgress, 0, Math.max(0, kind.workTicks - 1));
+        transferCursor = Math.max(0, in.getIntOr("transfer_cursor", 0));
         activeRecipe = in.read(recipeSaveKey(), Identifier.CODEC).orElseGet(() ->
                 kind == Kind.PRESS && progress > 0 && in.getIntOr("input", 0) > 0
                         ? Identifier.fromNamespaceAndPath("astral_industries", "press_aerospace_plate")
