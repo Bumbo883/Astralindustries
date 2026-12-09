@@ -37,6 +37,10 @@ O mundo abriu sem erros no log, o JEI listou os itens e as máquinas existentes 
 
 Use **Minecraft 26.1.2**, **NeoForge 26.1.2.130** e **Java 25**. Instale o JAR anexo na pasta `mods`. O JEI é opcional (categorias industriais + receitas vanilla aparecem automaticamente quando instalado).
 
-O build e os **48 GameTests** passaram (mineração × 7 tiers de ferramenta, conservação/justiça de energia, idempotência logística, rotas, estoque e lote; o teste `rocket_crewed_route` falha de forma intermitente por timing e também falha no HEAD limpo). No cliente com JEI foram verificados os itens, as traduções (incluindo a correção de um JSON de lang que escondia o pt-BR), a receita manual 2 → 1 e os tiers de mineração com ferro/diamante/netherita. Saves antigos continuam funcionando, sem troca de IDs.
+O build e os **48 GameTests** passaram (mineração × 7 tiers de ferramenta, conservação/justiça de energia, idempotência logística, rotas, estoque e lote; o teste `rocket_crewed_route` falha de forma intermitente por timing e também falha no HEAD limpo). No cliente com JEI foram verificados os itens, as traduções (incluindo a correção de um JSON de lang que escondia o pt-BR), a receita manual 2 → 1 e os tiers de mineração com ferro/diamante/netherita. No Controle de Lançamento, em mundo de teste, foram verificados manualmente o botão de rota automática, Guardar/Retirar, o estoque e o lote ×2 com custo 28. A contagem automática e o lançamento com combustível ainda são cobertos apenas pelo GameTest `auto_route`. Saves antigos continuam funcionando, sem troca de IDs.
 
 **SHA-256 do JAR** `c63d43febccfa9e26f2854a99ae121ae87fc96c8822d19c466160a76d19fef77`
+
+## Correções pós-publicação (próximo build)
+
+A validação no cliente após a publicação encontrou três problemas de layout no Controle de Lançamento: o rótulo "Rota auto" ficava cortado, o aviso de status invadia os botões Guardar/Retirar e o rótulo de lote se sobrepunha à linha de custo. As correções já estão na branch principal e entram no próximo build. **Este JAR não foi alterado**; o texto acima descreve a versão publicada.
