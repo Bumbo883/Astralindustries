@@ -21,13 +21,14 @@ public final class StationModuleKitItem extends Item {
         var player = context.getPlayer();
         var site = FlightSite.at(context.getLevel());
         if (player == null || player.isSpectator() || site == null || site.surface() == null) return InteractionResult.PASS;
-        if (!module.isMount(context.getClickedPos()) || !context.getLevel().getBlockState(context.getClickedPos()).is(Blocks.IRON_BLOCK)) {
+        if (!context.getLevel().getBlockState(context.getClickedPos()).is(Blocks.IRON_BLOCK)) {
             if (!context.getLevel().isClientSide()) player.sendOverlayMessage(Component.translatable(
                     "message.astral_industries.station_module_mount_" + module.id()));
             return InteractionResult.FAIL;
         }
         if (!(context.getLevel() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
-        var result = PlanetaryStations.get(level).installModule(level, player.getUUID(), module);
+        var result = PlanetaryStations.get(level).installModule(level, player.getUUID(), module,
+                context.getClickedPos(), player.getDirection());
         player.sendOverlayMessage(Component.translatable("message.astral_industries.station_module_" + result.name().toLowerCase(Locale.ROOT)));
         if (result != PlanetaryStations.ModuleResult.SUCCESS) return InteractionResult.FAIL;
         context.getItemInHand().consume(1, player);

@@ -27,6 +27,7 @@ public final class PlanetaryStationsGameTest {
         event.register(Registries.TEST_FUNCTION, registry -> {
             registry.register(id("planetary_station_dispatch"), (Consumer<GameTestHelper>) PlanetaryStationsGameTest::dispatch);
             registry.register(id("planetary_station_structure"), (Consumer<GameTestHelper>) PlanetaryStationsGameTest::structure);
+            registry.register(id("station_layout_shifted"), (Consumer<GameTestHelper>) PlanetaryStationsGameTest::shiftedLayout);
         });
     }
 
@@ -183,6 +184,33 @@ public final class PlanetaryStationsGameTest {
         helper.assertValueEqual(StationModule.STORAGE.mount(shifted), new BlockPos(33, 80, 7), "Shifted storage mount");
         helper.assertTrue(StationModule.STORAGE.isMount(new BlockPos(34, 80, 7), shifted), "Shifted storage origin must accept kits");
         helper.assertValueEqual(StationModule.STORAGE.origin(), new BlockPos(2, 80, 7), "Legacy storage origin must be unchanged");
+        helper.succeed();
+    }
+
+    private static void shiftedLayout(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var origin = helper.absolutePos(new BlockPos(2, 2, 2));
+        var layout = new OrbitalStation.Layout(origin);
+        for (var pos : BlockPos.betweenClosed(layout.core(), layout.end())) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        helper.assertValueEqual(OrbitalStation.preparePlanetary(level, layout), layout.dock(), "Shifted planetary station dock position");
+        helper.assertTrue(level.getBlockState(layout.core()).is(Blocks.BEDROCK), "Shifted station core marker missing");
+        helper.assertTrue(level.getBlockState(layout.dock()).is(Machines.ROCKET_LAUNCH_PAD.get()), "Shifted station dock pad missing");
+        helper.assertTrue(level.getBlockState(StationModule.STORAGE.mount(layout)).is(Blocks.IRON_BLOCK), "Shifted storage mount missing");
+        helper.assertValueEqual(OrbitalStation.preparePlanetary(level, layout), layout.dock(), "Shifted station must be detected as existing");
+
+        var freeOrigin = layout.dock().offset(12, 0, 12);
+        for (var pos : BlockPos.betweenClosed(freeOrigin.offset(0, -1, -4), freeOrigin.offset(10, 5, 4))) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        level.setBlock(freeOrigin.offset(1, -1, 0), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        helper.assertTrue(StationModule.LABORATORY.build(level, layout, freeOrigin, net.minecraft.core.Direction.EAST),
+                "Free module must build at a custom mount along the given axis");
+        helper.assertTrue(level.getBlockState(freeOrigin.offset(6, 0, -2)).is(Machines.ORBITAL_REFINER.get()),
+                "Free laboratory refiner missing at the expected offset");
+        helper.assertFalse(StationModule.LABORATORY.build(level, layout, freeOrigin, net.minecraft.core.Direction.EAST),
+                "Free module must not overwrite its own footprint");
         helper.succeed();
     }
 }

@@ -76,6 +76,11 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Free-form station modules (A03 inc. 5 / TA-07) — next build, not in the published jar
+
+- Station module kits now also work on **any iron block** at a commissioned station you own: the module footprint extends from the clicked mount along the direction you are facing. The three legacy mounts keep their original orientation and footprints, and the owner gate is unchanged (non-owners still get `station_module_not_owner`, kit not consumed).
+- Validation: `build --offline` successful; `runGameTestServer` 50/50 (free-placement build + refiner position assertions in `station_layout_shifted`); both lang JSONs parsed. In-game free placement pending manual check.
+
 ### Per-player station slots (A03 inc. 4 / TA-07) — next build, not in the published jar
 
 - **Earth station dock slots**: each pilot gets a station slot (slot 0 = legacy layout; further slots offset +64 blocks in X) assigned on first docking and persisted in `EarthStationRegistry`. First arrival without a registered pad now prepares the pilot's own layout; returning pilots keep using their registered pad.

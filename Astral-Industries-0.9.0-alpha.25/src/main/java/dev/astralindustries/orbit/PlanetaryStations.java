@@ -8,6 +8,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -163,7 +165,7 @@ public final class PlanetaryStations extends SavedData {
         return station != null && station.sender().equals(player);
     }
 
-    ModuleResult installModule(ServerLevel level, UUID installer, StationModule module) {
+    ModuleResult installModule(ServerLevel level, UUID installer, StationModule module, BlockPos mountPos, Direction mountAxis) {
         var orbit = FlightSite.at(level);
         var target = orbit == null ? null : SurveyTarget.at(orbit.surface());
         if (target == null) return ModuleResult.NO_STATION;
@@ -173,7 +175,11 @@ public final class PlanetaryStations extends SavedData {
         if (station == null) return ModuleResult.NO_STATION;
         var gate = moduleGate(station.sender(), station.commissioned(), station.modules(), installer, module);
         if (gate != null) return gate;
-        if (!module.build(level, layoutFor(key, level))) return ModuleResult.BLOCKED;
+        var layout = layoutFor(key, level);
+        boolean built = module.isMount(mountPos, layout)
+                ? module.build(level, layout)
+                : module.build(level, layout, mountPos, mountAxis);
+        if (!built) return ModuleResult.BLOCKED;
         stations.put(key, station.with(module));
         setDirty();
         return ModuleResult.SUCCESS;
