@@ -32,7 +32,8 @@ public final class DarkEnergyProgressionGameTest {
 
     private static void progression(GameTestHelper helper) {
         var ore = Machines.PROXIMA_CRYSTAL_ORE.get().defaultBlockState();
-        helper.assertTrue(new ItemStack(Items.DIAMOND_PICKAXE).isCorrectToolForDrops(ore), "Diamond pickaxe must harvest the ore");
+        helper.assertFalse(new ItemStack(Items.DIAMOND_PICKAXE).isCorrectToolForDrops(ore), "Diamond pickaxe must not harvest the ore");
+        helper.assertTrue(new ItemStack(Items.NETHERITE_PICKAXE).isCorrectToolForDrops(ore), "Netherite pickaxe must harvest the ore");
         helper.assertFalse(new ItemStack(Items.IRON_PICKAXE).isCorrectToolForDrops(ore), "Iron pickaxe must not harvest the ore");
 
         var level = helper.getLevel();

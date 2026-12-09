@@ -202,6 +202,14 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
             reward.add(new ItemStack(target.roverReward(), payloadTier + 1));
         }
         if (status == MissionStatus.DRONE_READY) {
+            // Missions launched before the module-tier rule must not deliver blocked resources when claimed.
+            if (payloadTier < PlanetaryMiningRules.requiredModuleTier(target)) {
+                player.sendOverlayMessage(Component.translatable(
+                        "message.astral_industries.planetary_drone_module_required"));
+                data.complete(target, player.getUUID(), status);
+                player.getInventory().setChanged();
+                return true;
+            }
             int discoveryTier = data.planet(target, player.getUUID()).discoveryTier();
             reward.add(new ItemStack(target.resource(1), 2 + 2 * payloadTier));
             if (payloadTier >= 2 && discoveryTier >= 2) {

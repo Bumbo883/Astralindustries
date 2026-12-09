@@ -22,7 +22,7 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
     public static final int SATELLITE_DURATION = 200, ROVER_DURATION = 400, DRONE_DURATION = 600;
 
     public enum Route { EARTH_ORBIT, MOON_ORBIT, MOON_SURFACE, STATION, SOLAR_ORBIT, PLANETARY_STATION, DYSON, BLACK_HOLE }
-    public enum Status { NO_ROCKET, EMPTY, OBSTRUCTED, FUEL, BUSY, TARGET_TIER, SATELLITE_REQUIRED, ROVER_REQUIRED, LIMIT, READY, COUNTDOWN, ASCENT, RETURNING, VISIT_REQUIRED, STATION_RESERVED, COLLECTORS_REQUIRED, INTERSTELLAR_REQUIRED, BLACK_HOLE_PAYLOAD_REQUIRED }
+    public enum Status { NO_ROCKET, EMPTY, OBSTRUCTED, FUEL, BUSY, TARGET_TIER, SATELLITE_REQUIRED, ROVER_REQUIRED, LIMIT, READY, COUNTDOWN, ASCENT, RETURNING, VISIT_REQUIRED, STATION_RESERVED, COLLECTORS_REQUIRED, INTERSTELLAR_REQUIRED, BLACK_HOLE_PAYLOAD_REQUIRED, MODULE_TIER }
 
     public static CargoMission of(ItemStack cargo) { return of(cargo, SurveyTarget.MOON); }
 
@@ -91,6 +91,9 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
             return logistics.hasSlot(orbital) ? Status.READY : Status.LIMIT;
         }
         if (tier < target.tier()) return Status.TARGET_TIER;
+        if (planetary == MissionType.DRONE && tier < PlanetaryMiningRules.requiredModuleTier(target)) {
+            return Status.MODULE_TIER;
+        }
         if (data.view(target, owner.getUUID(), now) != MissionStatus.IDLE) return Status.BUSY;
         var planet = data.planet(target, owner.getUUID());
         if (planetary == MissionType.ROVER && planet.activeSatellites() == 0

@@ -23,6 +23,10 @@ public final class AstralIndustries {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MoonSurvival::onPlayerTick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MoonSurvival::onPlayerChangedDimension);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MoonSurvival::onLivingFall);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                dev.astralindustries.orbit.PlanetaryMiningRules::onHarvestCheck);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                dev.astralindustries.orbit.PlanetaryMiningRules::onExplosionDetonate);
         dev.astralindustries.fauna.PlanetFauna.register(bus);
         AstralContent.register(bus);
         dev.astralindustries.industrial.PressRecipe.register(bus);

@@ -11,7 +11,7 @@
     "C": "astral_industries:advanced_circuit",
     "E": "astral_industries:energy_cell",
     "A": "astral_industries:mining_drone_tier_2",
-    "I": "minecraft:diamond_pickaxe"
+    "I": "minecraft:netherite_pickaxe"
   },
   "result": {
     "id": "astral_industries:mining_drone_tier_3"

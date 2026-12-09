@@ -30,6 +30,7 @@ public final class MiningDroneEntity extends BlockEntity {
     private BlockPos target;
     private int progress;
     private int scanCountdown;
+    private int miningTier = 1;
 
     public MiningDroneEntity(BlockPos pos, BlockState state) {
         super(Machines.DRONE_ENTITY.get(), pos, state);
@@ -39,6 +40,19 @@ public final class MiningDroneEntity extends BlockEntity {
     public EnergyHandler energy() { return energy; }
     public int storedEnergy() { return energy.getAmountAsInt(); }
     public int progress() { return progress; }
+    public int miningTier() { return miningTier; }
+
+    /** Installs a mining module; modules can be replaced by a higher tier but never downgraded. */
+    public boolean installModule(int tier) {
+        if (tier <= miningTier || tier > 3) return false;
+        miningTier = tier;
+        setChanged();
+        return true;
+    }
+
+    private boolean moduleAllows(ServerLevel world, BlockState state) {
+        return miningTier >= PlanetaryMiningRules.requiredModuleTier(world.dimension().identifier());
+    }
 
     public void tick() {
         if (!(getLevel() instanceof ServerLevel world)) return;
@@ -51,6 +65,7 @@ public final class MiningDroneEntity extends BlockEntity {
                 }
             }
             if (target != null && isOre(world.getBlockState(target)) && storedEnergy() >= FE_PER_TICK
+                    && moduleAllows(world, world.getBlockState(target))
                     && canStore(dropFor(world.getBlockState(target)))) {
                 energy.set(storedEnergy() - FE_PER_TICK);
                 progress++;
@@ -103,7 +118,9 @@ public final class MiningDroneEntity extends BlockEntity {
 
     private void mineTarget(ServerLevel world) {
         if (target == null) return;
-        ItemStack result = dropFor(world.getBlockState(target));
+        BlockState state = world.getBlockState(target);
+        if (!moduleAllows(world, state)) { progress = 0; return; }
+        ItemStack result = dropFor(state);
         if (result.isEmpty() || !canStore(result)) { progress = MINING_TICKS - 1; return; }
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
             ItemStack current = inventory.getItem(slot);
@@ -122,6 +139,7 @@ public final class MiningDroneEntity extends BlockEntity {
         super.saveAdditional(out);
         out.putInt("energy", storedEnergy());
         out.putInt("progress", progress);
+        out.putInt("mining_tier", miningTier);
         for (int slot = 0; slot < inventory.getContainerSize(); slot++)
             out.store("slot_" + slot, ItemStack.OPTIONAL_CODEC, inventory.getItem(slot));
         out.putBoolean("has_target", target != null);
@@ -134,6 +152,7 @@ public final class MiningDroneEntity extends BlockEntity {
         super.loadAdditional(in);
         energy.set(Math.clamp(in.getIntOr("energy", 0), 0, ENERGY_CAPACITY));
         progress = Math.clamp(in.getIntOr("progress", 0), 0, MINING_TICKS - 1);
+        miningTier = Math.clamp(in.getIntOr("mining_tier", 1), 1, 3);
         for (int slot = 0; slot < inventory.getContainerSize(); slot++)
             inventory.setItem(slot, in.read("slot_" + slot, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
         target = in.getBooleanOr("has_target", false)

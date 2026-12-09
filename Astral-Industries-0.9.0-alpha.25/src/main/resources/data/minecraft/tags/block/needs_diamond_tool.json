@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "astral_industries:proxima_crystal_ore"
+    "astral_industries:lunar_iron_ore",
+    "astral_industries:lunar_crystal_ore",
+    "astral_industries:lunar_ice_ore",
+    "astral_industries:martian_crystal_ore",
+    "astral_industries:martian_hematite_ore",
+    "astral_industries:europa_salt_ore",
+    "astral_industries:titan_compound_ore",
+    "astral_industries:asterite_ore"
   ]
 }

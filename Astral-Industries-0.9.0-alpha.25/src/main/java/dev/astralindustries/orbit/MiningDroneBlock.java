@@ -1,12 +1,15 @@
 package dev.astralindustries.orbit;
 
+import dev.astralindustries.registry.AstralContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -39,6 +42,30 @@ public final class MiningDroneBlock extends Block implements EntityBlock {
         return level.isClientSide() ? null : (world, pos, blockState, be) -> {
             if (be instanceof MiningDroneEntity drone) drone.tick();
         };
+    }
+
+    @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+            Player player, InteractionHand hand, BlockHitResult hit) {
+        int tier = moduleTier(stack);
+        if (tier <= 0) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (!(level.getBlockEntity(pos) instanceof MiningDroneEntity drone)) return InteractionResult.PASS;
+        if (drone.miningTier() >= tier) {
+            if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable(
+                    "message.astral_industries.drone_module_installed", drone.miningTier()));
+            return InteractionResult.CONSUME;
+        }
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
+        if (!drone.installModule(tier)) return InteractionResult.PASS;
+        if (!player.getAbilities().instabuild) stack.shrink(1);
+        player.sendOverlayMessage(Component.translatable(
+                "message.astral_industries.drone_module_installed", tier));
+        return InteractionResult.CONSUME;
+    }
+
+    private static int moduleTier(ItemStack stack) {
+        if (stack.is(AstralContent.MINING_DRONE_TIER_2.get())) return 2;
+        if (stack.is(AstralContent.MINING_DRONE_TIER_3.get())) return 3;
+        return 0;
     }
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {

@@ -97,10 +97,13 @@ public final class TitanProgressionGameTest {
             var key = ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, ore));
             helper.assertTrue(placedFeatures.get(key).isPresent(), "Missing ore generation rule for " + ore);
         }
-        helper.assertTrue(Machines.EUROPA_SALT_ORE.get().defaultBlockState().is(BlockTags.NEEDS_IRON_TOOL),
-                "Europa salt ore lacks the tool requirement");
-        helper.assertTrue(Machines.TITAN_COMPOUND_ORE.get().defaultBlockState().is(BlockTags.NEEDS_IRON_TOOL),
-                "Titan compound ore lacks the tool requirement");
+        helper.assertTrue(Machines.EUROPA_SALT_ORE.get().defaultBlockState().is(BlockTags.NEEDS_DIAMOND_TOOL),
+                "Europa salt ore lacks the diamond tool requirement");
+        helper.assertTrue(Machines.TITAN_COMPOUND_ORE.get().defaultBlockState().is(BlockTags.NEEDS_DIAMOND_TOOL),
+                "Titan compound ore lacks the diamond tool requirement");
+        helper.assertTrue(Machines.TRITON_CRYSTAL_ORE.get().defaultBlockState()
+                        .is(net.neoforged.neoforge.common.Tags.Blocks.NEEDS_NETHERITE_TOOL),
+                "Triton crystal ore lacks the netherite tool requirement");
         helper.succeed();
     }
 

@@ -1,6 +1,7 @@
 package dev.astralindustries.client;
 
 import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.orbit.PlanetaryMiningRules;
 import dev.astralindustries.registry.Machines;
 import dev.astralindustries.rocket.FlightMapMenu;
 import dev.astralindustries.rocket.FlightSite;
@@ -188,6 +189,13 @@ public final class FlightMapScreen extends AbstractContainerScreen<FlightMapMenu
             g.text(font, text("thermal_equipment"), 130, 181, AMBER, false);
         } else if (dev.astralindustries.moon.MoonSurvival.requiresReinforcedPressure(target)) {
             g.text(font, text("reinforced_equipment"), 130, 181, AMBER, false);
+        }
+        FlightSite surface = target != null && target.surface() != null ? target.surface() : target;
+        int miningTier = surface == null ? 0 : PlanetaryMiningRules.requiredModuleTier(surface.dimension());
+        if (miningTier == 2) {
+            g.text(font, text("mining_diamond"), 130, 192, AMBER, false);
+        } else if (miningTier == 3) {
+            g.text(font, text("mining_netherite"), 130, 192, AMBER, false);
         }
         FlightMapMenu.Status status = menu.status(selected);
         if (status != FlightMapMenu.Status.READY) {
