@@ -45,7 +45,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
     private final DataSlot shipment = DataSlot.standalone();
     private final DataSlot shipmentSeconds = DataSlot.standalone();
     private final DataSlot receiverCapacity = DataSlot.standalone();
-    private final SimpleContainerData dysonSectors = new SimpleContainerData(DysonArray.SECTORS * 3);
+    private final SimpleContainerData dysonSectors = new SimpleContainerData(DysonArray.SECTORS * 3 + 3);
     private long capacityChecked = Long.MIN_VALUE;
 
     public PlanetaryControllerMenu(int id, Inventory inventory) {
@@ -103,6 +103,9 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
     public int dysonCollectors(int sector) { return dysonSectors.get(sector * 3); }
     public int dysonSegments(int sector) { return dysonSectors.get(sector * 3 + 1); }
     public int dysonSeconds(int sector) { return dysonSectors.get(sector * 3 + 2); }
+    public int dysonRemainingParts() { return dysonSectors.get(DysonArray.SECTORS * 3); }
+    public int dysonRemainingFuel() { return dysonSectors.get(DysonArray.SECTORS * 3 + 1); }
+    public boolean dysonAwaitingCollectors() { return dysonSectors.get(DysonArray.SECTORS * 3 + 2) != 0; }
 
     private void updateStatus() {
         access.execute((level, pos) -> {
@@ -148,6 +151,9 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
                     dysonSectors.set(sector * 3 + 1, dyson.segments(sector));
                     dysonSectors.set(sector * 3 + 2, dyson.remainingSeconds(sector, now));
                 }
+                dysonSectors.set(DysonArray.SECTORS * 3, dyson.remainingParts());
+                dysonSectors.set(DysonArray.SECTORS * 3 + 1, dyson.remainingFuel());
+                dysonSectors.set(DysonArray.SECTORS * 3 + 2, dyson.awaitingCollectors() ? 1 : 0);
                 wing.set(orbital.count(Payload.HABITAT));
                 Payload pending = orbital.pending(owner.getUUID());
                 shipment.set(pending == null ? 0 : pending.ordinal() + 1);

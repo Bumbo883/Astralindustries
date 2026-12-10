@@ -326,7 +326,7 @@ public final class MachineEntity extends BlockEntity {
         var dyson = DysonArray.get(world);
         logistics.update(now);
         dyson.deliver(now);
-        int rate = Math.min(dyson.generation(logistics.solarRate()), capacity);
+        int rate = dyson.drawSolar(now, logistics.solarRate(), Math.min(capacity, kind.capacity() - stored));
         if (rate == 0 || stored == kind.capacity()) return false;
         energy.set(Math.min(kind.capacity(), stored + rate));
         return true;

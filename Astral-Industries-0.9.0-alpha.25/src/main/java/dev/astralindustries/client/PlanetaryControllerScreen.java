@@ -224,6 +224,8 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
             g.text(font, value("dyson_sector_row", sector + 1, collectors, segments), 14, y, TEXT, false);
             if (seconds > 0) g.text(font, value("dyson_timer", seconds), 118, y, AMBER, false);
         }
+        g.text(font, value("dyson_remaining", menu.dysonRemainingParts(), menu.dysonRemainingFuel()), 14, 186, TEXT, false);
+        if (menu.dysonAwaitingCollectors()) g.text(font, label("dyson_bottleneck_collectors"), 14, 196, AMBER, false);
         g.text(font, label(complete == DysonArray.SECTORS ? "dyson_complete" : "dyson_incomplete"), 167, 154,
                 complete == DysonArray.SECTORS ? CYAN : AMBER, false);
         g.text(font, value("dyson_progress", complete, DysonArray.SECTORS), 14, 171, TEXT, false);

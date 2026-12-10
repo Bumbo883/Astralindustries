@@ -156,7 +156,53 @@ public final class DysonArray extends SavedData {
     }
 
     public int collectorCount() { return sectors.stream().mapToInt(Sector::collectors).sum(); }
+
+    // A06: shared authoritative per-tick budget. Receivers draw from one pool, so extra
+    // receivers split the output instead of multiplying it. In-memory only (resets each tick).
+    private long budgetTick = Long.MIN_VALUE;
+    private int budgetRemaining;
+
+    /** Draws up to `request` FE from this tick's shared sphere output; sum of draws never exceeds it. */
+    public int drawSolar(long now, int legacyRate, int request) {
+        if (budgetTick != now) {
+            budgetTick = now;
+            budgetRemaining = generation(legacyRate);
+        }
+        int granted = Math.min(Math.max(request, 0), Math.max(budgetRemaining, 0));
+        budgetRemaining -= granted;
+        return granted;
+    }
     public int completedSectors() { return (int) sectors.stream().filter(Sector::complete).count(); }
+
+    /** A06 projection: parts still missing to finish the sphere. */
+    public int remainingParts() {
+        int remaining = 0;
+        for (Sector sector : sectors) {
+            remaining += COLLECTORS_PER_SECTOR - sector.collectors();
+            remaining += SEGMENTS_PER_SECTOR - sector.segments();
+        }
+        return remaining;
+    }
+
+    /** A06 projection: fuel still needed to finish the sphere at current costs. */
+    public int remainingFuel() {
+        int fuel = 0;
+        for (Sector sector : sectors) {
+            fuel += (COLLECTORS_PER_SECTOR - sector.collectors()) * Part.COLLECTOR.fuel();
+            fuel += (SEGMENTS_PER_SECTOR - sector.segments()) * Part.SEGMENT.fuel();
+        }
+        return fuel;
+    }
+
+    /** A06 bottleneck: next requirement blocking progress, if any. */
+    public boolean awaitingCollectors() {
+        return sectors.stream().anyMatch(sector -> sector.collectors() < COLLECTORS_PER_SECTOR
+                && sector.segments() < SEGMENTS_PER_SECTOR);
+    }
+
+    public boolean anyInTransit() {
+        return sectors.stream().anyMatch(sector -> sector.pending().isPresent());
+    }
     public int generation(int legacy) {
         return legacy + FE_PER_COLLECTOR * collectorCount() + FE_PER_SECTOR * completedSectors()
                 + (completedSectors() == SECTORS ? COMPLETION_BONUS : 0);

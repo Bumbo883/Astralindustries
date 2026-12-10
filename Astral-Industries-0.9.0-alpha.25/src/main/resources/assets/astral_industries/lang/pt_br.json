@@ -499,6 +499,8 @@
   "screen.astral_industries.dyson_sector_row": "%s       %s/2           %s/2",
   "screen.astral_industries.dyson_timer": "%ss",
   "screen.astral_industries.dyson_progress": "Setores concluídos %s/%s",
+  "screen.astral_industries.dyson_remaining": "Faltam: %s peças / %s combustível",
+  "screen.astral_industries.dyson_bottleneck_collectors": "Próximo: coletores antes dos segmentos",
   "screen.astral_industries.dyson_generation": "Geração %s FE/t",
   "screen.astral_industries.dyson_receiver": "Receptor %s FE/t",
   "screen.astral_industries.dyson_receiver_unloaded": "Estação fora de alcance",

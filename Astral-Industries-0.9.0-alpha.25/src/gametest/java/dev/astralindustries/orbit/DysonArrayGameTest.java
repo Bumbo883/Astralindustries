@@ -80,6 +80,13 @@ public final class DysonArrayGameTest {
         helper.assertValueEqual(restore(array).completedSectors(), DysonArray.SECTORS, "Full sphere must persist");
         helper.assertValueEqual(array.generation(0), 192, "Sphere generation and completion bonus");
 
+        // A06: receivers share one authoritative per-tick budget instead of multiplying output.
+        long budgetTick = start + 10_000;
+        helper.assertValueEqual(array.drawSolar(budgetTick, 0, 256), 192, "First receiver takes the whole sphere output");
+        helper.assertValueEqual(array.drawSolar(budgetTick, 0, 256), 0, "Second receiver must not duplicate the same tick");
+        helper.assertValueEqual(array.drawSolar(budgetTick + 1, 0, 100), 100, "Next tick allows a fresh draw");
+        helper.assertValueEqual(array.drawSolar(budgetTick + 1, 0, 500), 92, "Remaining budget is capped by the sphere output");
+
         var port = OrbitalStation.SOLAR_RECEIVER;
         var oldPort = level.getBlockState(port);
         var oldAbove = level.getBlockState(port.above());

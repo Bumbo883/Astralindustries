@@ -76,6 +76,15 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Shared Dyson output and progress projection (A06 inc. 1) — next build, not in the published jar
+
+> **Graphic change — patch notes.** The Dyson tab gains two text lines (remaining parts/fuel and the current bottleneck); no textures or layouts changed beyond those rows. No save-format change (the projection is computed from installed parts; the shared budget is in-memory per tick).
+
+- **Fixed a real A06 defect**: every Dyson receiver was granted `min(generation, capacity)` per tick, so N receivers multiplied the sphere output. Output is now one authoritative per-tick budget (`DysonArray.drawSolar`): receivers draw from the same pool and the sum of draws never exceeds the sphere's generation. Behaviour with a single receiver is unchanged.
+- **Progress projection** in the Dyson tab: remaining parts and remaining fuel to finish the sphere, plus a bottleneck line ("Next: collectors before segments") when a sector still needs collectors. Values are derived from installed parts, so in-transit shipments are not counted as installed.
+- Evidence (`docs/release/a06-inc1/dyson-projection.png`): empty sphere shows 24 parts / 408 fuel (12 collectors × 14 + 12 segments × 20) and the collectors-first bottleneck.
+- Validation: `build --offline` successful; `runGameTestServer` 52/52 (new assertions: first receiver takes the full output, second receiver in the same tick gets 0, fresh budget next tick, and the remainder is capped).
+
 ### Orbital observatory (A05 inc. 4 / AS-08) — next build, not in the published jar
 
 > **Graphic change — patch notes.** New block `astral_industries:orbital_observatory` (placeholder iron-block model/texture until the VO art gate) with blockstate, block model and item definition. No existing assets changed. Also includes the missing `OrbitalStation.preparePlanetary(level, layout)` overload that A03 inc. 4 needed (it had stayed out of that commit, leaving HEAD without the variant `PlanetaryStations` calls).

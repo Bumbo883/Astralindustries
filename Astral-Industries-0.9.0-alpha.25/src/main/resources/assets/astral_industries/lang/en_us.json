@@ -499,6 +499,8 @@
   "screen.astral_industries.dyson_sector_row": "%s       %s/2           %s/2",
   "screen.astral_industries.dyson_timer": "%ss",
   "screen.astral_industries.dyson_progress": "Sectors complete %s/%s",
+  "screen.astral_industries.dyson_remaining": "Remaining: %s parts / %s fuel",
+  "screen.astral_industries.dyson_bottleneck_collectors": "Next: collectors before segments",
   "screen.astral_industries.dyson_generation": "Generation %s FE/t",
   "screen.astral_industries.dyson_receiver": "Receiver %s FE/t",
   "screen.astral_industries.dyson_receiver_unloaded": "Station out of range",
