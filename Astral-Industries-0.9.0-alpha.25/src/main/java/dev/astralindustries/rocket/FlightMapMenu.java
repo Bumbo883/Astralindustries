@@ -26,7 +26,10 @@ public final class FlightMapMenu extends AbstractContainerMenu {
     private static final int FIRST_DEPARTURE_FUEL = FIRST_STATUS + ROUTES;
     private static final int INVALID = -1;
     private final BoardableRocketEntity rocket;
-    private final SimpleContainerData data = new SimpleContainerData(FIRST_DEPARTURE_FUEL + ROUTES);
+    // A06 inc. 3: megastructure snapshot (server-authoritative, synced through this menu).
+    private static final int DYSON_SECTORS = FIRST_DEPARTURE_FUEL + ROUTES;
+    private static final int RING_PAIRS = DYSON_SECTORS + 1;
+    private final SimpleContainerData data = new SimpleContainerData(RING_PAIRS + 1);
     private final Map<String, Integer> fuelPlans = new HashMap<>();
     private long lastFuelPlanRefresh = Long.MIN_VALUE;
 
@@ -92,6 +95,11 @@ public final class FlightMapMenu extends AbstractContainerMenu {
         data.set(FIRST_STATUS + PRACTICE, linked == null && !rocket.isLandingModule() && RocketItem.destination(stack).isEmpty()
                 ? Status.READY.ordinal() : Status.HERE.ordinal());
         data.set(FIRST_DEPARTURE_FUEL + PRACTICE, RocketLaunchPadBlock.FUEL_COST);
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            data.set(DYSON_SECTORS, dev.astralindustries.orbit.DysonArray.get(server).completedSectors());
+            data.set(RING_PAIRS, dev.astralindustries.orbit.BlackHoleArray.get(server)
+                    .activePairs());
+        }
     }
 
     private void updateDepartureFuel(Player player, int option, Status status, FlightSite target, RocketProfile profile) {
@@ -139,6 +147,8 @@ public final class FlightMapMenu extends AbstractContainerMenu {
     }
 
     public int tier() { return data.get(TIER); }
+    public int dysonSectors() { return data.get(DYSON_SECTORS); }
+    public int ringPairs() { return data.get(RING_PAIRS); }
     public FlightSite origin() { return siteAt(data.get(ORIGIN)); }
 
     public FlightSite destination(int route) {

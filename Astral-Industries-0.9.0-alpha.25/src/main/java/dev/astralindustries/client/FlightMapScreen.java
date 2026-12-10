@@ -181,6 +181,7 @@ public final class FlightMapScreen extends AbstractContainerScreen<FlightMapMenu
         g.text(font, title, 10, 10, TEXT, false);
         if (menu.tier() == 0 || menu.origin() == null) return;
         g.text(font, text("origin", menu.origin().label(), menu.tier()), 12, 207, MUTED, false);
+        g.text(font, text("megastructures", menu.dysonSectors(), menu.ringPairs()), 12, 196, MUTED, false);
 
         FlightSite target = menu.destination(selected);
         Component name = target == null ? text(selected == FlightMapMenu.PRACTICE ? "practice" : "linked") : target.label();

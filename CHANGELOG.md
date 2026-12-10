@@ -76,6 +76,14 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Megastructure snapshot on the star map (A06 inc. 3 / AS-07) — next build, not in the published jar
+
+> **Graphic change — patch notes.** The flight map gains one muted line (`Dyson X/6 sectors - Ring Y/50 pairs`). No textures changed. The line was first placed at y=218 and moved to y=196 because the panel is 222 px tall (it would have been clipped).
+
+- The map now carries a compact, server-authoritative megastructure snapshot: completed Dyson sectors and active accretion-ring pairs. Values travel in the existing flight-map menu data slots (same sync path as fuel/status), so no new network channel and no per-frame traffic; they refresh whenever the menu broadcasts.
+- Values come from the saved data, so in-transit cargo never counts as installed.
+- Validation: `build --offline` successful; `runGameTestServer` 52/52. **In-game capture not obtained**: automated rocket deployment on the test deck failed repeatedly (cargo and T1), so I could not open the flight map to photograph the line. Layout was checked against the panel size (y=196 inside 222) and the left column is free at that row; the owner should confirm visually.
+
 ### Accretion ring projection (A06 inc. 2) — next build, not in the published jar
 
 > **Graphic change — patch notes.** The Interferometer screen gains one text line (remaining collectors/stabilizers and fuel, amber when a stabilizer is waiting for its collector); no textures changed. First layout attempt overlapped the orbit buttons and was moved to its own row (y=164) before shipping.
