@@ -74,6 +74,8 @@ public final class Machines {
             p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<dev.astralindustries.orbit.RadioObservatoryBlock> RADIO_OBSERVATORY = BLOCKS.registerBlock("radio_observatory", dev.astralindustries.orbit.RadioObservatoryBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<dev.astralindustries.orbit.OrbitalObservatoryBlock> ORBITAL_OBSERVATORY = BLOCKS.registerBlock("orbital_observatory", dev.astralindustries.orbit.OrbitalObservatoryBlock::new,
+            p -> p.strength(3.5f).requiresCorrectToolForDrops());
     public static final DeferredBlock<PlanetaryControllerBlock> PLANETARY_CONTROLLER = BLOCKS.registerBlock(
             "planetary_controller", PlanetaryControllerBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<InterferometerBlock> HORIZON_INTERFEROMETER = BLOCKS.registerBlock(
@@ -86,6 +88,8 @@ public final class Machines {
             () -> new BlockEntityType<>(MiningDroneEntity::new, MINING_DRONE.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.astralindustries.orbit.RadioObservatoryEntity>> RADIO_OBSERVATORY_ENTITY = ENTITIES.register("radio_observatory",
             () -> new BlockEntityType<>(dev.astralindustries.orbit.RadioObservatoryEntity::new, RADIO_OBSERVATORY.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.astralindustries.orbit.OrbitalObservatoryEntity>> ORBITAL_OBSERVATORY_ENTITY = ENTITIES.register("orbital_observatory",
+            () -> new BlockEntityType<>(dev.astralindustries.orbit.OrbitalObservatoryEntity::new, ORBITAL_OBSERVATORY.get()));
     private static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS =
             DeferredRegister.create(Registries.MENU, AstralIndustries.MOD_ID);
     public static final DeferredHolder<net.minecraft.world.inventory.MenuType<?>, net.minecraft.world.inventory.MenuType<MachineMenu>> MENU =
@@ -197,6 +201,7 @@ public final class Machines {
         AstralContent.ITEMS.registerSimpleBlockItem(LUNAR_ICE_ORE, p -> p);
         AstralContent.ITEMS.registerItem("mining_drone", p -> new MiningDroneItem(MINING_DRONE.get(), p), p -> p.stacksTo(16));
         AstralContent.ITEMS.registerSimpleBlockItem(RADIO_OBSERVATORY, p -> p);
+        AstralContent.ITEMS.registerItem("orbital_observatory", p -> new dev.astralindustries.orbit.OrbitalObservatoryItem(ORBITAL_OBSERVATORY.get(), p), p -> p);
         bus.addListener(Machines::capabilities);
     }
     private static void capabilities(RegisterCapabilitiesEvent event) {
@@ -208,5 +213,6 @@ public final class Machines {
         event.registerBlockEntity(Capabilities.Item.BLOCK, DRONE_ENTITY.get(), (be, side) -> side == null ? null : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be.inventory(), side));
         event.registerBlockEntity(Capabilities.Energy.BLOCK, DRONE_ENTITY.get(), (be, side) -> be.energy());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, RADIO_OBSERVATORY_ENTITY.get(), (be, side) -> be.energy());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ORBITAL_OBSERVATORY_ENTITY.get(), (be, side) -> be.energy());
     }
 }

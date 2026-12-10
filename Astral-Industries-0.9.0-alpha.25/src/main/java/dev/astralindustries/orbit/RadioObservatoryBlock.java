@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 /** A05 inc. 2 (AS-08): radio observatory — records discoveries from signal scans (FE-powered). */
-public final class RadioObservatoryBlock extends Block implements EntityBlock {
+public class RadioObservatoryBlock extends Block implements EntityBlock {
     public RadioObservatoryBlock(Properties properties) { super(properties); }
 
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

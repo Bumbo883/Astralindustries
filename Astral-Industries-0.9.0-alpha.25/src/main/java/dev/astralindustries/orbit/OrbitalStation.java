@@ -35,6 +35,8 @@ public final class OrbitalStation {
 
     static BlockPos preparePlanetary(ServerLevel level) { return prepare(level, true); }
 
+    static BlockPos preparePlanetary(ServerLevel level, Layout layout) { return prepare(level, true, layout); }
+
     public static BlockPos prepareDock(ServerLevel level, boolean planetary, int requiredSide) {
         return prepareDock(level, planetary, requiredSide, DEFAULT);
     }

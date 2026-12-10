@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OAO",
+    "ICI",
+    "ABA"
+  ],
+  "key": {
+    "O": "astral_industries:orbital_navigation_core",
+    "A": "astral_industries:advanced_circuit",
+    "I": "astral_industries:industrial_frame",
+    "C": "minecraft:copper_ingot",
+    "B": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "astral_industries:orbital_observatory",
+    "count": 1
+  }
+}

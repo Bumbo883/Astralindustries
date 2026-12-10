@@ -428,6 +428,8 @@
   "message.astral_industries.celestial_need_telescope": "Hold the optical telescope to record observations.",
   "block.astral_industries.radio_observatory": "Radio Observatory",
   "message.astral_industries.celestial_insufficient_energy": "Not enough stored energy for a signal scan.",
+  "block.astral_industries.orbital_observatory": "Orbital Observatory",
+  "message.astral_industries.observatory_orbit_only": "The orbital observatory can only be placed at a station or orbit.",
   "screen.astral_industries.celestial_discovery.stellar_data": "Stellar data: %s",
   "screen.astral_industries.celestial_discovery.research_radio_array": "Radio Array (3)",
   "screen.astral_industries.celestial_discovery.research_deep_field": "Deep Field (6)",

@@ -64,7 +64,7 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
 
     @Override public boolean stillValid(Player player) {
         return observatory == null ? player == owner
-                : stillValid(access, player, Machines.RADIO_OBSERVATORY.get());
+                : stillValid(access, player, observatory.getBlockState().getBlock());
     }
 
     @Override public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
@@ -111,9 +111,11 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
         }
         var research = CelestialResearchData.get(level);
         if (observatory != null) {
-            // Radio mode (AS-08): signal scan needs FE, no horizon requirement.
-            int scanCost = research.hasUnlock(owner.getUUID(), CelestialResearchData.RADIO_ARRAY)
-                    ? RadioObservatoryEntity.SCAN_COST_FE / 2 : RadioObservatoryEntity.SCAN_COST_FE;
+            // Observatory mode (AS-08): signal scan needs FE, no horizon requirement.
+            boolean arrayDiscount = research.hasUnlock(owner.getUUID(), CelestialResearchData.RADIO_ARRAY);
+            int scanCost = observatory instanceof OrbitalObservatoryEntity
+                    ? (arrayDiscount ? OrbitalObservatoryEntity.SCAN_COST_FE / 2 : OrbitalObservatoryEntity.SCAN_COST_FE)
+                    : (arrayDiscount ? RadioObservatoryEntity.SCAN_COST_FE / 2 : RadioObservatoryEntity.SCAN_COST_FE);
             if (!observatory.trySpendForScan(scanCost)) {
                 owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_insufficient_energy"));
                 return true;

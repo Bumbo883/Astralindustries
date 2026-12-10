@@ -428,6 +428,8 @@
   "message.astral_industries.celestial_need_telescope": "Segure o telescópio ótico para registrar observações.",
   "block.astral_industries.radio_observatory": "Observatório de Rádio",
   "message.astral_industries.celestial_insufficient_energy": "Energia armazenada insuficiente para uma varredura de sinal.",
+  "block.astral_industries.orbital_observatory": "Observatório Orbital",
+  "message.astral_industries.observatory_orbit_only": "O observatório orbital só pode ser colocado em uma estação ou órbita.",
   "screen.astral_industries.celestial_discovery.stellar_data": "Dados estelares: %s",
   "screen.astral_industries.celestial_discovery.research_radio_array": "Matriz de Rádio (3)",
   "screen.astral_industries.celestial_discovery.research_deep_field": "Campo Profundo (6)",

@@ -9,7 +9,7 @@ import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 
 /** A05 inc. 2 (AS-08): radio observatory FE buffer; scans spend stored energy server-side. */
-public final class RadioObservatoryEntity extends BlockEntity {
+public class RadioObservatoryEntity extends BlockEntity {
     public static final int CAPACITY = 48_000;
     public static final int SCAN_COST_FE = 4_000;
 
@@ -18,7 +18,12 @@ public final class RadioObservatoryEntity extends BlockEntity {
     };
 
     public RadioObservatoryEntity(net.minecraft.core.BlockPos pos, BlockState state) {
-        super(Machines.RADIO_OBSERVATORY_ENTITY.get(), pos, state);
+        this(Machines.RADIO_OBSERVATORY_ENTITY.get(), pos, state);
+    }
+
+    protected RadioObservatoryEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type,
+                                     net.minecraft.core.BlockPos pos, BlockState state) {
+        super(type, pos, state);
     }
 
     public EnergyHandler energy() { return energy; }

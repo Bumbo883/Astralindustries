@@ -76,6 +76,14 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Orbital observatory (A05 inc. 4 / AS-08) — next build, not in the published jar
+
+> **Graphic change — patch notes.** New block `astral_industries:orbital_observatory` (placeholder iron-block model/texture until the VO art gate) with blockstate, block model and item definition. No existing assets changed. Also includes the missing `OrbitalStation.preparePlanetary(level, layout)` overload that A03 inc. 4 needed (it had stayed out of that commit, leaving HEAD without the variant `PlanetaryStations` calls).
+
+- The Orbital Observatory is the AS-08 orbital variant: same observation sheet and radio-mode recording, but it can only be **placed in a station/orbit dimension** (rejected in the Overworld with a translated message, item not consumed). It has its own FE buffer and a cheaper scan cost (1,000 FE, halved to 500 with the Radio Array research).
+- Evidence (`docs/release/a05-inc4/`): `orbital-placement-rejected-overworld.png` (placement refused in the Overworld), `orbital-observatory-screen.png` (sheet opened from the placed block at the orbital station), `orbital-scan-needs-energy.png` (scan refused with the FE message, no telescope needed).
+- Validation: `build --offline` successful; `runGameTestServer` 52/52 (orbital charge + cheaper scan + existing research assertions); the three in-game captures above.
+
 ### Stellar research unlocks (A05 inc. 3 / §5 Stellar line) — next build, not in the published jar
 
 > **Graphic change — patch notes.** The observation screen gains two research buttons and the screen height grows (196 → 224) to fit them; no textures changed. Saves gain a new `celestial_research` data file (per-player unlocks/spent); old saves simply start with no unlocks.

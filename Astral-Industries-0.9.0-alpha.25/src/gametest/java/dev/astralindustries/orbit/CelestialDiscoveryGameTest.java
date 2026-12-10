@@ -64,6 +64,15 @@ public final class CelestialDiscoveryGameTest {
         helper.assertFalse(research.purchase(id, CelestialResearchData.RADIO_ARRAY, 3, data), "Duplicate unlock must be rejected");
         helper.assertValueEqual(research.balance(id, data), 0, "Balance after purchase");
         helper.assertTrue(research.hasUnlock(id, CelestialResearchData.RADIO_ARRAY), "Unlock must persist in state");
+
+        var orbital = new OrbitalObservatoryEntity(BlockPos.ZERO, Machines.ORBITAL_OBSERVATORY.get().defaultBlockState());
+        helper.assertFalse(orbital.trySpendForScan(OrbitalObservatoryEntity.SCAN_COST_FE), "Empty orbital observatory must not scan");
+        try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+            orbital.energy().insert(OrbitalObservatoryEntity.SCAN_COST_FE, tx);
+            tx.commit();
+        }
+        helper.assertTrue(orbital.trySpendForScan(OrbitalObservatoryEntity.SCAN_COST_FE), "Charged orbital observatory must scan");
+        helper.assertValueEqual(orbital.storedEnergy(), 0, "Orbital scan must spend its cheaper cost");
         helper.succeed();
     }
 }
