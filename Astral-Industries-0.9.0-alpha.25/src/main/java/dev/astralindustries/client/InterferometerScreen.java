@@ -119,6 +119,8 @@ public final class InterferometerScreen extends AbstractContainerScreen<Interfer
         boolean ready = menu.installedPairs() > 0;
         String status = menu.commissioned() ? "black_hole_commissioned"
                 : ready ? "black_hole_ready" : "black_hole_incomplete";
+        g.text(font, text("horizon_remaining_parts", menu.remainingCollectors(), menu.remainingStabilizers(),
+                menu.remainingFuel()), 12, 164, menu.awaitingCollectors() ? AMBER : TEXT, false);
         g.text(font, text(status), 12, 181, ready ? CYAN : AMBER, false);
         g.text(font, text("horizon_cargo_hint"), 12, 227, MUTED, false);
     }

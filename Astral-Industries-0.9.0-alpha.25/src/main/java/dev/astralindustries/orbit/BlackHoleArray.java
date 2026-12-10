@@ -240,6 +240,36 @@ public final class BlackHoleArray extends SavedData {
 
     public int pairedCount() { return pairedCount; }
 
+    /** A06 projection: collectors still missing to fill every pair. */
+    public int remainingCollectors() {
+        int installed = 0;
+        for (Pair pair : pairs) if (pair.collector()) installed++;
+        return MAX_PAIRS - installed;
+    }
+
+    /** A06 projection: stabilizers still missing to fill every pair. */
+    public int remainingStabilizers() {
+        int installed = 0;
+        for (Pair pair : pairs) if (pair.stabilizer()) installed++;
+        return MAX_PAIRS - installed;
+    }
+
+    /** A06 projection: fuel still needed to finish the ring at current costs. */
+    public int remainingFuel() {
+        return remainingCollectors() * Part.COLLECTOR.fuel() + remainingStabilizers() * Part.STABILIZER.fuel();
+    }
+
+    /** A06 bottleneck: a stabilizer can only join a pair that already has its collector. */
+    public boolean awaitingCollectors() {
+        int collectors = 0;
+        int stabilizers = 0;
+        for (Pair pair : pairs) {
+            if (pair.collector()) collectors++;
+            if (pair.stabilizer()) stabilizers++;
+        }
+        return collectors > stabilizers;
+    }
+
     public int activePairs() { return commissioned ? pairedCount() : 0; }
 
     public int claimWork(long now, int limit) {

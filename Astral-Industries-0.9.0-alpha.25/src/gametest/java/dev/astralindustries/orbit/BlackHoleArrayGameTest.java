@@ -59,6 +59,12 @@ public final class BlackHoleArrayGameTest {
         helper.assertFalse(ring.commission(now - 1), "Ring commissioned before the first pair was delivered");
         helper.assertValueEqual(ring.claimWork(now, 2), 0, "An uncommissioned ring supplied work");
         helper.assertValueEqual(ring.pairedCount(), 1, "The delivered first pair should be ready to commission");
+        helper.assertValueEqual(ring.remainingCollectors(), BlackHoleArray.MAX_PAIRS - 1, "Projection lost a delivered collector");
+        helper.assertValueEqual(ring.remainingStabilizers(), BlackHoleArray.MAX_PAIRS - 1, "Projection lost a delivered stabilizer");
+        helper.assertValueEqual(ring.remainingFuel(),
+                (BlackHoleArray.MAX_PAIRS - 1) * (Part.COLLECTOR.fuel() + Part.STABILIZER.fuel()),
+                "Remaining fuel projection");
+        helper.assertFalse(ring.awaitingCollectors(), "A complete pair must not report the collector bottleneck");
         helper.assertValueEqual(ring.activePairs(), 0, "Uncommissioned pairs should be inactive");
         helper.assertTrue(ring.commission(now), "The first pair should suffice to commission");
         helper.assertTrue(roundTrip(ring).isCommissioned(now), "Commissioning did not survive serialization");

@@ -76,6 +76,15 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
 
+### Accretion ring projection (A06 inc. 2) — next build, not in the published jar
+
+> **Graphic change — patch notes.** The Interferometer screen gains one text line (remaining collectors/stabilizers and fuel, amber when a stabilizer is waiting for its collector); no textures changed. First layout attempt overlapped the orbit buttons and was moved to its own row (y=164) before shipping.
+
+- Ring progress projection: remaining collectors, remaining stabilizers and remaining fuel (24 per collector, 32 per stabilizer), derived from installed pairs so in-transit cargo is not counted. The line turns amber while a delivered collector still waits for its stabilizer.
+- Shared ring capacity was already authoritative (`claimWork` resets each tick and caps the sum of consumer work at the active pair count); this increment adds assertions around the projection and keeps that behaviour untouched.
+- Evidence (`docs/release/a06-inc2/ring-projection.png`): empty ring shows 50/50 and 2,800 fuel, matching 50×24 + 50×32.
+- Validation: `build --offline` successful; `runGameTestServer` 52/52 (new projection assertions in `black_hole_array`).
+
 ### Shared Dyson output and progress projection (A06 inc. 1) — next build, not in the published jar
 
 > **Graphic change — patch notes.** The Dyson tab gains two text lines (remaining parts/fuel and the current bottleneck); no textures or layouts changed beyond those rows. No save-format change (the projection is computed from installed parts; the shared budget is in-memory per tick).

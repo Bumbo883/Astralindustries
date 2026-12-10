@@ -25,6 +25,10 @@ public final class InterferometerMenu extends AbstractContainerMenu {
     private final DataSlot commissioned = DataSlot.standalone();
     private final DataSlot installedPairs = DataSlot.standalone();
     private final DataSlot activePairs = DataSlot.standalone();
+    private final DataSlot remainingCollectors = DataSlot.standalone();
+    private final DataSlot remainingStabilizers = DataSlot.standalone();
+    private final DataSlot remainingFuel = DataSlot.standalone();
+    private final DataSlot awaitingCollectors = DataSlot.standalone();
 
     public InterferometerMenu(int id, Inventory inventory) {
         this(id, inventory, ContainerLevelAccess.NULL);
@@ -38,6 +42,10 @@ public final class InterferometerMenu extends AbstractContainerMenu {
         addDataSlot(commissioned);
         addDataSlot(installedPairs);
         addDataSlot(activePairs);
+        addDataSlot(remainingCollectors);
+        addDataSlot(remainingStabilizers);
+        addDataSlot(remainingFuel);
+        addDataSlot(awaitingCollectors);
         updateStatus();
     }
 
@@ -48,6 +56,10 @@ public final class InterferometerMenu extends AbstractContainerMenu {
     public boolean commissioned() { return commissioned.get() != 0; }
     public int installedPairs() { return installedPairs.get(); }
     public int activePairs() { return activePairs.get(); }
+    public int remainingCollectors() { return remainingCollectors.get(); }
+    public int remainingStabilizers() { return remainingStabilizers.get(); }
+    public int remainingFuel() { return remainingFuel.get(); }
+    public boolean awaitingCollectors() { return awaitingCollectors.get() != 0; }
 
     public BlackHoleArray.Part pending(int orbit) {
         int part = orbits.get(orbit * FIELDS_PER_ORBIT + SHIPMENT);
@@ -62,6 +74,10 @@ public final class InterferometerMenu extends AbstractContainerMenu {
             commissioned.set(array.isCommissioned(now) ? 1 : 0);
             installedPairs.set(array.pairedCount());
             activePairs.set(array.activePairs());
+            remainingCollectors.set(array.remainingCollectors());
+            remainingStabilizers.set(array.remainingStabilizers());
+            remainingFuel.set(array.remainingFuel());
+            awaitingCollectors.set(array.awaitingCollectors() ? 1 : 0);
             for (int orbit = 0; orbit < BlackHoleArray.ORBITS; orbit++) {
                 int offset = orbit * FIELDS_PER_ORBIT;
                 orbits.set(offset + COLLECTORS, array.collectors(orbit));
