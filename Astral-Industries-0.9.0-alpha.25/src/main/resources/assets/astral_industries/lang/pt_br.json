@@ -502,7 +502,7 @@
   "screen.astral_industries.dyson_remaining": "Faltam: %s peças / %s combustível",
   "screen.astral_industries.dyson_bottleneck_collectors": "Próximo: coletores antes dos segmentos",
   "screen.astral_industries.horizon_remaining_parts": "Faltam: %s coletores / %s estabilizadores - %s combustível",
-  "screen.astral_industries.flight_map.megastructures": "Dyson %s/6 setores - Anel %s/50 duplas",
+  "screen.astral_industries.flight_map.megastructures": "Dyson %s/6 - Anel %s/50",
   "screen.astral_industries.dyson_generation": "Geração %s FE/t",
   "screen.astral_industries.dyson_receiver": "Receptor %s FE/t",
   "screen.astral_industries.dyson_receiver_unloaded": "Estação fora de alcance",

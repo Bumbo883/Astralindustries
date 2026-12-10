@@ -78,11 +78,12 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 
 ### Megastructure snapshot on the star map (A06 inc. 3 / AS-07) — next build, not in the published jar
 
-> **Graphic change — patch notes.** The flight map gains one muted line (`Dyson X/6 sectors - Ring Y/50 pairs`). No textures changed. The line was first placed at y=218 and moved to y=196 because the panel is 222 px tall (it would have been clipped).
+> **Graphic change — patch notes.** The flight map gains one muted line (`Dyson X/6 - Ring Y/50`). No textures changed. Layout was iterated twice with in-game checks: y=218 would be clipped by the 222 px panel, y=196 ran under the launch button, and the line now sits in the free right column at y=172.
 
 - The map now carries a compact, server-authoritative megastructure snapshot: completed Dyson sectors and active accretion-ring pairs. Values travel in the existing flight-map menu data slots (same sync path as fuel/status), so no new network channel and no per-frame traffic; they refresh whenever the menu broadcasts.
 - Values come from the saved data, so in-transit cargo never counts as installed.
-- Validation: `build --offline` successful; `runGameTestServer` 52/52. **In-game capture not obtained**: automated rocket deployment on the test deck failed repeatedly (cargo and T1), so I could not open the flight map to photograph the line. Layout was checked against the panel size (y=196 inside 222) and the left column is free at that row; the owner should confirm visually.
+- Evidence (`docs/release/a06-inc3/star-map-megastructures.png`): flight map opened from a deployed T1 rocket in the Overworld showing `Dyson 0/6 - Anel 0/50`, no overlap with the launch button.
+- Validation: `build --offline` successful; `runGameTestServer` 52/52; capture above. First attempts failed because the fixture was built in the orbital station (no ground) — fixed by building the deck on solid stone in the Overworld.
 
 ### Accretion ring projection (A06 inc. 2) — next build, not in the published jar
 
