@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:forging_steel",
+  "max_ticks": 600,
+  "required": true,
+  "structure": "minecraft:empty"
+}

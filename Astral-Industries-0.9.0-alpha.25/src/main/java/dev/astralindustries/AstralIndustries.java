@@ -31,6 +31,7 @@ public final class AstralIndustries {
         AstralContent.register(bus);
         dev.astralindustries.industrial.PressRecipe.register(bus);
         dev.astralindustries.industrial.AlloyRecipe.register(bus);
+        dev.astralindustries.industrial.ForgingRecipe.register(bus);
         dev.astralindustries.industrial.OxygenRecipe.register(bus);
         dev.astralindustries.industrial.OrbitalRefiningRecipe.register(bus);
         dev.astralindustries.industrial.AntimatterSynthesisRecipe.register(bus);

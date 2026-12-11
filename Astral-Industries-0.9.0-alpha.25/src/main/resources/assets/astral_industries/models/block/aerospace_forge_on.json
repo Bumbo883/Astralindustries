@@ -1,0 +1,6 @@
+{
+  "parent": "astral_industries:block/aerospace_forge",
+  "textures": {
+    "chamber": "astral_industries:block/aerospace_forge/chamber_active"
+  }
+}

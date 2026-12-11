@@ -50,6 +50,8 @@ public final class Machines {
     public static final DeferredBlock<MachineBlock> PRESS = BLOCKS.registerBlock("industrial_press", MachineBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<MachineBlock> ALLOY_SMELTER = BLOCKS.registerBlock("alloy_smelter", MachineBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> AEROSPACE_FORGE = BLOCKS.registerBlock("aerospace_forge", MachineBlock::new,
+            p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<MachineBlock> OXYGENATOR = BLOCKS.registerBlock("oxygenator", MachineBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<MachineBlock> PRESSURE_CONTROLLER = BLOCKS.registerBlock("pressure_controller", MachineBlock::new,
@@ -83,7 +85,7 @@ public final class Machines {
             p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MachineEntity>> ENTITY = ENTITIES.register("machine",
             () -> new BlockEntityType<>(MachineEntity::new, GENERATOR.get(), BATTERY.get(), DARK_ENERGY_BATTERY.get(), PRESS.get(), ALLOY_SMELTER.get(),
-                    OXYGENATOR.get(), PRESSURE_CONTROLLER.get(), ORBITAL_RECEIVER.get(), DYSON_RECEIVER.get(), ANTIMATTER_SYNTHESIZER.get(), DARK_ENERGY_RECEIVER.get(), ORBITAL_REFINER.get(), OIL_PUMP.get(), OIL_REFINERY.get()));
+                    OXYGENATOR.get(), PRESSURE_CONTROLLER.get(), ORBITAL_RECEIVER.get(), DYSON_RECEIVER.get(), ANTIMATTER_SYNTHESIZER.get(), DARK_ENERGY_RECEIVER.get(), ORBITAL_REFINER.get(), OIL_PUMP.get(), OIL_REFINERY.get(), AEROSPACE_FORGE.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MiningDroneEntity>> DRONE_ENTITY = ENTITIES.register("mining_drone",
             () -> new BlockEntityType<>(MiningDroneEntity::new, MINING_DRONE.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.astralindustries.orbit.RadioObservatoryEntity>> RADIO_OBSERVATORY_ENTITY = ENTITIES.register("radio_observatory",
@@ -141,6 +143,9 @@ public final class Machines {
     public static final DeferredBlock<net.minecraft.world.level.block.Block> LUNAR_IRON_ORE =
             BLOCKS.registerBlock("lunar_iron_ore", net.minecraft.world.level.block.Block::new,
                     p -> p.strength(3.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> LUNAR_ILMENITE_ORE =
+            BLOCKS.registerBlock("lunar_ilmenite_ore", net.minecraft.world.level.block.Block::new,
+                    p -> p.strength(3.0f).requiresCorrectToolForDrops());
     public static final DeferredBlock<net.minecraft.world.level.block.Block> LUNAR_CRYSTAL_ORE =
             BLOCKS.registerBlock("lunar_crystal_ore", net.minecraft.world.level.block.Block::new,
                     p -> p.strength(3.0f).requiresCorrectToolForDrops());
@@ -169,6 +174,7 @@ public final class Machines {
         AstralContent.ITEMS.registerSimpleBlockItem(DARK_ENERGY_BATTERY, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(PRESS, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(ALLOY_SMELTER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(AEROSPACE_FORGE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(OXYGENATOR, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(PRESSURE_CONTROLLER, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(ORBITAL_RECEIVER, p -> p);
@@ -197,6 +203,7 @@ public final class Machines {
         AstralContent.ITEMS.registerSimpleBlockItem(MARTIAN_CRYSTAL_ORE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(EUROPA_ICE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(LUNAR_IRON_ORE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(LUNAR_ILMENITE_ORE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(LUNAR_CRYSTAL_ORE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(LUNAR_ICE_ORE, p -> p);
         AstralContent.ITEMS.registerItem("mining_drone", p -> new MiningDroneItem(MINING_DRONE.get(), p), p -> p.stacksTo(16));

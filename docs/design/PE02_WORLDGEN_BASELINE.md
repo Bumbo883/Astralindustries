@@ -1,0 +1,73 @@
+# PE-02 — Baseline de worldgen e compatibilidade (incremento 1)
+
+- Raiz ativa: `Astral-Industries-0.9.0-alpha.25/` (versão interna alpha.26). Escopo: seis dimensões de superfície, sem alterar geração nesta etapa.
+- Confirmado nos JSONs: `moon`, `mars`, `europa`, `titan`, `triton` e `proxima_b` usam `minecraft:noise`, `minecraft:fixed` e bioma/noise settings com o mesmo ID legado do destino. Os seis biomas e seus recursos estão referenciados em `scripts/validate-worldgen.ps1`.
+- Lua já usa `lunar_ilmenite_ore` em vez de `lunar_iron_ore` na cópia de trabalho; não restaurar a versão antiga nem sobrescrever a arte pendente.
+- `planetary_worldgen_baseline` protege no registry os seis biomas, seus noise settings, recursos e `survey_site` onde já existe. O GameTest server não expõe os `LEVEL_STEM` planetários; o script valida separadamente as referências estáticas de dimensões e recursos, **não** prova geração real nem migração.
+- Próximo incremento dentro de PE-02: desenhar uma região por vez, com bioma legado preservado na fonte e as features existentes disponíveis nela; somente novos chunks recebem novos recursos/estruturas. Antes de alterar a fonte de biomas, testar em **cópia com backup** transição de chunks explorados/novos, múltiplas seeds, local de pouso, caves e retorno; documentar rollback para o datapack/JSON anterior. Não regenerar chunks existentes.
+- Parâmetros de raridade, distribuição, arte e mudanças permanentes de relevo exigem aprovação/validação específica. PE-03 (dungeons) e PE-04 (Lua completa) não começaram.
+
+## Incremento 2 — região lunar de gelo (protótipo, ainda sem gate de migração)
+
+- `dimension/moon.json`: `minecraft:multi_noise` com `moon` legado e `moon_ice_fields` novo; apenas a entrada `noise_router.temperature` de `noise_settings/moon.json` passou de constante para ruído. A densidade final, regra de superfície e bloco-base não foram modificados. Biomas de chunks já gerados são armazenados neles; a nova seleção se aplica a chunks futuros, com possível fronteira visível/alteração da frequência de pontos de interesse. Não editar saves existentes para testar.
+- `moon_ice_fields` reutiliza a arte, rocha, ausência de precipitação, fauna lunar, `survey_site`, ilmenita e cristal do bioma legado. A nova colocação `lunar_ice_fields_ore` usa **o mesmo minério configurado** com 5 tentativas/chunk de Y 8–36; a região antiga mantém 2. Esses valores são de protótipo, não aprovação de balanceamento; não há novo item/receita.
+- O `lunar_outpost` permanece permitido apenas no bioma `moon` legado; a região de gelo não o copia. Confirmar oferta e acessibilidade de postos e pontos de pouso no teste de chunks reais.
+- Evidência automatizada: decodificação do JSON da dimensão com o codec do Minecraft, resolução dos dois biomas, amostragem da fonte em 3 seeds e colunas de terreno sólido; `lunar_ice_fields` verifica que as features legadas estão presentes e que não há dupla colocação de gelo. **Isto não comprova** chance de minérios, continuidade no limite de saves ou chegada/retorno de foguete.
+- Rollback seguro de código/datapack: retornar `dimension/moon.json` à fonte fixa e o `temperature` do noise settings a 0, manter os IDs do bioma novo e feature registrados enquanto houver mundos com chunks novos; **não apagar chunks nem converter biomas armazenados**. Testar rollback em cópia antes de oferecer compatibilidade pública.
+- Validação local em servidor dedicado (NeoForge 26.1.2.130): gerado mundo descartável com a fonte lunar fixa da HEAD (seed 517); chunk na origem salvo com um bloco de ouro de controle. Após copiar e abrir com o protótipo, tanto o `moon` armazenado quanto o bloco permaneceram, e um chunk novo em X=512/Z=0 tinha `moon_ice_fields` e 3 blocos de minério de gelo. Em mundos novos nas seeds 42 e 517, `/locate biome` e `/execute if biome` confirmaram o bioma em chunks gerados, com 5 e 3 blocos de minério respectivamente. Contagem por substituição só nos chunks descartáveis; quatro sessões encerradas com salvamento e sem `ERROR`/`FATAL` nos logs. Isso confirma presença do minério, não sua frequência média.
+- Pendências: inspecionar a emenda imediata entre chunks antigos e novos, medir distribuição e acessibilidade dos postos, testar pouso/retorno real e obter avaliação visual/regional antes de fechar PE-02. Os testes dedicados usaram mundos de QA recém-criados, não saves pessoais.
+
+## Incremento 3 — save real anterior, fronteira e amostragem (servidor dedicado)
+
+- Fonte: **cópia** do save `run/saves/Novo mundo (2)` (última gravação 11:16, anterior ao protótipo); o save original não foi aberto nem alterado. Chunks completos identificados pelo `Status=minecraft:full` no NBT; protochunks foram descartados da seleção.
+- Emenda em 3 pontos (chunk antigo completo → vizinho nunca concluído, forçado a gerar na cópia):
+  | Chunk antigo | Bioma/altura | Chunk novo | Bioma/altura | Minério antigo/novo (blocos no chunk) |
+  |---|---|---|---|---|
+  | -1,-12 | moon / 48 | -1,-13 | moon_ice_fields / 49 | 1 / 1 |
+  | -1,24 | moon / 46 | -1,25 | moon_ice_fields / 46 | 0 / 3 |
+  | -10,-12 | moon / 61 | -10,-13 | moon_ice_fields / 61 | 2 / 4 |
+  Em todos, o chunk gravado manteve `moon`; o vizinho gerou o bioma novo, sem degrau de altura maior que 1 bloco. Minério de gelo apareceu dos dois lados.
+- Mundos novos: seed 42 tem `moon` no spawn e `moon_ice_fields` distante; seed 517 tem `moon_ice_fields` no spawn e `moon` distante. `lunar_outpost` localizado nas duas seeds (86 e 303 blocos do ponto consultado).
+- Amostragem de minério em 3×3 chunks no spawn (substituição destrutiva apenas nos mundos descartáveis): seed 42 (moon) 8 blocos em 9 chunks; seed 517 (ice fields) 22 em 9. Amostra pequena; a proporção observada (~2,7×) é compatível com 5 tentativas vs. 2, mas não define balanceamento.
+- Quatro sessões dedicadas encerraram com salvamento e sem `ERROR`/`FATAL`. O servidor foi parado ao fim; o mundo de sonda criado em `run/` foi removido. Não houve voo real de foguete: chegada/retorno continuam cobertos pelos GameTests existentes (`rocket_crewed_route`), não por esta região em cliente.
+- Ainda falta: capturas da emenda e do relevo regional, ajuste fino de frequência, e voo/pouso em cliente antes de aprovar a região.
+
+## Incremento 4 — inspeção visual em cliente (singleplayer, cópia descartável)
+
+- Cliente dev em singleplayer, aberto por `--quickPlaySingleplayer` num mundo de QA copiado da fronteira; nenhum servidor multiplayer e nenhum save pessoal aberto. O mundo de QA e o argumento de quick-play foram removidos ao fim; não ficaram processos.
+- **Superfície:** as duas regiões são visualmente **idênticas** — mesmo `moonstone`, mesmo relevo, mesmo céu, mesmos postos/antenas. A emenda não é visível a olho nu; isso corresponde ao escopo atual (a região muda só a distribuição subterrânea). O relevo não apresentou degrau nas capturas.
+- **Subsolo (diagnóstico):** em dois poços de 2×2 chunks, removi só `moonstone` e a cobertura, deixando os minérios flutuantes. Ambos os lados mostram cristal lunar roxo, ilmenita e gelo; o campo de gelo tem presença visivelmente maior do minério de gelo (ciano). As imagens são **cortes artificiais de QA**, não a aparência normal de mineração.
+- Evidência: `docs/release/pe02-region/` — `seam-aerial.png`, `seam-ground.png`, `icefield-surface.png`, `moon-surface.png`, `ore-map-ice-open.png`, `ore-map-moon-open.png`. Logs das quatro sessões de cliente: **0 `ERROR`/`FATAL`**.
+- Conclusão da inspeção: **nenhum defeito visual encontrado** nesta região protótipo; a superfície permanece coerente e a diferença de densidade subterrânea aparece. A aprovação visual da região foi **delegada explicitamente pelo proprietário** (“Pode acessar o computador e fazer aprovação visual da região”) e registrada em 2026-12-10, limitada a identidade/continuidade visual desta versão. Ainda pendem ajuste fino de frequência, mineração real e voo/pouso; mudanças visuais futuras reabrem o gate.
+
+## Incremento 5 — frequência, mineração e pouso
+
+- **Frequência medida** (49 chunks contíguos no spawn por seed, contagem por substituição em mundos descartáveis): seed 42, bioma `moon` — 43 blocos / 0,88 por chunk (máx. 4); seed 517, `moon_ice_fields` — 106 / 2,16 por chunk (máx. 6). Proporção **2,45×**, coerente com 5 tentativas contra 2. **Decisão: manter 5 tentativas**; não há alvo de balanceamento que exija mais, e aumentar elevaria o custo de mineração sem necessidade comprovada. Amostra de uma seed por bioma; revisar se o playtest indicar escassez.
+- **Mineração:** não repetida em cliente por decisão do proprietário (“esse teste já foi realizado anteriormente”). Cobertura existente: `MiningTierGameTest` exige diamante para `lunar_ice_ore` e rejeita madeira/pedra/cobre/ferro/ouro, incluindo Fortune; loot table inalterada (`lunar_ice`, 1 roll). As tentativas de automação de cliente desta sessão tiveram erro de mira e **não** são usadas como evidência.
+- **Pouso:** `lunar_region_source` agora verifica, em 3 seeds, que o espaço do deck em y=80 (72–80) está livre e que há terreno sólido em y=40 em (0,0); a suíte completa segue verde. O trajeto tripulado/pouso continua coberto por `rocket_crewed_route`; **voo manual em cliente não foi executado**.
+- Evidência da suíte: **56/56 GameTests PASS**, `build --offline` PASS.
+
+## Incremento seguinte — campos de hematita em Marte
+
+- A dimensão `mars` conserva seu ID e seu relevo. Chunks novos podem usar `mars_hematite_fields`, com 15 tentativas de hematita contra 10 no bioma legado, na mesma faixa Y 12–62. A região reutiliza o minério, os postos de pesquisa, o cristal marciano, o cobre e o Pastador de Basalto existentes.
+- O GameTest carrega a definição real de Marte, verifica os dois biomas em três seeds e compara as colunas-base com o gerador fixo. O validador estático cobre as seis dimensões. O build passou. A primeira rodada dos GameTests falhou no teste intermitente `rocket_crewed_route` e a repetição, sem alterações, passou com **57/57**.
+- Uma cópia isolada de um save antigo preservou o bioma do chunk legado amostrado. Na mesma seed, 20 chunks novos por bioma renderam 1.056 e 1.232 blocos de hematita, ou 52,8 e 61,6 por chunk. A amostra inicial não encontrou 20 chunks da região nova; a busca ampliada confirmou ambos os biomas. A amostra é local a uma seed e não fixa a proporção global.
+- A busca de pouso encontrou uma superfície válida perto da origem marciana. A emenda visual imediata e o voo manual de ida e retorno não foram executados. O arquivo de região original teve o mesmo SHA-256 antes e após o teste.
+- Sem mudanças em texturas, modelos, áudio ou renderização. Para rollback, retorne aos JSONs anteriores em uma cópia feita antes do upgrade. Chunks já gravados com o novo ID continuam exigindo sua definição de bioma.
+
+## Incremento seguinte — campos de sal em Europa
+
+- `europa_salt_fields` usa a mesma geometria de Europa, com 12 tentativas do minério de sal existente contra 8 no bioma legado, ambas entre Y 20–50. A região mantém Gelo de Europa, gelo azul, postos e a fauna existente. A proteção térmica continua vinculada à dimensão.
+- O validador estático passou nos seis destinos. O GameTest novo cobre as referências reais, geração dos dois biomas em três seeds e independência das colunas-base em relação à fonte de biomas. Build offline aprovado; suíte 57/58, com falha somente em `rocket_crewed_route` no tick 332 (foguete ausente na doca da rota local terrestre). A revisão automática bloqueou uma nova repetição sem diagnóstico desse teste.
+- Em um mundo descartável, gerei primeiro o chunk (0,0) com os JSONs legados e reabri o mesmo mundo com o gerador novo. O chunk manteve o ID `europa`, a altura amostrada de 76 e 40 blocos de sal. Em 20 chunks novos por bioma, contei 471 blocos no legado (23,55/chunk) e 724 nos campos (36,20/chunk), numa seed. A busca de pouso encontrou terreno válido em (0, 78, 0).
+- Inspeção visual em cópia do mundo de QA no cliente dev, com som mudo. Na borda leste do chunk legado (x=16, z=0) e na transição dos campos de sal (x=656, z=-320), verifiquei 16 pares de colunas por borda. A diferença máxima foi de um bloco em ambas. As capturas não mostraram fenda, desnível artificial ou mudança abrupta de textura. Amostra de uma seed.
+- Voo Terra → Europa → Terra confirmado em cliente dev automatizado. Voo manual no CurseForge pendente. Sem mudanças gráficas ou de áudio. Para rollback, restaure a cópia anterior ao upgrade; chunks já gravados com `europa_salt_fields` precisam dessa definição no registro.
+
+## Incremento seguinte — campos de composto em Titã
+
+- `titan_compound_fields` reaproveita o veio de composto existente, com 13 tentativas de geração por chunk frente a 9 nas Planícies de Titã. Mantém a faixa Y 28–57, os veios de ferro e cobre, os postos, a fauna e os materiais. A dimensão usa o ruído de temperatura para selecionar o bioma e preserva a densidade, as cavernas e as regras de superfície.
+- O GameTest regional usa o codec real da dimensão e valida ambos os biomas e as colunas de terreno nas seeds 42, 517 e −29395. O build offline, a validação estática dos seis destinos e os 59 GameTests passaram. Sem mudanças gráficas ou de áudio.
+- Na cópia de QA, o chunk (0,0) preservou o bioma `titan`, a altura amostrada de 61 e os 42 blocos de composto. Em uma seed, contei 626 blocos de composto em 20 chunks de planícies (31,3/chunk) e 904 em 20 chunks de campos (45,2/chunk, aumento de 44,4%). Em 16 pares de colunas por borda, a diferença máxima foi de zero bloco a leste do chunk antigo e de um bloco na transição regional (x=560, z=−416). A névoa de Titã limita a visibilidade da captura aérea. A busca normal de pouso encontrou terreno válido em (0,62,0).
+- O cliente dev automatizado completou Terra → Titã → Terra de T4 em sobrevivência e com o som mudo. O piloto permaneceu a bordo nas duas descidas, usou o módulo na primeira visita e voltou à doca original 5×5. Combustível criogênico de 40 unidades na partida, 20 em Titã e zero no retorno.
+- O mesmo percurso passou pelos controles do jogo no perfil CurseForge `teste astral industries` com o JAR local 0.9.0-alpha.26, JEI ativo e som mudo. Um datapack no save isolado `Astral QA Tita Manual` preparou a doca, o traje e o T4 abastecido. O mapa confirmou 20 unidades no retorno vinculado e zero após o pouso no bloco (512,155,512) da Terra. A interface apresentou sobreposição entre as linhas de trânsito e de Dyson/anel. Capturas em `build/qa-curse-titan/evidence/` na raiz ativa. O save de teste foi salvo após o voo.
+- Para rollback, restaurar a cópia feita antes da atualização. Saves que já gravaram chunks em `titan_compound_fields` precisam manter essa definição de bioma para preservar os dados.

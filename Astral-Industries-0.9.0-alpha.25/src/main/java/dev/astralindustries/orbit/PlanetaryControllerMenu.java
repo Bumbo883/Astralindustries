@@ -88,8 +88,8 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
     public int remainingSeconds() { return seconds.get(); }
     public int activeSatellites() { return satellites.get(); }
     public int surfaceRovers() { return rovers.get(); }
-    public int mappedPercent() { return mapped.get(); }
-    public int mappedSectors() { return mapped.get() / 25; }
+    public int mappedPercent() { return mapped.get() * 100 / PlanetState.TOTAL_SECTORS; }
+    public int mappedSectors() { return mapped.get(); }
     public int discoveryTier() { return discoveries.get(); }
     public boolean canClaimMissions() { return earth.get() != 0; }
     public int communicationSatellites() { return communications.get(); }
@@ -122,13 +122,15 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
                 PlanetState planet = data.planet(target, owner.getUUID());
                 int pendingSatellite = mission == MissionStatus.SATELLITE_READY ? 1 : 0;
                 int pendingRover = mission == MissionStatus.ROVER_READY ? 1 : 0;
-                int pendingSurvey = (pendingSatellite + pendingRover) * data.payloadTier(target, owner.getUUID());
+                int pendingSurvey = pendingSatellite * PlanetState.SECTORS_PER_SATELLITE
+                        + pendingRover * data.payloadTier(target, owner.getUUID());
                 satellites.set(Math.max(planet.activeSatellites() + pendingSatellite,
                         target == SurveyTarget.MOON && OrbitalProgress.hasSatellite(owner) ? 1 : 0));
                 rovers.set(planet.surfaceRovers() + pendingRover);
                 droneRuns.set(planet.droneRuns());
-                mapped.set(Math.min(100, planet.mappedPercent() + pendingSurvey * 25));
-                discoveries.set(Math.min(3, planet.discoveryTier() + pendingSurvey));
+                int sectors = Math.min(PlanetState.TOTAL_SECTORS, planet.mappedSectors() + pendingSurvey);
+                mapped.set(sectors);
+                discoveries.set(Math.min(3, sectors * 3 / PlanetState.TOTAL_SECTORS));
                 if (target != null && rovers.get() > 0) {
                     var waypoint = target.roverSite(server.getSeed(), rovers.get(), planet.relayIndex());
                     roverX.set(waypoint.getX());

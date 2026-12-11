@@ -23,6 +23,11 @@ public final class FlightMapScreen extends AbstractContainerScreen<FlightMapMenu
     private static final int MUTED = 0xff9db4c5;
     private static final int AMBER = 0xffffba59;
     private static final int CYAN = 0xff6bd5e0;
+    private static final int PANEL_WIDTH = 316;
+    private static final int PANEL_HEIGHT = 240;
+    private static final int DETAILS_X = 130;
+    private static final int DETAILS_WIDTH = 174;
+    private static final int LAUNCH_Y = 214;
     private static final EnumMap<FlightSite, Marker> MARKERS = new EnumMap<>(FlightSite.class);
 
     static {
@@ -43,7 +48,7 @@ public final class FlightMapScreen extends AbstractContainerScreen<FlightMapMenu
     private boolean initialized;
 
     public FlightMapScreen(FlightMapMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 316, 222);
+        super(menu, inventory, title, PANEL_WIDTH, PANEL_HEIGHT);
     }
 
     @SubscribeEvent
@@ -69,7 +74,7 @@ public final class FlightMapScreen extends AbstractContainerScreen<FlightMapMenu
         }, CYAN));
         addRoute(FlightMapMenu.LINKED, text("linked"), 166);
         addRoute(FlightMapMenu.PRACTICE, text("practice"), 184);
-        launch = addRenderableWidget(new ConsoleButton(leftPos + 128, topPos + 195, 176, 18, text("launch"), button -> {
+        launch = addRenderableWidget(new ConsoleButton(leftPos + 128, topPos + LAUNCH_Y, 176, 18, text("launch"), button -> {
             if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, selected);
         }, AMBER));
         updateLaunch();
@@ -115,13 +120,13 @@ public final class FlightMapScreen extends AbstractContainerScreen<FlightMapMenu
     }
 
     @Override public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        rect(g, 0, 0, 316, 222, 0xff536469);
-        rect(g, 1, 1, 315, 221, 0xff172328);
+        rect(g, 0, 0, PANEL_WIDTH, PANEL_HEIGHT, 0xff536469);
+        rect(g, 1, 1, PANEL_WIDTH - 1, PANEL_HEIGHT - 1, 0xff172328);
         rect(g, 5, 5, 311, 23, 0xff293a41);
         rect(g, 5, 22, 311, 23, 0xff467077);
         rect(g, 122, 25, 309, 126, 0xff3f5056);
         rect(g, 123, 26, 308, 125, 0xff09141c);
-        rect(g, 123, 127, 308, 215, 0xff202e33);
+        rect(g, 123, 127, 308, PANEL_HEIGHT - 6, 0xff202e33);
         int selectedY = selected < FlightMapMenu.LINKED ? routeY(menu.destination(selected))
                 : selected == FlightMapMenu.LINKED ? 166 : 184;
         rect(g, 6, selectedY + 2, 9, selectedY + 14, CYAN);
@@ -181,46 +186,55 @@ public final class FlightMapScreen extends AbstractContainerScreen<FlightMapMenu
         g.text(font, title, 10, 10, TEXT, false);
         if (menu.tier() == 0 || menu.origin() == null) return;
         g.text(font, text("origin", menu.origin().label(), menu.tier()), 12, 207, MUTED, false);
-        g.text(font, text("megastructures", menu.dysonSectors(), menu.ringPairs()), 130, 172, MUTED, false);
+        detail(g, text("megastructures", menu.dysonSectors(), menu.ringPairs()), 178, MUTED);
 
         FlightSite target = menu.destination(selected);
         Component name = target == null ? text(selected == FlightMapMenu.PRACTICE ? "practice" : "linked") : target.label();
-        g.text(font, name, 130, 132, CYAN, false);
+        detail(g, name, 132, CYAN);
         if (dev.astralindustries.moon.MoonSurvival.requiresThermalProtection(target)) {
-            g.text(font, text("thermal_equipment"), 130, 181, AMBER, false);
+            detail(g, text("thermal_equipment"), 189, AMBER);
         } else if (dev.astralindustries.moon.MoonSurvival.requiresReinforcedPressure(target)) {
-            g.text(font, text("reinforced_equipment"), 130, 181, AMBER, false);
+            detail(g, text("reinforced_equipment"), 189, AMBER);
         }
         FlightSite surface = target != null && target.surface() != null ? target.surface() : target;
         int miningTier = surface == null ? 0 : PlanetaryMiningRules.requiredModuleTier(surface.dimension());
         if (miningTier == 2) {
-            g.text(font, text("mining_diamond"), 130, 192, AMBER, false);
+            detail(g, text("mining_diamond"), 200, AMBER);
         } else if (miningTier == 3) {
-            g.text(font, text("mining_netherite"), 130, 192, AMBER, false);
+            detail(g, text("mining_netherite"), 200, AMBER);
         }
         FlightMapMenu.Status status = menu.status(selected);
         if (status != FlightMapMenu.Status.READY) {
-            int y = 146;
+            int y = 145;
             String message = status == FlightMapMenu.Status.CHART && target == FlightSite.MARS
                     ? "mars_survey_chart" : status.name().toLowerCase(Locale.ROOT);
-            for (var line : font.split(text(message), 167)) {
-                g.text(font, line, 130, y, AMBER, false);
+            for (var line : font.split(text(message), DETAILS_WIDTH)) {
+                g.text(font, line, DETAILS_X, y, AMBER, false);
                 y += 11;
             }
             return;
         }
         int currentFuel = menu.fuelAvailable(selected);
         boolean sufficient = menu.hasDepartureFuel(selected);
-        g.text(font, text(menu.usesCryogenic(selected) ? "cryogenic" : "standard",
-                currentFuel, menu.fuelCost(selected)), 130, 145, sufficient ? TEXT : AMBER, false);
+        detail(g, text(menu.usesCryogenic(selected) ? "cryogenic" : "standard",
+                currentFuel, menu.fuelCost(selected)), 145, sufficient ? TEXT : AMBER);
         int roundTrip = menu.roundTripFuel(selected);
         if (roundTrip > 0) {
             String key = menu.departureFuel(selected) > menu.fuelCost(selected) ? "departure_reserve" : "round_trip";
-            g.text(font, text(key, roundTrip), 130, 157, currentFuel >= roundTrip ? TEXT : AMBER, false);
+            detail(g, text(key, roundTrip), 156, currentFuel >= roundTrip ? TEXT : AMBER);
         }
         if (menu.transitSeconds(selected) > 0) {
-            g.text(font, text("transit", menu.transitSeconds(selected)), 130, 169, TEXT, false);
+            detail(g, text("transit", menu.transitSeconds(selected)), 167, TEXT);
         }
+    }
+
+    private void detail(GuiGraphicsExtractor g, Component line, int y, int color) {
+        float scale = Math.min(1.0F, (float) DETAILS_WIDTH / Math.max(1, font.width(line)));
+        g.pose().pushMatrix();
+        g.pose().translate(DETAILS_X, y);
+        g.pose().scale(scale);
+        g.text(font, line, 0, 0, color, false);
+        g.pose().popMatrix();
     }
 
     private void rect(GuiGraphicsExtractor g, int x1, int y1, int x2, int y2, int color) {

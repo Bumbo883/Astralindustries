@@ -66,6 +66,54 @@ public final class CelestialCatalog {
         return length < 1.0E-9 ? Vec3.ZERO : delta.scale(1.0 / length);
     }
 
+    /** Overworld display policy only; orbital positions and telescope discovery are unchanged. */
+    public static boolean visibleInOverworldSky(String targetId, long dayTime) {
+        return "sun".equals(targetId) || isOverworldNight(dayTime);
+    }
+
+    public static boolean isOverworldNight(long dayTime) {
+        return Math.floorMod(dayTime, DAY) >= DAY / 2;
+    }
+
+    /**
+     * Stylized view direction. The orbital catalog remains unchanged, but the Earth's
+     * replacement Sun/Moon follow the vanilla day clock, and the other planetary
+     * families occupy distinct azimuths rather than stacking next to the star.
+     */
+    public Vec3 skyDirection(String observerId, String targetId, long epochTicks, long dayTime) {
+        if ("earth".equals(observerId) && ("sun".equals(targetId) || "moon".equals(targetId))) {
+            double angle = 2.0 * Math.PI * Math.floorMod(dayTime, DAY) / DAY;
+            Vec3 sun = new Vec3(Math.cos(angle), Math.sin(angle), 0);
+            return "sun".equals(targetId) ? sun : sun.scale(-1);
+        }
+
+        Vec3 direction = apparentDirection(observerId, targetId, epochTicks);
+        // Keep the observer's parent in its true direction: Earth from the Moon,
+        // Jupiter from Europa, Saturn from Titan, Neptune from Triton.
+        if (targetId.equals(bodies.get(observerId).parentId())) return direction;
+        double degrees = switch (targetId) {
+            case "earth", "moon" -> 110;
+            case "mars" -> 70;
+            case "jupiter", "europa" -> 145;
+            case "saturn", "titan" -> 50;
+            case "neptune", "triton" -> 50;
+            default -> 0;
+        };
+        if (degrees == 0) return direction;
+        double angle = Math.toRadians(degrees);
+        return new Vec3(direction.x * Math.cos(angle) - direction.z * Math.sin(angle),
+                direction.y,
+                direction.x * Math.sin(angle) + direction.z * Math.cos(angle));
+    }
+
+    /** The telescope uses the same Earth Sun/Moon horizon as the rendered sky. */
+    public double skyElevation(String observerId, String targetId, long epochTicks, long dayTime) {
+        if ("earth".equals(observerId) && ("sun".equals(targetId) || "moon".equals(targetId))) {
+            return skyDirection(observerId, targetId, epochTicks, dayTime).y;
+        }
+        return elevation(observerId, targetId, epochTicks);
+    }
+
     /**
      * Elevation of the target above the observer's local horizon (sin of altitude).
      * The observer's "up" rotates around its tilted spin axis once per local day (AS-03).
@@ -88,6 +136,29 @@ public final class CelestialCatalog {
         double distance = position(targetId, epochTicks).distanceTo(position(observerId, epochTicks));
         if (target == null || distance <= 0) return 0;
         return Math.asin(Math.min(1.0, target.visualRadius() / distance));
+    }
+
+    /** Artistic sky radius in renderer units; local parent views retain their natural scale. */
+    public float skyDiscRadius(String observerId, String targetId, float naturalRadius) {
+        if (targetId.equals(body(observerId).parentId())
+                && !targetId.equals("sun") && !targetId.equals("proxima_centauri")) return naturalRadius;
+        if ("sun".equals(targetId)) {
+            return "earth".equals(observerId) ? naturalRadius * 0.25F : Math.min(naturalRadius, 3.5F);
+        }
+        if ("moon".equals(targetId) && "earth".equals(observerId)) return naturalRadius * 0.25F;
+        return switch (targetId) {
+            case "mars" -> 1.05F;
+            case "jupiter" -> 0.79F;
+            case "saturn" -> 0.30F;
+            case "proxima_b" -> 0.41F;
+            case "neptune" -> 0.24F;
+            case "proxima_centauri" -> 0.45F;
+            case "black_hole" -> 0.85F;
+            case "earth" -> 0.64F;
+            case "europa", "titan", "triton" -> 0.29F;
+            case "moon" -> 0.24F;
+            default -> naturalRadius;
+        };
     }
 
     /** Body whose sky an observer at the given flight site sees (orbits use their surface body). */
@@ -121,6 +192,6 @@ public final class CelestialCatalog {
                     new Vec3(-60_000, 18_000, 42_000), 25),
             new CelestialBody("proxima_b", "celestial.astral_industries.proxima_b", CelestialBody.Type.PLANET, "proxima_centauri", 22, 268_800, 1.9, 0.05, 4.5),
             CelestialBody.root("black_hole", "celestial.astral_industries.black_hole", CelestialBody.Type.BLACK_HOLE,
-                    new Vec3(45_000, -12_000, -90_000), 30)
+                    new Vec3(45_000, 12_000, -90_000), 30)
     ));
 }

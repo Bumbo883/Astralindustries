@@ -4,6 +4,7 @@ import dev.astralindustries.AstralIndustries;
 import dev.astralindustries.orbit.PlanetaryControllerMenu;
 import dev.astralindustries.orbit.DysonArray;
 import dev.astralindustries.orbit.PlanetaryMissionData.MissionStatus;
+import dev.astralindustries.orbit.PlanetaryMissionData.PlanetState;
 import dev.astralindustries.registry.Machines;
 import dev.astralindustries.orbit.SurveyTarget;
 import dev.astralindustries.rocket.FlightSite;
@@ -129,8 +130,8 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
         rect(g, 9, 129, 153, 133, 0xff1d3341);
         rect(g, 8, 203, 308, 237, BORDER);
         rect(g, 9, 204, 307, 236, PANEL);
-        for (int i = 0; i < 4; i++) {
-            if (i < menu.mappedSectors()) rect(g, 13 + i * 35, 129, 43 + i * 35, 133, CYAN);
+        for (int i = 0; i < PlanetState.TOTAL_SECTORS; i++) {
+            if (i < menu.mappedSectors()) rect(g, 13 + i * 136 / 12, 129, 13 + (i + 1) * 136 / 12 - 2, 133, CYAN);
         }
         drawMap(g, leftPos + 234, topPos + 106, time);
     }
@@ -167,7 +168,17 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
                 g.text(font, value("planetary_detected_ore", tier, target.resource(tier).getDefaultInstance().getHoverName()), 14,
                         140 + (tier - 1) * 9, TEXT, false);
             }
-            if (menu.surfaceRovers() > 0) {
+            int mapped = menu.mappedSectors();
+            g.text(font, value("planetary_coverage", PlanetState.coverageRemaining(mapped, PlanetState.ROVER_COVERAGE),
+                    PlanetState.coverageRemaining(mapped, PlanetState.DRONE_COVERAGE)), 14, 182, TEXT, false);
+            if (menu.discoveryTier() < 3) {
+                g.text(font, value("planetary_discovery_next", PlanetState.discoveryRemaining(mapped)), 14, 192, TEXT, false);
+            } else {
+                g.text(font, label("planetary_discovery_max"), 14, 192, TEXT, false);
+            }
+            if (menu.missionStatus() == MissionStatus.SATELLITE_IN_FLIGHT || menu.missionStatus() == MissionStatus.SATELLITE_READY) {
+                g.text(font, value("planetary_satellite_objective", PlanetState.SECTORS_PER_SATELLITE), 9, 172, CYAN, false);
+            } else if (menu.surfaceRovers() > 0) {
                 g.text(font, value("planetary_rover_waypoint", menu.roverX(), menu.roverZ()), 9, 172, AMBER, false);
             } else {
                 g.text(font, label("cargo_controller_hint"), 9, 172, TEXT, false);
@@ -255,7 +266,7 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
         int[][] sectors = {{-15, -15}, {14, -15}, {-15, 14}, {14, 14}};
         for (int i = 0; i < sectors.length; i++) {
             int x = cx + sectors[i][0], y = cy + sectors[i][1];
-            int color = i < menu.mappedSectors() ? CYAN : 0xff465a66;
+            int color = (i + 1) * PlanetState.SECTORS_PER_SATELLITE <= menu.mappedSectors() ? CYAN : 0xff465a66;
             g.fill(x - 3, y, x + 4, y + 1, color);
             g.fill(x, y - 3, x + 1, y + 4, color);
             if (i < menu.surfaceRovers()) g.fill(x + 3, y + 3, x + 6, y + 6, AMBER);

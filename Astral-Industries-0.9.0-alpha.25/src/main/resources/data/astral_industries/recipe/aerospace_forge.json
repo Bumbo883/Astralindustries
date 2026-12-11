@@ -3,14 +3,15 @@
   "category": "misc",
   "pattern": [
     "ICI",
-    "CIC"
+    "IFI",
+    "III"
   ],
   "key": {
     "I": "minecraft:iron_ingot",
-    "C": "minecraft:coal"
+    "C": "minecraft:copper_ingot",
+    "F": "minecraft:furnace"
   },
   "result": {
-    "id": "astral_industries:aerospace_steel",
-    "count": 3
+    "id": "astral_industries:aerospace_forge"
   }
 }

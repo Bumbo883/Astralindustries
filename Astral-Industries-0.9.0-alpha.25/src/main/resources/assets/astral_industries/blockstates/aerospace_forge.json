@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "astral_industries:block/aerospace_forge"
+    },
+    "lit=true": {
+      "model": "astral_industries:block/aerospace_forge_on"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "astral_industries:pressing",
+  "ingredient": "astral_industries:ilmenite_ingot",
+  "result": {
+    "id": "astral_industries:ilmenite_alloy_plate"
+  }
+}

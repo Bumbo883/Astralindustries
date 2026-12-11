@@ -31,6 +31,7 @@ public final class MiningTierGameTest {
 
     private static void miningTiers(GameTestHelper helper) {
         assertTier(helper, Machines.LUNAR_IRON_ORE.get().defaultBlockState(), PlanetaryMiningRules.Tier.DIAMOND, "lunar iron ore");
+        assertTier(helper, Machines.LUNAR_ILMENITE_ORE.get().defaultBlockState(), PlanetaryMiningRules.Tier.DIAMOND, "lunar ilmenite ore");
         assertTier(helper, Machines.LUNAR_CRYSTAL_ORE.get().defaultBlockState(), PlanetaryMiningRules.Tier.DIAMOND, "lunar crystal ore");
         assertTier(helper, Machines.LUNAR_ICE_ORE.get().defaultBlockState(), PlanetaryMiningRules.Tier.DIAMOND, "lunar ice ore");
         assertTier(helper, Machines.MARTIAN_CRYSTAL_ORE.get().defaultBlockState(), PlanetaryMiningRules.Tier.DIAMOND, "martian crystal ore");

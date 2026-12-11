@@ -22,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
 
 public final class RocketLaunchGameTest {
     static void crewedRoute(GameTestHelper helper) {
+        // The 32-by-16 test footprint separates both decks from neighboring routes and keeps their chunks active.
         // Keep the flight column above the fixtures of other tests in the same batch.
         int z = flightLaneZ(helper);
         BlockPos origin = new BlockPos(2, 120, z);

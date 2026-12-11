@@ -114,6 +114,9 @@ public final class AstralContent {
     public static final DeferredItem<Item> LUNAR_ICE = ITEMS.registerSimpleItem("lunar_ice", p -> p);
     public static final DeferredItem<Item> LUNAR_ALLOY = ITEMS.registerSimpleItem("lunar_alloy", p -> p);
     public static final DeferredItem<Item> LUNAR_ALLOY_PLATE = ITEMS.registerSimpleItem("lunar_alloy_plate", p -> p);
+    public static final DeferredItem<Item> RAW_ILMENITE = ITEMS.registerSimpleItem("raw_ilmenite", p -> p);
+    public static final DeferredItem<Item> ILMENITE_INGOT = ITEMS.registerSimpleItem("ilmenite_ingot", p -> p);
+    public static final DeferredItem<Item> ILMENITE_ALLOY_PLATE = ITEMS.registerSimpleItem("ilmenite_alloy_plate", p -> p);
     public static final DeferredItem<Item> LUNAR_CHART = ITEMS.registerSimpleItem("lunar_chart", p -> p.stacksTo(1));
     public static final DeferredItem<Item> ORBITAL_CHART = ITEMS.registerSimpleItem("orbital_chart", p -> p.stacksTo(1));
     public static final DeferredItem<Item> MARS_CHART = ITEMS.registerSimpleItem("mars_chart", p -> p.stacksTo(1));
@@ -209,6 +212,9 @@ public final class AstralContent {
             output.accept(LUNAR_ICE.get());
             output.accept(LUNAR_ALLOY.get());
             output.accept(LUNAR_ALLOY_PLATE.get());
+            output.accept(RAW_ILMENITE.get());
+            output.accept(ILMENITE_INGOT.get());
+            output.accept(ILMENITE_ALLOY_PLATE.get());
             output.accept(LUNAR_CHART.get());
             output.accept(ORBITAL_CHART.get());
             output.accept(MARS_CHART.get());
@@ -260,6 +266,7 @@ public final class AstralContent {
             output.accept(Machines.DARK_ENERGY_BATTERY.get());
             output.accept(Machines.PRESS.get());
             output.accept(Machines.ALLOY_SMELTER.get());
+            output.accept(Machines.AEROSPACE_FORGE.get());
             output.accept(Machines.OXYGENATOR.get());
             output.accept(Machines.PRESSURE_CONTROLLER.get());
             output.accept(Machines.ROCKET_ASSEMBLY_BENCH.get());

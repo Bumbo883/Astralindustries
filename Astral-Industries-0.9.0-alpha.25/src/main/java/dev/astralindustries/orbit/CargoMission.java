@@ -23,7 +23,7 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
     public static final int SATELLITE_DURATION = 200, ROVER_DURATION = 400, DRONE_DURATION = 600;
 
     public enum Route { EARTH_ORBIT, MOON_ORBIT, MOON_SURFACE, STATION, SOLAR_ORBIT, PLANETARY_STATION, DYSON, BLACK_HOLE }
-    public enum Status { NO_ROCKET, EMPTY, OBSTRUCTED, FUEL, BUSY, TARGET_TIER, SATELLITE_REQUIRED, ROVER_REQUIRED, LIMIT, READY, COUNTDOWN, ASCENT, RETURNING, VISIT_REQUIRED, STATION_RESERVED, COLLECTORS_REQUIRED, INTERSTELLAR_REQUIRED, BLACK_HOLE_PAYLOAD_REQUIRED, MODULE_TIER }
+    public enum Status { NO_ROCKET, EMPTY, OBSTRUCTED, FUEL, BUSY, TARGET_TIER, COVERAGE_REQUIRED, ROVER_REQUIRED, LIMIT, READY, COUNTDOWN, ASCENT, RETURNING, VISIT_REQUIRED, STATION_RESERVED, COLLECTORS_REQUIRED, INTERSTELLAR_REQUIRED, BLACK_HOLE_PAYLOAD_REQUIRED, MODULE_TIER }
 
     public static CargoMission of(ItemStack cargo) { return of(cargo, SurveyTarget.MOON); }
 
@@ -103,9 +103,12 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
         }
         if (data.view(target, owner.getUUID(), now) != MissionStatus.IDLE) return Status.BUSY;
         var planet = data.planet(target, owner.getUUID());
-        if (planetary == MissionType.ROVER && planet.activeSatellites() == 0
+        if (planetary == MissionType.ROVER && planet.mappedSectors() < PlanetState.ROVER_COVERAGE
                 && (target != SurveyTarget.MOON || !OrbitalProgress.hasSatellite(owner))) {
-            return Status.SATELLITE_REQUIRED;
+            return Status.COVERAGE_REQUIRED;
+        }
+        if (planetary == MissionType.DRONE && planet.mappedSectors() < PlanetState.DRONE_COVERAGE) {
+            return Status.COVERAGE_REQUIRED;
         }
         if (planetary == MissionType.DRONE && planet.surfaceRovers() == 0) return Status.ROVER_REQUIRED;
         if ((planetary == MissionType.SATELLITE && planet.activeSatellites() == PlanetState.MAX_ASSETS)

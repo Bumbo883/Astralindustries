@@ -49,7 +49,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             case GENERATOR -> "generator";
             case BATTERY -> "battery";
             case PRESS, OIL_PUMP, OIL_REFINERY -> "press";
-            case ALLOY_SMELTER -> "smelter";
+            case ALLOY_SMELTER, AEROSPACE_FORGE -> "smelter";
             case OXYGENATOR -> "oxygenator";
             case PRESSURE_CONTROLLER -> "pressure";
             case ORBITAL_RECEIVER -> title.equals(Machines.DYSON_RECEIVER.get().getName()) ? "dyson" : "orbital";
@@ -61,7 +61,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         background = Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "textures/gui/machine_" + texture + ".png");
         accentColor = switch (menu.kind()) {
             case ANTIMATTER_SYNTHESIZER, DARK_ENERGY_BATTERY, DARK_ENERGY_RECEIVER -> VIOLET;
-            case GENERATOR, PRESS, ALLOY_SMELTER, OIL_PUMP, OIL_REFINERY -> AMBER;
+            case GENERATOR, PRESS, ALLOY_SMELTER, AEROSPACE_FORGE, OIL_PUMP, OIL_REFINERY -> AMBER;
             default -> texture.equals("dyson") ? VIOLET : CYAN;
         };
         machineIllustration = switch (menu.kind()) {

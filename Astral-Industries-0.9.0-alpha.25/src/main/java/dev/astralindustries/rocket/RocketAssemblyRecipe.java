@@ -54,10 +54,10 @@ public enum RocketAssemblyRecipe {
             });
             case 4 -> switch (this) {
                 case T1 -> ItemStack.EMPTY;
-                case T2, CARGO -> new ItemStack(AstralContent.STRUCTURAL_ALLOY_PLATE.get(), 2);
-                case T3, T4 -> new ItemStack(AstralContent.LUNAR_ALLOY_PLATE.get(), 2);
-                case T5 -> new ItemStack(AstralContent.LUNAR_ALLOY_PLATE.get());
-                case T6, INTERSTELLAR_CARGO -> new ItemStack(AstralContent.STRUCTURAL_ALLOY_PLATE.get(), 2);
+                case CARGO -> new ItemStack(AstralContent.STRUCTURAL_ALLOY_PLATE.get(), 2);
+                case T2, T3, T4, T6 -> new ItemStack(AstralContent.ILMENITE_ALLOY_PLATE.get(), 2);
+                case T5 -> new ItemStack(AstralContent.ILMENITE_ALLOY_PLATE.get());
+                case INTERSTELLAR_CARGO -> new ItemStack(AstralContent.STRUCTURAL_ALLOY_PLATE.get(), 2);
             };
             case 5 -> switch (this) {
                 case T1 -> ItemStack.EMPTY;

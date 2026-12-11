@@ -124,7 +124,8 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
             String observer = CelestialCatalog.observerBody(FlightSite.at(level));
             double threshold = research.hasUnlock(owner.getUUID(), CelestialResearchData.DEEP_FIELD) ? -0.10 : 0.02;
             if (observer == null || observer.equals(body.id())
-                    || CelestialCatalog.DEFAULT.elevation(observer, body.id(), level.getGameTime()) <= threshold) {
+                    || CelestialCatalog.DEFAULT.skyElevation(observer, body.id(),
+                            level.getGameTime(), level.getOverworldClockTime()) <= threshold) {
                 owner.sendOverlayMessage(Component.translatable("message.astral_industries.celestial_too_low", Component.translatable(body.nameKey())));
                 return true;
             }

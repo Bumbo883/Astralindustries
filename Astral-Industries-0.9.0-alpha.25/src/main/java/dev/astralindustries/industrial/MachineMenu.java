@@ -44,7 +44,7 @@ public final class MachineMenu extends AbstractContainerMenu {
             int slot = index;
             int x = switch (kind) {
                 case GENERATOR -> 152;
-                case ALLOY_SMELTER, ANTIMATTER_SYNTHESIZER -> 103 + slot * 49;
+                case ALLOY_SMELTER, AEROSPACE_FORGE, ANTIMATTER_SYNTHESIZER -> 103 + slot * 49;
                 default -> 116;
             };
             addSlot(new Slot(inventory, slot, x, MACHINE_SLOT_Y) {

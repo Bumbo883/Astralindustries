@@ -77,7 +77,7 @@ public enum FlightSite {
         return Component.translatable("destination.astral_industries." + dimension.getPath());
     }
 
-    static int transitTicks(FlightSite origin, FlightSite destination) {
+    public static int transitTicks(FlightSite origin, FlightSite destination) {
         if (origin == destination) return 0;
         if (origin == PROXIMA_B || destination == PROXIMA_B) return 32 * 20;
         return (2 + fuelCost(origin, destination) / 2) * 20;

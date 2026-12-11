@@ -5,7 +5,7 @@
     "size": 6,
     "targets": [
       {
-        "state": { "Name": "astral_industries:lunar_iron_ore" },
+        "state": { "Name": "astral_industries:lunar_ilmenite_ore" },
         "target": { "predicate_type": "minecraft:tag_match", "tag": "astral_industries:lunar_ore_replaceable" }
       }
     ]

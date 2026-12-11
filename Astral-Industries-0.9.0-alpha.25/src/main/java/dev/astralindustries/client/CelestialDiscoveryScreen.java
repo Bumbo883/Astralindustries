@@ -118,7 +118,7 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
         var body = CelestialDiscoveryMenu.BODIES.get(selected);
         long epoch = minecraft.level.getGameTime();
         double elevation = observer == null || observer.equals(body.id()) ? 0
-                : CelestialCatalog.DEFAULT.elevation(observer, body.id(), epoch);
+                : CelestialCatalog.DEFAULT.skyElevation(observer, body.id(), epoch, minecraft.level.getOverworldClockTime());
         double angular = observer == null || observer.equals(body.id()) ? 0
                 : Math.toDegrees(CelestialCatalog.DEFAULT.angularRadius(observer, body.id(), epoch));
         graphics.text(font, label("type", label("type_" + body.type().name().toLowerCase(java.util.Locale.ROOT))), 152, 138, WHITE, false);

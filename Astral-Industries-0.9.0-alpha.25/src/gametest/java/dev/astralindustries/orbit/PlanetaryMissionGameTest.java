@@ -203,7 +203,7 @@ public final class PlanetaryMissionGameTest {
             ownerMenu.broadcastChanges();
             helper.assertValueEqual(ownerMenu.activeSatellites(), 1, "The orbital map did not preview the completed satellite");
             helper.assertValueEqual(ownerMenu.mappedPercent(), 25, "The orbital map did not preview the satellite survey");
-            helper.assertValueEqual(ownerMenu.discoveryTier(), 1, "The orbital map did not preview the first discovery tier");
+            helper.assertValueEqual(ownerMenu.discoveryTier(), 0, "One satellite (3 of 12 sectors) must stay below the first discovery tier");
             withoutMoonChanges(helper, moon, () -> {
                 outsiderMenu.clickMenuButton(outsider, PlanetaryControllerMenu.CLAIM);
                 ownerMenu.clickMenuButton(owner, PlanetaryControllerMenu.CLAIM);
@@ -224,8 +224,8 @@ public final class PlanetaryMissionGameTest {
             var inventory = owner.getInventory();
             ownerMenu.broadcastChanges();
             helper.assertValueEqual(ownerMenu.surfaceRovers(), 1, "The orbital map did not preview the completed rover");
-            helper.assertValueEqual(ownerMenu.mappedPercent(), 50, "The orbital map did not preview the rover survey");
-            helper.assertValueEqual(ownerMenu.discoveryTier(), 2, "The orbital map did not preview the second discovery tier");
+            helper.assertValueEqual(ownerMenu.mappedPercent(), 33, "The orbital map did not preview the rover survey (4 of 12 sectors)");
+            helper.assertValueEqual(ownerMenu.discoveryTier(), 1, "The orbital map did not preview the first-to-second discovery tier");
             for (int slot = 0; slot < 36; slot++) inventory.setItem(slot, new ItemStack(Items.COBBLESTONE, 64));
             withoutMoonChanges(helper, moon, () -> {
                 outsiderMenu.clickMenuButton(outsider, PlanetaryControllerMenu.CLAIM);
@@ -258,12 +258,14 @@ public final class PlanetaryMissionGameTest {
         var lowSurveyMenu = menu(helper, helper.absolutePos(controller), lowSurvey);
         UUID lowSurveyOwner = lowSurvey.getUUID();
         long initialTime = clock(level);
-        // Prepare two T1 deployments so the second pilot starts with 50% coverage.
-        helper.assertTrue(data.start(lowSurveyOwner, MissionType.SATELLITE, initialTime, 1), "Could not set up the legacy satellite");
-        data.complete(lowSurveyOwner, MissionStatus.SATELLITE_READY);
-        helper.assertTrue(data.start(lowSurveyOwner, MissionType.ROVER, initialTime, 1), "Could not set up the legacy rover");
+        // Three satellites and one rover map 10 of 12 sectors (discovery tier 2) before the T3 drone.
+        for (int i = 0; i < 3; i++) {
+            helper.assertTrue(data.start(lowSurveyOwner, MissionType.SATELLITE, initialTime, 1), "Could not set up the satellite");
+            data.complete(lowSurveyOwner, MissionStatus.SATELLITE_READY);
+        }
+        helper.assertTrue(data.start(lowSurveyOwner, MissionType.ROVER, initialTime, 1), "Could not set up the rover");
         data.complete(lowSurveyOwner, MissionStatus.ROVER_READY);
-        helper.assertValueEqual(data.planet(lowSurveyOwner).mappedPercent(), 50, "Low-survey fixture coverage");
+        helper.assertValueEqual(data.planet(lowSurveyOwner).mappedPercent(), 83, "Low-survey fixture coverage (10 of 12)");
         var lowSurveyCargo = new ItemStack(AstralContent.CARGO_ROCKET.get());
         lowSurvey.setItemInHand(InteractionHand.MAIN_HAND, lowSurveyCargo);
         launchPayload(helper, moon, lowSurvey, lowSurveyCargo, new ItemStack(AstralContent.MINING_DRONE_TIER_3.get()),
@@ -293,7 +295,19 @@ public final class PlanetaryMissionGameTest {
         int satelliteClaim = CargoMission.SATELLITE_DURATION + 5;
         helper.runAfterDelay(satelliteClaim, () -> {
             claimPayload(helper, moon, player, menu);
-            helper.assertValueEqual(data.planet(owner).mappedPercent(), 75, "T3 satellite coverage");
+            helper.assertValueEqual(data.planet(owner).mappedPercent(), 25, "T3 satellite must map exactly 3 of 12 sectors");
+            helper.assertValueEqual(PlanetaryMissionData.PlanetState.coverageRemaining(3, PlanetaryMissionData.PlanetState.ROVER_COVERAGE), 0,
+                    "Three sectors must already satisfy the rover coverage");
+            helper.assertValueEqual(PlanetaryMissionData.PlanetState.coverageRemaining(3, PlanetaryMissionData.PlanetState.DRONE_COVERAGE), 1,
+                    "Three sectors must still leave one sector for the drone coverage");
+            helper.assertValueEqual(PlanetaryMissionData.PlanetState.discoveryRemaining(3), 1,
+                    "Three sectors must be one sector away from discovery tier 1");
+            helper.assertValueEqual(PlanetaryMissionData.PlanetState.discoveryRemaining(8), 4,
+                    "Eight sectors are discovery tier 2 and need four more for tier 3");
+            helper.assertValueEqual(PlanetaryMissionData.PlanetState.discoveryRemaining(4), 4,
+                    "Four sectors are discovery tier 1 and need four more for tier 2");
+            helper.assertValueEqual(PlanetaryMissionData.PlanetState.discoveryRemaining(12), 0,
+                    "Full coverage must have no remaining discovery");
             launchPayload(helper, moon, player, cargo, new ItemStack(AstralContent.LUNAR_ROVER_TIER_2.get()),
                     CargoMission.ROVER_FUEL);
             helper.assertValueEqual(roundTrip(helper, data).payloadTier(owner), 2, "The active rover lost its tier on reload");
@@ -302,10 +316,15 @@ public final class PlanetaryMissionGameTest {
         helper.runAfterDelay(roverClaim, () -> {
             claimPayload(helper, moon, player, menu);
             var planet = roundTrip(helper, data).planet(owner);
-            helper.assertValueEqual(planet.mappedPercent(), 100, "Persisted mapped coverage after rover deployment");
+            helper.assertValueEqual(planet.mappedPercent(), 41, "Persisted mapped coverage after T2 rover (5 of 12)");
             helper.assertValueEqual(planet.surfaceRovers(), 1, "Persisted rover count");
             helper.assertValueEqual(planet.activeSatellites(), 1, "Persisted satellite count");
             helper.assertValueEqual(player.getInventory().countItem(AstralContent.LUNAR_CRYSTAL.get()), 3, "Reward from a T2 rover");
+            for (int i = 0; i < 2; i++) {
+                helper.assertTrue(data.start(owner, MissionType.SATELLITE, clock(level), 1), "Could not add a satellite for coverage");
+                data.complete(owner, MissionStatus.SATELLITE_READY);
+            }
+            helper.assertValueEqual(data.planet(owner).discoveryTier(), 2, "11 of 12 sectors must reach discovery tier 2");
             launchPayload(helper, moon, player, cargo, new ItemStack(AstralContent.MINING_DRONE_TIER_2.get()),
                     CargoMission.DRONE_FUEL);
         });
@@ -315,6 +334,9 @@ public final class PlanetaryMissionGameTest {
             helper.assertValueEqual(player.getInventory().countItem(Items.RAW_IRON), 6, "T2 drone raw iron");
             helper.assertValueEqual(player.getInventory().countItem(AstralContent.LUNAR_CRYSTAL.get()), 4, "T2 drone lunar crystal");
             helper.assertValueEqual(player.getInventory().countItem(AstralContent.LUNAR_ICE.get()), 0, "A T2 drone obtained T3-exclusive lunar ice");
+            helper.assertTrue(data.start(owner, MissionType.SATELLITE, clock(level), 1), "Could not add the final satellite");
+            data.complete(owner, MissionStatus.SATELLITE_READY);
+            helper.assertValueEqual(data.planet(owner).discoveryTier(), 3, "Full coverage must reach discovery tier 3");
             launchPayload(helper, moon, player, cargo, drone, CargoMission.DRONE_FUEL);
             var restored = roundTrip(helper, data);
             long now = clock(level);
@@ -355,13 +377,21 @@ public final class PlanetaryMissionGameTest {
         missions.put(owner.toString(), mission);
         var data = new CompoundTag();
         data.put("missions", missions);
-        data.put("planets", new CompoundTag());
+        var planetState = new CompoundTag();
+        planetState.putInt("satellites", 1);
+        planetState.putInt("rovers", 0);
+        planetState.putInt("sectors", 2);
+        var planets = new CompoundTag();
+        planets.put(owner.toString(), planetState);
+        data.put("planets", planets);
         var root = new CompoundTag();
         root.put("missions", data);
         var legacy = TagValueInput.create(ProblemReporter.DISCARDING, helper.getLevel().registryAccess(), root)
                 .read("missions", PlanetaryMissionData.CODEC)
                 .orElseThrow(() -> helper.assertionException("Could not decode a mission saved before equipment tiers"));
         helper.assertValueEqual(legacy.payloadTier(owner), 1, "A legacy mission did not default to T1");
+        helper.assertValueEqual(legacy.planet(owner).mappedSectors(), 6,
+                "A legacy planet saved on the 4-sector scale did not migrate to 12 sectors");
         helper.assertValueEqual(legacy.view(owner, 1233L), MissionStatus.DRONE_IN_FLIGHT, "Legacy mission state before its deadline");
         helper.assertValueEqual(legacy.view(owner, 1234L), MissionStatus.DRONE_READY, "Legacy mission lost its deadline");
     }

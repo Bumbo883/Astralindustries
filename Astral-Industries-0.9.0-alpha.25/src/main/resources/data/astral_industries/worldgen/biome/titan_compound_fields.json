@@ -1,0 +1,39 @@
+{
+  "carvers": [],
+  "downfall": 0,
+  "effects": {
+    "water_color": 9975851
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "astral_industries:survey_site"
+    ],
+    [],
+    [
+      "astral_industries:titan_compound_fields_ore",
+      "astral_industries:titan_secondary_ore",
+      "astral_industries:titan_copper_ore"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [{"type":"astral_industries:amber_floater","weight":11,"minCount":1,"maxCount":2}],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.18
+}

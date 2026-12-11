@@ -1,0 +1,10 @@
+{
+  "type": "astral_industries:forging",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:coal"
+  ],
+  "result": {
+    "id": "astral_industries:aerospace_steel"
+  }
+}

@@ -47,7 +47,7 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 public final class MachineEntity extends BlockEntity {
     public enum Kind {
         GENERATOR(1, 40_000, 0), BATTERY(0, 1_000_000, 0),
-        PRESS(1, 20_000, 100), ALLOY_SMELTER(2, 20_000, AlloyRecipe.WORK_TICKS),
+        PRESS(1, 20_000, 100), ALLOY_SMELTER(2, 20_000, AlloyRecipe.WORK_TICKS), AEROSPACE_FORGE(2, 20_000, ForgingRecipe.WORK_TICKS),
         OXYGENATOR(1, 24_000, OxygenRecipe.WORK_TICKS), PRESSURE_CONTROLLER(0, 24_000, 0),
         ORBITAL_RECEIVER(0, 8_000, 0), ORBITAL_REFINER(1, 2_000, OrbitalRefiningRecipe.WORK_TICKS),
         OIL_PUMP(1, 12_000, 80), OIL_REFINERY(1, 16_000, OilRefiningRecipe.WORK_TICKS),
@@ -133,6 +133,7 @@ public final class MachineEntity extends BlockEntity {
         else if (state.is(Machines.DARK_ENERGY_BATTERY.get())) kind = Kind.DARK_ENERGY_BATTERY;
         else if (state.is(Machines.PRESS.get())) kind = Kind.PRESS;
         else if (state.is(Machines.ALLOY_SMELTER.get())) kind = Kind.ALLOY_SMELTER;
+        else if (state.is(Machines.AEROSPACE_FORGE.get())) kind = Kind.AEROSPACE_FORGE;
         else if (state.is(Machines.OXYGENATOR.get())) kind = Kind.OXYGENATOR;
         else if (state.is(Machines.PRESSURE_CONTROLLER.get())) kind = Kind.PRESSURE_CONTROLLER;
         else if (state.is(Machines.ORBITAL_RECEIVER.get()) || state.is(Machines.DYSON_RECEIVER.get())) kind = Kind.ORBITAL_RECEIVER;
@@ -172,6 +173,8 @@ public final class MachineEntity extends BlockEntity {
                     new SingleRecipeInput(stack), world).isPresent();
             case OIL_REFINERY -> world.recipeAccess().getRecipeFor(OilRefiningRecipe.TYPE.get(),
                     new SingleRecipeInput(stack), world).isPresent();
+            case AEROSPACE_FORGE -> acceptsPairedInput(slot, stack, world.recipeAccess().recipeMap()
+                    .byType(ForgingRecipe.TYPE.get()).stream().map(recipe -> recipe.value().ingredients()));
             case ALLOY_SMELTER -> acceptsFluidAdditive(slot, stack) || acceptsPairedInput(slot, stack, world.recipeAccess().recipeMap()
                     .byType(AlloyRecipe.TYPE.get()).stream().map(recipe -> recipe.value().ingredients()));
             case ANTIMATTER_SYNTHESIZER -> acceptsPairedInput(slot, stack, world.recipeAccess().recipeMap()
@@ -250,6 +253,7 @@ public final class MachineEntity extends BlockEntity {
         if (kind == Kind.OIL_PUMP) active = tickOilPump(world, stored);
         if (kind == Kind.OIL_REFINERY) active = tickOilRefinery(world, stored);
         if (kind == Kind.ALLOY_SMELTER) active = tickAlloy(world, stored);
+        if (kind == Kind.AEROSPACE_FORGE) active = tickForging(world, stored);
         if (kind == Kind.ANTIMATTER_SYNTHESIZER) active = tickSynthesis(world, stored);
         if (kind == Kind.DARK_ENERGY_RECEIVER) active = tickDarkEnergy(world, stored);
         if (kind == Kind.OXYGENATOR) active = tickOxygenator(world, stored);
@@ -421,6 +425,12 @@ public final class MachineEntity extends BlockEntity {
         return process(recipe, recipeInput, stored, IndustrialConfig.PRESS_FE_PER_TICK.get());
     }
 
+    private boolean tickForging(ServerLevel world, int stored) {
+        var input = new AlloyRecipe.Input(inventory.getItem(0), inventory.getItem(1));
+        var recipe = world.recipeAccess().getRecipeFor(ForgingRecipe.TYPE.get(), input, world).orElse(null);
+        return process(recipe, input, stored, IndustrialConfig.ALLOY_SMELTER_FE_PER_TICK.get());
+    }
+
     private boolean tickAlloy(ServerLevel world, int stored) {
         var input = new AlloyRecipe.Input(inventory.getItem(0), inventory.getItem(1));
         var recipe = world.recipeAccess().getRecipeFor(AlloyRecipe.TYPE.get(), input, world).orElse(null);
@@ -508,6 +518,7 @@ public final class MachineEntity extends BlockEntity {
     private String recipeSaveKey() {
         return switch (kind) {
             case ALLOY_SMELTER -> "alloy_recipe";
+            case AEROSPACE_FORGE -> "forging_recipe";
             case ANTIMATTER_SYNTHESIZER -> "antimatter_recipe";
             case DARK_ENERGY_RECEIVER -> "dark_energy_recipe";
             case OXYGENATOR -> "oxygen_recipe";
@@ -596,7 +607,7 @@ public final class MachineEntity extends BlockEntity {
                 inventory.setItem(1, in.read("slot_1", ItemStack.OPTIONAL_CODEC).orElseGet(
                         () -> new ItemStack(AstralContent.AEROSPACE_PLATE.get(), Math.clamp(in.getIntOr("output", 0), 0, 64))));
             }
-            case ALLOY_SMELTER, OXYGENATOR, ORBITAL_REFINER, OIL_PUMP, OIL_REFINERY, ANTIMATTER_SYNTHESIZER, DARK_ENERGY_RECEIVER -> {
+            case ALLOY_SMELTER, AEROSPACE_FORGE, OXYGENATOR, ORBITAL_REFINER, OIL_PUMP, OIL_REFINERY, ANTIMATTER_SYNTHESIZER, DARK_ENERGY_RECEIVER -> {
                 for (int slot = 0; slot < kind.slots; slot++) {
                     inventory.setItem(slot, in.read("slot_" + slot, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
                 }
@@ -629,7 +640,7 @@ public final class MachineEntity extends BlockEntity {
                 case PRESSURE_CONTROLLER -> new int[0];
                 case GENERATOR -> side == Direction.DOWN ? new int[0] : new int[]{0};
                 case PRESS, OXYGENATOR, ORBITAL_REFINER, OIL_PUMP, OIL_REFINERY, DARK_ENERGY_RECEIVER -> new int[]{side == Direction.DOWN ? 1 : 0};
-                case ALLOY_SMELTER, ANTIMATTER_SYNTHESIZER -> new int[]{switch (side) {
+                case ALLOY_SMELTER, AEROSPACE_FORGE, ANTIMATTER_SYNTHESIZER -> new int[]{switch (side) {
                     case UP -> 0;
                     case DOWN -> 2;
                     default -> 1;

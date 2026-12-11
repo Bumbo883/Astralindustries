@@ -31,26 +31,44 @@ public final class PlanetaryMissionData extends SavedData {
 
     public record PlanetState(int activeSatellites, int surfaceRovers, int mappedSectors, int droneRuns, int relayIndex) {
         public static final int MAX_ASSETS = 4;
-        private static final int TOTAL_SECTORS = 4;
+        public static final int TOTAL_SECTORS = 12;
+        public static final int SECTORS_PER_SATELLITE = 3;
+        public static final int ROVER_COVERAGE = 3;
+        public static final int DRONE_COVERAGE = 4;
+        private static final int LEGACY_TOTAL_SECTORS = 4;
         private static final PlanetState EMPTY = new PlanetState(0, 0, 0, 0, 0);
-        private static final Codec<PlanetState> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Codec.intRange(0, MAX_ASSETS).fieldOf("satellites").forGetter(PlanetState::activeSatellites),
-                Codec.intRange(0, MAX_ASSETS).fieldOf("rovers").forGetter(PlanetState::surfaceRovers),
-                Codec.intRange(0, TOTAL_SECTORS).fieldOf("sectors").forGetter(PlanetState::mappedSectors),
-                Codec.intRange(0, 32767).optionalFieldOf("drone_runs", 0).forGetter(PlanetState::droneRuns),
-                Codec.intRange(0, 63).optionalFieldOf("relay_index", 0).forGetter(PlanetState::relayIndex)
-        ).apply(instance, PlanetState::new));
+        private record Stored(int satellites, int rovers, int sectors, int droneRuns, int relayIndex, int scale) {}
+        private static final Codec<PlanetState> CODEC = RecordCodecBuilder.<Stored>create(instance -> instance.group(
+                Codec.intRange(0, MAX_ASSETS).fieldOf("satellites").forGetter(Stored::satellites),
+                Codec.intRange(0, MAX_ASSETS).fieldOf("rovers").forGetter(Stored::rovers),
+                Codec.intRange(0, TOTAL_SECTORS).fieldOf("sectors").forGetter(Stored::sectors),
+                Codec.intRange(0, 32767).optionalFieldOf("drone_runs", 0).forGetter(Stored::droneRuns),
+                Codec.intRange(0, 63).optionalFieldOf("relay_index", 0).forGetter(Stored::relayIndex),
+                Codec.intRange(LEGACY_TOTAL_SECTORS, TOTAL_SECTORS).optionalFieldOf("sector_scale", LEGACY_TOTAL_SECTORS)
+                        .forGetter(Stored::scale)
+        ).apply(instance, Stored::new)).xmap(
+                stored -> new PlanetState(stored.satellites(), stored.rovers(),
+                        stored.scale() == TOTAL_SECTORS ? stored.sectors() : stored.sectors() * TOTAL_SECTORS / stored.scale(),
+                        stored.droneRuns(), stored.relayIndex()),
+                planet -> new Stored(planet.activeSatellites(), planet.surfaceRovers(), planet.mappedSectors(),
+                        planet.droneRuns(), planet.relayIndex(), TOTAL_SECTORS));
 
         public int mappedPercent() { return mappedSectors * 100 / TOTAL_SECTORS; }
-        public int discoveryTier() { return Math.min(mappedSectors, 3); }
+        public int discoveryTier() { return Math.min(mappedSectors * 3 / TOTAL_SECTORS, 3); }
+
+        public static int coverageRemaining(int mappedSectors, int required) { return Math.max(0, required - mappedSectors); }
+
+        public static int discoveryRemaining(int mappedSectors) {
+            int tier = Math.min(mappedSectors * 3 / TOTAL_SECTORS, 3);
+            return tier >= 3 ? 0 : (tier + 1) * TOTAL_SECTORS / 3 - mappedSectors;
+        }
 
         private PlanetState deploy(MissionStatus mission, int payloadTier) {
-            int surveyedSectors = Math.min(mappedSectors + payloadTier, TOTAL_SECTORS);
             return switch (mission) {
                 case SATELLITE_READY -> new PlanetState(Math.min(activeSatellites + 1, MAX_ASSETS), surfaceRovers,
-                        surveyedSectors, droneRuns, relayIndex);
+                        Math.min(mappedSectors + SECTORS_PER_SATELLITE, TOTAL_SECTORS), droneRuns, relayIndex);
                 case ROVER_READY -> new PlanetState(activeSatellites, Math.min(surfaceRovers + 1, MAX_ASSETS),
-                        surveyedSectors, droneRuns, relayIndex);
+                        Math.min(mappedSectors + payloadTier, TOTAL_SECTORS), droneRuns, relayIndex);
                 case DRONE_READY -> new PlanetState(activeSatellites, surfaceRovers, mappedSectors, Math.min(32767, droneRuns + 1), relayIndex);
                 default -> this;
             };

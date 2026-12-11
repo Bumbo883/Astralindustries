@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "PIP",
-    "CFC",
+    "SDS",
     "PIP"
   ],
   "key": {
-    "P": "astral_industries:aerospace_plate",
+    "P": "minecraft:iron_ingot",
     "I": "minecraft:piston",
-    "C": "astral_industries:basic_circuit",
-    "F": "astral_industries:industrial_frame"
+    "S": "astral_industries:aerospace_steel",
+    "D": "minecraft:diamond"
   },
   "result": {
     "id": "astral_industries:industrial_press",

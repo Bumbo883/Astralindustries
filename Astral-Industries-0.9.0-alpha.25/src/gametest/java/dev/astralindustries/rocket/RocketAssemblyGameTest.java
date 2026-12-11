@@ -226,6 +226,10 @@ public final class RocketAssemblyGameTest {
 
     private static void verifyTierTwo(GameTestHelper helper, RocketAssemblyMenu menu, Player player, ItemStack calibrated) {
         var recipe = RocketAssemblyRecipe.T2;
+        helper.assertTrue(recipe.requirement(4).is(AstralContent.ILMENITE_ALLOY_PLATE.get()),
+                "T2 must require ilmenite alloy plates instead of iron-based plates");
+        helper.assertTrue(RocketAssemblyRecipe.CARGO.requirement(4).is(AstralContent.STRUCTURAL_ALLOY_PLATE.get()),
+                "Cargo rockets must keep structural plates");
         helper.assertTrue(menu.clickMenuButton(player, recipe.ordinal()), "The level I bench must select T2");
         for (int slot = 0; slot < OUTPUT; slot++) menu.getSlot(slot).set(recipe.requirement(slot));
         var coreSlot = menu.getSlot(3);

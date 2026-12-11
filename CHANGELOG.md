@@ -2,6 +2,47 @@
 
 All notable changes are documented here. Format based on "Keep a Changelog"; versions follow the mod version folder (`Astral-Industries-0.9.0-alpha.25`).
 
+## [0.9.0-alpha.27] — Astral Skies and Planetary Exploration
+
+- **Aerospace Forge exterior** (`astral_industries:aerospace_forge`): replaced the shared industrial shell with a graphite and ceramic block featuring twin feed ports, cooling vents, and a recessed chamber with a grille. Both states use the same geometry. During production, the chamber switches from dark copper to amber. Updated `models/block/aerospace_forge{,_on}.json` and added the six textures under `textures/block/aerospace_forge/`. The existing block ID, item model link, state, recipe, and saved machine data are preserved.
+- **Final package validation:** offline build, worldgen checks for all six configured destinations, and 59/59 GameTests on the isolated rerun. The packaged JAR produced aerospace steel and changed from idle to active and back to idle in an isolated client with JEI. The final T4 Titan round trip also passed, including module separation, skipping with K and returning to the linked Earth dock. Actual idle and active captures appear in the release notes. The initial GameTest run had one intermittent `rocket_boarding` failure.
+
+### Rocket transit and flight map (unreleased)
+
+- **Transit HUD and cutscene** (`RocketTransitScene.java`, `RocketFlightOverlay.java`): the plain transit screen now displays an exterior view with moving stars, the rocket's existing item model, and the departure and arrival bodies. Titan uses the existing Titan and Saturn sky textures with procedural rings. A first landing can show the existing `astral_industries:landing_module` model separating after the arrival vehicle confirms it. The rebindable `key.astral_industries.skip_transit_scene` defaults to K and hides the scene for the current transit. Localized in English and Brazilian Portuguese. No asset replacements, audio changes, save migration or changes to flight duration and fuel.
+- **Flight map** (`FlightMapScreen.java`): transit, Dyson/ring status, equipment, and mining guidance have separate rows, with space before the launch button. The Titan departure map was captured in CurseForge with JEI active.
+- **Arrival handoff:** the module shot now starts when the gameplay view is visible, with a bounded wait for the arrival vehicle. Its 32 ticks run over the ongoing descent. The flight timer and landing rules are unchanged.
+- **Validation:** offline build and 59/59 GameTests passed. A muted CurseForge run captured the Earth departure, Titan approach, and cabin descent. A separate hidden client loaded the same packaged JAR, JEI, and MezzConfig from the CurseForge profile. It captured the module separating on the outbound leg, then injected K through Minecraft's key binding on the return. The transit HUD stayed visible and the T4 landed on the original dock with zero cryogenic fuel. Owner approval is pending.
+
+### PE-02 worldgen baseline (unreleased)
+
+- Europa now generates `europa_salt_fields` in new chunks. The regional placement uses 12 attempts for the existing salt ore at Y 20–50, up from eight in the legacy biome. Surface geometry, Europa Ice, secondary ore, sites and spawns are preserved. A disposable save retained the sampled legacy chunk after upgrade. No graphics, models, audio or sky rendering changed.
+- Mars now generates `mars_hematite_fields` in new chunks alongside its original biome. The new region uses 15 placement attempts at Y 12–62 for the existing hematite ore. The legacy region retains 10. Survey sites, other ores, terrain geometry and existing content IDs are preserved. Tested across three biome seeds and in a copy of a pre-change save. No graphics, models, audio or sky rendering changed.
+- Added a GameTest for the six legacy biome/noise-settings and resource references and a deterministic JSON validator for the dimension-to-biome and placed/configured-feature links. No terrain, resources, biomes, structures, saves or IDs were changed by this increment.
+- **Graphic patch notes — lunar region prototype:** Before: all new Moon chunks used the `moon` biome with two underground lunar-ice placement attempts per chunk. After: new chunks can also use `moon_ice_fields` (`data/astral_industries/dimension/moon.json`, `worldgen/biome/moon_ice_fields.json`, `worldgen/placed_feature/lunar_ice_fields_ore.json`), with five attempts at Y 8–36 using the existing ore texture; legacy regions retain two attempts. No textures, models, sky rendering or IDs of existing assets changed. Dedicated-server QA on a copy of a pre-change save preserved all three sampled legacy chunks (`moon`) beside new `moon_ice_fields` chunks with continuous height (±1 block); lunar outposts were located on both test seeds. Frequency sampling (49 chunks per biome) measured 0.88 ice-ore blocks/chunk in `moon` and 2.16 in `moon_ice_fields` (2.45×), matching the 5-vs-2 attempts; the value stays at five. Singleplayer visual inspection found the two regions' surfaces identical (same terrain, rock, sky and structures), so the boundary is not visible; diagnostic 2×2-chunk cuts (`docs/release/pe02-region/ore-map-*.png`) show both ore families with visibly more ice ore in the ice fields. Four client sessions had no `ERROR`/`FATAL`. The worldgen test now also asserts the y=80 lunar landing deck stays clear (y72–80) on three seeds. Visual approval of this prototype region was recorded under the owner's explicit delegation, limited to visual identity/continuity; a manual in-client flight was not performed.
+
+### Celestial sky in-world rendering correction (unreleased)
+
+> **Graphic change — patch notes.** The sky PNGs themselves are unchanged; this corrects their placement/compositing in `src/main/java/dev/astralindustries/client/CelestialSkyRenderer.java`.
+>
+> | Asset family / IDs | Before | After |
+> | --- | --- | --- |
+> | `astral_industries:sky/*` (Sun, Earth, Moon, Mars, Jupiter, Saturn, Europa, Titan, Neptune, Triton, Proxima Centauri; station Earth limb) | Only one triangle of each four-vertex disc rendered, leaving a diagonal hole over the underlying halo | Two explicit triangles form the full textured disc; the sky texture pass does not write world depth |
+> | Planet/moon phases | Offset circular shadows overflowed the discs and reversed the lit side | Shadow strips stay inside each disc and use the Sun-facing side |
+> | Star halos / distant bodies | Opaque oversized glow covered sky details; planets in other star systems appeared as dots | Translucent compact glow; sub-threshold distant planets are omitted |
+> | Overworld `sun` and `moon` | Oversized discs dominated the sunset sky | Disc radii reduced to one quarter on the Earth surface only; Moon/Earth views from other sites retain their scales |
+> | Celestial fan layers (halo, stars, phases, rings) | Vanilla `SKY` pipeline ignored alpha; star tint also forced fully opaque alpha, so a beige solar disc and bright stars covered the scene | A dedicated blended sky-fan pipeline respects translucency; star tint preserves the calculated day/night alpha |
+> | Overworld `sun` / `moon` sky positions | Raw orbital vectors could put both beside each other and did not track `/time set` | Sun rises east and sets west on the Overworld clock; Moon uses the opposite direction (rises as Sun sets), including the station's Earth reference |
+> | Planet families (`earth`/`moon`, `mars`, `jupiter`/`europa`, `saturn`/`titan`, `neptune`/`triton`) | Several bodies clustered next to the star in the same patch of sky | Stable per-family azimuth offsets spread the discs while keeping the observer's parent body in its original direction; orbital positions, IDs and travel data remain unchanged |
+> | `black_hole` | Catalogued below the sky horizon from Earth (`y=-12000`), so its distant disc could not be spotted | Sky offset raised above the horizon (`y=+12000`); still deliberately small from the Overworld, separate from the future dominant Eventide view |
+> | Distant planet discs (`mars`, `jupiter`, `saturn`, `proxima_b`, `neptune`), `proxima_centauri` and `black_hole` | Shared angular sizing left several planets too large and did not enforce the owner's distant-body hierarchy | Renderer-scale radius order: Mars 1.4 > Jupiter 1.05 > Saturn including rings 0.94 > Proxima b 0.55 > Neptune 0.32; red dwarf 0.45, distant black hole 0.16 (scaled only to 0.45 in farther views). These are render units, not changes to orbital sizes or save data. Proxima b still lacks an approved PNG, so it is **not rendered** from distant observers. |
+> | Moon and planet phases (`moon`, `earth`, `mars`, etc.) | Shadow overlay used alpha 215/255, obscuring the approved surface textures | Shadow alpha reduced to 95 for moons and 70 for planets; physical lighting direction no longer depends on the stylized display azimuth. Sky PNGs remain unchanged. |
+> | Distant planets and satellites (`mars`, `jupiter`, `saturn`, `proxima_b`, `neptune`, `earth`, `europa`, `titan`, `triton`, `moon`) | Previous small-disc layout still looked too close; Jupiter and Saturn could share a sightline | Distant discs reduced by about 25% (Mars 1.05, Jupiter 0.79, Saturn 0.30 + rings 0.70, Proxima b 0.41, Neptune 0.24 renderer units); Saturn/Titan family offset changed from 145° to 50°, without changing orbital data or locally dominant parent views. Proxima b remains unrendered at long distance pending approved art. |
+> | `black_hole` apparent disc | Fixed-width accretion band and near-side strip (0.8/0.7 units) exceeded the 0.16-unit shadow, producing a diffuse streak | Shadow radius raised to 0.85 units so the motif resolves; both band thicknesses now scale with radius, and the glow is omitted in distant views. Maximum in closer views is 2.55 units. No texture, ID or save changes. |
+> | Overworld celestial sky (`sun`, `moon`, planets, stars, black hole) | Distant bodies remained visible during the day, as in the owner's daytime screenshot | In the Overworld only, from clock time 0–11999 the renderer draws just the Sun; from 12000–23999 the other bodies and starfield return (Sun remains subject to the horizon). Other dimensions, sky positions, orbital data, telescope rules, IDs and saves are unchanged. PNGs were not edited. |
+>
+> No block/item/model PNGs, IDs, saves or recipes changed. The temporary unapproved `proxima_b.png` (a copy of Mars) was removed; distant Proxima b is below the visibility threshold from other worlds, and the observer does not draw its own planet. The telescope uses the same Overworld clock for Sun/Moon horizon checks; other orbital metadata is unchanged. `build --offline` and 53/53 GameTests passed after the daytime-only-Sun change (one known intermittent rocket timing failure on an earlier run, passed on rerun). The owner confirmed the day/night behavior in game without a new screenshot and the corrected black hole with an in-game screenshot, then approved the **currently implemented sky as a whole in principle**. This does not approve the missing distant Proxima b texture or future Eventide sky; later visual changes require review of the changed scope.
+
 ## [0.9.0-alpha.26] — Industrial Rebalance + logistics (A00 + TA-01/PE-01, A01 inc. 1–6, A02 inc. 1–6)
 
 > Release candidate. MC 26.1.2 / NeoForge 26.1.2.130 / Java 25. JEI opcional.
@@ -75,6 +116,98 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 - **Batch line**: the separate "Batch ×N" line overlapped the second line of the fuel text. In batch mode (N > 1) the panel now shows one two-line label, `Batch ×N · cost X` (PT-BR: `Lote ×N · custo X`), replacing the `cargo_batch` key (EN-US and PT-BR). Trade-off: the tank value ("Tank X /") is hidden while a batch is projected; single-part display is unchanged.
 - Text and layout only: no textures, models, sounds or artwork were created or modified.
 - Validation: `compileJava` and `build --offline` successful; `runGameTestServer` 48/48 (one `rocket_crewed_route` timing flake in two earlier runs, passed on rerun); both lang JSONs parsed; in-game check in the dev client (`runClient`) on the QA world confirmed the three layouts and the single-part display.
+
+### Ilmenite artwork implemented (lot A v3, owner-approved variant C)
+
+> **Graphic change — patch notes.** Owner chose variant **C (Tricromia)** and approved the family; raw/ingot/plate were recolored to the C palette before implementation.
+>
+> | Asset | Before (placeholder) | After |
+> |---|---|---|
+> | `astral_industries:lunar_ilmenite_ore` | `lunar_iron_ore` texture (orange iron nuggets) | own 16×16: lunar rock with mixed dark/rust/steel nuggets, shading and iridescent glints (`textures/block/lunar_ilmenite_ore.png`) |
+> | `astral_industries:raw_ilmenite` | vanilla `raw_iron` | own rusty lump (`textures/item/raw_ilmenite.png`) |
+> | `astral_industries:ilmenite_ingot` | vanilla `iron_ingot` | own rust/steel ingot with violet-blue glints (`textures/item/ilmenite_ingot.png`) |
+> | `astral_industries:ilmenite_alloy_plate` | `structural_alloy_plate` | own rust→steel gradient plate with rivets/glints (`textures/item/ilmenite_alloy_plate.png`) |
+>
+> Models repointed to the new textures; IDs, recipes and worldgen unchanged (no save impact). Validation: model JSON parse, `runGameTestServer` 53/53 (one timing flake on `rocket_launch_deck_revalidation`, passed on rerun), `build --offline`; textures verified inside the jar. **Not yet captured in game.**
+
+### Lot C sky refinements in the celestial renderer — moon detail, layered halos, starfield, planet phases (next build)
+
+> **Graphic change — patch notes.** Implements the owner-approved lot C direction within the current solid-disc pipeline; the elliptical Saturn ring, Gargantua-style black-hole geometry and textured planet discs remain for the next step (see `docs/release/vo-lote-c/previews/README_REALISTA.md`).
+>
+> | Element | Before | After |
+> |---|---|---|
+> | Moon in celestial sky (incl. Overworld with `overworldCelestialSky=true`) | flat disc + single hard terminator disc | seeded maria spots (stable per moon id) + softened three-layer terminator shadow |
+> | Planets (e.g. Earth from the Moon) | always full flat disc | phase shadow also applied (mixed toward the sky color) |
+> | Sun / Proxima / black-hole halo | one hard-edged band (2.1×, mix 0.55) | three layered fans (1.28/1.55/1.90, mixes 0.78/0.88/0.94) |
+> | Stars | 4-segment diamonds at 1.6× size, uniform white | round 8-segment discs at 0.9× size with per-star brightness (0.35–1.0) and slight tint variation |
+>
+> The Overworld toggle stays **off by default**, so the vanilla sky (including the vanilla Moon) is untouched unless the player enables `overworldCelestialSky`. IDs, saves and configs unchanged. Validation: `compileJava`, `runGameTestServer` 53/53, `build --offline`. **Not yet captured in game** — dev-client screenshots per dimension still pending.
+- **Procedural surface detail on all discs** (same POSITION/SKY pipeline, no new PNG textures): Earth continents/clouds/polar caps + atmosphere rim, Mars dark patches + cap, Jupiter/Saturn bands (+ Great Red Spot), Neptune dark storm + cirrus, sun granulation spots.
+- **Saturn ring per owner reference**: wide multi-band elliptical ring (7 bands incl. the dark Cassini gap) tilted, back half behind the disc and front arc over it — replaces the circular halo disc.
+- **Black hole (Gargantua style)**: shadow + thin photon ring + segmented doppler accretion band + lensed top/bottom arcs + near-side strip, **no diffuse halo** (only a faint tight glow). Apparent size scales by observer distance: smallest from Earth/Moon/Mars, larger from Europa/Titan/Triton, largest (still small) from Proxima b; Eventide remains a future dimension.
+- **Orbital station Earth limb**: only at the `STATION` site (reachable in survival after cargo assembly/dock preparation) a large detailed Earth limb is drawn below the horizon. The Overworld (surface Earth) is unchanged — Earth never appears in its own sky.
+- **Surface detail refined from owner references**: Jupiter wavy turbulent band boundaries + polar mottling + inner Great Red Spot shading, Neptune elongated Great Dark Spot with a cirrus arc, Earth two-landmass continents with cloud swirls, red-dwarf starspots/faculae, and Moon clustered maria with Tycho/Copernicus ray craters — mirrored in `surfaceDetail`/`moonSpots` and in the lot C v4 previews.
+- **Textured planet discs (all bodies incl. Sun)**: per-body procedural PNG textures under `textures/sky/` (earth, moon, mars, jupiter, saturn, neptune, europa, titan, triton, sun, proxima_centauri) drawn as textured quads through a custom `sky_textured` pipeline (`POSITION_TEX_COLOR`, depth-tested like the sky fans), with terminator shadows and the Saturn front ring overlaid in a separate fan pass. The earlier procedural fan spots/bands are superseded by the textures for disc bodies.
+
+### Lot B artwork implemented: telescope and observatories (VO lot B, owner-approved previews)
+
+> **Graphic change — patch notes.** Owner-approved previews (`docs/release/vo-lote-b/previews/`) implemented with geometry/texture copied faithfully from the approved renders; no redesign.
+>
+> | Asset | Before | After | Paths |
+> |---|---|---|---|
+> | `astral_industries:optical_telescope` | vanilla `minecraft:item/spyglass` texture | own 32×32 brass/graphite icon with cyan lens | `textures/item/optical_telescope.png`, `models/item/optical_telescope.json` |
+> | `astral_industries:radio_observatory` | vanilla copper cube | graphite base with inclined voxel parabolic dish, tripod and feed horn | `models/block/radio_observatory.json` (124 elements) |
+> | `astral_industries:orbital_observatory` | vanilla iron cube | graphite base, stepped ceramic dome, dark slit with cyan edge, antenna | `models/block/orbital_observatory.json` (51 elements) |
+>
+> Block models reuse the approved `approved_energy`/`equipment` textures (no new block PNGs). IDs, recipes and saves are unchanged; collision remains the full block. Validation: JSON parse + texture-reference check, `runGameTestServer` 53/53, `build --offline` successful. **Not yet captured in game** — screenshot check in the dev client is still pending.
+
+### Planetary controller: explicit mission objectives (next build)
+
+> **Graphic change — patch notes.** The planetary controller Mission panel gains three text lines; no new texture, item or model.
+>
+> | Element | Before | After |
+> |---|---|---|
+> | Line at y=172 (satellite in flight/ready) | rover waypoint or the generic "dispatch missions in the Cargo Control Station" hint | `Satellite: +3 sectors on completion` (cyan) |
+> | Line at y=172 (rover present, no satellite) | rover waypoint | unchanged |
+> | New line y=182 | — | `N sectors left for rover · M for drone` |
+> | New line y=192 | — | `Next discovery in N sectors`, or `Maximum discovery` at tier 3 |
+>
+> Paths: `client/PlanetaryControllerScreen.java`, `assets/astral_industries/lang/{en_us,pt_br}.json`. IDs untouched; no save impact (the values are derived on the client from the synced sector count).
+
+- Coverage and discovery goals are now shown per mission instead of only as a generic hint.
+- The maths lives in `PlanetState.coverageRemaining` / `PlanetState.discoveryRemaining`, so the screen and the tests share one source.
+- Validation: `runGameTestServer` 53/53 with new assertions for coverage/discovery at 3, 4, 8 and 12 sectors. `build --offline` successful. **Not yet captured in game** — the layout still needs a real screenshot check.
+
+### Aerospace Forge (next build)
+
+> **Graphic change — patch notes.** New block `aerospace_forge` (Aerospace Forge / Forja Aeroespacial). It uses **placeholder textures and models copied from the Alloy Smelter** (`block/alloy_smelter`, `block/alloy_smelter_on`) until art is approved. No new PNG was added. Not yet captured in game.
+
+- New machine dedicated to aerospace steel: two inputs (iron ingot, coal) and one output, 40 FE/t, 160 ticks (shares the alloy smelter's FE/t config for now).
+- New recipe type `astral_industries:forging` (separate from alloying, so the alloy smelter keeps its steel slot).
+- Build recipe: 6 iron ingots + 1 copper ingot + 1 furnace (vanilla materials only, so the forge is available early).
+- Aerospace steel is no longer hand-crafted: the forge makes it. The industrial press keeps making aerospace plates from steel.
+- The hand craft of aerospace plate was removed; the industrial press is now the only source of aerospace plates (steel → plate).
+- The industrial press recipe no longer needs a basic circuit or industrial frame: `iron / piston / aerospace steel / diamond` in a `P I P / S D S / P I P` pattern. This breaks the plate → press → circuit → plate loop without changing any other recipe.
+- Validation: `runGameTestServer` 53/53 (new `forging_steel`). `build --offline` successful. Not validated in game.
+
+### Lunar ilmenite replaces lunar iron (next build)
+
+> **Graphic change — patch notes.** New block and items use **placeholder textures** that reuse existing assets until art is approved (see `docs/release/vo-lote-a/previews/`): `lunar_ilmenite_ore` shows the `lunar_iron_ore` texture; `raw_ilmenite` reuses the vanilla raw iron sprite; `ilmenite_ingot` reuses the vanilla iron ingot sprite; `ilmenite_alloy_plate` reuses the structural alloy plate sprite. No new PNG was added to the build. Not yet captured in game.
+
+- Moon generation: `lunar_ilmenite_ore` replaces `lunar_iron_ore` in the Moon biome (diamond tier, drops raw ilmenite). The old `lunar_iron_ore` block stays registered so existing saves keep working, but it is no longer generated.
+- New chain: raw ilmenite smelts into an ilmenite ingot; the industrial press turns one ingot into one ilmenite alloy plate (1 → 1, the press's single-ingredient recipe). The hand craft was removed.
+- Base machines: the alloy smelter and industrial press now craft with iron ingots instead of aerospace plates, removing the circular start-up dependency. The aerospace steel and plate hand crafts remain until a machine produces steel.
+- Rocket assembly: T2, T3, T4 and T6 use ilmenite alloy plates in the plate slot (T5 uses one). T1 and cargo rockets keep iron-based plates.
+- Validation: `runGameTestServer` 52/52 (ore tier and T2 plate requirement asserted). `build --offline` successful. Not validated in game.
+
+### Satellite coverage rework (mechanics, next build)
+
+> **Graphic change — patch notes.** Planetary Controller: the survey bar goes from 4 to 12 segments (`screen.astral_industries.planetary_mapped` now reads the true percentage of 12 sectors), and the planet portrait shows 4 marks, each lit by 3 mapped sectors. No textures or models changed. Save impact: existing planets migrate automatically (4-sector legacy value × 3); no IDs changed. Not yet captured in game.
+
+- Each orbital satellite now maps **3 of 12 sectors** per planet (4 satellites complete a planet). Rovers still map their payload tier in sectors.
+- Discovery tier is proportional: `sectors × 3 / 12`, capped at 3 (one tier per 4 sectors). A single T3 satellite no longer grants the full drone reward.
+- Coverage gates: rover needs 3 mapped sectors (the lunar recon satellite still unlocks the Moon rover); drone needs 4. Blocked missions show "Map more sectors: rover needs 3, drone needs 4" (new status `COVERAGE_REQUIRED`, replacing `SATELLITE_REQUIRED`).
+- Validation: `runGameTestServer` 52/52, including a legacy planet migration assertion (4-sector save → 6 of 12). `build --offline` successful. Not validated in game.
 
 ### Megastructure snapshot on the star map (A06 inc. 3 / AS-07) — next build, not in the published jar
 
