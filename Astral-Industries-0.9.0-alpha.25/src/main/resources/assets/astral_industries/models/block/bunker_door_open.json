@@ -1,0 +1,11 @@
+{
+  "textures": {
+    "iron": "minecraft:block/iron_block"
+  },
+  "elements": [
+    { "from": [0, 0, 0], "to": [3, 16, 16], "faces": { "down": {"texture": "#iron"}, "up": {"texture": "#iron"}, "north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"} } },
+    { "from": [13, 0, 0], "to": [16, 16, 16], "faces": { "down": {"texture": "#iron"}, "up": {"texture": "#iron"}, "north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"} } },
+    { "from": [3, 13, 0], "to": [13, 16, 16], "faces": { "down": {"texture": "#iron"}, "up": {"texture": "#iron"}, "north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"} } },
+    { "from": [3, 0, 0], "to": [13, 2, 16], "faces": { "down": {"texture": "#iron"}, "up": {"texture": "#iron"}, "north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"} } }
+  ]
+}

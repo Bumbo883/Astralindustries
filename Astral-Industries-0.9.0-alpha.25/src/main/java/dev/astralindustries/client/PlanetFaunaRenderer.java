@@ -32,10 +32,13 @@ public final class PlanetFaunaRenderer
     private PlanetFaunaRenderer(EntityRendererProvider.Context context, PlanetSpecies species) {
         super(context, new FaunaModel(species), species.width() * 0.35F);
         texture = texture(species, "");
-        Identifier lights = texture(species, "_lights");
-        addLayer(new EyesLayer<>(this) {
-            @Override public RenderType renderType() { return RenderTypes.eyes(lights); }
-        });
+        // Sentinel visor lives in the body texture (cyan rest / amber alert variants) — no eyes layer.
+        if (species != PlanetSpecies.LUNAR_SENTINEL) {
+            Identifier lights = texture(species, "_lights");
+            addLayer(new EyesLayer<>(this) {
+                @Override public RenderType renderType() { return RenderTypes.eyes(lights); }
+            });
+        }
     }
 
     private static Identifier texture(PlanetSpecies species, String suffix) {
@@ -43,12 +46,19 @@ public final class PlanetFaunaRenderer
     }
 
     @Override public State createRenderState() { return new State(); }
-    @Override public Identifier getTextureLocation(State state) { return texture; }
+    @Override public Identifier getTextureLocation(State state) {
+        // Sentinel visor: cyan at rest, amber on alert (separate baked texture, same geometry).
+        return state.alert && state.species == PlanetSpecies.LUNAR_SENTINEL
+                ? Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID,
+                        "textures/entity/lunar_sentinel_alert.png")
+                : texture;
+    }
 
     @Override
     public void extractRenderState(PlanetFaunaEntity entity, State state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
-        state.alert = entity.isAggressive();
+        state.alert = entity.isAlert() || entity.isAggressive() || entity.getTarget() != null;
+        state.species = entity.species();
     }
 
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event) {
@@ -59,6 +69,7 @@ public final class PlanetFaunaRenderer
 
     static final class State extends LivingEntityRenderState {
         boolean alert;
+        PlanetSpecies species;
     }
 
     static final class FaunaModel extends EntityModel<State> {
@@ -75,7 +86,7 @@ public final class PlanetFaunaRenderer
             body = root().getChild("body");
             head = body.hasChild("head") ? body.getChild("head") : null;
             int moving = switch (species) {
-                case BASALT_GRAZER, AMBER_FLOATER -> 4;
+                case BASALT_GRAZER, AMBER_FLOATER, REGOLITH_CRAWLER, LUNAR_SENTINEL -> 4;
                 case ICEBREAKER -> 6;
                 case ICE_WARDEN -> 3;
             };
@@ -90,6 +101,8 @@ public final class PlanetFaunaRenderer
                 case ICEBREAKER -> crawler(mesh.getRoot());
                 case AMBER_FLOATER -> floater(mesh.getRoot());
                 case ICE_WARDEN -> warden(mesh.getRoot());
+                case REGOLITH_CRAWLER -> regolith(mesh.getRoot());
+                case LUNAR_SENTINEL -> sentinel(mesh.getRoot());
             }
             return LayerDefinition.create(mesh, 256, 96);
         }
@@ -189,6 +202,107 @@ public final class PlanetFaunaRenderer
             }
         }
 
+        /**
+         * Regolith Crawler (R1 board): wide low rock — irregular inclined base, faceted shoulder
+         * band, contiguous offset steps, an inclined frontal plate covering the recessed head,
+         * and exactly four stout graphite feet that fold away under the skirt at rest.
+         */
+        private static void regolith(PartDefinition root) {
+            var body = root.addOrReplaceChild("body", box(SHELL, -9, -1, -10, 18, 4, 19), PartPose.offset(0, 14, 0));
+            // Irregular inclined base skirt (front-left slab kicked outward/down).
+            body.addOrReplaceChild("skirtL", box(SHELL, -4, -2, -6, 8, 3, 12),
+                    PartPose.offsetAndRotation(-7, 1, -1, 0.18F, 0.12F, 0.30F));
+            body.addOrReplaceChild("skirtR", box(SHELL, -4, -2, -6, 8, 3, 12),
+                    PartPose.offsetAndRotation(7, 1.5F, 0, -0.10F, -0.20F, -0.22F));
+            // Contiguous offset steps (alternating sizes/positions — rock, not a pyramid).
+            body.addOrReplaceChild("stepMid", box(SHELL, -7, -4, -7, 14, 3, 15)
+                    .texOffs(SHELL, 44).addBox(-4.5F, -3, -2, 9, 3, 7), PartPose.offset(1, 0, 1));
+            body.addOrReplaceChild("stepTop", box(SHELL, -3, -6.5F, -2.5F, 6.5F, 2.5F, 5.5F),
+                    PartPose.offsetAndRotation(-2, -1, 2.5F, 0, 0.22F, 0.07F));
+            // Faceted shoulder band across the front.
+            body.addOrReplaceChild("shoulderL", box(SHELL, -3.5F, -2, -1, 7, 4, 2.5F),
+                    PartPose.offsetAndRotation(-4.5F, -2, -9, -0.5F, 0.35F, 0.18F));
+            body.addOrReplaceChild("shoulderR", box(SHELL, -3, -2, -1, 6, 4, 2.5F),
+                    PartPose.offsetAndRotation(4.5F, -2.5F, -9, -0.38F, -0.3F, -0.14F));
+            // Inclined frontal plate covering the head like a brow slab.
+            body.addOrReplaceChild("browPlate", box(SHELL, -5, -2.5F, -1, 10, 5, 2),
+                    PartPose.offsetAndRotation(0, -1, -10, -0.52F, 0, 0.04F));
+            // Recessed head under the plate, with small soft amber eyes (~1/10 head width each).
+            body.addOrReplaceChild("head", box(DETAIL, -3.5F, -1.5F, -2, 7, 3, 3.5F)
+                    .texOffs(LIGHT, 0).addBox(-2.4F, -0.6F, -2.2F, 0.9F, 0.9F, 0.4F)
+                    .texOffs(LIGHT, 0).addBox(1.5F, -0.6F, -2.2F, 0.9F, 0.9F, 0.4F),
+                    PartPose.offset(0, 2.5F, -9));
+            for (int i = 0; i < 4; i++) {
+                int side = i % 2 == 0 ? -1 : 1;
+                var leg = body.addOrReplaceChild("move" + i, box(DETAIL, -1.8F, 0, -2, 3.6F, 5, 4),
+                        PartPose.offset(side * 6.5F, 3, i < 2 ? -5.5F : 5.5F));
+                leg.addOrReplaceChild("foot", box(DETAIL, -2, 4.5F, -2.4F, 4, 2, 4.8F),
+                        PartPose.offset(0, 0, -0.4F));
+            }
+        }
+
+        /**
+         * Lunar Sentinel (R1 board): dark faceted armor tapering to the waist around a rounded
+         * voxel core; inclined dome helmet with distinct chin, narrow black shoulder-wide band,
+         * small inset square visor, always-amber reactor bars, graphite arms (copper only at
+         * cuffs), green oxidized-copper knee plates and visible graphite boots.
+         */
+        private static void sentinel(PartDefinition root) {
+            var body = root.addOrReplaceChild("body", box(SKIN, -6, -6, -4.5F, 12, 7, 9), PartPose.offset(0, 14, 0));
+            // Tapered torso stack (wide chest -> narrow waist) + back plate.
+            body.addOrReplaceChild("chest", box(SKIN, -7, -9, -5, 14, 4, 10), PartPose.offset(0, -1, 0));
+            body.addOrReplaceChild("waist", box(SKIN, -4, -2, -3.4F, 8, 3.8F, 6.8F), PartPose.offset(0, 2, 0));
+            body.addOrReplaceChild("backPlate", box(SHELL, -6, -8, 4.2F, 12, 9, 1.8F),
+                    PartPose.offsetAndRotation(0, -1, 0.5F, 0.10F, 0, 0));
+            // Reactor plate: two ALWAYS-amber bars (LIGHT rows >=16 are amber in both textures).
+            body.addOrReplaceChild("reactor", box(DETAIL, -2.5F, -4, -5.4F, 5, 5, 0.8F)
+                    .texOffs(LIGHT, 32).addBox(-1.5F, -3.2F, -5.9F, 3, 1, 0.4F)
+                    .texOffs(LIGHT, 32).addBox(-1.5F, -1.2F, -5.9F, 3, 1, 0.4F),
+                    PartPose.offset(0, -3, 0));
+            // Inclined dome helmet with distinct chin; small inset square visor on the black band.
+            var head = body.addOrReplaceChild("head", box(SKIN, -6.5F, -4, -4.1F, 13, 6, 8.6F)
+                    .texOffs(SKIN, 45).addBox(-4.5F, -5.8F, -3.6F, 9, 2.2F, 7.2F),
+                    PartPose.offset(0, -10, 0));
+            head.addOrReplaceChild("visorBand", box(SHELL, -6.1F, -2.5F, -4.33F, 12.2F, 2.5F, 0.5F),
+                    PartPose.ZERO);
+            head.addOrReplaceChild("visor", box(LIGHT, -1.12F, -2.38F, -4.48F, 2.24F, 2.24F, 0.2F),
+                    PartPose.offset(0, 0, 0));
+            head.addOrReplaceChild("helmetBrow", box(SKIN, -6.45F, -4, -5.2F, 12.9F, 1.6F, 2), PartPose.ZERO);
+            head.addOrReplaceChild("chin", box(SKIN, -5.8F, 0, -5.05F, 11.6F, 1.9F, 2), PartPose.ZERO);
+            // Oxidized-copper shoulder pauldrons; right carries a small riveted repair patch.
+            for (int side : new int[]{-1, 1}) {
+                var shoulder = body.addOrReplaceChild("shoulder" + side, box(DETAIL, -2.8F, -2.8F, -3.2F, 5.6F, 5.6F, 6.4F),
+                        PartPose.offset(side * 9, -8, 0));
+                if (side > 0) {
+                    var patch = shoulder.addOrReplaceChild("patch", box(SKIN, -1.4F, -1.4F, -3.5F, 2.8F, 2.8F, 0.6F),
+                            PartPose.offset(0, 0, 0));
+                    for (int r = 0; r < 3; r++) {
+                        patch.addOrReplaceChild("rivet" + r, box(DETAIL, -0.3F, -0.3F, -0.4F, 0.6F, 0.6F, 0.4F),
+                                PartPose.offset(-1 + r, -1 + (r % 2) * 2, 0));
+                    }
+                }
+            }
+            // Two short graphite arms (move2/move3) with copper cuffs; crossed forward at rest (anim).
+            for (int i = 0; i < 2; i++) {
+                int side = i == 0 ? -1 : 1;
+                var arm = body.addOrReplaceChild("move" + (i + 2), box(SHELL, -1.4F, 0, -1.4F, 2.8F, 6, 2.8F),
+                        PartPose.offset(side * 9.5F, -5, 0));
+                arm.addOrReplaceChild("forearm", box(SKIN, -1.3F, 0, -1.3F, 2.6F, 5, 2.6F)
+                        .texOffs(DETAIL, 32).addBox(-1.4F, 3.5F, -1.4F, 2.8F, 1.6F, 2.8F),
+                        PartPose.offsetAndRotation(0, 6, 0, 0.35F, 0, 0));
+            }
+            // Two squat legs (move0/move1): graphite thighs, oxidized-copper knees, long graphite boots.
+            for (int i = 0; i < 2; i++) {
+                int side = i == 0 ? -1 : 1;
+                var leg = body.addOrReplaceChild("move" + i, box(SHELL, -1.8F, 0, -1.8F, 3.6F, 4, 3.6F),
+                        PartPose.offset(side * 3.5F, 4, 0));
+                leg.addOrReplaceChild("knee", box(DETAIL, -2, 2.4F, -3.0F, 4, 2.4F, 4.2F),
+                        PartPose.offset(0, 0, 0));
+                leg.addOrReplaceChild("foot", box(SHELL, -2.3F, 4.8F, -4.1F, 4.6F, 1.5F, 6.9F),
+                        PartPose.offset(0, 0, 0));
+            }
+        }
+
         private static void addSideEyes(PartDefinition head, float x, float y, float z) {
             for (int side : new int[]{-1, 1}) {
                 head.addOrReplaceChild("eye" + side, box(LIGHT, -0.25F, 0, 0, 0.5F, 2, 2),
@@ -236,6 +350,47 @@ public final class PlanetFaunaRenderer
                     for (int i = 0; i < motion.length; i++) motion[i].yRot += Mth.sin(wave - i) * (0.07F + stride * 0.36F);
                     head.y += state.alert ? -1.2F : Mth.sin(age * 0.08F) * 0.4F;
                     head.xRot += state.alert ? -0.18F : 0.05F;
+                }
+                case REGOLITH_CRAWLER -> {
+                    // Retracted rock mimic at rest: body sunk onto the skirt, feet folded away
+                    // under it and head ducked under the frontal plate. Defensive: body up,
+                    // four feet spread and planted, head raised.
+                    body.y += state.alert ? -0.5F : 5.0F;
+                    for (int i = 0; i < motion.length; i++) {
+                        int side = i % 2 == 0 ? -1 : 1;
+                        float phase = state.walkAnimationPos * 0.9F + ((i + i / 2) % 2) * Mth.PI;
+                        motion[i].xRot += Mth.cos(phase) * stride * 0.45F + (state.alert ? 0 : (i < 2 ? 0.55F : -0.55F));
+                        motion[i].zRot += side * (state.alert ? -0.20F : 0.95F);
+                        if (!state.alert) {
+                            motion[i].x -= side * 1.3F;
+                            motion[i].y -= 2.6F;
+                        }
+                    }
+                    if (head != null) {
+                        head.xRot += state.alert ? -0.20F : 0.55F;
+                        head.y += state.alert ? 0 : 0.35F;
+                        head.z += state.alert ? 0 : 0.8F;
+                    }
+                }
+                case LUNAR_SENTINEL -> {
+                    // Folded dormant stance (arms crossed in front, head bowed) vs erect alert.
+                    body.y += state.alert ? 0 : 2.4F;
+                    for (int i = 0; i < 2; i++) {
+                        float phase = state.walkAnimationPos * 0.8F + i * Mth.PI;
+                        motion[i].xRot += Mth.cos(phase) * stride * 0.5F + (state.alert ? 0 : (i == 0 ? 0.30F : -0.30F));
+                    }
+                    for (int i = 2; i < motion.length; i++) {
+                        int side = i == 2 ? -1 : 1;
+                        float phase = state.walkAnimationPos * 0.8F + (i - 2) * Mth.PI;
+                        motion[i].xRot += Mth.cos(phase) * stride * 0.4F + (state.alert ? -0.10F : -0.68F);
+                        motion[i].yRot += side * (state.alert ? 0.05F : 0.32F);
+                        motion[i].zRot += side * (state.alert ? -0.10F : 0.78F);
+                        if (motion[i].hasChild("forearm")) {
+                            motion[i].getChild("forearm").xRot += state.alert ? 0.15F : -0.95F;
+                            motion[i].getChild("forearm").zRot += state.alert ? 0 : side * 0.32F;
+                        }
+                    }
+                    if (head != null) head.xRot += state.alert ? -0.06F : 0.08F;
                 }
             }
         }

@@ -12,6 +12,8 @@ $regions = @{
     mars = 'mars_hematite_fields'
     europa = 'europa_salt_fields'
     titan = 'titan_compound_fields'
+    triton = 'triton_crystal_fields'
+    proxima_b = 'proxima_crystal_fields'
 }
 
 foreach ($id in $destinations) {

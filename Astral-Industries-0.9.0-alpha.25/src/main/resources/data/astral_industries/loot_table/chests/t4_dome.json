@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:oxygen_canister",
+          "functions": [
+            { "function": "minecraft:set_count", "count": 2 }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:lunar_ice",
+          "functions": [
+            { "function": "minecraft:set_count", "count": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:item", "name": "minecraft:wheat_seeds" },
+        { "type": "minecraft:item", "name": "minecraft:melon_seeds" },
+        { "type": "minecraft:item", "name": "minecraft:beetroot_seeds" }
+      ]
+    },
+    {
+      "rolls": { "type": "minecraft:uniform", "min": 2, "max": 3 },
+      "entries": [
+        { "type": "minecraft:item", "name": "astral_industries:lunar_ice", "weight": 2 },
+        { "type": "minecraft:item", "name": "minecraft:wheat_seeds", "weight": 2 },
+        { "type": "minecraft:item", "name": "minecraft:melon_seeds", "weight": 2 },
+        { "type": "minecraft:item", "name": "minecraft:beetroot_seeds", "weight": 1 }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:empty", "weight": 4 },
+        { "type": "minecraft:item", "name": "astral_industries:ilmenite_ingot", "weight": 1 }
+      ]
+    }
+  ]
+}

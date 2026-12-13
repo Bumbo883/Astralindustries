@@ -170,11 +170,11 @@ public final class MoonGameTest {
         long seed = 42L;
         var random = RandomState.create(registries, settingsKey, seed);
         var templates = helper.getLevel().getServer().getStructureManager();
-        var dome = templates.get(Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "lunar_dome"));
+        var dome = templates.get(Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "lunar_dome_r2"));
         helper.assertTrue(dome.isPresent(), "The lunar glass dome template must load from its NBT resource");
-        helper.assertValueEqual(dome.orElseThrow().getSize().getX(), 17, "Lunar dome width");
-        helper.assertValueEqual(dome.orElseThrow().getSize().getY(), 11, "Lunar dome height");
-        helper.assertValueEqual(dome.orElseThrow().getSize().getZ(), 17, "Lunar dome depth");
+        helper.assertValueEqual(dome.orElseThrow().getSize().getX(), 27, "Lunar dome width");
+        helper.assertValueEqual(dome.orElseThrow().getSize().getY(), 12, "Lunar dome height");
+        helper.assertValueEqual(dome.orElseThrow().getSize().getZ(), 27, "Lunar dome depth");
         var height = LevelHeightAccessor.create(0, 256);
         var onIsland = new Structure.GenerationContext(registries, generator, biomeSource, random,
                 templates, seed, new ChunkPos(0, 0), height, outpost.biomes()::contains);
@@ -198,9 +198,9 @@ public final class MoonGameTest {
                 }
             }
         }
-        helper.assertBlockPresent(Blocks.SEA_LANTERN, new BlockPos(3, 4, 3));
+        helper.assertBlockPresent(Blocks.SEA_LANTERN, new BlockPos(18, 3, 15));
         helper.assertBlockPresent(Blocks.AIR, new BlockPos(3, 1, 0));
-        var chest = helper.getBlockEntity(new BlockPos(3, 1, 5), ChestBlockEntity.class);
+        var chest = helper.getBlockEntity(new BlockPos(30, 1, 18), ChestBlockEntity.class);
         int canisters = 0;
         for (int i = 0; i < chest.getContainerSize(); i++) {
             ItemStack stack = chest.getItem(i);

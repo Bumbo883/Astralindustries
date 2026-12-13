@@ -14,7 +14,11 @@ public enum PlanetSpecies {
     BASALT_GRAZER("basalt_grazer", FlightSite.MARS, MobCategory.CREATURE, 1.45F, 1.17F, 24, 0.22, 2),
     ICEBREAKER("icebreaker", FlightSite.EUROPA, MobCategory.MONSTER, 1.55F, 0.90F, 22, 0.29, 4),
     AMBER_FLOATER("amber_floater", FlightSite.TITAN, MobCategory.CREATURE, 0.82F, 1.44F, 12, 0.19, 1),
-    ICE_WARDEN("ice_warden", FlightSite.TRITON, MobCategory.MONSTER, 1.15F, 1.48F, 36, 0.25, 6);
+    ICE_WARDEN("ice_warden", FlightSite.TRITON, MobCategory.MONSTER, 1.15F, 1.48F, 36, 0.25, 6),
+    // PE-04 lunar fauna (owner-approved boards): neutral crawler on the surface; sentinel is
+    // structure-bound only (no biome spawner — see PlanetFauna placement predicate).
+    REGOLITH_CRAWLER("regolith_crawler", FlightSite.MOON, MobCategory.CREATURE, 0.95F, 0.55F, 14, 0.20, 3),
+    LUNAR_SENTINEL("lunar_sentinel", FlightSite.MOON, MobCategory.MONSTER, 0.90F, 1.60F, 40, 0.24, 5);
 
     private final String id;
     private final FlightSite habitat;
@@ -46,7 +50,70 @@ public enum PlanetSpecies {
     double speed() { return speed; }
     double damage() { return damage; }
 
+    public boolean canSpawn(ServerLevelAccessor level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (this == REGOLITH_CRAWLER && FlightSite.at(level.getLevel()) == habitat) {
+            var state = level.getBlockState(pos.below());
+            boolean terrain = level.canSeeSky(pos)
+                    && (state.is(Machines.MOONSTONE.get()) || state.is(Blocks.SNOW_BLOCK));
+            // Concentrated near structures/sites/anchors; sparse elsewhere (group size is in the
+            // biome spawner: 2-3 — weight alone would not raise counts for the only creature entry).
+            return terrain && (nearStructureOrSite(level, pos) || random.nextFloat() < 0.20F);
+        }
+        return canSpawn(level, pos);
+    }
+
+    private static final java.util.Set<String> CRAWLER_STRUCTURES = java.util.Set.of(
+            "crashed_vessel", "lunar_outpost", "lunar_dome", "mining_complex", "research_bunker");
+
+    /** Checks nearby loaded structure references and the physical lunar survey shelter markers. */
+    public static boolean nearStructureOrSite(ServerLevelAccessor access, BlockPos pos) {
+        var level = access.getLevel();
+        var source = level.getChunkSource();
+        int cx = pos.getX() >> 4;
+        int cz = pos.getZ() >> 4;
+        var registry = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
+            var chunk = source.getChunkNow(cx + dx, cz + dz);
+            if (chunk == null) continue;
+            for (var entry : chunk.getAllReferences().entrySet()) {
+                var id = registry.getKey(entry.getKey());
+                if (id == null || !id.getNamespace().equals("astral_industries")
+                        || !CRAWLER_STRUCTURES.contains(id.getPath())) continue;
+                var anchors = entry.getValue().longIterator();
+                while (anchors.hasNext()) {
+                    var anchor = net.minecraft.world.level.ChunkPos.unpack(anchors.nextLong());
+                    var startChunk = source.getChunkNow(anchor.x(), anchor.z());
+                    if (startChunk == null) continue;
+                    var start = startChunk.getStartForStructure(entry.getKey());
+                    if (start == null || !start.isValid()) continue;
+                    var box = start.getBoundingBox();
+                    int xDistance = Math.max(0, Math.max(box.minX() - pos.getX(), pos.getX() - box.maxX()));
+                    int zDistance = Math.max(0, Math.max(box.minZ() - pos.getZ(), pos.getZ() - box.maxZ()));
+                    if (xDistance * xDistance + zDistance * zDistance <= 32 * 32) return true;
+                }
+            }
+        }
+
+        int regionX = Math.floorDiv(pos.getX(), SurveyTarget.REGION);
+        int regionZ = Math.floorDiv(pos.getZ(), SurveyTarget.REGION);
+        var horizontal = pos.atY(0);
+        long seed = level.getSeed();
+        for (int rx = regionX - 1; rx <= regionX + 1; rx++) {
+            for (int rz = regionZ - 1; rz <= regionZ + 1; rz++) {
+                if (!dev.astralindustries.orbit.SurveySiteFeature.isShelterRegion(seed, rx, rz)) continue;
+                var center = SurveyTarget.MOON.siteCenter(seed, rx, rz);
+                if (center.distSqr(horizontal) > 40L * 40L || source.getChunkNow(center.getX() >> 4, center.getZ() >> 4) == null) continue;
+                int roof = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
+                        center.getX(), center.getZ());
+                if (dev.astralindustries.orbit.SurveySiteFeature.findRealSiteBase(level, center, roof - 4) != null) return true;
+            }
+        }
+        return false;
+    }
+
     public boolean canSpawn(ServerLevelAccessor level, BlockPos pos) {
+        // The sentinel never spawns from biome lists (structure overrides / QA invocation only).
+        if (this == LUNAR_SENTINEL) return false;
         if (FlightSite.at(level.getLevel()) != habitat) return false;
         if (category == MobCategory.MONSTER
                 && (level.getDifficulty() == Difficulty.PEACEFUL || level.getBrightness(LightLayer.BLOCK, pos) >= 8)) return false;
@@ -59,6 +126,8 @@ public enum PlanetSpecies {
                     || state.is(Blocks.RED_TERRACOTTA));
             case ICE_WARDEN -> surface && (state.is(Blocks.PACKED_ICE) || state.is(Blocks.BLUE_ICE) || state.is(Blocks.SNOW_BLOCK))
                     && nearRelay(level.getLevel().getSeed(), pos);
+            case REGOLITH_CRAWLER -> surface && (state.is(Machines.MOONSTONE.get()) || state.is(Blocks.SNOW_BLOCK));
+            case LUNAR_SENTINEL -> false;
         };
     }
 

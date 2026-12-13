@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "astral_industries:crashed_vessel",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 56,
+    "separation": 18,
+    "salt": 889120,
+    "exclusion_zone": {
+      "other_set": "astral_industries:research_bunkers",
+      "chunk_count": 12
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:lunar_rebrand_structures",
+  "max_ticks": 120,
+  "required": true,
+  "structure": "minecraft:empty"
+}

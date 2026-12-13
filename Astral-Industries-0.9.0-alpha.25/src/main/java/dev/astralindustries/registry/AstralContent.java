@@ -263,6 +263,8 @@ public final class AstralContent {
             output.accept(LUNAR_SURVEY_DATA.get());
             output.accept(Machines.GENERATOR.get());
             output.accept(Machines.BATTERY.get());
+            output.accept(Machines.BUNKER_DOOR.get());
+            output.accept(Machines.BUNKER_TERMINAL.get());
             output.accept(Machines.DARK_ENERGY_BATTERY.get());
             output.accept(Machines.PRESS.get());
             output.accept(Machines.ALLOY_SMELTER.get());

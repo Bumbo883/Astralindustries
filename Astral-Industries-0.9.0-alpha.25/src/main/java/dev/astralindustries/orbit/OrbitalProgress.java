@@ -19,6 +19,41 @@ public final class OrbitalProgress {
             () -> AttachmentType.builder(() -> false)
                     .serialize(Codec.BOOL.fieldOf("lunar_outpost_surveyed")).copyOnDeath().build());
 
+    /** Optional lunar expedition objectives (PE-03 stage 1): per-player, persistent, never progression gates. */
+    public enum LunarObjective { VESSEL, SITE, OUTPOST, DOME, MINING, BUNKER }
+
+    private static final java.util.List<Supplier<AttachmentType<Boolean>>> OBJECTIVES = registerObjectives();
+
+    private static java.util.List<Supplier<AttachmentType<Boolean>>> registerObjectives() {
+        var list = new java.util.ArrayList<Supplier<AttachmentType<Boolean>>>();
+        for (var objective : LunarObjective.values()) {
+            String name = "lunar_objective_" + objective.name().toLowerCase(java.util.Locale.ROOT);
+            list.add(ATTACHMENTS.register(name,
+                    () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf(name)).copyOnDeath().build()));
+        }
+        return java.util.List.copyOf(list);
+    }
+
+    public static boolean isComplete(Player player, LunarObjective objective) {
+        return player.getData(OBJECTIVES.get(objective.ordinal()));
+    }
+
+    /** Returns true only the first time this player completes the objective (idempotent afterwards). */
+    public static boolean complete(Player player, LunarObjective objective) {
+        var type = OBJECTIVES.get(objective.ordinal());
+        if (player.getData(type)) return false;
+        player.setData(type, true);
+        return true;
+    }
+
+    public static int objectiveBitmask(Player player) {
+        int mask = 0;
+        for (var objective : LunarObjective.values()) {
+            if (isComplete(player, objective)) mask |= 1 << objective.ordinal();
+        }
+        return mask;
+    }
+
     public static void register(net.neoforged.bus.api.IEventBus modBus) { ATTACHMENTS.register(modBus); }
     public static boolean hasSatellite(Player player) { return player.getData(SATELLITE); }
     public static boolean hasSurveyed(Player player) { return player.getData(SURVEYED); }

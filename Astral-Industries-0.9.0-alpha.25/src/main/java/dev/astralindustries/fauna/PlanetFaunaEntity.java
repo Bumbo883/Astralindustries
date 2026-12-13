@@ -2,6 +2,10 @@ package dev.astralindustries.fauna;
 
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -30,7 +34,20 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class PlanetFaunaEntity extends PathfinderMob {
+    /** Sentinel standby/alert state, server-authoritative and synced for the visor/posture. */
+    private static final EntityDataAccessor<Boolean> DATA_ALERT =
+            SynchedEntityData.defineId(PlanetFaunaEntity.class, EntityDataSerializers.BOOLEAN);
     private final PlanetSpecies species;
+    private int sentinelProvokedUntil;
+
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_ALERT, false);
+    }
+
+    public boolean isAlert() { return entityData.get(DATA_ALERT); }
+
+    public void setAlert(boolean alert) { entityData.set(DATA_ALERT, alert); }
 
     public PlanetFaunaEntity(EntityType<? extends PlanetFaunaEntity> type, Level level, PlanetSpecies species) {
         super(type, level);
@@ -60,6 +77,18 @@ public final class PlanetFaunaEntity extends PathfinderMob {
         goalSelector.addGoal(0, new FloatGoal(this));
         if (species == PlanetSpecies.BASALT_GRAZER) {
             goalSelector.addGoal(1, new PanicGoal(this, 1.35));
+        } else if (species == PlanetSpecies.REGOLITH_CRAWLER) {
+            // Neutral rock mimic: ignores everyone until hurt, then defends itself (no nearest-target goal).
+            goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, true));
+            targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        } else if (species == PlanetSpecies.LUNAR_SENTINEL) {
+            // Dormant by default; wakes when provoked or when a player comes very close (see tick),
+            // leashed to its installation home and never chases endlessly.
+            goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
+            goalSelector.addGoal(3, new MoveTowardsRestrictionGoal(this, 0.85));
+            targetSelector.addGoal(1, new HurtByTargetGoal(this));
+            targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true,
+                    (target, level) -> isAlert() && isWithinHome(target.blockPosition())));
         } else {
             if (species == PlanetSpecies.ICEBREAKER) goalSelector.addGoal(1, new LeapAtTargetGoal(this, 0.35F));
             goalSelector.addGoal(2, new MeleeAttackGoal(this, species == PlanetSpecies.ICE_WARDEN ? 1.25 : 1.1, true));
@@ -81,7 +110,18 @@ public final class PlanetFaunaEntity extends PathfinderMob {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
                                         EntitySpawnReason reason, SpawnGroupData data) {
         if (species == PlanetSpecies.ICE_WARDEN) setHomeTo(blockPosition(), 24);
+        if (species == PlanetSpecies.LUNAR_SENTINEL) setHomeTo(blockPosition(), 24);
         return super.finalizeSpawn(level, difficulty, reason, data);
+    }
+
+    @Override protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        if (species == PlanetSpecies.LUNAR_SENTINEL) output.putBoolean("Alert", isAlert());
+    }
+
+    @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        super.readAdditionalSaveData(input);
+        if (species == PlanetSpecies.LUNAR_SENTINEL) setAlert(input.getBooleanOr("Alert", false));
     }
 
     @Override
@@ -96,10 +136,53 @@ public final class PlanetFaunaEntity extends PathfinderMob {
                 setTarget(null);
                 getNavigation().stop();
             }
+            if (species == PlanetSpecies.LUNAR_SENTINEL) tickSentinel();
         }
     }
 
-    @Override public int getMaxSpawnClusterSize() { return species == PlanetSpecies.BASALT_GRAZER ? 3 : 2; }
+    @Override public boolean hurtServer(ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        boolean hurt = super.hurtServer(level, source, amount);
+        if (hurt && source.getEntity() instanceof Player attacker) {
+            if (species == PlanetSpecies.LUNAR_SENTINEL) {
+                setAlert(true);
+                sentinelProvokedUntil = tickCount + 60;
+            }
+            if (species == PlanetSpecies.REGOLITH_CRAWLER) setTarget(attacker);
+        }
+        return hurt;
+    }
+
+    /** Dormant guards wake on provocation or a very close player, then stand down when nothing is near. */
+    private void tickSentinel() {
+        if (isNoAi()) return; // poses stay frozen exactly as summoned/placed for QA captures
+        if (tickCount % 10 != 0) return;
+        var level = level();
+        Player nearest = null;
+        double nearestDist = Double.MAX_VALUE;
+        for (Player candidate : level.players()) {
+            if (!candidate.isAlive() || candidate.isSpectator() || candidate.isCreative()) continue;
+            double dist = distanceToSqr(candidate);
+            if (dist < nearestDist) {
+                nearestDist = dist;
+                nearest = candidate;
+            }
+        }
+        if (getTarget() != null) setAlert(true);
+        if (!isAlert() && nearest != null && nearestDist <= 16.0) setAlert(true);
+        if (isAlert() && tickCount >= sentinelProvokedUntil && getTarget() == null
+                && (nearest == null || nearestDist > 36.0)) setAlert(false);
+        // Leash only applies once a home was installed (finalizeSpawn at natural/QA spawn);
+        // freshly created entities have no restriction yet and must not lose their target.
+        if (hasHome() && getTarget() != null && !isWithinHome(getTarget().blockPosition())) {
+            setTarget(null);
+            getNavigation().stop();
+            setAlert(false);
+        }
+    }
+
+    @Override public int getMaxSpawnClusterSize() {
+        return species == PlanetSpecies.BASALT_GRAZER || species == PlanetSpecies.REGOLITH_CRAWLER ? 3 : 2;
+    }
 
     private final class DriftGoal extends Goal {
         private int delay;

@@ -47,6 +47,10 @@ public final class PlanetaryWorldgenBaselineGameTest {
                     (Consumer<GameTestHelper>) PlanetaryWorldgenBaselineGameTest::verifyEuropaSaltFields);
             registry.register(Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "titan_compound_fields"),
                     (Consumer<GameTestHelper>) PlanetaryWorldgenBaselineGameTest::verifyTitanCompoundFields);
+            registry.register(Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "triton_crystal_fields"),
+                    (Consumer<GameTestHelper>) PlanetaryWorldgenBaselineGameTest::verifyTritonCrystalFields);
+            registry.register(Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "proxima_crystal_fields"),
+                    (Consumer<GameTestHelper>) PlanetaryWorldgenBaselineGameTest::verifyProximaCrystalFields);
         });
     }
 
@@ -164,6 +168,16 @@ public final class PlanetaryWorldgenBaselineGameTest {
     private static void verifyTitanCompoundFields(GameTestHelper helper) {
         verifyOreRegion(helper, "titan", "titan_compound_fields", "titan_compound_ore",
                 "titan_compound_fields_ore", List.of("survey_site", "titan_secondary_ore", "titan_copper_ore"));
+    }
+
+    private static void verifyTritonCrystalFields(GameTestHelper helper) {
+        verifyOreRegion(helper, "triton", "triton_crystal_fields", "triton_crystal_ore",
+                "triton_crystal_fields_ore", List.of("survey_site", "triton_secondary_ore"));
+    }
+
+    private static void verifyProximaCrystalFields(GameTestHelper helper) {
+        verifyOreRegion(helper, "proxima_b", "proxima_crystal_fields", "proxima_crystal_ore",
+                "proxima_crystal_fields_ore", List.of("proxima_amethyst"));
     }
 
     private static void verifyOreRegion(GameTestHelper helper, String world, String regionalBiome,

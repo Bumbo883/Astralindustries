@@ -7,8 +7,12 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 14,
-    "separation": 6,
-    "salt": 72534119
+    "spacing": 72,
+    "separation": 24,
+    "salt": 72534119,
+    "exclusion_zone": {
+      "other_set": "astral_industries:research_bunkers",
+      "chunk_count": 12
+    }
   }
 }

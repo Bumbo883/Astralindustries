@@ -5,6 +5,9 @@ import dev.astralindustries.registry.AstralContent;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.item.SpawnEggItem;
@@ -44,9 +47,47 @@ public final class PlanetFauna {
     @SubscribeEvent public static void spawnPlacement(RegisterSpawnPlacementsEvent event) {
         for (var species : PlanetSpecies.values()) {
             event.register(type(species), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    (type, level, reason, pos, random) -> species.canSpawn(level, pos),
+                    (type, level, reason, pos, random) -> {
+                        // Sentinel: NATURAL spawns (incl. structure spawn_overrides, which vanilla
+                        // consults under NATURAL) are eligible ONLY inside the four approved lunar
+                        // installations; deliberate QA invocation (command/egg) stays possible.
+                        if (species == PlanetSpecies.LUNAR_SENTINEL) {
+                            if (reason == net.minecraft.world.entity.EntitySpawnReason.NATURAL) {
+                                return level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
+                                        && level.getLevel() instanceof net.minecraft.server.level.ServerLevel server
+                                        && isInLunarInstallation(server, pos);
+                            }
+                            return reason == net.minecraft.world.entity.EntitySpawnReason.STRUCTURE
+                                    || reason == net.minecraft.world.entity.EntitySpawnReason.COMMAND
+                                    || reason == net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED
+                                    || reason == net.minecraft.world.entity.EntitySpawnReason.EVENT;
+                        }
+                        return species.canSpawn(level, pos, random);
+                    },
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
         }
+    }
+
+    private static final java.util.List<ResourceKey<net.minecraft.world.level.levelgen.structure.Structure>> INSTALLATION_STRUCTURES =
+            java.util.List.of("lunar_outpost", "lunar_dome", "mining_complex", "research_bunker").stream()
+                    .map(id -> ResourceKey.<net.minecraft.world.level.levelgen.structure.Structure>create(Registries.STRUCTURE,
+                            Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, id)))
+                    .toList();
+
+    /** True when pos lies inside a valid approved lunar installation piece (loaded chunk only). */
+    public static boolean isInLunarInstallation(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos) {
+        if (!level.hasChunkAt(pos)) return false;
+        var structures = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+        for (var key : INSTALLATION_STRUCTURES) {
+            var holder = structures.get(key).orElse(null);
+            if (holder == null) continue;
+            var start = level.structureManager().getStructureWithPieceAt(pos, holder.value());
+            if (start.isValid() && start.getBoundingBox().isInside(pos)
+                    && pos.getY() < start.getBoundingBox().maxY()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private PlanetFauna() {}

@@ -18,6 +18,8 @@ public final class AstralIndustries {
         dev.astralindustries.industrial.OilRefiningRecipe.register(bus);
         MoonSurvival.register(bus);
         LunarOutpostStructure.register(bus);
+        dev.astralindustries.moon.MoonAnchorPlacement.register(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(dev.astralindustries.moon.MoonBunkerCommands::register);
         OrbitalProgress.register(bus);
         dev.astralindustries.orbit.SurveySiteFeature.register(bus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MoonSurvival::onPlayerTick);

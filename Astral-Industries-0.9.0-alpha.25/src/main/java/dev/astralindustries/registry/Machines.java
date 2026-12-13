@@ -47,6 +47,10 @@ public final class Machines {
     public static final DeferredBlock<MachineBlock> DARK_ENERGY_BATTERY = BLOCKS.registerBlock("dark_energy_battery", MachineBlock::new,
             p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<MachineBlock> BATTERY = BLOCKS.registerBlock("energy_battery", MachineBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<dev.astralindustries.moon.BunkerDoorBlock> BUNKER_DOOR = BLOCKS.registerBlock("bunker_door", dev.astralindustries.moon.BunkerDoorBlock::new,
+            p -> p.strength(4.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<dev.astralindustries.moon.BunkerTerminalBlock> BUNKER_TERMINAL = BLOCKS.registerBlock("bunker_terminal", dev.astralindustries.moon.BunkerTerminalBlock::new,
+            p -> p.strength(3.5f).requiresCorrectToolForDrops().lightLevel(state -> 7));
     public static final DeferredBlock<MachineBlock> PRESS = BLOCKS.registerBlock("industrial_press", MachineBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<MachineBlock> ALLOY_SMELTER = BLOCKS.registerBlock("alloy_smelter", MachineBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
@@ -171,6 +175,8 @@ public final class Machines {
         BLOCKS.register(bus); ENTITIES.register(bus); MENUS.register(bus); MOBILE_ENTITIES.register(bus);
         AstralContent.ITEMS.registerSimpleBlockItem(GENERATOR, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(BATTERY, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(BUNKER_DOOR, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(BUNKER_TERMINAL, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(DARK_ENERGY_BATTERY, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(PRESS, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(ALLOY_SMELTER, p -> p);

@@ -31,7 +31,7 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
     private static final int TEXT = 0xffd5e7ee;
     private static final int CYAN = 0xff65dcdf;
     private static final int AMBER = 0xffffbd63;
-    private enum View { MISSIONS, DYSON }
+    private enum View { MISSIONS, DYSON, EXPEDITIONS }
 
     private final EnumMap<FlightSite, Button> sites = new EnumMap<>(FlightSite.class);
     private final EnumMap<View, Button> tabs = new EnumMap<>(View.class);
@@ -68,6 +68,7 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
         tabs.clear();
         addTab(View.MISSIONS, "planetary_missions_tab", 8, 58);
         addTab(View.DYSON, "dyson_tab", 68, 50);
+        addTab(View.EXPEDITIONS, "planetary_expeditions_tab", 122, 76);
         updateButtons();
     }
 
@@ -112,14 +113,21 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
         rect(g, 1, 1, imageWidth - 1, imageHeight - 1, INK);
         rect(g, 5, 5, 311, 25, PANEL);
         rect(g, 8, 9, 10, 20, CYAN);
-        rect(g, 8, 45, 154, 170, BORDER);
-        rect(g, 9, 46, 153, 169, PANEL);
-        rect(g, 160, 45, 308, 170, BORDER);
-        rect(g, 161, 46, 307, 169, INK);
-        rect(g, 161, 46, 307, 47, 0xff5c7980);
-        switch (view) {
-            case DYSON -> drawDyson(g);
-            case MISSIONS -> drawMissions(g, age + partialTick);
+        if (view == View.EXPEDITIONS) {
+            rect(g, 8, 45, 308, 170, BORDER);
+            rect(g, 9, 46, 307, 169, PANEL);
+            for (int i = 0; i < 6; i++) {
+                int y = 63 + i * 16;
+                rect(g, 12, y, 304, y + 15, INK);
+            }
+        } else {
+            rect(g, 8, 45, 154, 170, BORDER);
+            rect(g, 9, 46, 153, 169, PANEL);
+            rect(g, 160, 45, 308, 170, BORDER);
+            rect(g, 161, 46, 307, 169, INK);
+            rect(g, 161, 46, 307, 47, 0xff5c7980);
+            if (view == View.DYSON) drawDyson(g);
+            else drawMissions(g, age + partialTick);
         }
         super.extractContents(g, mouseX, mouseY, partialTick);
     }
@@ -140,11 +148,13 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
         Component panelTitle = switch (view) {
             case MISSIONS -> title;
             case DYSON -> label("dyson_title");
+            case EXPEDITIONS -> label("planetary_expeditions_tab");
         };
         g.text(font, panelTitle, 15, 11, TEXT, false);
         switch (view) {
             case DYSON -> extractDysonLabels(g);
             case MISSIONS -> extractMissionLabels(g);
+            case EXPEDITIONS -> extractExpeditionLabels(g);
         }
     }
 
@@ -201,6 +211,17 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
             Component status = menu.shipmentSeconds() > 0
                     ? value("orbital_in_transit", cargo, menu.shipmentSeconds()) : value("orbital_ready", cargo);
             g.text(font, status, 14, 227, AMBER, false);
+        }
+    }
+
+    private void extractExpeditionLabels(GuiGraphicsExtractor g) {
+        g.text(font, value("planetary_expeditions_progress", menu.lunarObjectivesDone()), 14, 50, CYAN, false);
+        for (int i = 0; i < 6; i++) {
+            boolean done = menu.lunarObjectiveDone(i);
+            int y = 66 + i * 16;
+            Component status = label(done ? "planetary_objective_done" : "planetary_objective_open");
+            g.text(font, label("planetary_objective_t" + (i + 1)), 15, y, done ? CYAN : TEXT, false);
+            g.text(font, status, 300 - font.width(status), y, done ? CYAN : AMBER, false);
         }
     }
 

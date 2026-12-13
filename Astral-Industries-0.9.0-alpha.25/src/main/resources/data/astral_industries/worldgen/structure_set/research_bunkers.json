@@ -1,0 +1,13 @@
+{
+  "structures": [
+    {
+      "structure": "astral_industries:research_bunker",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "astral_industries:moon_anchors",
+    "ring_radius": 1500,
+    "count": 3
+  }
+}

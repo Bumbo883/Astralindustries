@@ -5,18 +5,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "astral_industries:lunar_outpost",
-        "processors": {
-          "processors": []
-        },
-        "projection": "rigid"
-      }
-    },
-    {
-      "weight": 1,
-      "element": {
-        "element_type": "minecraft:single_pool_element",
-        "location": "astral_industries:lunar_dome",
+        "location": "astral_industries:lunar_outpost_r2",
         "processors": {
           "processors": []
         },

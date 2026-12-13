@@ -4,5 +4,5 @@
   "function": "astral_industries:lunar_outpost",
   "max_ticks": 40,
   "required": true,
-  "structure": "astral_industries:lunar_outpost"
+  "structure": "astral_industries:lunar_outpost_r2"
 }

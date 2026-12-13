@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "astral_industries:mining_complex",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 104,
+    "separation": 32,
+    "salt": 771203,
+    "exclusion_zone": {
+      "other_set": "astral_industries:research_bunkers",
+      "chunk_count": 12
+    }
+  }
+}
