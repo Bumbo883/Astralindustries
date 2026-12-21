@@ -4,5 +4,6 @@
   "function": "astral_industries:rocket_launch_decks",
   "max_ticks": 60,
   "required": true,
-  "structure": "minecraft:empty"
+  "structure": "minecraft:empty",
+  "padding": 20
 }

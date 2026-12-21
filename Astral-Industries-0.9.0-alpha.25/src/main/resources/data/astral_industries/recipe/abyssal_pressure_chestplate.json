@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "astral_industries:pressurized_thermal_chestplate",
+    "astral_industries:abyssal_membrane"
+  ],
+  "result": {
+    "id": "astral_industries:reinforced_pressure_chestplate",
+    "count": 1
+  }
+}

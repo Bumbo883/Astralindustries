@@ -3,6 +3,7 @@ package dev.astralindustries.orbit;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.moon.LunarCraterFeature;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -118,10 +119,41 @@ public final class PlanetaryWorldgenBaselineGameTest {
                 Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "moon_ice_fields")));
         helper.assertTrue(generator.getBiomeSource().possibleBiomes().containsAll(List.of(legacy, iceFields)),
                 "Moon must generate both its legacy biome and ice fields");
+        var craterFeature = registries.lookupOrThrow(Registries.PLACED_FEATURE).getOrThrow(ResourceKey.create(
+                Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "lunar_crater")));
+        for (var biome : List.of(legacy, iceFields)) {
+            helper.assertTrue(biome.value().getGenerationSettings().features().stream().flatMap(group -> group.stream())
+                    .anyMatch(craterFeature::equals), "Crater decoration must be present in both lunar biomes");
+        }
+        var structureSets = registries.lookupOrThrow(Registries.STRUCTURE_SET);
         var settingsKey = ResourceKey.create(Registries.NOISE_SETTINGS,
                 Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "moon"));
         var height = LevelHeightAccessor.create(0, 256);
         for (long seed : new long[]{42L, 517L, -29395L}) {
+            helper.assertFalse(LunarCraterFeature.isAllowed(seed,
+                    new LunarCraterFeature.Crater(100, 0, 28, 8, 3, 0), structureSets),
+                    "Crater footprints must not reach the landing area");
+            var bunker = dev.astralindustries.moon.MoonAnchorPlacement.anchorsForSeed(seed, 1500, 3).getFirst();
+            helper.assertFalse(LunarCraterFeature.isAllowed(seed, new LunarCraterFeature.Crater(
+                    bunker.getMiddleBlockX(), bunker.getMiddleBlockZ(), 28, 8, 3, 0), structureSets),
+                    "Crater footprints must not reach a bunker anchor");
+            int allowed = 0;
+            for (int rx = -3; rx <= 3; rx++) for (int rz = -3; rz <= 3; rz++) {
+                var crater = LunarCraterFeature.candidate(seed, rx, rz);
+                if (crater == null || !LunarCraterFeature.isAllowed(seed, crater, structureSets)) continue;
+                allowed++;
+                helper.assertTrue(crater.equals(LunarCraterFeature.candidate(seed, rx, rz)),
+                        "Adjacent generation must agree on the crater candidate");
+                helper.assertTrue(crater.profile(crater.x(), crater.z()) == -crater.depth()
+                                && crater.profile(crater.x() + crater.radius() * 2, crater.z()) == 0,
+                        "A crater must have a recessed floor and taper back to the base terrain");
+                boolean rim = false;
+                for (int x = crater.x() + crater.radius() / 2; x < crater.x() + crater.radius() * 2; x++) {
+                    rim |= crater.profile(x, crater.z()) > 0;
+                }
+                helper.assertTrue(rim, "A crater must raise a rim along its outer slope");
+            }
+            helper.assertTrue(allowed > 0 && allowed < 49, "Crater candidates must be sparse but reachable in seed " + seed);
             var random = RandomState.create(registries, settingsKey, seed);
             var sampler = random.sampler();
             int legacyCount = 0;

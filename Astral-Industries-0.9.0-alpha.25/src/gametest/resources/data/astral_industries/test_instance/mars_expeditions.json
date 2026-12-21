@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:mars_expeditions",
+  "max_ticks": 200,
+  "required": true,
+  "structure": "minecraft:empty",
+  "padding": 20
+}

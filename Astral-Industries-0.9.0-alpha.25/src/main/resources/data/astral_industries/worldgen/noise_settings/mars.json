@@ -49,6 +49,9 @@
           },
           "argument2": {
             "type": "minecraft:add",
+            "argument1": "astral_industries:mars_canyon_relief",
+            "argument2": {
+            "type": "minecraft:add",
             "argument1": {
               "type": "minecraft:mul",
               "argument1": 0.81,
@@ -69,6 +72,7 @@
                 "y_scale": 0
               }
             }
+            }
           }
         },
         "argument2": "astral_industries:planet_caves"
@@ -81,6 +85,29 @@
   "surface_rule": {
     "type": "minecraft:sequence",
     "sequence": [
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:noise_threshold",
+          "noise": "minecraft:surface",
+          "min_threshold": 0.22,
+          "max_threshold": 1.0
+        },
+        "then_run": {
+          "type": "minecraft:condition",
+          "if_true": {
+            "type": "minecraft:stone_depth",
+            "offset": 0,
+            "add_surface_depth": false,
+            "secondary_depth_range": 0,
+            "surface_type": "floor"
+          },
+          "then_run": {
+            "type": "minecraft:block",
+            "result_state": {"Name": "minecraft:basalt", "Properties": {"axis": "y"}}
+          }
+        }
+      },
       {
         "type": "minecraft:condition",
         "if_true": {

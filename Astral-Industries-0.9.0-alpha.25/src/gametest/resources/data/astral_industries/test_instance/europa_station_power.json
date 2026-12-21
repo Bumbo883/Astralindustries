@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "structure": "minecraft:empty",
+  "function": "astral_industries:europa_station_power",
+  "type": "minecraft:function",
+  "max_ticks": 400,
+  "environment": "minecraft:default",
+  "padding": 20
+}

@@ -87,6 +87,10 @@ public final class AstralContent {
     public static final DeferredItem<Item> MINING_DRONE_TIER_3 = remotePayload("mining_drone_tier_3");
     public static final DeferredItem<Item> OXYGEN_CANISTER = ITEMS.registerItem("oxygen_canister", OxygenCanisterItem::new,
             p -> p.stacksTo(16));
+    public static final DeferredItem<Item> PRESSURE_MODULE = ITEMS.registerSimpleItem("pressure_module",
+            p -> p.stacksTo(16));
+    public static final DeferredItem<Item> CRYOLITE = ITEMS.registerSimpleItem("cryolite", p -> p);
+    public static final DeferredItem<Item> CRYOGENIC_CRYSTAL = ITEMS.registerSimpleItem("cryogenic_crystal", p -> p);
     private static final ArmorMaterial PRESSURE_SUIT = pressureSuitMaterial();
 
     public static final DeferredItem<Item> PRESSURE_HELMET = ITEMS.registerSimpleItem("pressure_helmet",
@@ -96,6 +100,8 @@ public final class AstralContent {
     public static final DeferredItem<Item> THERMAL_CHESTPLATE = ITEMS.registerSimpleItem("thermal_chestplate",
             p -> p.humanoidArmor(PRESSURE_SUIT, ArmorType.CHESTPLATE).stacksTo(1));
     public static final DeferredItem<Item> REINFORCED_PRESSURE_CHESTPLATE = ITEMS.registerSimpleItem("reinforced_pressure_chestplate",
+            p -> p.humanoidArmor(PRESSURE_SUIT, ArmorType.CHESTPLATE).stacksTo(1));
+    public static final DeferredItem<Item> PRESSURIZED_THERMAL_CHESTPLATE = ITEMS.registerSimpleItem("pressurized_thermal_chestplate",
             p -> p.humanoidArmor(PRESSURE_SUIT, ArmorType.CHESTPLATE).stacksTo(1));
     public static final DeferredItem<Item> PRESSURE_LEGGINGS = ITEMS.registerSimpleItem("pressure_leggings",
             p -> p.humanoidArmor(PRESSURE_SUIT, ArmorType.LEGGINGS).stacksTo(1));
@@ -142,6 +148,11 @@ public final class AstralContent {
     public static final DeferredItem<Item> REFINED_MARTIAN_CRYSTAL = ITEMS.registerSimpleItem("refined_martian_crystal", p -> p);
     public static final DeferredItem<Item> ORBITAL_NAVIGATION_CORE = ITEMS.registerSimpleItem("orbital_navigation_core", p -> p);
     public static final DeferredItem<Item> MARTIAN_HEMATITE = ITEMS.registerSimpleItem("martian_hematite", p -> p);
+    public static final DeferredItem<Item> MARTIAN_SILICA = ITEMS.registerSimpleItem("martian_silica", p -> p);
+    public static final DeferredItem<Item> MARTIAN_TITANIUM = ITEMS.registerSimpleItem("martian_titanium", p -> p);
+    public static final DeferredItem<Item> ABRASION_MEMBRANE = ITEMS.registerSimpleItem("abrasion_membrane", p -> p);
+    public static final DeferredItem<Item> CRYOLUME_SAMPLE = ITEMS.registerSimpleItem("cryolume_sample", p -> p.stacksTo(16));
+    public static final DeferredItem<Item> ABYSSAL_MEMBRANE = ITEMS.registerSimpleItem("abyssal_membrane", p -> p);
     public static final DeferredItem<OrbitalSatelliteItem> ORBITAL_SATELLITE = ITEMS.registerItem("orbital_satellite", OrbitalSatelliteItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<Item> ORBITAL_SATELLITE_TIER_2 = remotePayload("orbital_satellite_tier_2");
     public static final DeferredItem<Item> ORBITAL_SATELLITE_TIER_3 = remotePayload("orbital_satellite_tier_3");
@@ -202,9 +213,18 @@ public final class AstralContent {
             output.accept(Machines.PLANETARY_CONTROLLER.get());
             output.accept(Machines.HORIZON_INTERFEROMETER.get());
             output.accept(OXYGEN_CANISTER.get());
+            output.accept(PRESSURE_MODULE.get());
+            output.accept(CRYOLITE.get());
+            output.accept(CRYOGENIC_CRYSTAL.get());
+            output.accept(Machines.AIRLOCK_PANEL.get());
+            output.accept(Machines.AIRLOCK_DOOR_WEST.get());
+            output.accept(Machines.AIRLOCK_DOOR_EAST.get());
+            output.accept(Machines.AIRLOCK_HATCH.get());
+            output.accept(Machines.OBSERVATORY_SHELTER.get());
             output.accept(PRESSURE_HELMET.get());
             output.accept(PRESSURE_CHESTPLATE.get());
             output.accept(THERMAL_CHESTPLATE.get());
+            output.accept(PRESSURIZED_THERMAL_CHESTPLATE.get());
             output.accept(REINFORCED_PRESSURE_CHESTPLATE.get());
             output.accept(PRESSURE_LEGGINGS.get());
             output.accept(PRESSURE_BOOTS.get());
@@ -253,6 +273,13 @@ public final class AstralContent {
             output.accept(ANTIMATTER_CAPSULE.get());
             output.accept(ADVANCED_PROPULSION_CORE.get());
             output.accept(MARTIAN_HEMATITE.get());
+            output.accept(MARTIAN_SILICA.get());
+            output.accept(MARTIAN_TITANIUM.get());
+            output.accept(ABRASION_MEMBRANE.get());
+            output.accept(CRYOLUME_SAMPLE.get());
+            output.accept(ABYSSAL_MEMBRANE.get());
+            output.accept(Machines.MARTIAN_SILICA_ORE.get());
+            output.accept(Machines.MARTIAN_TITANIUM_ORE.get());
             output.accept(Machines.MARTIAN_HEMATITE_ORE.get());
             output.accept(Machines.STATION_REFUELER.get());
             output.accept(Machines.ORBITAL_RECEIVER.get());

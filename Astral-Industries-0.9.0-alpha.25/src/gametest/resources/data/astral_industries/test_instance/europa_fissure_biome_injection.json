@@ -1,0 +1,9 @@
+{
+  "environment": "minecraft:default",
+  "function": "astral_industries:europa_fissure_biome_injection",
+  "max_ticks": 200,
+  "type": "minecraft:function",
+  "required": true,
+  "structure": "minecraft:empty",
+  "padding": 20
+}

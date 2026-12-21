@@ -1,0 +1,11 @@
+{
+  "type": "astral_industries:alloying",
+  "ingredients": [
+    "astral_industries:aerospace_steel",
+    "astral_industries:martian_titanium"
+  ],
+  "result": {
+    "id": "astral_industries:structural_alloy",
+    "count": 2
+  }
+}

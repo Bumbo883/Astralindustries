@@ -50,12 +50,31 @@ public final class LunarObjectiveEvents {
     /** Shared completion feedback: objective name component comes from lang keys planetary_objective_t1..t6. */
     public static boolean completeIfNew(net.minecraft.world.entity.player.Player player, OrbitalProgress.LunarObjective objective) {
         if (OrbitalProgress.complete(player, objective)) {
-            String key = "planetary_objective_t" + (objective.ordinal() + 1);
+            String key = "screen.astral_industries.planetary_objective_t" + (objective.ordinal() + 1);
             player.sendSystemMessage(Component.translatable("message.astral_industries.lunar_objective_done",
                     Component.translatable(key)));
             return true;
         }
         return false;
+    }
+
+    private static final ResourceKey<net.minecraft.world.level.storage.loot.LootTable> OBSERVATORY_LOOT = ResourceKey.create(
+            Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "chests/europa_observatory"));
+
+    /** PE-06.1: opening the Observatory module chest completes the Europa OBSERVATORY objective. */
+    @SubscribeEvent
+    public static void onEuropaChest(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof ServerPlayer player)) return;
+        if (dev.astralindustries.rocket.FlightSite.at(event.getLevel()) != dev.astralindustries.rocket.FlightSite.EUROPA) return;
+        if (!event.getLevel().getBlockState(event.getPos()).is(Blocks.CHEST)) return;
+        if (event.getLevel() instanceof ServerLevel server
+                && server.getBlockEntity(event.getPos()) instanceof ChestBlockEntity chest
+                && OBSERVATORY_LOOT.equals(chest.getLootTable())
+                && (OrbitalProgress.europaBitmask(player) & 1) == 0) {
+            OrbitalProgress.completeEuropa(player, OrbitalProgress.EuropaObjective.OBSERVATORY.ordinal());
+            player.sendSystemMessage(Component.translatable("message.astral_industries.europa_objective_done",
+                    Component.translatable("screen.astral_industries.europa_objective_observatory")));
+        }
     }
 
     private LunarObjectiveEvents() {}

@@ -17,14 +17,23 @@ public final class AstralIndustries {
         dev.astralindustries.industrial.OilFieldFeature.register(bus);
         dev.astralindustries.industrial.OilRefiningRecipe.register(bus);
         MoonSurvival.register(bus);
+        dev.astralindustries.moon.LunarCraterFeature.register(bus);
         LunarOutpostStructure.register(bus);
+        dev.astralindustries.mars.MarsSiteStructure.register(bus);
         dev.astralindustries.moon.MoonAnchorPlacement.register(bus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(dev.astralindustries.moon.MoonBunkerCommands::register);
         OrbitalProgress.register(bus);
         dev.astralindustries.orbit.SurveySiteFeature.register(bus);
+        dev.astralindustries.europa.EuropaFissureFeature.register(bus);
+        dev.astralindustries.europa.EuropaMineFeature.register(bus);
+        dev.astralindustries.europa.EuropaStationFeature.register(bus);
+        dev.astralindustries.europa.EuropaLabFeature.register(bus);
+        dev.astralindustries.europa.EuropaVentFeature.register(bus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MoonSurvival::onPlayerTick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MoonSurvival::onLivingBreathe);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MoonSurvival::onPlayerChangedDimension);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MoonSurvival::onLivingFall);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(dev.astralindustries.europa.EuropaStationEvents::onRightClick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 dev.astralindustries.orbit.PlanetaryMiningRules::onHarvestCheck);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(

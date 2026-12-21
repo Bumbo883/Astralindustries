@@ -1,0 +1,9 @@
+{
+  "max_ticks": 100,
+  "environment": "minecraft:default",
+  "padding": 20,
+  "function": "astral_industries:europa_station_unlock",
+  "required": true,
+  "structure": "minecraft:empty",
+  "type": "minecraft:function"
+}

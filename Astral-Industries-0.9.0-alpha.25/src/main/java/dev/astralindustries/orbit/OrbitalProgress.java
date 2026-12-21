@@ -22,6 +22,31 @@ public final class OrbitalProgress {
     /** Optional lunar expedition objectives (PE-03 stage 1): per-player, persistent, never progression gates. */
     public enum LunarObjective { VESSEL, SITE, OUTPOST, DOME, MINING, BUNKER }
 
+    private static final Supplier<AttachmentType<Integer>> MARS_OBJECTIVES = ATTACHMENTS.register("mars_expeditions",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("mars_expeditions")).copyOnDeath().build());
+
+    public static int marsBitmask(Player player) { return player.getData(MARS_OBJECTIVES); }
+
+    public static void completeMars(Player player, int bit) {
+        player.setData(MARS_OBJECTIVES, marsBitmask(player) | (1 << bit));
+    }
+
+    private static final Supplier<AttachmentType<Integer>> EUROPA_OBJECTIVES = ATTACHMENTS.register("europa_expeditions",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("europa_expeditions")).copyOnDeath().build());
+
+    /** PE-06.1 Europa objectives: OBSERVATORY (module chest); MINING/RESEARCH follow with the surface structures.
+     *  LAB (PE-06.2) appended at the end — ordinals are persisted bits, never reorder. */
+    public enum EuropaObjective { OBSERVATORY, MINE, STATION, LAB }
+
+    public static int europaBitmask(Player player) { return player.getData(EUROPA_OBJECTIVES); }
+
+    public static boolean completeEuropa(Player player, int bit) {
+        int mask = europaBitmask(player);
+        if ((mask & (1 << bit)) != 0) return false;
+        player.setData(EUROPA_OBJECTIVES, mask | (1 << bit));
+        return true;
+    }
+
     private static final java.util.List<Supplier<AttachmentType<Boolean>>> OBJECTIVES = registerObjectives();
 
     private static java.util.List<Supplier<AttachmentType<Boolean>>> registerObjectives() {

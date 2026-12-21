@@ -1,0 +1,9 @@
+{
+  "environment": "minecraft:default",
+  "required": true,
+  "structure": "minecraft:empty",
+  "function": "astral_industries:europa_shelter_scan",
+  "type": "minecraft:function",
+  "max_ticks": 200,
+  "padding": 20
+}

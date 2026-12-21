@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "astral_industries:block/mine_tower_brace", "y": 0 },
+    "facing=east": { "model": "astral_industries:block/mine_tower_brace", "y": 90 },
+    "facing=south": { "model": "astral_industries:block/mine_tower_brace", "y": 180 },
+    "facing=west": { "model": "astral_industries:block/mine_tower_brace", "y": 270 }
+  }
+}

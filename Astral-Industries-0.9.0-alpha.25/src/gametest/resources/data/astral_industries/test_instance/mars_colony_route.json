@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:mars_colony_route",
+  "max_ticks": 300,
+  "required": true,
+  "structure": "minecraft:empty",
+  "padding": 20
+}

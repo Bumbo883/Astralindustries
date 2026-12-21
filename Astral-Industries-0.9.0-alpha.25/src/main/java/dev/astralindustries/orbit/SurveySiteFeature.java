@@ -86,6 +86,18 @@ public final class SurveySiteFeature extends Feature<NoneFeatureConfiguration> {
             }
         } else {
             buildRelay(level, base, foundation, shell);
+            if (target == SurveyTarget.MARS && structuresEnabled(level)) {
+                BlockPos chestPos = base.offset(3, 0, 0);
+                setBlock(level, chestPos, Blocks.CHEST.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,
+                                net.minecraft.core.Direction.WEST));
+                if (level.getBlockEntity(chestPos) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+                    chest.setLootTable(net.minecraft.resources.ResourceKey.create(
+                            net.minecraft.core.registries.Registries.LOOT_TABLE,
+                            net.minecraft.resources.Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "chests/mars_survey_shelter")),
+                            level.getRandom().nextLong());
+                }
+            }
         }
         return true;
     }

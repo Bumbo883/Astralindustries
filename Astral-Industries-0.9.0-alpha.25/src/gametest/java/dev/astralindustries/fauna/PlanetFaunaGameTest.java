@@ -31,8 +31,9 @@ public final class PlanetFaunaGameTest {
             var entity = type.create(level, EntitySpawnReason.TRIGGERED);
             helper.assertTrue(entity != null && entity.species() == species, "Entity factory: " + species.id());
             helper.assertTrue(entity.getMaxHealth() == species.health(), "Health: " + species.id());
-            helper.assertTrue(entity.isNoGravity() == (species == PlanetSpecies.AMBER_FLOATER),
-                    "Only Titan's floater should hover");
+            // PE-06.2: swimming fauna (Cryolume/Hunter) also flies without gravity, like the floater.
+            helper.assertTrue(entity.isNoGravity() == (species == PlanetSpecies.AMBER_FLOATER || species.aquatic()),
+                    "Only Titan's floater and swimming fauna should hover");
             helper.assertTrue(!species.canSpawn(level, helper.absolutePos(BlockPos.ZERO)),
                     "Fauna must not spawn naturally on Earth: " + species.id());
             for (var habitat : PlanetSpecies.values()) {

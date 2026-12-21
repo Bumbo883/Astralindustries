@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "open=false,waterlogged=false": { "model": "astral_industries:block/airlock_hatch_closed" },
+    "open=false,waterlogged=true": { "model": "astral_industries:block/airlock_hatch_closed" },
+    "open=true,waterlogged=false": { "model": "astral_industries:block/airlock_hatch_open" },
+    "open=true,waterlogged=true": { "model": "astral_industries:block/airlock_hatch_open" }
+  }
+}

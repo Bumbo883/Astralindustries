@@ -12,10 +12,12 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LeapAtTargetGoal;
@@ -37,23 +39,37 @@ public final class PlanetFaunaEntity extends PathfinderMob {
     /** Sentinel standby/alert state, server-authoritative and synced for the visor/posture. */
     private static final EntityDataAccessor<Boolean> DATA_ALERT =
             SynchedEntityData.defineId(PlanetFaunaEntity.class, EntityDataSerializers.BOOLEAN);
+    /** Cryolume sample recovery: dimmed (no glow pose) while the 5-minute sample cooldown runs. */
+    private static final EntityDataAccessor<Boolean> DATA_DIM =
+            SynchedEntityData.defineId(PlanetFaunaEntity.class, EntityDataSerializers.BOOLEAN);
     private final PlanetSpecies species;
     private int sentinelProvokedUntil;
+    private long sampleCooldownUntil;
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_ALERT, false);
+        builder.define(DATA_DIM, false);
     }
 
     public boolean isAlert() { return entityData.get(DATA_ALERT); }
 
     public void setAlert(boolean alert) { entityData.set(DATA_ALERT, alert); }
 
+    public boolean isDim() { return entityData.get(DATA_DIM); }
+
+    public void setDim(boolean dim) { entityData.set(DATA_DIM, dim); }
+
     public PlanetFaunaEntity(EntityType<? extends PlanetFaunaEntity> type, Level level, PlanetSpecies species) {
         super(type, level);
         this.species = species;
         if (species == PlanetSpecies.AMBER_FLOATER) {
             moveControl = new FlyingMoveControl(this, 18, true);
+            setNoGravity(true);
+        }
+        if (species.aquatic()) {
+            navigation = new net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation(this, level);
+            moveControl = new FlyingMoveControl(this, 12, true);
             setNoGravity(true);
         }
         if (level instanceof ServerLevel) installGoals();
@@ -74,6 +90,24 @@ public final class PlanetFaunaEntity extends PathfinderMob {
             goalSelector.addGoal(1, new DriftGoal());
             return;
         }
+        if (species == PlanetSpecies.CRYOLUME) {
+            // Passive: slow drift in the water, slow flight from players (approved board).
+            goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 6.0F, 0.9, 1.2));
+            goalSelector.addGoal(2, new SwimDriftGoal());
+            goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0F));
+            return;
+        }
+        if (species == PlanetSpecies.ABYSSAL_HUNTER) {
+            // Territorial predator: pursues only inside its 16-block home ring (tick clears wider targets).
+            goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
+            goalSelector.addGoal(3, new MoveTowardsRestrictionGoal(this, 0.85));
+            targetSelector.addGoal(1, new HurtByTargetGoal(this));
+            targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true,
+                    (target, level) -> isWithinHome(target.blockPosition())));
+            goalSelector.addGoal(4, new SwimDriftGoal());
+            goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 12.0F));
+            return;
+        }
         goalSelector.addGoal(0, new FloatGoal(this));
         if (species == PlanetSpecies.BASALT_GRAZER) {
             goalSelector.addGoal(1, new PanicGoal(this, 1.35));
@@ -89,6 +123,12 @@ public final class PlanetFaunaEntity extends PathfinderMob {
             targetSelector.addGoal(1, new HurtByTargetGoal(this));
             targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true,
                     (target, level) -> isAlert() && isWithinHome(target.blockPosition())));
+        } else if (species == PlanetSpecies.DUNE_BURROWER || species == PlanetSpecies.CRIMSON_STALKER) {
+            goalSelector.addGoal(2, new TelegraphAttack());
+            goalSelector.addGoal(3, new MoveTowardsRestrictionGoal(this, 0.85));
+            targetSelector.addGoal(1, new HurtByTargetGoal(this));
+            targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true,
+                    (target, server) -> isWithinHome(target.blockPosition())));
         } else {
             if (species == PlanetSpecies.ICEBREAKER) goalSelector.addGoal(1, new LeapAtTargetGoal(this, 0.35F));
             goalSelector.addGoal(2, new MeleeAttackGoal(this, species == PlanetSpecies.ICE_WARDEN ? 1.25 : 1.1, true));
@@ -111,17 +151,43 @@ public final class PlanetFaunaEntity extends PathfinderMob {
                                         EntitySpawnReason reason, SpawnGroupData data) {
         if (species == PlanetSpecies.ICE_WARDEN) setHomeTo(blockPosition(), 24);
         if (species == PlanetSpecies.LUNAR_SENTINEL) setHomeTo(blockPosition(), 24);
+        if (species == PlanetSpecies.CRIMSON_STALKER) setHomeTo(blockPosition(), 22);
+        if (species == PlanetSpecies.DUNE_BURROWER) setHomeTo(blockPosition(), 28);
+        if (species == PlanetSpecies.ABYSSAL_HUNTER) setHomeTo(blockPosition(), 16);
         return super.finalizeSpawn(level, difficulty, reason, data);
     }
 
     @Override protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
         super.addAdditionalSaveData(output);
         if (species == PlanetSpecies.LUNAR_SENTINEL) output.putBoolean("Alert", isAlert());
+        if (species == PlanetSpecies.CRYOLUME) output.putLong("SampleCooldownUntil", sampleCooldownUntil);
     }
 
     @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
         super.readAdditionalSaveData(input);
         if (species == PlanetSpecies.LUNAR_SENTINEL) setAlert(input.getBooleanOr("Alert", false));
+        if (species == PlanetSpecies.CRYOLUME) {
+            sampleCooldownUntil = input.getLongOr("SampleCooldownUntil", 0L);
+            setDim(sampleCooldownUntil > (level() == null ? 0L : level().getGameTime()));
+        }
+    }
+
+    /** Cryolume sample by interaction, without killing (approved board): 1 sample per 5-minute cycle. */
+    @Override
+    public net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+        if (species != PlanetSpecies.CRYOLUME || hand != net.minecraft.world.InteractionHand.MAIN_HAND)
+            return super.mobInteract(player, hand);
+        if (level().isClientSide()) return net.minecraft.world.InteractionResult.SUCCESS;
+        if (isDim()) {
+            player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(
+                    "message.astral_industries.cryolume_recovering"));
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+        var sample = new net.minecraft.world.item.ItemStack(dev.astralindustries.registry.AstralContent.CRYOLUME_SAMPLE.get());
+        if (!player.getInventory().add(sample)) player.drop(sample, false);
+        sampleCooldownUntil = level().getGameTime() + 6000L;   // 5 minutes
+        setDim(true);
+        return net.minecraft.world.InteractionResult.SUCCESS;
     }
 
     @Override
@@ -137,6 +203,15 @@ public final class PlanetFaunaEntity extends PathfinderMob {
                 getNavigation().stop();
             }
             if (species == PlanetSpecies.LUNAR_SENTINEL) tickSentinel();
+            if ((species == PlanetSpecies.CRIMSON_STALKER || species == PlanetSpecies.DUNE_BURROWER
+                    || species == PlanetSpecies.ABYSSAL_HUNTER)
+                    && getTarget() != null && (!isWithinHome(getTarget().blockPosition()) || !isWithinHome(blockPosition()))) {
+                setTarget(null);
+                setAlert(false);
+                getNavigation().stop();
+            }
+            if (species == PlanetSpecies.CRYOLUME && isDim() && level().getGameTime() >= sampleCooldownUntil)
+                setDim(false);
         }
     }
 
@@ -181,7 +256,77 @@ public final class PlanetFaunaEntity extends PathfinderMob {
     }
 
     @Override public int getMaxSpawnClusterSize() {
+        if (species == PlanetSpecies.ABYSSAL_HUNTER) return 1;
         return species == PlanetSpecies.BASALT_GRAZER || species == PlanetSpecies.REGOLITH_CRAWLER ? 3 : 2;
+    }
+
+    /** Slow swim to a nearby water point (Cryolume drift; Hunter territory patrol). */
+    private final class SwimDriftGoal extends Goal {
+        private int delay;
+
+        SwimDriftGoal() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
+        @Override public boolean canUse() { return true; }
+        @Override public boolean requiresUpdateEveryTick() { return true; }
+
+        @Override public void tick() {
+            if (--delay > 0 && !getMoveControl().hasWanted()) delay = 0;
+            if (delay > 0) return;
+            delay = 30 + getRandom().nextInt(40);
+            for (int attempt = 0; attempt < 6; attempt++) {
+                BlockPos dest = blockPosition().offset(getRandom().nextInt(13) - 6, getRandom().nextInt(5) - 2,
+                        getRandom().nextInt(13) - 6);
+                if (!level().hasChunkAt(dest)) continue;
+                if (species == PlanetSpecies.ABYSSAL_HUNTER && hasHome() && !isWithinHome(dest)) continue;
+                if (!level().getFluidState(dest).is(net.minecraft.tags.FluidTags.WATER)) continue;
+                getMoveControl().setWantedPosition(dest.getX() + 0.5, dest.getY() + 0.5, dest.getZ() + 0.5,
+                        species == PlanetSpecies.ABYSSAL_HUNTER ? 1.0 : 0.6);
+                return;
+            }
+        }
+    }
+
+    private final class TelegraphAttack extends MeleeAttackGoal {
+        private int windup;
+
+        TelegraphAttack() { super(PlanetFaunaEntity.this, 1.15, false); }
+
+        @Override public boolean canContinueToUse() {
+            if (windup <= 0) return super.canContinueToUse();
+            // Windup stops navigation, which would make the vanilla goal (followingTargetEvenIfNotSeen=false)
+            // abort next tick and reset the windup before the strike; keep it alive while the duel stays valid.
+            LivingEntity target = getTarget();
+            if (target == null || !target.isAlive()) return false;
+            if (target instanceof Player player && (player.isSpectator() || player.isCreative())) return false;
+            return isWithinHome(blockPosition()) && isWithinHome(target.blockPosition());
+        }
+
+        @Override protected void checkAndPerformAttack(LivingEntity target) {
+            if (windup == 0) {
+                if (!canPerformAttack(target)) return;
+                windup = species == PlanetSpecies.DUNE_BURROWER ? 15 : 12;
+                setAlert(true);
+            }
+            getNavigation().stop();
+            if (species == PlanetSpecies.DUNE_BURROWER && level() instanceof ServerLevel server) {
+                var sand = server.getBlockState(blockPosition().below());
+                if (sand.is(net.minecraft.world.level.block.Blocks.RED_SAND)) {
+                    server.sendParticles(new net.minecraft.core.particles.BlockParticleOption(
+                            net.minecraft.core.particles.ParticleTypes.BLOCK, sand), getX(), getY() + 0.1, getZ(),
+                            3, 0.38, 0.10, 0.38, 0.03);
+                }
+            }
+            if (--windup == 0) {
+                setAlert(false);
+                super.checkAndPerformAttack(target);
+                resetAttackCooldown();
+            }
+        }
+
+        @Override public void stop() {
+            super.stop();
+            windup = 0;
+            setAlert(false);
+        }
     }
 
     private final class DriftGoal extends Goal {

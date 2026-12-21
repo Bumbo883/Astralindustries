@@ -1,0 +1,9 @@
+{
+  "function": "astral_industries:airlock_reflood",
+  "structure": "minecraft:empty",
+  "environment": "minecraft:default",
+  "max_ticks": 400,
+  "type": "minecraft:function",
+  "required": true,
+  "padding": 20
+}

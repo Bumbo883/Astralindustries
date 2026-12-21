@@ -4,5 +4,6 @@
   "function": "astral_industries:europa_progression",
   "max_ticks": 260,
   "required": true,
-  "structure": "minecraft:empty"
+  "structure": "minecraft:empty",
+  "padding": 20
 }

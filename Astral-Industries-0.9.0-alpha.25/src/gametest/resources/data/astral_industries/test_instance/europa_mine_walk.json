@@ -1,0 +1,9 @@
+{
+  "function": "astral_industries:europa_mine_walk",
+  "type": "minecraft:function",
+  "structure": "minecraft:empty",
+  "environment": "minecraft:default",
+  "required": true,
+  "max_ticks": 400,
+  "padding": 20
+}

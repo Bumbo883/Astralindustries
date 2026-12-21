@@ -1,0 +1,219 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:refined_martian_crystal"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:advanced_circuit"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:aerospace_steel"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:structural_alloy"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:lunar_alloy"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:martian_titanium"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:mars_chart"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:abrasion_membrane"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:martian_silica"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:basic_circuit"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:compass"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:advanced_circuit"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:refined_martian_crystal"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:aerospace_steel"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:structural_alloy"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:martian_titanium"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:lunar_alloy"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:refined_martian_crystal"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:martian_silica"
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "weight": 4,
+          "name": "astral_industries:advanced_circuit"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 4,
+          "name": "astral_industries:refined_martian_crystal"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 3,
+          "name": "astral_industries:aerospace_steel"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 3,
+          "name": "astral_industries:structural_alloy"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 3,
+          "name": "astral_industries:martian_titanium"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 2,
+          "name": "astral_industries:lunar_alloy"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 1,
+          "name": "astral_industries:mars_chart"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 1,
+          "name": "astral_industries:abrasion_membrane"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 1,
+          "name": "astral_industries:basic_circuit"
+        }
+      ]
+    }
+  ]
+}

@@ -60,6 +60,42 @@ public final class Machines {
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<MachineBlock> PRESSURE_CONTROLLER = BLOCKS.registerBlock("pressure_controller", MachineBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<dev.astralindustries.europa.AirlockPanelBlock> AIRLOCK_PANEL = BLOCKS.registerBlock(
+            "airlock_panel", dev.astralindustries.europa.AirlockPanelBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<dev.astralindustries.europa.AirlockDoorBlock> AIRLOCK_DOOR_WEST = BLOCKS.registerBlock(
+            "airlock_door_west", dev.astralindustries.europa.AirlockDoorBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<dev.astralindustries.europa.AirlockDoorBlock> AIRLOCK_DOOR_EAST = BLOCKS.registerBlock(
+            "airlock_door_east", dev.astralindustries.europa.AirlockDoorBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<dev.astralindustries.europa.AirlockHatchBlock> AIRLOCK_HATCH = BLOCKS.registerBlock(
+            "airlock_hatch", dev.astralindustries.europa.AirlockHatchBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<dev.astralindustries.europa.ObservatoryShelterBlock> OBSERVATORY_SHELTER = BLOCKS.registerBlock(
+            "observatory_shelter", dev.astralindustries.europa.ObservatoryShelterBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<dev.astralindustries.europa.MinePanelBlock> MINE_PANEL = BLOCKS.registerBlock(
+            "mine_panel", dev.astralindustries.europa.MinePanelBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().lightLevel(s -> 7));
+    public static final DeferredBlock<dev.astralindustries.europa.CryoAnalyzerBlock> CRYO_ANALYZER = BLOCKS.registerBlock(
+            "cryo_analyzer", dev.astralindustries.europa.CryoAnalyzerBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops().lightLevel(s -> 7));
+    public static final DeferredBlock<dev.astralindustries.europa.ManualOxygenBlock> MANUAL_OXYGEN = BLOCKS.registerBlock(
+            "manual_oxygen", dev.astralindustries.europa.ManualOxygenBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<dev.astralindustries.europa.StationPortBlock> STATION_PORT = BLOCKS.registerBlock(
+            "station_port", dev.astralindustries.europa.StationPortBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<dev.astralindustries.europa.ManualDoorBlock> MANUAL_DOOR = BLOCKS.registerBlock(
+            "manual_door", dev.astralindustries.europa.ManualDoorBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<dev.astralindustries.europa.TowerBraceBlock> TOWER_BRACE = BLOCKS.registerBlock(
+            "mine_tower_brace", dev.astralindustries.europa.TowerBraceBlock::new, p -> p.strength(2.0f).noOcclusion().noCollision());
+    public static final DeferredBlock<dev.astralindustries.europa.LabAirlockPanelBlock> LAB_AIRLOCK_PANEL = BLOCKS.registerBlock(
+            "lab_airlock_panel", dev.astralindustries.europa.LabAirlockPanelBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<dev.astralindustries.europa.LabHatchBlock> LAB_HATCH = BLOCKS.registerBlock(
+            "lab_hatch", dev.astralindustries.europa.LabHatchBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<dev.astralindustries.europa.LabBarrierDoorBlock> LAB_BARRIER_DOOR = BLOCKS.registerBlock(
+            "lab_barrier_door", dev.astralindustries.europa.LabBarrierDoorBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<dev.astralindustries.europa.LabConsoleBlock> LAB_CONSOLE = BLOCKS.registerBlock(
+            "lab_console", dev.astralindustries.europa.LabConsoleBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops().lightLevel(s -> 7));
+    public static final DeferredBlock<Block> HYDROTHERMAL_VENT = BLOCKS.registerSimpleBlock(
+            "hydrothermal_vent", p -> p.strength(3.0f).requiresCorrectToolForDrops().lightLevel(s -> 5));
+    public static final DeferredBlock<Block> HYDROTHERMAL_SULFIDE = BLOCKS.registerSimpleBlock(
+            "hydrothermal_sulfide", p -> p.strength(3.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<Block> CRYOLITE_ORE = BLOCKS.registerSimpleBlock(
+            "cryolite_ore", p -> p.strength(4.0f).requiresCorrectToolForDrops());
     public static final DeferredBlock<MachineBlock> ORBITAL_RECEIVER = BLOCKS.registerBlock("orbital_receiver", MachineBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<MachineBlock> DYSON_RECEIVER = BLOCKS.registerBlock("dyson_receiver", MachineBlock::new,
@@ -96,6 +132,23 @@ public final class Machines {
             () -> new BlockEntityType<>(dev.astralindustries.orbit.RadioObservatoryEntity::new, RADIO_OBSERVATORY.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.astralindustries.orbit.OrbitalObservatoryEntity>> ORBITAL_OBSERVATORY_ENTITY = ENTITIES.register("orbital_observatory",
             () -> new BlockEntityType<>(dev.astralindustries.orbit.OrbitalObservatoryEntity::new, ORBITAL_OBSERVATORY.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.astralindustries.europa.AirlockPanelEntity>> AIRLOCK_PANEL_ENTITY =
+            ENTITIES.register("airlock_panel",
+                    () -> new BlockEntityType<>(dev.astralindustries.europa.AirlockPanelEntity::new, AIRLOCK_PANEL.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.astralindustries.europa.ObservatoryShelterBlock.ShelterEntity>> OBSERVATORY_SHELTER_ENTITY =
+            ENTITIES.register("observatory_shelter",
+                    () -> new BlockEntityType<>(dev.astralindustries.europa.ObservatoryShelterBlock.ShelterEntity::new, OBSERVATORY_SHELTER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.astralindustries.europa.MinePanelEntity>> MINE_PANEL_ENTITY =
+            ENTITIES.register("mine_panel", () -> new BlockEntityType<>(dev.astralindustries.europa.MinePanelEntity::new, MINE_PANEL.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.astralindustries.europa.CryoAnalyzerBlock.CryoAnalyzerEntity>> CRYO_ANALYZER_ENTITY =
+            ENTITIES.register("cryo_analyzer", () -> new BlockEntityType<>(dev.astralindustries.europa.CryoAnalyzerBlock.CryoAnalyzerEntity::new, CRYO_ANALYZER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.astralindustries.europa.StationPortBlock.StationPortEntity>> STATION_PORT_ENTITY =
+            ENTITIES.register("station_port", () -> new BlockEntityType<>(dev.astralindustries.europa.StationPortBlock.StationPortEntity::new, STATION_PORT.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.astralindustries.europa.LabAirlockPanelEntity>> LAB_AIRLOCK_PANEL_ENTITY =
+            ENTITIES.register("lab_airlock_panel",
+                    () -> new BlockEntityType<>(dev.astralindustries.europa.LabAirlockPanelEntity::new, LAB_AIRLOCK_PANEL.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.astralindustries.europa.LabConsoleBlock.LabConsoleEntity>> LAB_CONSOLE_ENTITY =
+            ENTITIES.register("lab_console", () -> new BlockEntityType<>(dev.astralindustries.europa.LabConsoleBlock.LabConsoleEntity::new, LAB_CONSOLE.get()));
     private static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS =
             DeferredRegister.create(Registries.MENU, AstralIndustries.MOD_ID);
     public static final DeferredHolder<net.minecraft.world.inventory.MenuType<?>, net.minecraft.world.inventory.MenuType<MachineMenu>> MENU =
@@ -142,6 +195,10 @@ public final class Machines {
             BLOCKS.registerSimpleBlock("martian_hematite_ore", p -> p.strength(3.5f).requiresCorrectToolForDrops());
     public static final DeferredBlock<net.minecraft.world.level.block.Block> MARTIAN_CRYSTAL_ORE =
             BLOCKS.registerSimpleBlock("martian_crystal_ore", p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<Block> MARTIAN_SILICA_ORE =
+            BLOCKS.registerSimpleBlock("martian_silica_ore", p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<Block> MARTIAN_TITANIUM_ORE =
+            BLOCKS.registerSimpleBlock("martian_titanium_ore", p -> p.strength(4.0f).requiresCorrectToolForDrops());
     public static final DeferredBlock<net.minecraft.world.level.block.Block> EUROPA_ICE =
             BLOCKS.registerSimpleBlock("europa_ice", p -> p.strength(2.0f).friction(0.98f).requiresCorrectToolForDrops());
     public static final DeferredBlock<net.minecraft.world.level.block.Block> LUNAR_IRON_ORE =
@@ -183,6 +240,24 @@ public final class Machines {
         AstralContent.ITEMS.registerSimpleBlockItem(AEROSPACE_FORGE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(OXYGENATOR, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(PRESSURE_CONTROLLER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(AIRLOCK_PANEL, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(AIRLOCK_DOOR_WEST, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(AIRLOCK_DOOR_EAST, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(AIRLOCK_HATCH, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(OBSERVATORY_SHELTER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(MINE_PANEL, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(CRYO_ANALYZER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(MANUAL_OXYGEN, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(STATION_PORT, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(MANUAL_DOOR, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(TOWER_BRACE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(LAB_AIRLOCK_PANEL, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(LAB_HATCH, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(LAB_BARRIER_DOOR, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(LAB_CONSOLE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(HYDROTHERMAL_VENT, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(HYDROTHERMAL_SULFIDE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(CRYOLITE_ORE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(ORBITAL_RECEIVER, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(DYSON_RECEIVER, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(ORBITAL_REFINER, p -> p);
@@ -207,6 +282,8 @@ public final class Machines {
         AstralContent.ITEMS.registerSimpleBlockItem(PROXIMA_CRYSTAL_ORE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(MARTIAN_HEMATITE_ORE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(MARTIAN_CRYSTAL_ORE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(MARTIAN_SILICA_ORE, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(MARTIAN_TITANIUM_ORE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(EUROPA_ICE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(LUNAR_IRON_ORE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(LUNAR_ILMENITE_ORE, p -> p);
@@ -227,5 +304,8 @@ public final class Machines {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, DRONE_ENTITY.get(), (be, side) -> be.energy());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, RADIO_OBSERVATORY_ENTITY.get(), (be, side) -> be.energy());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ORBITAL_OBSERVATORY_ENTITY.get(), (be, side) -> be.energy());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, CRYO_ANALYZER_ENTITY.get(), (be, side) -> be.energy());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, STATION_PORT_ENTITY.get(), (be, side) -> be.energy());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, LAB_CONSOLE_ENTITY.get(), (be, side) -> be.energy());
     }
 }

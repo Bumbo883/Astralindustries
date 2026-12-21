@@ -4,5 +4,6 @@
   "function": "astral_industries:tier_loot_guaranteed",
   "max_ticks": 40,
   "required": true,
-  "structure": "minecraft:empty"
+  "structure": "minecraft:empty",
+  "padding": 20
 }

@@ -4,5 +4,6 @@
   "function": "astral_industries:planetary_worldgen_baseline",
   "max_ticks": 120,
   "required": true,
-  "structure": "minecraft:empty"
+  "structure": "minecraft:empty",
+  "padding": 20
 }

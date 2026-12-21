@@ -1,0 +1,6 @@
+{
+  "textures": { "plate": "minecraft:block/iron_trapdoor" },
+  "elements": [
+    { "from": [0, 0, 0], "to": [16, 16, 3], "faces": { "down": {"texture": "#plate"}, "up": {"texture": "#plate"}, "north": {"texture": "#plate"}, "south": {"texture": "#plate"}, "west": {"texture": "#plate"}, "east": {"texture": "#plate"} } }
+  ]
+}

@@ -4,5 +4,6 @@
   "function": "astral_industries:dyson_array",
   "max_ticks": 80,
   "required": true,
-  "structure": "minecraft:empty"
+  "structure": "minecraft:empty",
+  "padding": 20
 }

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "astral_industries:mars_industrial_colony",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 44,
+    "separation": 15,
+    "salt": 7510514
+  }
+}

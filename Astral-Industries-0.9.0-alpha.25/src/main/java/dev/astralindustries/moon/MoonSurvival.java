@@ -11,10 +11,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -36,6 +38,9 @@ public final class MoonSurvival {
                     .serialize(Codec.intRange(0, MAX_OXYGEN_TICKS).fieldOf("oxygen_ticks"))
                     .build());
     private static final Supplier<AttachmentType<Long>> HABITAT_MARK = ATTACHMENTS.register("habitat_mark",
+            () -> AttachmentType.builder(() -> Long.MIN_VALUE).build());
+    /** PE-06.1: shelter-sensor mark — the scan runs every 20 ticks, so the mark stays valid for a full scan window. */
+    private static final Supplier<AttachmentType<Long>> SHELTER_MARK = ATTACHMENTS.register("shelter_mark",
             () -> AttachmentType.builder(() -> Long.MIN_VALUE).build());
 
     public static void register(net.neoforged.bus.api.IEventBus modBus) {
@@ -64,7 +69,8 @@ public final class MoonSurvival {
         var chest = player.getItemBySlot(EquipmentSlot.CHEST);
         return player.getItemBySlot(EquipmentSlot.HEAD).is(AstralContent.PRESSURE_HELMET.get())
                 && (chest.is(AstralContent.PRESSURE_CHESTPLATE.get()) || chest.is(AstralContent.THERMAL_CHESTPLATE.get())
-                    || chest.is(AstralContent.REINFORCED_PRESSURE_CHESTPLATE.get()))
+                    || chest.is(AstralContent.REINFORCED_PRESSURE_CHESTPLATE.get())
+                    || chest.is(AstralContent.PRESSURIZED_THERMAL_CHESTPLATE.get()))
                 && player.getItemBySlot(EquipmentSlot.LEGS).is(AstralContent.PRESSURE_LEGGINGS.get())
                 && player.getItemBySlot(EquipmentSlot.FEET).is(AstralContent.PRESSURE_BOOTS.get());
     }
@@ -85,7 +91,14 @@ public final class MoonSurvival {
 
     static boolean exposedToCold(FlightSite site, Player player, boolean sheltered) {
         return requiresThermalProtection(site) && !sheltered
-                && !player.getItemBySlot(EquipmentSlot.CHEST).is(AstralContent.THERMAL_CHESTPLATE.get());
+                && !player.getItemBySlot(EquipmentSlot.CHEST).is(AstralContent.THERMAL_CHESTPLATE.get())
+                && !player.getItemBySlot(EquipmentSlot.CHEST).is(AstralContent.PRESSURIZED_THERMAL_CHESTPLATE.get());
+    }
+
+    public static boolean hasDeepPressureProtection(Player player) {
+        var chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        return chest.is(AstralContent.PRESSURIZED_THERMAL_CHESTPLATE.get())
+                || chest.is(AstralContent.REINFORCED_PRESSURE_CHESTPLATE.get());
     }
 
     public static void setOxygen(Player player, int ticks) {
@@ -113,11 +126,46 @@ public final class MoonSurvival {
         return markedAt == now || markedAt == now - 1;
     }
 
+    /** Shelter-sensor protection: valid for the whole 20-tick scan window (existing habitat rule untouched).
+     *  No dimension gate: the mark only takes effect inside the oxygen branch of the player tick. */
+    public static void markShelterProtected(Player player) {
+        player.setData(SHELTER_MARK, player.level().getGameTime());
+    }
+
+    public static boolean isShelterProtected(Player player) {
+        if (!player.hasData(SHELTER_MARK)) return false;
+        long markedAt = player.getData(SHELTER_MARK);
+        long now = player.level().getGameTime();
+        return now - markedAt <= 20;
+    }
+
+    /** Shelter decision for this tick. Habitat keeps its own rule. Inside a Frozen Laboratory
+     *  antechamber only the chamber state counts (PE-06.2), so a stale 20-tick mark can never refill
+     *  O2 after a breach; elsewhere the observatory mark applies as before. */
+    public static boolean sheltered(ServerPlayer player) {
+        if (isProtectedByHabitat(player)) return true;
+        var chamber = dev.astralindustries.europa.LabAirlockPanelEntity.chamberOf(player);
+        if (chamber != null) return chamber.breathable();
+        return isShelterProtected(player);
+    }
+
+    /** A supplied pressure suit handles underwater breathing in Europa; tickOxygen still drains its reserve. */
+    public static void onLivingBreathe(LivingBreatheEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player
+                && FlightSite.at(player.level()) == FlightSite.EUROPA
+                && player.isEyeInFluid(FluidTags.WATER)
+                && hasFullPressureSuit(player)
+                && hasDeepPressureProtection(player)
+                && oxygen(player) > 0) {
+            event.setCanBreathe(true);
+        }
+    }
+
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (requiresOxygen(player.level())) {
             FlightSite site = FlightSite.at(player.level());
-            if (isProtectedByHabitat(player)) {
+            if (sheltered(player)) {
                 replenishInHabitat(player);
                 if (player.tickCount % 20 == 0) sendOxygenStatus(player, true);
             } else {
@@ -129,6 +177,10 @@ public final class MoonSurvival {
                 }
                 tickOxygen(player);
             }
+            if (site == FlightSite.EUROPA) {
+                applyEuropaDeepPressure(player);
+                applyVentEffects(player);
+            }
             if (site == FlightSite.MOON || site == FlightSite.EUROPA || site == FlightSite.TITAN || site == FlightSite.TRITON || site == FlightSite.PROXIMA_B) applyLowGravity(player);
             else if (site == FlightSite.MARS) applyGravityAssist(player, 0.03, 0.043);
         } else if (player.hasData(OXYGEN) && oxygen(player) < MAX_OXYGEN_TICKS) {
@@ -136,9 +188,61 @@ public final class MoonSurvival {
         }
     }
 
+    private static final int PRESSURE_SQUEEZE_INTERVAL = 60;
+
+    static void applyEuropaDeepPressure(ServerPlayer player) {
+        // PE-06.2: the deep-pressure cold the thermal suit alone does not stop. The pressurized
+        // module (guaranteed in the Observatory) protects — and so does a vent's warm halo (r=6).
+        if (player.isEyeInFluid(FluidTags.WATER) && !hasDeepPressureProtection(player)) {
+            if (player.tickCount % PRESSURE_SQUEEZE_INTERVAL == 0 && !isWarmZone(player.level(), player.blockPosition())) {
+                player.hurtServer((ServerLevel) player.level(), player.damageSources().drown(), 1.0F);
+                player.sendOverlayMessage(Component.translatable("message.astral_industries.europa_pressure_squeeze")
+                        .withStyle(ChatFormatting.AQUA));
+            }
+        }
+    }
+
+    /** PE-06.2 warm zone: radius 6 around a hydrothermal vent cancels the deep-pressure cold only
+     *  (no oxygen effect). Scanned sparingly by callers (deep-pressure interval / explicit checks). */
+    public static boolean isWarmZone(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos center) {
+        for (int dx = -6; dx <= 6; dx++)
+            for (int dy = -6; dy <= 6; dy++)
+                for (int dz = -6; dz <= 6; dz++) {
+                    if (dx * dx + dy * dy + dz * dz > 36) continue;
+                    if (level.getBlockState(center.offset(dx, dy, dz)).is(dev.astralindustries.registry.Machines.HYDROTHERMAL_VENT.get()))
+                        return true;
+                }
+        return false;
+    }
+
+    /** PE-06.2 vent mouth: thermal damage within 1 block of the chimney (2 hearts/s), safe from 2.
+     *  Returns true when the mouth zone was detected and damage was issued. */
+    public static boolean applyVentEffects(ServerPlayer player) {
+        if (player.tickCount % 20 != 0) return false;
+        var level = player.level();
+        net.minecraft.core.BlockPos feet = player.blockPosition();
+        boolean mouth = false;
+        scan:
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = 0; dy <= 1; dy++)
+                for (int dz = -1; dz <= 1; dz++)
+                    if (level.getBlockState(feet.offset(dx, dy, dz)).is(dev.astralindustries.registry.Machines.HYDROTHERMAL_VENT.get())) {
+                        mouth = true;
+                        break scan;
+                    }
+        if (mouth) {
+            player.hurtServer((ServerLevel) level, player.damageSources().hotFloor(), 2.0F);
+            player.sendOverlayMessage(Component.translatable("message.astral_industries.vent_burn")
+                    .withStyle(ChatFormatting.GOLD));
+            return true;
+        }
+        return false;
+    }
+
     public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         player.removeData(HABITAT_MARK);
+        player.removeData(SHELTER_MARK);
         // Interdimensional pilots are seated in the arrival vehicle immediately after this event.
         if (!requiresOxygen(player.level()) || hasFullPressureSuit(player)) return;
         player.sendOverlayMessage(Component.translatable(requiresReinforcedPressure(FlightSite.at(player.level()))

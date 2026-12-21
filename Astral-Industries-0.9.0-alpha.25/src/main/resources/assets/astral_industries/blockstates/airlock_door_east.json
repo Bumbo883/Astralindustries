@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "locked=false,open=false": { "model": "astral_industries:block/airlock_door_closed" },
+    "locked=true,open=false": { "model": "astral_industries:block/airlock_door_closed" },
+    "locked=false,open=true": { "model": "astral_industries:block/airlock_door_open" },
+    "locked=true,open=true": { "model": "astral_industries:block/airlock_door_open" }
+  }
+}

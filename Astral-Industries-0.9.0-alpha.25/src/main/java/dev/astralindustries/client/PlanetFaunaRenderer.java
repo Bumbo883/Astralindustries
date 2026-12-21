@@ -57,8 +57,11 @@ public final class PlanetFaunaRenderer
     @Override
     public void extractRenderState(PlanetFaunaEntity entity, State state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
-        state.alert = entity.isAlert() || entity.isAggressive() || entity.getTarget() != null;
         state.species = entity.species();
+        state.dim = entity.isDim();
+        state.alert = entity.isAlert() || (state.species != PlanetSpecies.DUNE_BURROWER
+                && state.species != PlanetSpecies.CRIMSON_STALKER
+                && (entity.isAggressive() || entity.getTarget() != null));
     }
 
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event) {
@@ -69,6 +72,7 @@ public final class PlanetFaunaRenderer
 
     static final class State extends LivingEntityRenderState {
         boolean alert;
+        boolean dim;
         PlanetSpecies species;
     }
 
@@ -86,8 +90,9 @@ public final class PlanetFaunaRenderer
             body = root().getChild("body");
             head = body.hasChild("head") ? body.getChild("head") : null;
             int moving = switch (species) {
-                case BASALT_GRAZER, AMBER_FLOATER, REGOLITH_CRAWLER, LUNAR_SENTINEL -> 4;
-                case ICEBREAKER -> 6;
+                case BASALT_GRAZER, AMBER_FLOATER, REGOLITH_CRAWLER, LUNAR_SENTINEL, CRIMSON_STALKER -> 4;
+                case CRYOLUME, ABYSSAL_HUNTER -> 4;
+                case ICEBREAKER, DUNE_BURROWER -> 6;
                 case ICE_WARDEN -> 3;
             };
             motion = new ModelPart[moving];
@@ -98,17 +103,90 @@ public final class PlanetFaunaRenderer
             var mesh = new MeshDefinition();
             switch (species) {
                 case BASALT_GRAZER -> grazer(mesh.getRoot());
+                case DUNE_BURROWER -> burrower(mesh.getRoot());
+                case CRIMSON_STALKER -> stalker(mesh.getRoot());
                 case ICEBREAKER -> crawler(mesh.getRoot());
                 case AMBER_FLOATER -> floater(mesh.getRoot());
                 case ICE_WARDEN -> warden(mesh.getRoot());
                 case REGOLITH_CRAWLER -> regolith(mesh.getRoot());
                 case LUNAR_SENTINEL -> sentinel(mesh.getRoot());
+                case CRYOLUME -> cryolume(mesh.getRoot());
+                case ABYSSAL_HUNTER -> hunter(mesh.getRoot());
             }
             return LayerDefinition.create(mesh, 256, 96);
         }
 
         private static CubeListBuilder box(int palette, float x, float y, float z, float w, float h, float d) {
             return CubeListBuilder.create().texOffs(palette, 0).addBox(x, y, z, w, h, d);
+        }
+
+        private static void burrower(PartDefinition root) {
+            // Rust body under sand-ochre segmented plates (board 05).
+            // Plates start 0.2 ahead of the body front face: shared z=-8 plane would z-fight.
+            var body = root.addOrReplaceChild("body", box(DETAIL, -6, -5, -8, 12, 7, 17), PartPose.offset(0, 19, 1));
+            for (int i = 0; i < 4; i++) {
+                int w = 18 - i;
+                float z = -8.2F + i * 4.4F;
+                body.addOrReplaceChild("plate" + i, box(SHELL, -w / 2f, -7 + i * 0.6F, z, w, 4, 3.6F), PartPose.ZERO);
+                for (int side : new int[]{-1, 1}) {
+                    body.addOrReplaceChild("skirt" + i + "_" + side,
+                            box(SHELL, -2, -2, 0, 4, 5, 3.6F),
+                            PartPose.offsetAndRotation(side * (w / 2f - 1), -3 + i * 0.6F, z + 0.2F, 0, 0, side * 0.42F));
+                }
+            }
+            // Head sits 0.2 up so its bottom face is not flush with the body bottom (y=2).
+            var head = body.addOrReplaceChild("head", box(DETAIL, -5, -3, -7, 10, 5, 8),
+                    PartPose.offset(0, -0.2F, -7));
+            // Wide flat dark shovel, dipped toward the sand.
+            head.addOrReplaceChild("shovel", box(SKIN, -8, 0, -11, 16, 2, 6),
+                    PartPose.offsetAndRotation(0, 0, -1, 0.22F, 0, 0));
+            // Brow front 0.2 proud of the head front face (shared z=-7 plane would z-fight).
+            head.addOrReplaceChild("brow", box(DETAIL, -6, -4, -7.2F, 12, 2, 4.2F), PartPose.ZERO);
+            for (int side : new int[]{-1, 1}) {
+                // Outer eye faces inset 0.2 from the head sides (flush x=+-5 would z-fight).
+                head.addOrReplaceChild("eye" + side, box(LIGHT, side * 4.1F - 0.7F, -2, -7.2F, 1.4F, 1, 1), PartPose.ZERO);
+            }
+            marsLegs(body, 3, 4, 3, 4.5F, DETAIL, SKIN);
+        }
+
+        private static void stalker(PartDefinition root) {
+            var body = root.addOrReplaceChild("body", box(SKIN, -6, -6, -9, 12, 10, 18), PartPose.offset(0, 15, 2));
+            // Faceted overlapping crimson plates: angled shoulder guards and stepped back plates (board 06).
+            for (int side : new int[]{-1, 1}) {
+                body.addOrReplaceChild("shoulder" + side, box(SHELL, -3.5F, -3, -4, 7, 7, 9),
+                        PartPose.offsetAndRotation(side * 7, -7, -5, 0, 0, side * 0.38F));
+            }
+            body.addOrReplaceChild("back1", box(SHELL, -7, -12, -9, 14, 4, 6), PartPose.ZERO);
+            body.addOrReplaceChild("back2", box(SHELL, -6, -13, -3, 12, 4, 6),
+                    PartPose.offsetAndRotation(0, 0, 0, 0.12F, 0, 0));
+            body.addOrReplaceChild("back3", box(SHELL, -5, -12, 3, 10, 4, 6),
+                    PartPose.offsetAndRotation(0, 0, 0, 0.2F, 0, 0));
+            var tail = body.addOrReplaceChild("tail", box(DETAIL, -2, -2, 0, 4, 4, 6),
+                    PartPose.offsetAndRotation(0, -2, 8, 0.36F, 0, 0));
+            tail.addOrReplaceChild("tip", box(SHELL, -2.5F, -1, 5, 5, 3, 3), PartPose.ZERO);
+            var head = body.addOrReplaceChild("head", box(SKIN, -5, -5, -8, 10, 8, 9), PartPose.offset(0, -1, -9));
+            // Broad tapered muzzle low under the crimson brow plate; indigo eyes recessed beneath it.
+            head.addOrReplaceChild("muzzle", box(DETAIL, -3.5F, -2, -6, 7, 4, 5), PartPose.offset(0, 2, -8));
+            head.addOrReplaceChild("jaw", box(DETAIL, -3.5F, 3, -5, 7, 2, 4), PartPose.offset(0, 1, -8));
+            // Visor plate 0.2 proud of the head on top/front faces: sharing y=-5 / z=-8
+            // with the head caused red/black z-fighting on the brow (screenshot 10).
+            head.addOrReplaceChild("visor", box(SHELL, -6, -5.2F, -8.2F, 12, 2.2F, 5.2F), PartPose.ZERO);
+            for (int side : new int[]{-1, 1}) {
+                head.addOrReplaceChild("eye" + side, box(LIGHT, side * 3 - 1.5F, -2, -8.2F, 3, 1, 1), PartPose.ZERO);
+            }
+            marsLegs(body, 2, 6, 4, 5, SKIN, DETAIL);
+        }
+
+        private static void marsLegs(PartDefinition body, int pairs, int upperLength, int lowerLength,
+                                     float width, int legPalette, int footPalette) {
+            for (int row = 0; row < pairs; row++) for (int side = 0; side < 2; side++) {
+                int direction = side * 2 - 1;
+                var leg = body.addOrReplaceChild("move" + (row * 2 + side),
+                        box(legPalette, -width / 2, 0, -2, width, upperLength, 4),
+                        PartPose.offsetAndRotation(direction * (width / 2 + 4), 0, -6 + row * (12f / (pairs - 1)), 0, 0, -direction * 0.28F));
+                leg.addOrReplaceChild("foot", box(footPalette, -width / 2, 0, -3, width, lowerLength, 5),
+                        PartPose.offsetAndRotation(0, upperLength - 1, 0, 0.13F, 0, direction * 0.24F));
+            }
         }
 
         private static void grazer(PartDefinition root) {
@@ -310,6 +388,39 @@ public final class PlanetFaunaRenderer
             }
         }
 
+        private static void cryolume(PartDefinition root) {
+            // Translucent bell (side / three-quarter boards) with four thin tentacles and glowing eyes.
+            var body = root.addOrReplaceChild("body", box(SKIN, -11, -13, -11, 22, 11, 22)
+                    .texOffs(SKIN, 32).addBox(-9, -10, -9, 18, 8, 18), PartPose.offset(0, 21, 0));
+            body.addOrReplaceChild("eyeL", box(LIGHT, -6, -9, -11.4F, 3, 3, 1), PartPose.ZERO);
+            body.addOrReplaceChild("eyeR", box(LIGHT, 3, -9, -11.4F, 3, 3, 1), PartPose.ZERO);
+            body.addOrReplaceChild("core", box(LIGHT, -3, -5, -3, 6, 5, 6), PartPose.ZERO);
+            int[][] tent = {{-7, -7}, {7, -7}, {-7, 7}, {7, 7}};
+            for (int i = 0; i < 4; i++) {
+                body.addOrReplaceChild("move" + i, box(SKIN, -1, 0, -1, 2, 13, 2),
+                        PartPose.offset(tent[i][0], -1, tent[i][1]));
+            }
+        }
+
+        private static void hunter(PartDefinition root) {
+            // Streamlined deep predator: elongated body, toothed jaw head, dorsal membrane crest,
+            // tail fin and four side flippers (move0..3).
+            var body = root.addOrReplaceChild("body", box(DETAIL, -7, -5, -18, 14, 10, 36), PartPose.offset(0, 14, 0));
+            body.addOrReplaceChild("crest", box(SHELL, -1, -11, -14, 2, 7, 16), PartPose.ZERO);
+            var head = body.addOrReplaceChild("head", box(SKIN, -6, -4, -8, 12, 8, 9), PartPose.offset(0, -1, -18));
+            head.addOrReplaceChild("jaw", box(SKIN, -5, 4, -9, 10, 3, 9), PartPose.ZERO);
+            head.addOrReplaceChild("eyeL", box(LIGHT, -6.4F, -2, -6, 1, 3, 4), PartPose.ZERO);
+            head.addOrReplaceChild("eyeR", box(LIGHT, 5.4F, -2, -6, 1, 3, 4), PartPose.ZERO);
+            body.addOrReplaceChild("tail", box(DETAIL, -3, -3, 0, 6, 6, 9), PartPose.offset(0, 0, 18));
+            body.addOrReplaceChild("tailfin", box(SHELL, -1, -7, 7, 2, 12, 5), PartPose.offset(0, 0, 24));
+            int[][] flips = {{-8, -10}, {8, -10}, {-8, 10}, {8, 10}};
+            for (int i = 0; i < 4; i++) {
+                float sx = flips[i][0] < 0 ? -6 : 0;
+                body.addOrReplaceChild("move" + i, box(SHELL, sx, -1, -3, 6, 2, 6),
+                        PartPose.offset(flips[i][0], 2, flips[i][1]));
+            }
+        }
+
         @Override public void setupAnim(State state) {
             super.setupAnim(state);
             float age = state.ageInTicks;
@@ -319,6 +430,24 @@ public final class PlanetFaunaRenderer
                 head.xRot += state.xRot * Mth.DEG_TO_RAD * 0.35F;
             }
             switch (species) {
+                case DUNE_BURROWER, CRIMSON_STALKER -> {
+                    for (int i = 0; i < motion.length; i++) {
+                        motion[i].xRot += Mth.cos(state.walkAnimationPos * 0.7F + ((i + i / 2) % 2) * Mth.PI) * stride * 0.54F;
+                    }
+                    if (state.alert && species == PlanetSpecies.DUNE_BURROWER) {
+                        // Emerging (board 05): front digging legs reach forward, shovel head dipped.
+                        body.y += 2;
+                        body.xRot += 0.16F;
+                        motion[0].xRot -= 0.5F;
+                        motion[1].xRot -= 0.5F;
+                        if (head != null) head.xRot += 0.25F;
+                    } else if (state.alert) {
+                        // Stalker warning crouch (board 06): body stays low, head drops before the charge.
+                        body.y += 1;
+                        body.xRot += 0.10F;
+                        if (head != null) head.xRot += 0.32F;
+                    }
+                }
                 case BASALT_GRAZER, ICEBREAKER -> {
                     float tempo = species == PlanetSpecies.ICEBREAKER ? 1.28F : 0.92F;
                     for (int i = 0; i < motion.length; i++) {
@@ -371,6 +500,28 @@ public final class PlanetFaunaRenderer
                         head.y += state.alert ? 0 : 0.35F;
                         head.z += state.alert ? 0 : 0.8F;
                     }
+                }
+                case CRYOLUME -> {
+                    // Slow bell pulse and tentacle sway; dimmed pose while the sample recovers.
+                    body.y += Mth.sin(age * 0.09F) * 1.2F + (state.dim ? 2.0F : 0);
+                    float pulse = 1.0F + 0.05F * Mth.sin(age * 0.12F);
+                    body.xScale *= pulse;
+                    body.zScale *= pulse;
+                    for (int i = 0; i < motion.length; i++) {
+                        motion[i].xRot += Mth.sin(age * 0.11F + i * 1.7F) * 0.22F + (state.dim ? 0.65F : 0);
+                        motion[i].zRot += Mth.cos(age * 0.09F + i * 1.3F) * 0.18F;
+                    }
+                }
+                case ABYSSAL_HUNTER -> {
+                    // Swimming wave: flippers beat, body rolls slightly, jaw opens on alert.
+                    float wave = age * 0.16F + state.walkAnimationPos * 0.4F;
+                    body.yRot += Mth.sin(wave) * 0.06F;
+                    body.y += Mth.sin(age * 0.07F) * 0.8F;
+                    for (int i = 0; i < motion.length; i++) {
+                        int side = i % 2 == 0 ? -1 : 1;
+                        motion[i].zRot += side * Mth.sin(wave + (i < 2 ? 0 : 0.9F)) * 0.45F;
+                    }
+                    if (head != null) head.xRot += state.alert ? 0.30F : Mth.sin(age * 0.05F) * 0.05F;
                 }
                 case LUNAR_SENTINEL -> {
                     // Folded dormant stance (arms crossed in front, head bowed) vs erect alert.

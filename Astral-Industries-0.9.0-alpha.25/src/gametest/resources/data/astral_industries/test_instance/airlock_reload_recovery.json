@@ -1,0 +1,9 @@
+{
+  "max_ticks": 200,
+  "type": "minecraft:function",
+  "structure": "minecraft:empty",
+  "environment": "minecraft:default",
+  "required": true,
+  "function": "astral_industries:airlock_reload_recovery",
+  "padding": 20
+}

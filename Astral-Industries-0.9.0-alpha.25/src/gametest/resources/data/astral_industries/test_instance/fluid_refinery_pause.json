@@ -4,5 +4,6 @@
   "function": "astral_industries:fluid_refinery_pause",
   "max_ticks": 160,
   "required": true,
-  "structure": "minecraft:empty"
+  "structure": "minecraft:empty",
+  "padding": 20
 }

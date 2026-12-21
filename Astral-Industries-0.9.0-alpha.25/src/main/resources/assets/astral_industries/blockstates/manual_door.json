@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "open=false": { "model": "astral_industries:block/manual_door_closed" },
+    "open=true": { "model": "astral_industries:block/manual_door_open" }
+  }
+}

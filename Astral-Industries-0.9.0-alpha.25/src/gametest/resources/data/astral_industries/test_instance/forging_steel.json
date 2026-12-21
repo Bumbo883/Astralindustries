@@ -4,5 +4,6 @@
   "function": "astral_industries:forging_steel",
   "max_ticks": 600,
   "required": true,
-  "structure": "minecraft:empty"
+  "structure": "minecraft:empty",
+  "padding": 20
 }

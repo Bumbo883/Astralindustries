@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "CAC",
+    " E "
+  ],
+  "key": {
+    "P": "astral_industries:martian_titanium",
+    "C": "minecraft:piston",
+    "A": "astral_industries:lunar_rover",
+    "E": "astral_industries:abrasion_membrane"
+  },
+  "result": {
+    "id": "astral_industries:lunar_rover_tier_2"
+  }
+}

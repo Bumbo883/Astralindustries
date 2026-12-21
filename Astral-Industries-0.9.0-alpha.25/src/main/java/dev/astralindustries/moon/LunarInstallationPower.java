@@ -38,11 +38,14 @@ public final class LunarInstallationPower {
                                      OrbitalProgress.LunarObjective objective) {
         // Moon-only is enforced at the entrypoints (prospector use is Moon-gated), so a
         // player-placed template outside the Moon never completes objectives.
+        if (!tryPower(level, player, key, center, costFe)) return false;
+        LunarObjectiveEvents.completeIfNew(player, objective);
+        return true;
+    }
+
+    public static boolean tryPower(ServerLevel level, Player player, String key, BlockPos center, int costFe) {
         var data = LunarInstallationData.get(level);
-        if (data.isRestored(key)) {
-            LunarObjectiveEvents.completeIfNew(player, objective);
-            return true;
-        }
+        if (data.isRestored(key)) return true;
         MachineEntity battery = findChargedBattery(level, center, costFe);
         if (battery == null) {
             player.sendOverlayMessage(Component.translatable(
@@ -51,7 +54,6 @@ public final class LunarInstallationPower {
         }
         if (!extract(battery, costFe)) return false;
         data.markRestored(key);
-        LunarObjectiveEvents.completeIfNew(player, objective);
         return true;
     }
 

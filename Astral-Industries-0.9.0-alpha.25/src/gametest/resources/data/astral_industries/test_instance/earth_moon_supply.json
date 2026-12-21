@@ -4,5 +4,6 @@
   "function": "astral_industries:earth_moon_supply",
   "max_ticks": 980,
   "required": true,
-  "structure": "minecraft:empty"
+  "structure": "minecraft:empty",
+  "padding": 20
 }

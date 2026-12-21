@@ -26,6 +26,8 @@
     "astral_industries:dark_energy_receiver",
     "astral_industries:antimatter_synthesizer",
     "astral_industries:martian_crystal_ore",
+    "astral_industries:martian_silica_ore",
+    "astral_industries:martian_titanium_ore",
     "astral_industries:orbital_refiner",
     "astral_industries:europa_ice",
     "astral_industries:europa_salt_ore",
@@ -39,6 +41,23 @@
     "astral_industries:cargo_launch_control",
     "astral_industries:asterite_ore",
     "astral_industries:fluid_pipe",
-    "astral_industries:fluid_tank"
+    "astral_industries:fluid_tank",
+    "astral_industries:airlock_panel",
+    "astral_industries:airlock_door_west",
+    "astral_industries:airlock_door_east",
+    "astral_industries:airlock_hatch",
+    "astral_industries:observatory_shelter",
+    "astral_industries:mine_panel",
+    "astral_industries:cryo_analyzer",
+    "astral_industries:manual_oxygen",
+    "astral_industries:station_port",
+    "astral_industries:manual_door",
+    "astral_industries:cryolite_ore",
+    "astral_industries:lab_airlock_panel",
+    "astral_industries:lab_hatch",
+    "astral_industries:lab_barrier_door",
+    "astral_industries:lab_console",
+    "astral_industries:hydrothermal_vent",
+    "astral_industries:hydrothermal_sulfide"
   ]
 }

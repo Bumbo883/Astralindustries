@@ -4,5 +4,6 @@
   "function": "astral_industries:alloy_pause",
   "max_ticks": 230,
   "required": true,
-  "structure": "minecraft:empty"
+  "structure": "minecraft:empty",
+  "padding": 20
 }

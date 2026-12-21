@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"astral_industries:manual_oxygen"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]}

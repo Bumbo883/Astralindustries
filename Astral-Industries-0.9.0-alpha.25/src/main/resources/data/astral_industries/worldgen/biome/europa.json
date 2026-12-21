@@ -10,7 +10,12 @@
     [],
     [],
     [
-      "astral_industries:survey_site"
+      "astral_industries:survey_site",
+      "astral_industries:europa_fissure",
+      "astral_industries:europa_mine",
+      "astral_industries:europa_station",
+      "astral_industries:europa_lab",
+      "astral_industries:europa_vents"
     ],
     [],
     [
@@ -29,10 +34,30 @@
     "axolotls": [],
     "creature": [],
     "misc": [],
-    "monster": [{"type":"astral_industries:icebreaker","weight":10,"minCount":1,"maxCount":2}],
+    "monster": [
+      {
+        "type": "astral_industries:icebreaker",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "astral_industries:abyssal_hunter",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
     "underground_water_creature": [],
     "water_ambient": [],
-    "water_creature": []
+    "water_creature": [
+      {
+        "type": "astral_industries:cryolume",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ]
   },
   "temperature": 0
 }

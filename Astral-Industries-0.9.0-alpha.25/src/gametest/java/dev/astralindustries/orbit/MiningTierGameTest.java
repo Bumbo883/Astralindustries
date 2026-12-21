@@ -36,6 +36,8 @@ public final class MiningTierGameTest {
         assertTier(helper, Machines.LUNAR_ICE_ORE.get().defaultBlockState(), PlanetaryMiningRules.Tier.DIAMOND, "lunar ice ore");
         assertTier(helper, Machines.MARTIAN_CRYSTAL_ORE.get().defaultBlockState(), PlanetaryMiningRules.Tier.DIAMOND, "martian crystal ore");
         assertTier(helper, Machines.MARTIAN_HEMATITE_ORE.get().defaultBlockState(), PlanetaryMiningRules.Tier.DIAMOND, "martian hematite ore");
+        assertTier(helper, Machines.MARTIAN_SILICA_ORE.get().defaultBlockState(), PlanetaryMiningRules.Tier.DIAMOND, "martian silica ore");
+        assertTier(helper, Machines.MARTIAN_TITANIUM_ORE.get().defaultBlockState(), PlanetaryMiningRules.Tier.DIAMOND, "martian titanium ore");
         assertTier(helper, Machines.EUROPA_SALT_ORE.get().defaultBlockState(), PlanetaryMiningRules.Tier.DIAMOND, "europa salt ore");
         assertTier(helper, Machines.TITAN_COMPOUND_ORE.get().defaultBlockState(), PlanetaryMiningRules.Tier.DIAMOND, "titan compound ore");
         assertTier(helper, Machines.ASTERITE_ORE.get().defaultBlockState(), PlanetaryMiningRules.Tier.DIAMOND, "asterite ore");

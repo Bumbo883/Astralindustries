@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "astral_industries:item/abyssal_hunter_spawn_egg" }
+}

@@ -46,6 +46,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
     private final DataSlot shipmentSeconds = DataSlot.standalone();
     private final DataSlot receiverCapacity = DataSlot.standalone();
     private final DataSlot lunarExpeditions = DataSlot.standalone();
+    private final DataSlot marsExpeditions = DataSlot.standalone();
     private final SimpleContainerData dysonSectors = new SimpleContainerData(DysonArray.SECTORS * 3 + 3);
     private long capacityChecked = Long.MIN_VALUE;
 
@@ -78,6 +79,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
         addDataSlot(shipmentSeconds);
         addDataSlot(receiverCapacity);
         addDataSlot(lunarExpeditions);
+        addDataSlot(marsExpeditions);
         addDataSlots(dysonSectors);
         updateStatus();
     }
@@ -110,6 +112,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
     public boolean dysonAwaitingCollectors() { return dysonSectors.get(DysonArray.SECTORS * 3 + 2) != 0; }
     public boolean lunarObjectiveDone(int index) { return (lunarExpeditions.get() & (1 << index)) != 0; }
     public int lunarObjectivesDone() { return Integer.bitCount(lunarExpeditions.get()); }
+    public int marsExpeditions() { return marsExpeditions.get(); }
 
     private void updateStatus() {
         access.execute((level, pos) -> {
@@ -161,6 +164,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
                 dysonSectors.set(DysonArray.SECTORS * 3 + 1, dyson.remainingFuel());
                 dysonSectors.set(DysonArray.SECTORS * 3 + 2, dyson.awaitingCollectors() ? 1 : 0);
                 lunarExpeditions.set(OrbitalProgress.objectiveBitmask(owner));
+                marsExpeditions.set(OrbitalProgress.marsBitmask(owner));
                 wing.set(orbital.count(Payload.HABITAT));
                 Payload pending = orbital.pending(owner.getUUID());
                 shipment.set(pending == null ? 0 : pending.ordinal() + 1);

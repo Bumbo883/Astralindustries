@@ -4,5 +4,6 @@
   "function": "astral_industries:energy_distribution",
   "max_ticks": 200,
   "required": true,
-  "structure": "minecraft:empty"
+  "structure": "minecraft:empty",
+  "padding": 20
 }

@@ -215,13 +215,22 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
     }
 
     private void extractExpeditionLabels(GuiGraphicsExtractor g) {
-        g.text(font, value("planetary_expeditions_progress", menu.lunarObjectivesDone()), 14, 50, CYAN, false);
-        for (int i = 0; i < 6; i++) {
-            boolean done = menu.lunarObjectiveDone(i);
+        boolean mars = menu.site() == dev.astralindustries.rocket.FlightSite.MARS;
+        var progress = mars ? value("mars_expeditions_progress", Integer.bitCount(menu.marsExpeditions()))
+                : value("planetary_expeditions_progress", menu.lunarObjectivesDone());
+        g.text(font, progress, 14, 50, CYAN, false);
+        for (int i = 0; i < (mars ? 4 : 6); i++) {
+            boolean done = mars ? (menu.marsExpeditions() & (1 << i)) != 0 : menu.lunarObjectiveDone(i);
             int y = 66 + i * 16;
             Component status = label(done ? "planetary_objective_done" : "planetary_objective_open");
-            g.text(font, label("planetary_objective_t" + (i + 1)), 15, y, done ? CYAN : TEXT, false);
-            g.text(font, status, 300 - font.width(status), y, done ? CYAN : AMBER, false);
+            int statusX = 300 - font.width(status);
+            int objectiveWidth = statusX - 15 - 10;
+            String objective = label((mars ? "mars_expedition_" : "planetary_objective_t") + (i + 1)).getString();
+            if (font.width(objective) > objectiveWidth) {
+                objective = font.plainSubstrByWidth(objective, Math.max(0, objectiveWidth - font.width("…"))) + "…";
+            }
+            g.text(font, objective, 15, y, done ? CYAN : TEXT, false);
+            g.text(font, status, statusX, y, done ? CYAN : AMBER, false);
         }
     }
 

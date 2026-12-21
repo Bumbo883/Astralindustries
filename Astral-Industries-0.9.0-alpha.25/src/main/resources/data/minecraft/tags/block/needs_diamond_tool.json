@@ -6,9 +6,13 @@
     "astral_industries:lunar_crystal_ore",
     "astral_industries:lunar_ice_ore",
     "astral_industries:martian_crystal_ore",
+    "astral_industries:martian_silica_ore",
+    "astral_industries:martian_titanium_ore",
     "astral_industries:martian_hematite_ore",
     "astral_industries:europa_salt_ore",
     "astral_industries:titan_compound_ore",
-    "astral_industries:asterite_ore"
+    "astral_industries:asterite_ore",
+    "astral_industries:cryolite_ore",
+    "astral_industries:hydrothermal_sulfide"
   ]
 }

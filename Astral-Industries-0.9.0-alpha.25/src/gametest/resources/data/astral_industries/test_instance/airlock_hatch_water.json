@@ -1,0 +1,9 @@
+{
+  "function": "astral_industries:airlock_hatch_water",
+  "structure": "minecraft:empty",
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "required": true,
+  "max_ticks": 300,
+  "padding": 20
+}

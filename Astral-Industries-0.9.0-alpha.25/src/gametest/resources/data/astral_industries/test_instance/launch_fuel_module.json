@@ -4,5 +4,6 @@
   "function": "astral_industries:launch_fuel_module",
   "max_ticks": 60,
   "required": true,
-  "structure": "minecraft:empty"
+  "structure": "minecraft:empty",
+  "padding": 20
 }

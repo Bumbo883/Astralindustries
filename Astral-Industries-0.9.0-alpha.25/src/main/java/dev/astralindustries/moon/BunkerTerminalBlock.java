@@ -27,19 +27,19 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
  */
 public final class BunkerTerminalBlock extends Block {
     public static final int POWER_COST = 5_000;
-    private record Pattern(int[] coreOffset, int[][] doorOffsets) {
+    private record Pattern(int[] coreOffset, int[][] lowerDoorOffsets) {
     }
 
-    // Monumental bunker: terminal at grid (48,13,45); core battery deep below at (18,1,58).
+    // Both monumental templates share these locked door pairs, relative to terminal (48,13,45).
     private static final Pattern MONUMENTAL = new Pattern(new int[]{-30, -12, 13}, new int[][]{
-            {-10, -8, -19}, {-10, -7, -19}, {-20, -8, -9}, {-20, -7, -9},
-            {10, -4, -19}, {10, -3, -19}, {20, -4, -9}, {20, -3, -9},
-            {0, -4, -19}, {0, -3, -19}, {0, 0, -1}, {0, 1, -1},
-            {13, -12, 5}, {13, -11, 5}});
+            {24, -12, 14}, {13, -12, 5},
+            {-10, -8, -19}, {-20, -8, -9}, {10, -8, -19}, {20, -8, -9},
+            {0, -4, -19}, {10, -4, -19}, {20, -4, -9}, {-20, -4, -9},
+            {0, 0, 3}});
     // Legacy Variant A bunker (terminal grid (12,6)): kept so terminals in already-generated small bunkers still bind.
     private static final Pattern LEGACY = new Pattern(new int[]{-6, 0, 2}, new int[][]{
-            {-6, 0, -1}, {-6, 1, -1}, {0, 0, -1}, {0, 1, -1}, {6, 0, -1}, {6, 1, -1},
-            {-6, 0, 1}, {-6, 1, 1}, {0, 0, 1}, {0, 1, 1}, {6, 0, 1}, {6, 1, 1}});
+            {-6, 0, -1}, {0, 0, -1}, {6, 0, -1},
+            {-6, 0, 1}, {0, 0, 1}, {6, 0, 1}});
     private static final List<Pattern> PATTERNS = List.of(MONUMENTAL, LEGACY);
 
     private record ResolvedInstance(BlockPos core, List<BlockPos> doors) {
@@ -145,15 +145,17 @@ public final class BunkerTerminalBlock extends Block {
                 if (!level.hasChunkAt(corePos) || !level.getBlockState(corePos).is(Machines.BATTERY.get())) continue;
                 List<BlockPos> doors = new ArrayList<>();
                 boolean matches = true;
-                for (int[] door : pattern.doorOffsets()) {
+                for (int[] door : pattern.lowerDoorOffsets()) {
                     int[] rotatedDoor = rotated(door[0], door[2], rotation);
                     BlockPos doorPos = pos.offset(rotatedDoor[0], door[1], rotatedDoor[1]);
-                    if (!level.hasChunkAt(doorPos)
-                            || !(level.getBlockState(doorPos).getBlock() instanceof BunkerDoorBlock)) {
+                    BlockPos above = doorPos.above();
+                    if (!level.hasChunkAt(doorPos) || !level.getBlockState(doorPos).is(Machines.BUNKER_DOOR.get())
+                            || !level.getBlockState(above).is(Machines.BUNKER_DOOR.get())) {
                         matches = false;
                         break;
                     }
                     doors.add(doorPos);
+                    doors.add(above);
                 }
                 if (matches) return new ResolvedInstance(corePos, doors);
             }

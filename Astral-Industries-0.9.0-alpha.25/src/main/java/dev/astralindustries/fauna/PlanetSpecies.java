@@ -12,13 +12,19 @@ import net.minecraft.world.level.block.Blocks;
 
 public enum PlanetSpecies {
     BASALT_GRAZER("basalt_grazer", FlightSite.MARS, MobCategory.CREATURE, 1.45F, 1.17F, 24, 0.22, 2),
+    DUNE_BURROWER("dune_burrower", FlightSite.MARS, MobCategory.MONSTER, 1.26F, 0.76F, 20, 0.27, 4),
+    CRIMSON_STALKER("crimson_stalker", FlightSite.MARS, MobCategory.MONSTER, 1.26F, 1.22F, 32, 0.31, 6),
     ICEBREAKER("icebreaker", FlightSite.EUROPA, MobCategory.MONSTER, 1.55F, 0.90F, 22, 0.29, 4),
     AMBER_FLOATER("amber_floater", FlightSite.TITAN, MobCategory.CREATURE, 0.82F, 1.44F, 12, 0.19, 1),
     ICE_WARDEN("ice_warden", FlightSite.TRITON, MobCategory.MONSTER, 1.15F, 1.48F, 36, 0.25, 6),
     // PE-04 lunar fauna (owner-approved boards): neutral crawler on the surface; sentinel is
     // structure-bound only (no biome spawner — see PlanetFauna placement predicate).
     REGOLITH_CRAWLER("regolith_crawler", FlightSite.MOON, MobCategory.CREATURE, 0.95F, 0.55F, 14, 0.20, 3),
-    LUNAR_SENTINEL("lunar_sentinel", FlightSite.MOON, MobCategory.MONSTER, 0.90F, 1.60F, 40, 0.24, 5);
+    LUNAR_SENTINEL("lunar_sentinel", FlightSite.MOON, MobCategory.MONSTER, 0.90F, 1.60F, 40, 0.24, 5),
+    // PE-06.2 deep-water fauna (approved boards): passive glowing Cryolume (sample by interaction,
+    // 5-minute recovery) and the territorial Abyssal Hunter (16-block reach from its spawn point).
+    CRYOLUME("cryolume", FlightSite.EUROPA, MobCategory.WATER_CREATURE, 1.9F, 1.7F, 8, 0.20, 0),
+    ABYSSAL_HUNTER("abyssal_hunter", FlightSite.EUROPA, MobCategory.MONSTER, 2.8F, 1.3F, 48, 0.36, 7);
 
     private final String id;
     private final FlightSite habitat;
@@ -42,6 +48,8 @@ public enum PlanetSpecies {
     }
 
     public String id() { return id; }
+
+    public boolean aquatic() { return this == CRYOLUME || this == ABYSSAL_HUNTER; }
     public FlightSite habitat() { return habitat; }
     public MobCategory category() { return category; }
     public float width() { return width; }
@@ -121,6 +129,10 @@ public enum PlanetSpecies {
         boolean surface = level.canSeeSky(pos);
         return switch (this) {
             case BASALT_GRAZER -> surface && (state.is(Blocks.RED_SAND) || state.is(Blocks.RED_TERRACOTTA));
+            case DUNE_BURROWER -> surface && state.is(Blocks.RED_SAND);
+            case CRIMSON_STALKER -> (state.is(Blocks.RED_TERRACOTTA) || state.is(Blocks.BASALT))
+                    && (!surface || level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
+                            pos.getX() + 6, pos.getZ()) > pos.getY() + 5);
             case ICEBREAKER -> state.is(Blocks.PACKED_ICE) || state.is(Machines.EUROPA_ICE.get());
             case AMBER_FLOATER -> surface && (state.is(Blocks.ORANGE_TERRACOTTA) || state.is(Blocks.BROWN_TERRACOTTA)
                     || state.is(Blocks.RED_TERRACOTTA));
@@ -128,6 +140,15 @@ public enum PlanetSpecies {
                     && nearRelay(level.getLevel().getSeed(), pos);
             case REGOLITH_CRAWLER -> surface && (state.is(Machines.MOONSTONE.get()) || state.is(Blocks.SNOW_BLOCK));
             case LUNAR_SENTINEL -> false;
+            case CRYOLUME -> level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
+                    && dev.astralindustries.europa.EuropaLabFeature.siteWithin(level.getLevel().getSeed(), pos, 48) != null;
+            case ABYSSAL_HUNTER -> {
+                if (!level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)) yield false;
+                int surf = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG,
+                        pos.getX(), pos.getZ());
+                if (surf - pos.getY() < 12) yield false;   // deep water only
+                yield dev.astralindustries.europa.EuropaLabFeature.canSpawnHunterClearOfRoutes(level.getLevel(), pos);
+            }
         };
     }
 

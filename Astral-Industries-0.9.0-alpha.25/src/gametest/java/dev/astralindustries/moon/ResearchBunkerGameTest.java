@@ -147,6 +147,21 @@ public final class ResearchBunkerGameTest {
         helper.assertTrue(lockedDoor.is(Machines.BUNKER_DOOR.get())
                         && lockedDoor.getValue(BunkerDoorBlock.LOCKED) && !lockedDoor.getValue(BunkerDoorBlock.OPEN),
                 "The ops door must start locked at its pattern cell");
+        var templateDoors = template.filterBlocks(placeOrigin, new StructurePlaceSettings(), Machines.BUNKER_DOOR.get())
+                .stream().filter(door -> door.state().getValue(BunkerDoorBlock.LOCKED)).toList();
+        helper.assertValueEqual(templateDoors.size(), 22, "The generated monumental layout must have 11 locked doors");
+        var bunkerCore = (MachineEntity) level.getBlockEntity(placeOrigin.offset(18, 1, 58));
+        var operator = helper.makeMockPlayer(GameType.SURVIVAL);
+        operator.getInventory().add(new ItemStack(AstralContent.LUNAR_SURVEY_DATA.get()));
+        charge(bunkerCore, BunkerTerminalBlock.POWER_COST);
+        helper.assertTrue(Machines.BUNKER_TERMINAL.get().restorePower(level, placeOrigin.offset(48, 13, 45), operator),
+                "The terminal must restore the actual placed template");
+        for (var door : templateDoors) {
+            var restoredDoor = level.getBlockState(door.pos());
+            helper.assertTrue(restoredDoor.is(Machines.BUNKER_DOOR.get()) && restoredDoor.getValue(BunkerDoorBlock.OPEN)
+                            && !restoredDoor.getValue(BunkerDoorBlock.LOCKED),
+                    "The terminal must unlock the generated door at " + door.pos());
+        }
         // V3 facade: the central portal is a genuinely free 9x5 passage under a copper lintel.
         for (int px = 44; px <= 52; px++) {
             for (int py = 1; py <= 5; py++) {
@@ -229,17 +244,18 @@ public final class ResearchBunkerGameTest {
         BlockPos terminalPos = helper.absolutePos(new BlockPos(48, 13, 45));
         BlockPos corePos = terminalPos.offset(-30, -12, 13);
         BlockPos decoyBatteryPos = terminalPos.offset(1, 0, 0);
-        BlockPos decoyDoorPos = terminalPos.offset(0, 0, 3);
-        int[][] monumentalDoors = {{-10, -8, -19}, {-10, -7, -19}, {-20, -8, -9}, {-20, -7, -9},
-                {10, -4, -19}, {10, -3, -19}, {20, -4, -9}, {20, -3, -9},
-                {0, -4, -19}, {0, -3, -19}, {0, 0, -1}, {0, 1, -1}, {13, -12, 5}, {13, -11, 5}};
+        BlockPos decoyDoorPos = terminalPos.offset(0, 0, -1);
+        var monumental = level.getStructureManager().getOrCreate(Identifier.fromNamespaceAndPath(
+                AstralIndustries.MOD_ID, "research_bunker_monumental_v2"));
+        var monumentalDoors = monumental.filterBlocks(terminalPos.offset(-48, -13, -45),
+                new StructurePlaceSettings(), Machines.BUNKER_DOOR.get()).stream()
+                .filter(door -> door.state().getValue(BunkerDoorBlock.LOCKED)).toList();
         level.setBlockAndUpdate(corePos, Machines.BATTERY.get().defaultBlockState());
         level.setBlockAndUpdate(decoyBatteryPos, Machines.BATTERY.get().defaultBlockState());
         level.setBlockAndUpdate(terminalPos, Machines.BUNKER_TERMINAL.get().defaultBlockState());
         level.setBlockAndUpdate(decoyDoorPos, Machines.BUNKER_DOOR.get().defaultBlockState());
-        for (int[] door : monumentalDoors) {
-            level.setBlockAndUpdate(terminalPos.offset(door[0], door[1], door[2]),
-                    Machines.BUNKER_DOOR.get().defaultBlockState());
+        for (var door : monumentalDoors) {
+            level.setBlockAndUpdate(door.pos(), door.state());
         }
         var core = (MachineEntity) level.getBlockEntity(corePos);
         var decoyBattery = (MachineEntity) level.getBlockEntity(decoyBatteryPos);

@@ -4,5 +4,6 @@
   "function": "astral_industries:logistics_idempotency",
   "max_ticks": 100,
   "required": true,
-  "structure": "minecraft:empty"
+  "structure": "minecraft:empty",
+  "padding": 20
 }

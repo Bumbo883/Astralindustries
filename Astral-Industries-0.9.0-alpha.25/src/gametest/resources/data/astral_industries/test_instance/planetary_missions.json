@@ -4,5 +4,6 @@
   "function": "astral_industries:planetary_missions",
   "max_ticks": 680,
   "required": true,
-  "structure": "minecraft:empty"
+  "structure": "minecraft:empty",
+  "padding": 20
 }

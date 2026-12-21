@@ -46,6 +46,18 @@ public final class PlanetFauna {
 
     @SubscribeEvent public static void spawnPlacement(RegisterSpawnPlacementsEvent event) {
         for (var species : PlanetSpecies.values()) {
+            if (species.aquatic()) {
+                // PE-06.2: water placement only. Natural spawns use the species predicate
+                // (deep water near a lab site; Hunter never on the safe tunnel line);
+                // eggs/commands are allowed anywhere in valid water.
+                event.register(type(species), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                        (type, level, reason, pos, random) -> reason
+                                        == net.minecraft.world.entity.EntitySpawnReason.NATURAL
+                                ? species.canSpawn(level, pos, random)
+                                : level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER),
+                        RegisterSpawnPlacementsEvent.Operation.REPLACE);
+                continue;
+            }
             event.register(type(species), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     (type, level, reason, pos, random) -> {
                         // Sentinel: NATURAL spawns (incl. structure spawn_overrides, which vanilla

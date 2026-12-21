@@ -1,0 +1,107 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:aerospace_steel"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:structural_alloy"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:lunar_alloy"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:martian_titanium"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:martian_silica"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "astral_industries:basic_circuit"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread"
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "weight": 3,
+          "name": "astral_industries:martian_titanium"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 2,
+          "name": "astral_industries:aerospace_steel"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 2,
+          "name": "astral_industries:structural_alloy"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 2,
+          "name": "astral_industries:lunar_alloy"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 1,
+          "name": "astral_industries:martian_silica"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 1,
+          "name": "astral_industries:basic_circuit"
+        }
+      ]
+    }
+  ]
+}
