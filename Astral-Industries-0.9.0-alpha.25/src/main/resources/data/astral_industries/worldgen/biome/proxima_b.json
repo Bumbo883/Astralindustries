@@ -13,11 +13,14 @@
     [],
     [
       "astral_industries:proxima_amethyst",
-      "astral_industries:proxima_crystal_ore"
+      "astral_industries:proxima_crystal_ore",
+      "astral_industries:xenoalloy_ore"
     ],
     [],
     [],
-    [],
+    [
+      "astral_industries:proxima_landscape"
+    ],
     []
   ],
   "has_precipitation": false,
@@ -25,7 +28,7 @@
   "spawners": {
     "ambient": [],
     "axolotls": [],
-    "creature": [],
+    "creature": [{"type":"astral_industries:prismatic_grazer","weight":7,"minCount":1,"maxCount":1}],
     "misc": [],
     "monster": [],
     "underground_water_creature": [],

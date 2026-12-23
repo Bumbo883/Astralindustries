@@ -68,6 +68,9 @@ public final class EuropaLabGameTest {
     private static Fixture buildLab(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         BlockPos o = h.absolutePos(new BlockPos(0, 0, 0));
+        // Native fissure/LabSite Z always starts on a chunk boundary; the GameTest
+        // launcher may choose arbitrary positions. Keep the fixture faithful to worldgen.
+        o = new BlockPos(o.getX(), o.getY(), (Math.floorDiv(o.getZ()+10,16)*16)-2);
         int base = o.getY() + 30;
         int labX = o.getX() + 2, lz = o.getZ() + 2;
         flat(level, o, base, 30, 22);

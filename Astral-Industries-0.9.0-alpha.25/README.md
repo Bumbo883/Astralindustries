@@ -1,4 +1,10 @@
-# Astral Industries 0.9.0-alpha.30 — Astral Horizons
+# Astral Industries 0.9.0-alpha.31 - The Proxima Expedition
+
+## Expedição de Próxima b
+- O T6 leva à superfície com floresta cristalina, cavernas luminosas, recursos exóticos, anomalias gravitacionais e fauna própria.
+- Os postos interestelares fornecem as localizações de quatro Monólitos Ancestrais; investigue cada um para reunir as pistas do Cofre Gravitacional único.
+- Explore o Laboratório de Xenotecnologia para analisar xenoliga e cristais ressonantes. Estabilize os dois sistemas do cofre, enfrente o Guardião e recupere o saque.
+- A vitória registra a autorização futura de Eventide por jogador; a rota ainda não está disponível. A geração da Alpha 31 não recria terreno antigo. Faça backup de mundos preexistentes antes de atualizar.
 
 ## Progressão Lua–Marte
 

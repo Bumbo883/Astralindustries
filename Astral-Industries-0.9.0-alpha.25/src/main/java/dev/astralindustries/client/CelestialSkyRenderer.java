@@ -107,7 +107,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             "europa", new Profile(0.8F, 0.05F),
             "titan", new Profile(0.25F, 0.0F),
             "triton", new Profile(0.7F, 0.05F),
-            "proxima_b", new Profile(1.2F, 0.3F));
+            "proxima_b", new Profile(1.8F, 0.75F));
 
     private record Star(Vector3f dir, float size, float brightness, int tint) {}
 

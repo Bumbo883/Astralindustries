@@ -1,0 +1,17 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/monolith_arch_54.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "rock": "astral_industries:block/monolith_carved_stone",
+    "edge": "astral_industries:block/monolith_dark_edge",
+    "rune": "astral_industries:block/monolith_luminous_glyph",
+    "violet": "astral_industries:block/monolith_facet_0",
+    "bright": "astral_industries:block/monolith_facet_2",
+    "shadow": "astral_industries:block/monolith_facet_1",
+    "particle": "astral_industries:block/monolith_carved_stone"
+  }
+}

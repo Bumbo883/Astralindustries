@@ -1,0 +1,12 @@
+newmtl panel
+Ka 0.0 0.0 0.0
+Kd 1.0 1.0 1.0
+map_Kd #all
+newmtl dark
+Ka 0.0 0.0 0.0
+Kd 1.0 1.0 1.0
+map_Kd #dark
+newmtl cyan
+Ka 0.0 0.0 0.0
+Kd 1.0 1.0 1.0
+map_Kd #cyan

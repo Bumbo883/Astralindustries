@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astral_industries:block/xenotech_science_bench"
+    },
+    "facing=east": {
+      "model": "astral_industries:block/xenotech_science_bench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astral_industries:block/xenotech_science_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astral_industries:block/xenotech_science_bench",
+      "y": 270
+    }
+  }
+}

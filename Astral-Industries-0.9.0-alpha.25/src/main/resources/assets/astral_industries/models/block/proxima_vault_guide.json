@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "astral_industries:block/grav_vault_floor",
+    "down": "astral_industries:block/grav_vault_floor",
+    "up": "astral_industries:block/grav_vault_guide_top",
+    "north": "astral_industries:block/grav_vault_floor",
+    "south": "astral_industries:block/grav_vault_floor",
+    "east": "astral_industries:block/grav_vault_floor",
+    "west": "astral_industries:block/grav_vault_floor"
+  }
+}

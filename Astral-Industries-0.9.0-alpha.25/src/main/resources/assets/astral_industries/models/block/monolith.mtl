@@ -1,0 +1,18 @@
+newmtl rock
+Kd 1 1 1
+map_Kd #rock
+newmtl edge
+Kd 1 1 1
+map_Kd #edge
+newmtl rune
+Kd 1 1 1
+map_Kd #rune
+newmtl violet
+Kd 1 1 1
+map_Kd #violet
+newmtl bright
+Kd 1 1 1
+map_Kd #bright
+newmtl shadow
+Kd 1 1 1
+map_Kd #shadow

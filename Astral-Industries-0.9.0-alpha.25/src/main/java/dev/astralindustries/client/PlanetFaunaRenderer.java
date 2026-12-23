@@ -60,7 +60,7 @@ public final class PlanetFaunaRenderer
         state.species = entity.species();
         state.dim = entity.isDim();
         state.alert = entity.isAlert() || (state.species != PlanetSpecies.DUNE_BURROWER
-                && state.species != PlanetSpecies.CRIMSON_STALKER && state.species != PlanetSpecies.VAULT_CUSTODIAN
+                && state.species != PlanetSpecies.CRIMSON_STALKER && state.species != PlanetSpecies.VAULT_CUSTODIAN && state.species!=PlanetSpecies.VOID_GUARDIAN
                 && (entity.isAggressive() || entity.getTarget() != null));
     }
 
@@ -87,11 +87,11 @@ public final class PlanetFaunaRenderer
             super(layer(species).bakeRoot(), species == PlanetSpecies.AMBER_FLOATER
                     ? RenderTypes::entityTranslucent : RenderTypes::entityCutout);
             this.species = species;
-            body = root().getChild("body");
+            body = root().getChild("body"); if(species==PlanetSpecies.PRISMATIC_GRAZER){taperPrismaticCrowns();shapePrismaticBody();} if(species==PlanetSpecies.VOID_GUARDIAN)shapeVoidGuardian();
             head = body.hasChild("head") ? body.getChild("head") : null;
             int moving = switch (species) {
-                case BASALT_GRAZER, AMBER_FLOATER, REGOLITH_CRAWLER, LUNAR_SENTINEL, CRIMSON_STALKER -> 4;
-                case CRYOLUME, ABYSSAL_HUNTER, VAULT_CUSTODIAN -> 4;
+                case PRISMATIC_GRAZER, BASALT_GRAZER, AMBER_FLOATER, REGOLITH_CRAWLER, LUNAR_SENTINEL, CRIMSON_STALKER -> 4;
+                case CRYOLUME, ABYSSAL_HUNTER, VAULT_CUSTODIAN, VOID_GUARDIAN -> 4;
                 case ICEBREAKER, DUNE_BURROWER -> 6;
                 case ICE_WARDEN -> 3;
             };
@@ -99,10 +99,78 @@ public final class PlanetFaunaRenderer
             for (int i = 0; i < motion.length; i++) motion[i] = body.getChild("move" + i);
         }
 
+        // Low-poly organic mesh: octagonal rings with independently shaped cross-sections.
+        private static CubeListBuilder organicPlaceholder(int palette,int rings) {
+            var b=CubeListBuilder.create();
+            for(int i=0;i<8*(rings+1);i++)b.texOffs(palette+(i%4)*8,(i%3)*12).addBox(0,0,0,4,4,4,java.util.Set.of(net.minecraft.core.Direction.NORTH));
+            return b;
+        }
+        private static org.joml.Vector3f organicVertex(float[] ring,int i,boolean alongY) {
+            float a=(float)(Math.PI*(i+.5)/4);float x=(float)Math.cos(a)*ring[1],v=(float)Math.sin(a)*ring[2]+ring[3];
+            return alongY?new org.joml.Vector3f(x,ring[0],v):new org.joml.Vector3f(x,v,ring[0]);
+        }
+        private static ModelPart.Polygon organicFace(org.joml.Vector3f[] v,org.joml.Vector3f out,ModelPart.Polygon original){
+            var n=new org.joml.Vector3f(v[1]).sub(v[0]).cross(new org.joml.Vector3f(v[2]).sub(v[0])).normalize();
+            if(n.dot(out)<0){var tmp=v[1];v[1]=v[3];v[3]=tmp;n.negate();}
+            var old=original.vertices();var nv=new ModelPart.Vertex[4];
+            for(int i=0;i<4;i++)nv[i]=new ModelPart.Vertex(v[i].x,v[i].y,v[i].z,old[i].u(),old[i].v());
+            return new ModelPart.Polygon(nv,n);
+        }
+        private static void organic(ModelPart part,boolean alongY,float[][] rings) {
+            var faces=new java.util.ArrayList<org.joml.Vector3f[]>();
+            var normals=new java.util.ArrayList<org.joml.Vector3f>();
+            for(int r=0;r<rings.length-1;r++)for(int k=0;k<8;k++){
+                var a=organicVertex(rings[r],k,alongY);var b=organicVertex(rings[r],k+1,alongY);
+                var c=organicVertex(rings[r+1],k+1,alongY);var d=organicVertex(rings[r+1],k,alongY);
+                faces.add(new org.joml.Vector3f[]{a,b,c,d});
+                float angle=(float)(Math.PI*(k+1)/4);normals.add(alongY?new org.joml.Vector3f((float)Math.cos(angle),0,(float)Math.sin(angle)):new org.joml.Vector3f((float)Math.cos(angle),(float)Math.sin(angle),0));
+            }
+            for(int end=0;end<2;end++)for(int k=0;k<8;k++){
+                var r=rings[end==0?0:rings.length-1];var a=organicVertex(r,k,alongY);var b=organicVertex(r,k+1,alongY);
+                var center=alongY?new org.joml.Vector3f(0,r[0],r[3]):new org.joml.Vector3f(0,r[3],r[0]);
+                faces.add(new org.joml.Vector3f[]{a,b,center,center});normals.add(alongY?new org.joml.Vector3f(0,end==0?-1:1,0):new org.joml.Vector3f(0,0,end==0?-1:1));
+            }
+            part.visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
+                if(!path.isEmpty())return;
+                cube.polygons[0]=organicFace(faces.get(index),normals.get(index),cube.polygons[0]);
+            });
+        }
+        private void shapePrismaticBody(){
+            organic(body,false,new float[][]{{-9.6F,3.1F,2.9F,-.5F},{-5.6F,6.0F,4.6F,-.35F},{1.5F,5.5F,4.0F,.10F},{7.8F,4.6F,3.9F,.25F},{9.3F,2.5F,2.1F,.35F}});
+            organic(body.getChild("head"),false,new float[][]{{-6.5F,2.35F,2.0F,.2F},{-3.6F,3.5F,3.05F,-.2F},{.2F,3.7F,3.3F,-.3F}});
+            organic(body.getChild("neck"),false,new float[][]{{-4.9F,2.8F,2.55F,.35F},{-1.0F,3.9F,3.7F,.15F},{3F,4.6F,3.9F,0}});
+            organic(body.getChild("head").getChild("muzzle"),false,new float[][]{{-2.7F,1.8F,1.3F,0},{-.1F,2.6F,1.8F,-.1F},{2.1F,2.8F,1.9F,-.15F}});
+            organic(body.getChild("tail"),false,new float[][]{{0,1.6F,1.6F,0},{3.1F,1.25F,1F,0},{6F,.4F,.45F,-.5F}});
+            for(int i=0;i<4;i++){
+                var leg=body.getChild("move"+i);organic(leg,true,new float[][]{{-1.4F,2.75F,2.7F,-.2F},{2.8F,2.55F,2.3F,0},{6.3F,1.55F,1.7F,.12F}});
+                var shin=leg.getChild("shin");organic(shin,true,new float[][]{{-.5F,1.65F,1.75F,0},{2.8F,1.4F,1.6F,.1F},{5.9F,1.15F,1.4F,-.2F}});
+                organic(shin.getChild("foot"),true,new float[][]{{4.5F,1.45F,1.65F,-.3F},{5.8F,2.05F,2.75F,-.65F},{7.3F,1.85F,2.65F,-.75F}});
+            }
+        }
+
+        private void taperPrismaticCrowns() {
+            for(int i=0;i<9;i++){
+                var crown=body.getChild("prism"+i).getChild("crown");
+                var cube=crown.getRandomCube(net.minecraft.util.RandomSource.create(0));
+                for(int n=0;n<cube.polygons.length;n++){
+                    var polygon=cube.polygons[n];var vs=polygon.vertices().clone();
+                    for(int j=0;j<vs.length;j++){
+                        var a=vs[j];float scale=Math.abs(a.y()-cube.minY)<0.001F?.045F:1F;
+                        vs[j]=new ModelPart.Vertex(a.x()*scale,a.y(),a.z()*scale,a.u(),a.v());
+                    }
+                    var a=vs[0];var b=vs[1];var c=vs[2];
+                    var normal=new org.joml.Vector3f(b.x()-a.x(),b.y()-a.y(),b.z()-a.z()).cross(c.x()-a.x(),c.y()-a.y(),c.z()-a.z());
+                    if(normal.lengthSquared()<.000001F)normal.set(polygon.normal());else {normal.normalize();if(normal.dot(polygon.normal())<0)normal.negate();}
+                    cube.polygons[n]=new ModelPart.Polygon(vs,normal);
+                }
+            }
+        }
+
         private static LayerDefinition layer(PlanetSpecies species) {
             var mesh = new MeshDefinition();
             switch (species) {
                 case BASALT_GRAZER -> grazer(mesh.getRoot());
+                case PRISMATIC_GRAZER -> prismaticGrazer(mesh.getRoot()); case VOID_GUARDIAN -> voidGuardian(mesh.getRoot());
                 case DUNE_BURROWER -> burrower(mesh.getRoot());
                 case CRIMSON_STALKER -> stalker(mesh.getRoot());
                 case ICEBREAKER -> crawler(mesh.getRoot());
@@ -186,6 +254,112 @@ public final class PlanetFaunaRenderer
                         PartPose.offsetAndRotation(direction * (width / 2 + 4), 0, -6 + row * (12f / (pairs - 1)), 0, 0, -direction * 0.28F));
                 leg.addOrReplaceChild("foot", box(footPalette, -width / 2, 0, -3, width, lowerLength, 5),
                         PartPose.offsetAndRotation(0, upperLength - 1, 0, 0.13F, 0, direction * 0.24F));
+            }
+        }
+
+        /** Low, mineral-armored quadruped: staggered plates, jointed legs and a layered crystal ridge. */
+        private static void voidGuardian(PartDefinition root){
+            var body=root.addOrReplaceChild("body",organicPlaceholder(SHELL,5),PartPose.offset(0,1,0));
+            body.addOrReplaceChild("waist",organicPlaceholder(SKIN,3),PartPose.offset(0,5,0));
+            body.addOrReplaceChild("pelvis",organicPlaceholder(SHELL,3),PartPose.offset(0,8,0));
+            body.addOrReplaceChild("neck",organicPlaceholder(SKIN,3),PartPose.offset(0,-9.5F,0));
+            var head=body.addOrReplaceChild("head",organicPlaceholder(SHELL,4),PartPose.offset(0,-13.7F,0));
+            for(int side:new int[]{-1,1}){
+                head.addOrReplaceChild("visor"+side,CubeListBuilder.create().texOffs(LIGHT,0).addBox(0,0,0,2,2,2,java.util.Set.of(net.minecraft.core.Direction.NORTH)).addBox(0,0,0,2,2,2,java.util.Set.of(net.minecraft.core.Direction.NORTH)),PartPose.ZERO);
+                head.addOrReplaceChild("crest"+side,organicPlaceholder(SHELL,3),PartPose.offsetAndRotation(side*2.7F,-2.7F,.8F,-.50F,0,side*.18F));
+                body.addOrReplaceChild("collar"+side,organicPlaceholder(SHELL,3),PartPose.offsetAndRotation(side*4.3F,-7.8F,-1.9F,0,side*.19F,-side*.68F));
+                body.addOrReplaceChild("rib"+side,organicPlaceholder(SHELL,3),PartPose.offsetAndRotation(side*3.1F,-1.1F,-2.8F,0,side*.10F,-side*.53F));
+                var shoulder=body.addOrReplaceChild("shoulder"+side,organicPlaceholder(SHELL,4),PartPose.offsetAndRotation(side*7.2F,-7.2F,0,0,0,side*.28F));
+                shoulder.addOrReplaceChild("edge",box(LIGHT,-.45F,-2.1F,-.13F,.9F,2.6F,.26F),PartPose.offset(side*.9F,.6F,-2.6F));
+                var thigh=body.addOrReplaceChild("move"+(side==-1?0:1),organicPlaceholder(SHELL,4),PartPose.offsetAndRotation(side*2.75F,5.5F,0,-.05F,0,side*-.11F));
+                var shin=thigh.addOrReplaceChild("shin",organicPlaceholder(SHELL,4),PartPose.offsetAndRotation(0,7.9F,.4F,.12F,0,side*.08F));
+                shin.addOrReplaceChild("circuit",box(LIGHT,-.27F,0,-.16F,.54F,5.8F,.32F),PartPose.offset(0,1.2F,-1.8F));
+                shin.addOrReplaceChild("ankle",organicPlaceholder(SHELL,3),PartPose.offset(0,7.5F,-.3F));
+                var arm=body.addOrReplaceChild("move"+(side==-1?2:3),organicPlaceholder(SKIN,3),PartPose.offsetAndRotation(side*6.6F,-5.6F,0,.0F,0,-side*.13F));
+                arm.addOrReplaceChild("light",box(LIGHT,-.32F,0,-.1F,.64F,3.5F,.20F),PartPose.offset(0,2,-1.55F));
+                var fore=arm.addOrReplaceChild("forearm",organicPlaceholder(SHELL,4),PartPose.offsetAndRotation(0,8,-.35F,-.12F,0,side*.06F));
+                fore.addOrReplaceChild("vein",box(LIGHT,-.26F,0,-.1F,.52F,5.2F,.20F),PartPose.offset(0,1.3F,-2.15F));
+                fore.addOrReplaceChild("claw",organicPlaceholder(SHELL,3),PartPose.offset(0,7.5F,0));
+            }
+            body.addOrReplaceChild("core",organicPlaceholder(DETAIL,5),PartPose.offset(0,-3.4F,-3.65F));
+            body.addOrReplaceChild("coreGlow",organicPlaceholder(LIGHT,3),PartPose.offset(0,-3.3F,-5.2F));
+        }
+        private static void guardianEye(ModelPart eye,int side){
+            eye.visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
+                if(!path.isEmpty())return;
+                float x0=index==0?.34F:1.14F,x1=index==0?1.14F:2.34F;
+                float z0=index==0?-2.92F:-2.91F,z1=index==0?-2.91F:-1.82F;
+                float y0=index==0?-.43F:-.59F,y1=index==0?-.59F:-1.04F;
+                var v=new org.joml.Vector3f[]{new org.joml.Vector3f(side*x0,y0-.32F,z0),new org.joml.Vector3f(side*x1,y1-.32F,z1),new org.joml.Vector3f(side*x1,y1+.32F,z1),new org.joml.Vector3f(side*x0,y0+.32F,z0)};
+                cube.polygons[0]=organicFace(v,new org.joml.Vector3f(side*.3F,0,-1),cube.polygons[0]);
+            });
+        }
+        private void shapeVoidGuardian(){
+            organic(body,true,new float[][]{{-9.6F,2,2.15F,0},{-7.3F,7.1F,3.15F,0},{-3.6F,6.15F,3.6F,0},{1.9F,3.7F,2.2F,.2F},{4.5F,2.35F,1.6F,.25F}});
+            organic(body.getChild("waist"),true,new float[][]{{-1.4F,2.1F,1.7F,0},{.1F,1.55F,1.2F,0},{3.2F,2.2F,1.7F,0}});
+            organic(body.getChild("pelvis"),true,new float[][]{{-1.7F,2.1F,1.65F,0},{-.2F,4.0F,2.12F,0},{2.6F,2.55F,1.8F,.2F}});
+            organic(body.getChild("neck"),true,new float[][]{{-2.4F,1.15F,1.15F,0},{-.5F,1.3F,1.35F,0},{2.5F,1.7F,1.7F,0}});
+            var head=body.getChild("head");
+            organic(head,true,new float[][]{{-5.5F,1.85F,1.7F,.42F},{-3.6F,3.5F,2.7F,.08F},{.0F,3.0F,3.05F,-.05F},{3.8F,1.35F,1.65F,-.35F}}); guardianEye(head.getChild("visor-1"),-1); guardianEye(head.getChild("visor1"),1);
+            organic(body.getChild("core"),true,new float[][]{{-4F,.45F,.5F,0},{-2.9F,2.7F,1.4F,0},{-.8F,3.35F,2.1F,-.1F},{1.6F,2.05F,1.35F,0},{4.8F,.18F,.25F,.3F}});
+            organic(body.getChild("coreGlow"),true,new float[][]{{-1.8F,.25F,.35F,0},{-.1F,.8F,.65F,-.2F},{1.7F,.10F,.16F,.13F}});
+            for(int side:new int[]{-1,1}){
+                organic(head.getChild("crest"+side),true,new float[][]{{-4.8F,.12F,.2F,.7F},{-1.1F,1.35F,1.5F,0},{2.6F,1.15F,1.5F,-.1F}});
+                organic(body.getChild("collar"+side),true,new float[][]{{-2.8F,.4F,.28F,0},{-1F,1.7F,1.4F,0},{3.6F,1.1F,1.0F,0}});
+                organic(body.getChild("rib"+side),true,new float[][]{{-2.5F,1.45F,1.15F,0},{.1F,1.55F,1.25F,0},{4.3F,.08F,.15F,0}});
+                organic(body.getChild("shoulder"+side),true,new float[][]{{-7.0F,.08F,.2F,.4F},{-3.2F,2.8F,2.6F,0},{.5F,3.0F,2.6F,0},{4.1F,1.55F,1.6F,.1F}});
+                var thigh=body.getChild("move"+(side==-1?0:1));
+                organic(thigh,true,new float[][]{{-1.5F,1.8F,1.75F,0},{1.05F,2.6F,2.25F,0},{6.4F,1.65F,1.5F,.15F},{8.15F,.95F,1.1F,.25F}});
+                var shin=thigh.getChild("shin");
+                organic(shin,true,new float[][]{{-.3F,1.0F,1.15F,.15F},{1.9F,1.95F,2.05F,.14F},{7.1F,1.15F,1.35F,.1F},{8.8F,.85F,1.0F,0}});
+                organic(shin.getChild("ankle"),true,new float[][]{{-.5F,.9F,1.2F,0},{1.0F,1.55F,2.4F,-1.0F},{2.4F,1.45F,2.5F,-1.3F}});
+                var arm=body.getChild("move"+(side==-1?2:3));
+                organic(arm,true,new float[][]{{-.7F,1.65F,1.5F,0},{2.3F,1.8F,1.65F,0},{7.8F,.9F,1.05F,0}});
+                var fore=arm.getChild("forearm");
+                organic(fore,true,new float[][]{{-.4F,1.05F,1.1F,0},{1.7F,2.3F,2.4F,0},{4.8F,1.6F,1.8F,.25F},{7.6F,.75F,.95F,.5F}});
+                organic(fore.getChild("claw"),true,new float[][]{{-.15F,1.2F,1.2F,0},{2.8F,.92F,1.2F,.2F},{6.0F,.08F,.12F,.65F}});
+            }
+        }
+
+        private static void prismaticGrazer(PartDefinition root) {
+            var body=root.addOrReplaceChild("body",organicPlaceholder(SKIN,5),PartPose.offset(0,10.2F,0));
+            body.addOrReplaceChild("chest",box(SHELL,-4.8F,-3.8F,-3.2F,9.6F,5.4F,5.0F),PartPose.offsetAndRotation(0,-1.4F,-5,.19F,0,0));
+            body.addOrReplaceChild("haunch",box(SHELL,-3.9F,-3.3F,-3,7.8F,5.1F,5),PartPose.offsetAndRotation(0,-.7F,6.9F,-.29F,0,0));
+            for(int side:new int[]{-1,1}) {
+                for(int i=0;i<3;i++){
+                    body.addOrReplaceChild("flank"+side+"_"+i,box(SHELL,-2.2F,-2.6F,-3,4.4F,4.2F,5.7F),
+                        PartPose.offsetAndRotation(side*5.5F,-1.2F,-5.2F+i*5.1F,.12F*(i-1),side*.13F,side*.52F));
+                }
+            }
+            var neck=body.addOrReplaceChild("neck",organicPlaceholder(SHELL,3),PartPose.offsetAndRotation(0,.7F,-7.8F,.40F,0,0));
+            var head=body.addOrReplaceChild("head",organicPlaceholder(SKIN,3),PartPose.offsetAndRotation(0,2.5F,-11.7F,.16F,0,0));
+            head.addOrReplaceChild("muzzle",organicPlaceholder(SHELL,3),PartPose.offsetAndRotation(0,.85F,-4.1F,.29F,0,0));
+            head.addOrReplaceChild("brow",box(SHELL,-2.6F,-.7F,-1.8F,5.2F,1.2F,3.5F),PartPose.offsetAndRotation(0,-2.6F,-2.8F,-.24F,0,0));
+            for(int side:new int[]{-1,1}){
+                head.addOrReplaceChild("eye"+side,box(LIGHT,-.12F,-.55F,-.8F,.24F,1.1F,1.6F),PartPose.offsetAndRotation(side*3.05F,-.68F,-4.25F,0,side*.58F,side*.12F));
+                head.addOrReplaceChild("cheek"+side,box(SHELL,-.85F,-1.35F,-1.5F,1.7F,2.7F,3.2F),PartPose.offsetAndRotation(side*2.6F,.8F,-.5F,0,side*.35F,side*.38F));
+            }
+            body.addOrReplaceChild("tail",organicPlaceholder(SKIN,3),PartPose.offsetAndRotation(0,.6F,8.7F,-.50F,0,0));
+            // Diametric, tilted crystal masses, stepped taper hidden by an angled terminal crystal.
+            float[][] shards={{0,-4,-4,4.8F,7.1F,-.35F,.10F},{-3.8F,-3.9F,-5,3.7F,5.4F,-.32F,-.40F},{3.7F,-4,-4.3F,3.6F,6.1F,-.45F,.43F},{-.7F,-4,2,4.4F,6.8F,-.56F,-.07F},{-4.2F,-3.1F,1.8F,3.1F,5.1F,-.52F,-.69F},{4.1F,-3,1.6F,3.4F,5.5F,-.58F,.64F},{.4F,-3.7F,7,3.5F,5.0F,-.70F,.17F},{-3.2F,-2.9F,6.7F,2.7F,3.6F,-.65F,-.62F},{3.3F,-2.9F,6.7F,2.7F,3.8F,-.65F,.63F}};
+            for(int i=0;i<shards.length;i++){
+                var a=shards[i];float w=a[3],h=a[4];
+                var shard=body.addOrReplaceChild("prism"+i,box(DETAIL,-w/2,-h,-w/2,w,h+.8F,w),
+                         PartPose.offsetAndRotation(a[0],a[1],a[2],a[5],.31F+(i%3)*.24F,a[6]));
+                float v=w;
+                shard.addOrReplaceChild("crown",box(DETAIL,-v/2,-v*.83F,-v/2,v,v*.83F,v),
+                        PartPose.offset(0,-h+.12F,0));
+                shard.addOrReplaceChild("vein",box(LIGHT,-.24F,-h+.65F,-w/2-.025F,.48F,h*.73F,.07F),PartPose.ZERO);
+            }
+            // Four bent and tapered haunches; animator uses diagonal gait.
+            for(int i=0;i<4;i++){
+                int side=(i%2==0?-1:1);boolean front=i<2;
+                var leg=body.addOrReplaceChild("move"+i,organicPlaceholder(SHELL,3),
+                    PartPose.offsetAndRotation(side*4.4F,1.9F,front?-6.0F:5.7F,front?.40F:-.42F,0,side*.31F));
+                var shin=leg.addOrReplaceChild("shin",organicPlaceholder(SKIN,3),
+                    PartPose.offsetAndRotation(0,5.8F,.1F,front?-.61F:.64F,0,-side*.28F));
+                shin.addOrReplaceChild("foot",organicPlaceholder(SHELL,3),PartPose.ZERO);
+                shin.addOrReplaceChild("toe",box(LIGHT,-.45F,6F,-3.25F,.9F,.62F,.08F),PartPose.ZERO);
             }
         }
 
@@ -498,7 +672,7 @@ public final class PlanetFaunaRenderer
                         if (head != null) head.xRot += 0.32F;
                     }
                 }
-                case BASALT_GRAZER, ICEBREAKER -> {
+                case PRISMATIC_GRAZER, BASALT_GRAZER, ICEBREAKER -> {
                     float tempo = species == PlanetSpecies.ICEBREAKER ? 1.28F : 0.92F;
                     for (int i = 0; i < motion.length; i++) {
                         float phase = state.walkAnimationPos * tempo + ((i + i / 2) % 2) * Mth.PI;
@@ -573,7 +747,7 @@ public final class PlanetFaunaRenderer
                     }
                     if (head != null) head.xRot += state.alert ? 0.30F : Mth.sin(age * 0.05F) * 0.05F;
                 }
-                case VAULT_CUSTODIAN -> {
+                case VOID_GUARDIAN, VAULT_CUSTODIAN -> {
                     for(int i=0;i<2;i++)motion[i].xRot += Mth.cos(state.walkAnimationPos*0.55F+i*Mth.PI)*stride*0.42F;
                     for(int i=2;i<4;i++){
                         motion[i].xRot+=Mth.cos(state.walkAnimationPos*0.55F+(i-2)*Mth.PI)*stride*0.22F;

@@ -1,0 +1,18 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/xenotech_sample_vat.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "metal": "astral_industries:block/xeno_lab_metal",
+    "dark": "astral_industries:block/xeno_lab_dark",
+    "cyan": "astral_industries:block/xeno_lab_cyan",
+    "glass": "astral_industries:block/xeno_lab_glass",
+    "violet": "astral_industries:block/xeno_lab_specimen",
+    "screen": "astral_industries:block/xeno_lab_analyzer_screen",
+    "particle": "astral_industries:block/xeno_lab_metal"
+  }
+}

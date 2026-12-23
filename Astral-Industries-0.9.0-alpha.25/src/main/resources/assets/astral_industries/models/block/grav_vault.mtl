@@ -1,0 +1,21 @@
+newmtl shell
+Kd 1 1 1
+map_Kd #shell
+newmtl rib
+Kd 1 1 1
+map_Kd #rib
+newmtl floor
+Kd 1 1 1
+map_Kd #floor
+newmtl cyan
+Kd 1 1 1
+map_Kd #cyan
+newmtl amber
+Kd 1 1 1
+map_Kd #amber
+newmtl violet
+Kd 1 1 1
+map_Kd #violet
+newmtl bright
+Kd 1 1 1
+map_Kd #bright

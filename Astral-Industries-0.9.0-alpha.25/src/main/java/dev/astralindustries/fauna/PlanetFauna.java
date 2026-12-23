@@ -63,7 +63,7 @@ public final class PlanetFauna {
                         // Sentinel: NATURAL spawns (incl. structure spawn_overrides, which vanilla
                         // consults under NATURAL) are eligible ONLY inside the four approved lunar
                         // installations; deliberate QA invocation (command/egg) stays possible.
-                        if (species == PlanetSpecies.VAULT_CUSTODIAN) return reason == net.minecraft.world.entity.EntitySpawnReason.EVENT || reason == net.minecraft.world.entity.EntitySpawnReason.COMMAND || reason == net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE; if (species == PlanetSpecies.LUNAR_SENTINEL) {
+                        if (species == PlanetSpecies.VAULT_CUSTODIAN || species==PlanetSpecies.VOID_GUARDIAN) return reason == net.minecraft.world.entity.EntitySpawnReason.EVENT || reason == net.minecraft.world.entity.EntitySpawnReason.COMMAND || reason == net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE; if (species == PlanetSpecies.LUNAR_SENTINEL) {
                             if (reason == net.minecraft.world.entity.EntitySpawnReason.NATURAL) {
                                 return level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
                                         && level.getLevel() instanceof net.minecraft.server.level.ServerLevel server
@@ -73,6 +73,15 @@ public final class PlanetFauna {
                                     || reason == net.minecraft.world.entity.EntitySpawnReason.COMMAND
                                     || reason == net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED
                                     || reason == net.minecraft.world.entity.EntitySpawnReason.EVENT;
+                        }
+                        if (species == PlanetSpecies.PRISMATIC_GRAZER) {
+                            if (reason != net.minecraft.world.entity.EntitySpawnReason.NATURAL && reason != net.minecraft.world.entity.EntitySpawnReason.CHUNK_GENERATION) return true;
+                            if (!species.canSpawn(level,pos,random) || random.nextFloat() >= 0.25F) return false;
+                            if (reason == net.minecraft.world.entity.EntitySpawnReason.CHUNK_GENERATION) return true;
+                            var server=level.getLevel();
+                            var bounds = new net.minecraft.world.phys.AABB(pos).inflate(96,128,96);
+                            return server.getEntitiesOfClass(PlanetFaunaEntity.class,bounds,e->e.species()==species && e.isAlive()).size()<5
+                                && server.getEntitiesOfClass(PlanetFaunaEntity.class,new net.minecraft.world.phys.AABB(pos).inflate(24,32,24),e->e.species()==species && e.isAlive()).size()<2;
                         }
                         if (species == PlanetSpecies.REGOLITH_CRAWLER
                                 && (reason == net.minecraft.world.entity.EntitySpawnReason.NATURAL

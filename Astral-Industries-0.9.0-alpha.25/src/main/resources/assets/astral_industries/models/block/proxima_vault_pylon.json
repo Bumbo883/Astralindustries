@@ -1,0 +1,18 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/proxima_vault_pylon.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "shell": "astral_industries:block/grav_vault_shell",
+    "rib": "astral_industries:block/grav_vault_rib",
+    "floor": "astral_industries:block/grav_vault_floor",
+    "cyan": "astral_industries:block/grav_vault_cyan",
+    "amber": "astral_industries:block/grav_vault_amber",
+    "violet": "astral_industries:block/grav_vault_energy",
+    "bright": "astral_industries:block/monolith_facet_2",
+    "particle": "astral_industries:block/grav_vault_shell"
+  }
+}

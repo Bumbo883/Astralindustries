@@ -1,0 +1,1339 @@
+{
+  "variants": {
+    "facing=north,form=0": {
+      "model": "astral_industries:block/monolith_arch_0"
+    },
+    "facing=east,form=0": {
+      "model": "astral_industries:block/monolith_arch_0",
+      "y": 90
+    },
+    "facing=south,form=0": {
+      "model": "astral_industries:block/monolith_arch_0",
+      "y": 180
+    },
+    "facing=west,form=0": {
+      "model": "astral_industries:block/monolith_arch_0",
+      "y": 270
+    },
+    "facing=north,form=1": {
+      "model": "astral_industries:block/monolith_arch_1"
+    },
+    "facing=east,form=1": {
+      "model": "astral_industries:block/monolith_arch_1",
+      "y": 90
+    },
+    "facing=south,form=1": {
+      "model": "astral_industries:block/monolith_arch_1",
+      "y": 180
+    },
+    "facing=west,form=1": {
+      "model": "astral_industries:block/monolith_arch_1",
+      "y": 270
+    },
+    "facing=north,form=2": {
+      "model": "astral_industries:block/monolith_arch_2"
+    },
+    "facing=east,form=2": {
+      "model": "astral_industries:block/monolith_arch_2",
+      "y": 90
+    },
+    "facing=south,form=2": {
+      "model": "astral_industries:block/monolith_arch_2",
+      "y": 180
+    },
+    "facing=west,form=2": {
+      "model": "astral_industries:block/monolith_arch_2",
+      "y": 270
+    },
+    "facing=north,form=3": {
+      "model": "astral_industries:block/monolith_arch_3"
+    },
+    "facing=east,form=3": {
+      "model": "astral_industries:block/monolith_arch_3",
+      "y": 90
+    },
+    "facing=south,form=3": {
+      "model": "astral_industries:block/monolith_arch_3",
+      "y": 180
+    },
+    "facing=west,form=3": {
+      "model": "astral_industries:block/monolith_arch_3",
+      "y": 270
+    },
+    "facing=north,form=4": {
+      "model": "astral_industries:block/monolith_arch_4"
+    },
+    "facing=east,form=4": {
+      "model": "astral_industries:block/monolith_arch_4",
+      "y": 90
+    },
+    "facing=south,form=4": {
+      "model": "astral_industries:block/monolith_arch_4",
+      "y": 180
+    },
+    "facing=west,form=4": {
+      "model": "astral_industries:block/monolith_arch_4",
+      "y": 270
+    },
+    "facing=north,form=5": {
+      "model": "astral_industries:block/monolith_arch_5"
+    },
+    "facing=east,form=5": {
+      "model": "astral_industries:block/monolith_arch_5",
+      "y": 90
+    },
+    "facing=south,form=5": {
+      "model": "astral_industries:block/monolith_arch_5",
+      "y": 180
+    },
+    "facing=west,form=5": {
+      "model": "astral_industries:block/monolith_arch_5",
+      "y": 270
+    },
+    "facing=north,form=6": {
+      "model": "astral_industries:block/monolith_arch_6"
+    },
+    "facing=east,form=6": {
+      "model": "astral_industries:block/monolith_arch_6",
+      "y": 90
+    },
+    "facing=south,form=6": {
+      "model": "astral_industries:block/monolith_arch_6",
+      "y": 180
+    },
+    "facing=west,form=6": {
+      "model": "astral_industries:block/monolith_arch_6",
+      "y": 270
+    },
+    "facing=north,form=7": {
+      "model": "astral_industries:block/monolith_arch_7"
+    },
+    "facing=east,form=7": {
+      "model": "astral_industries:block/monolith_arch_7",
+      "y": 90
+    },
+    "facing=south,form=7": {
+      "model": "astral_industries:block/monolith_arch_7",
+      "y": 180
+    },
+    "facing=west,form=7": {
+      "model": "astral_industries:block/monolith_arch_7",
+      "y": 270
+    },
+    "facing=north,form=8": {
+      "model": "astral_industries:block/monolith_arch_8"
+    },
+    "facing=east,form=8": {
+      "model": "astral_industries:block/monolith_arch_8",
+      "y": 90
+    },
+    "facing=south,form=8": {
+      "model": "astral_industries:block/monolith_arch_8",
+      "y": 180
+    },
+    "facing=west,form=8": {
+      "model": "astral_industries:block/monolith_arch_8",
+      "y": 270
+    },
+    "facing=north,form=9": {
+      "model": "astral_industries:block/monolith_arch_9"
+    },
+    "facing=east,form=9": {
+      "model": "astral_industries:block/monolith_arch_9",
+      "y": 90
+    },
+    "facing=south,form=9": {
+      "model": "astral_industries:block/monolith_arch_9",
+      "y": 180
+    },
+    "facing=west,form=9": {
+      "model": "astral_industries:block/monolith_arch_9",
+      "y": 270
+    },
+    "facing=north,form=10": {
+      "model": "astral_industries:block/monolith_arch_10"
+    },
+    "facing=east,form=10": {
+      "model": "astral_industries:block/monolith_arch_10",
+      "y": 90
+    },
+    "facing=south,form=10": {
+      "model": "astral_industries:block/monolith_arch_10",
+      "y": 180
+    },
+    "facing=west,form=10": {
+      "model": "astral_industries:block/monolith_arch_10",
+      "y": 270
+    },
+    "facing=north,form=11": {
+      "model": "astral_industries:block/monolith_arch_11"
+    },
+    "facing=east,form=11": {
+      "model": "astral_industries:block/monolith_arch_11",
+      "y": 90
+    },
+    "facing=south,form=11": {
+      "model": "astral_industries:block/monolith_arch_11",
+      "y": 180
+    },
+    "facing=west,form=11": {
+      "model": "astral_industries:block/monolith_arch_11",
+      "y": 270
+    },
+    "facing=north,form=12": {
+      "model": "astral_industries:block/monolith_arch_12"
+    },
+    "facing=east,form=12": {
+      "model": "astral_industries:block/monolith_arch_12",
+      "y": 90
+    },
+    "facing=south,form=12": {
+      "model": "astral_industries:block/monolith_arch_12",
+      "y": 180
+    },
+    "facing=west,form=12": {
+      "model": "astral_industries:block/monolith_arch_12",
+      "y": 270
+    },
+    "facing=north,form=13": {
+      "model": "astral_industries:block/monolith_arch_13"
+    },
+    "facing=east,form=13": {
+      "model": "astral_industries:block/monolith_arch_13",
+      "y": 90
+    },
+    "facing=south,form=13": {
+      "model": "astral_industries:block/monolith_arch_13",
+      "y": 180
+    },
+    "facing=west,form=13": {
+      "model": "astral_industries:block/monolith_arch_13",
+      "y": 270
+    },
+    "facing=north,form=14": {
+      "model": "astral_industries:block/monolith_arch_14"
+    },
+    "facing=east,form=14": {
+      "model": "astral_industries:block/monolith_arch_14",
+      "y": 90
+    },
+    "facing=south,form=14": {
+      "model": "astral_industries:block/monolith_arch_14",
+      "y": 180
+    },
+    "facing=west,form=14": {
+      "model": "astral_industries:block/monolith_arch_14",
+      "y": 270
+    },
+    "facing=north,form=15": {
+      "model": "astral_industries:block/monolith_arch_15"
+    },
+    "facing=east,form=15": {
+      "model": "astral_industries:block/monolith_arch_15",
+      "y": 90
+    },
+    "facing=south,form=15": {
+      "model": "astral_industries:block/monolith_arch_15",
+      "y": 180
+    },
+    "facing=west,form=15": {
+      "model": "astral_industries:block/monolith_arch_15",
+      "y": 270
+    },
+    "facing=north,form=16": {
+      "model": "astral_industries:block/monolith_arch_16"
+    },
+    "facing=east,form=16": {
+      "model": "astral_industries:block/monolith_arch_16",
+      "y": 90
+    },
+    "facing=south,form=16": {
+      "model": "astral_industries:block/monolith_arch_16",
+      "y": 180
+    },
+    "facing=west,form=16": {
+      "model": "astral_industries:block/monolith_arch_16",
+      "y": 270
+    },
+    "facing=north,form=17": {
+      "model": "astral_industries:block/monolith_arch_17"
+    },
+    "facing=east,form=17": {
+      "model": "astral_industries:block/monolith_arch_17",
+      "y": 90
+    },
+    "facing=south,form=17": {
+      "model": "astral_industries:block/monolith_arch_17",
+      "y": 180
+    },
+    "facing=west,form=17": {
+      "model": "astral_industries:block/monolith_arch_17",
+      "y": 270
+    },
+    "facing=north,form=18": {
+      "model": "astral_industries:block/monolith_arch_18"
+    },
+    "facing=east,form=18": {
+      "model": "astral_industries:block/monolith_arch_18",
+      "y": 90
+    },
+    "facing=south,form=18": {
+      "model": "astral_industries:block/monolith_arch_18",
+      "y": 180
+    },
+    "facing=west,form=18": {
+      "model": "astral_industries:block/monolith_arch_18",
+      "y": 270
+    },
+    "facing=north,form=19": {
+      "model": "astral_industries:block/monolith_arch_19"
+    },
+    "facing=east,form=19": {
+      "model": "astral_industries:block/monolith_arch_19",
+      "y": 90
+    },
+    "facing=south,form=19": {
+      "model": "astral_industries:block/monolith_arch_19",
+      "y": 180
+    },
+    "facing=west,form=19": {
+      "model": "astral_industries:block/monolith_arch_19",
+      "y": 270
+    },
+    "facing=north,form=20": {
+      "model": "astral_industries:block/monolith_arch_20"
+    },
+    "facing=east,form=20": {
+      "model": "astral_industries:block/monolith_arch_20",
+      "y": 90
+    },
+    "facing=south,form=20": {
+      "model": "astral_industries:block/monolith_arch_20",
+      "y": 180
+    },
+    "facing=west,form=20": {
+      "model": "astral_industries:block/monolith_arch_20",
+      "y": 270
+    },
+    "facing=north,form=21": {
+      "model": "astral_industries:block/monolith_arch_21"
+    },
+    "facing=east,form=21": {
+      "model": "astral_industries:block/monolith_arch_21",
+      "y": 90
+    },
+    "facing=south,form=21": {
+      "model": "astral_industries:block/monolith_arch_21",
+      "y": 180
+    },
+    "facing=west,form=21": {
+      "model": "astral_industries:block/monolith_arch_21",
+      "y": 270
+    },
+    "facing=north,form=22": {
+      "model": "astral_industries:block/monolith_arch_22"
+    },
+    "facing=east,form=22": {
+      "model": "astral_industries:block/monolith_arch_22",
+      "y": 90
+    },
+    "facing=south,form=22": {
+      "model": "astral_industries:block/monolith_arch_22",
+      "y": 180
+    },
+    "facing=west,form=22": {
+      "model": "astral_industries:block/monolith_arch_22",
+      "y": 270
+    },
+    "facing=north,form=23": {
+      "model": "astral_industries:block/monolith_arch_23"
+    },
+    "facing=east,form=23": {
+      "model": "astral_industries:block/monolith_arch_23",
+      "y": 90
+    },
+    "facing=south,form=23": {
+      "model": "astral_industries:block/monolith_arch_23",
+      "y": 180
+    },
+    "facing=west,form=23": {
+      "model": "astral_industries:block/monolith_arch_23",
+      "y": 270
+    },
+    "facing=north,form=24": {
+      "model": "astral_industries:block/monolith_arch_24"
+    },
+    "facing=east,form=24": {
+      "model": "astral_industries:block/monolith_arch_24",
+      "y": 90
+    },
+    "facing=south,form=24": {
+      "model": "astral_industries:block/monolith_arch_24",
+      "y": 180
+    },
+    "facing=west,form=24": {
+      "model": "astral_industries:block/monolith_arch_24",
+      "y": 270
+    },
+    "facing=north,form=25": {
+      "model": "astral_industries:block/monolith_arch_25"
+    },
+    "facing=east,form=25": {
+      "model": "astral_industries:block/monolith_arch_25",
+      "y": 90
+    },
+    "facing=south,form=25": {
+      "model": "astral_industries:block/monolith_arch_25",
+      "y": 180
+    },
+    "facing=west,form=25": {
+      "model": "astral_industries:block/monolith_arch_25",
+      "y": 270
+    },
+    "facing=north,form=26": {
+      "model": "astral_industries:block/monolith_arch_26"
+    },
+    "facing=east,form=26": {
+      "model": "astral_industries:block/monolith_arch_26",
+      "y": 90
+    },
+    "facing=south,form=26": {
+      "model": "astral_industries:block/monolith_arch_26",
+      "y": 180
+    },
+    "facing=west,form=26": {
+      "model": "astral_industries:block/monolith_arch_26",
+      "y": 270
+    },
+    "facing=north,form=27": {
+      "model": "astral_industries:block/monolith_arch_27"
+    },
+    "facing=east,form=27": {
+      "model": "astral_industries:block/monolith_arch_27",
+      "y": 90
+    },
+    "facing=south,form=27": {
+      "model": "astral_industries:block/monolith_arch_27",
+      "y": 180
+    },
+    "facing=west,form=27": {
+      "model": "astral_industries:block/monolith_arch_27",
+      "y": 270
+    },
+    "facing=north,form=28": {
+      "model": "astral_industries:block/monolith_arch_28"
+    },
+    "facing=east,form=28": {
+      "model": "astral_industries:block/monolith_arch_28",
+      "y": 90
+    },
+    "facing=south,form=28": {
+      "model": "astral_industries:block/monolith_arch_28",
+      "y": 180
+    },
+    "facing=west,form=28": {
+      "model": "astral_industries:block/monolith_arch_28",
+      "y": 270
+    },
+    "facing=north,form=29": {
+      "model": "astral_industries:block/monolith_arch_29"
+    },
+    "facing=east,form=29": {
+      "model": "astral_industries:block/monolith_arch_29",
+      "y": 90
+    },
+    "facing=south,form=29": {
+      "model": "astral_industries:block/monolith_arch_29",
+      "y": 180
+    },
+    "facing=west,form=29": {
+      "model": "astral_industries:block/monolith_arch_29",
+      "y": 270
+    },
+    "facing=north,form=30": {
+      "model": "astral_industries:block/monolith_arch_30"
+    },
+    "facing=east,form=30": {
+      "model": "astral_industries:block/monolith_arch_30",
+      "y": 90
+    },
+    "facing=south,form=30": {
+      "model": "astral_industries:block/monolith_arch_30",
+      "y": 180
+    },
+    "facing=west,form=30": {
+      "model": "astral_industries:block/monolith_arch_30",
+      "y": 270
+    },
+    "facing=north,form=31": {
+      "model": "astral_industries:block/monolith_arch_31"
+    },
+    "facing=east,form=31": {
+      "model": "astral_industries:block/monolith_arch_31",
+      "y": 90
+    },
+    "facing=south,form=31": {
+      "model": "astral_industries:block/monolith_arch_31",
+      "y": 180
+    },
+    "facing=west,form=31": {
+      "model": "astral_industries:block/monolith_arch_31",
+      "y": 270
+    },
+    "facing=north,form=32": {
+      "model": "astral_industries:block/monolith_arch_32"
+    },
+    "facing=east,form=32": {
+      "model": "astral_industries:block/monolith_arch_32",
+      "y": 90
+    },
+    "facing=south,form=32": {
+      "model": "astral_industries:block/monolith_arch_32",
+      "y": 180
+    },
+    "facing=west,form=32": {
+      "model": "astral_industries:block/monolith_arch_32",
+      "y": 270
+    },
+    "facing=north,form=33": {
+      "model": "astral_industries:block/monolith_arch_33"
+    },
+    "facing=east,form=33": {
+      "model": "astral_industries:block/monolith_arch_33",
+      "y": 90
+    },
+    "facing=south,form=33": {
+      "model": "astral_industries:block/monolith_arch_33",
+      "y": 180
+    },
+    "facing=west,form=33": {
+      "model": "astral_industries:block/monolith_arch_33",
+      "y": 270
+    },
+    "facing=north,form=34": {
+      "model": "astral_industries:block/monolith_arch_34"
+    },
+    "facing=east,form=34": {
+      "model": "astral_industries:block/monolith_arch_34",
+      "y": 90
+    },
+    "facing=south,form=34": {
+      "model": "astral_industries:block/monolith_arch_34",
+      "y": 180
+    },
+    "facing=west,form=34": {
+      "model": "astral_industries:block/monolith_arch_34",
+      "y": 270
+    },
+    "facing=north,form=35": {
+      "model": "astral_industries:block/monolith_arch_35"
+    },
+    "facing=east,form=35": {
+      "model": "astral_industries:block/monolith_arch_35",
+      "y": 90
+    },
+    "facing=south,form=35": {
+      "model": "astral_industries:block/monolith_arch_35",
+      "y": 180
+    },
+    "facing=west,form=35": {
+      "model": "astral_industries:block/monolith_arch_35",
+      "y": 270
+    },
+    "facing=north,form=36": {
+      "model": "astral_industries:block/monolith_arch_36"
+    },
+    "facing=east,form=36": {
+      "model": "astral_industries:block/monolith_arch_36",
+      "y": 90
+    },
+    "facing=south,form=36": {
+      "model": "astral_industries:block/monolith_arch_36",
+      "y": 180
+    },
+    "facing=west,form=36": {
+      "model": "astral_industries:block/monolith_arch_36",
+      "y": 270
+    },
+    "facing=north,form=37": {
+      "model": "astral_industries:block/monolith_arch_37"
+    },
+    "facing=east,form=37": {
+      "model": "astral_industries:block/monolith_arch_37",
+      "y": 90
+    },
+    "facing=south,form=37": {
+      "model": "astral_industries:block/monolith_arch_37",
+      "y": 180
+    },
+    "facing=west,form=37": {
+      "model": "astral_industries:block/monolith_arch_37",
+      "y": 270
+    },
+    "facing=north,form=38": {
+      "model": "astral_industries:block/monolith_arch_38"
+    },
+    "facing=east,form=38": {
+      "model": "astral_industries:block/monolith_arch_38",
+      "y": 90
+    },
+    "facing=south,form=38": {
+      "model": "astral_industries:block/monolith_arch_38",
+      "y": 180
+    },
+    "facing=west,form=38": {
+      "model": "astral_industries:block/monolith_arch_38",
+      "y": 270
+    },
+    "facing=north,form=39": {
+      "model": "astral_industries:block/monolith_arch_39"
+    },
+    "facing=east,form=39": {
+      "model": "astral_industries:block/monolith_arch_39",
+      "y": 90
+    },
+    "facing=south,form=39": {
+      "model": "astral_industries:block/monolith_arch_39",
+      "y": 180
+    },
+    "facing=west,form=39": {
+      "model": "astral_industries:block/monolith_arch_39",
+      "y": 270
+    },
+    "facing=north,form=40": {
+      "model": "astral_industries:block/monolith_arch_40"
+    },
+    "facing=east,form=40": {
+      "model": "astral_industries:block/monolith_arch_40",
+      "y": 90
+    },
+    "facing=south,form=40": {
+      "model": "astral_industries:block/monolith_arch_40",
+      "y": 180
+    },
+    "facing=west,form=40": {
+      "model": "astral_industries:block/monolith_arch_40",
+      "y": 270
+    },
+    "facing=north,form=41": {
+      "model": "astral_industries:block/monolith_arch_41"
+    },
+    "facing=east,form=41": {
+      "model": "astral_industries:block/monolith_arch_41",
+      "y": 90
+    },
+    "facing=south,form=41": {
+      "model": "astral_industries:block/monolith_arch_41",
+      "y": 180
+    },
+    "facing=west,form=41": {
+      "model": "astral_industries:block/monolith_arch_41",
+      "y": 270
+    },
+    "facing=north,form=42": {
+      "model": "astral_industries:block/monolith_arch_42"
+    },
+    "facing=east,form=42": {
+      "model": "astral_industries:block/monolith_arch_42",
+      "y": 90
+    },
+    "facing=south,form=42": {
+      "model": "astral_industries:block/monolith_arch_42",
+      "y": 180
+    },
+    "facing=west,form=42": {
+      "model": "astral_industries:block/monolith_arch_42",
+      "y": 270
+    },
+    "facing=north,form=43": {
+      "model": "astral_industries:block/monolith_arch_43"
+    },
+    "facing=east,form=43": {
+      "model": "astral_industries:block/monolith_arch_43",
+      "y": 90
+    },
+    "facing=south,form=43": {
+      "model": "astral_industries:block/monolith_arch_43",
+      "y": 180
+    },
+    "facing=west,form=43": {
+      "model": "astral_industries:block/monolith_arch_43",
+      "y": 270
+    },
+    "facing=north,form=44": {
+      "model": "astral_industries:block/monolith_arch_44"
+    },
+    "facing=east,form=44": {
+      "model": "astral_industries:block/monolith_arch_44",
+      "y": 90
+    },
+    "facing=south,form=44": {
+      "model": "astral_industries:block/monolith_arch_44",
+      "y": 180
+    },
+    "facing=west,form=44": {
+      "model": "astral_industries:block/monolith_arch_44",
+      "y": 270
+    },
+    "facing=north,form=45": {
+      "model": "astral_industries:block/monolith_arch_45"
+    },
+    "facing=east,form=45": {
+      "model": "astral_industries:block/monolith_arch_45",
+      "y": 90
+    },
+    "facing=south,form=45": {
+      "model": "astral_industries:block/monolith_arch_45",
+      "y": 180
+    },
+    "facing=west,form=45": {
+      "model": "astral_industries:block/monolith_arch_45",
+      "y": 270
+    },
+    "facing=north,form=46": {
+      "model": "astral_industries:block/monolith_arch_46"
+    },
+    "facing=east,form=46": {
+      "model": "astral_industries:block/monolith_arch_46",
+      "y": 90
+    },
+    "facing=south,form=46": {
+      "model": "astral_industries:block/monolith_arch_46",
+      "y": 180
+    },
+    "facing=west,form=46": {
+      "model": "astral_industries:block/monolith_arch_46",
+      "y": 270
+    },
+    "facing=north,form=47": {
+      "model": "astral_industries:block/monolith_arch_47"
+    },
+    "facing=east,form=47": {
+      "model": "astral_industries:block/monolith_arch_47",
+      "y": 90
+    },
+    "facing=south,form=47": {
+      "model": "astral_industries:block/monolith_arch_47",
+      "y": 180
+    },
+    "facing=west,form=47": {
+      "model": "astral_industries:block/monolith_arch_47",
+      "y": 270
+    },
+    "facing=north,form=48": {
+      "model": "astral_industries:block/monolith_arch_48"
+    },
+    "facing=east,form=48": {
+      "model": "astral_industries:block/monolith_arch_48",
+      "y": 90
+    },
+    "facing=south,form=48": {
+      "model": "astral_industries:block/monolith_arch_48",
+      "y": 180
+    },
+    "facing=west,form=48": {
+      "model": "astral_industries:block/monolith_arch_48",
+      "y": 270
+    },
+    "facing=north,form=49": {
+      "model": "astral_industries:block/monolith_arch_49"
+    },
+    "facing=east,form=49": {
+      "model": "astral_industries:block/monolith_arch_49",
+      "y": 90
+    },
+    "facing=south,form=49": {
+      "model": "astral_industries:block/monolith_arch_49",
+      "y": 180
+    },
+    "facing=west,form=49": {
+      "model": "astral_industries:block/monolith_arch_49",
+      "y": 270
+    },
+    "facing=north,form=50": {
+      "model": "astral_industries:block/monolith_arch_50"
+    },
+    "facing=east,form=50": {
+      "model": "astral_industries:block/monolith_arch_50",
+      "y": 90
+    },
+    "facing=south,form=50": {
+      "model": "astral_industries:block/monolith_arch_50",
+      "y": 180
+    },
+    "facing=west,form=50": {
+      "model": "astral_industries:block/monolith_arch_50",
+      "y": 270
+    },
+    "facing=north,form=51": {
+      "model": "astral_industries:block/monolith_arch_51"
+    },
+    "facing=east,form=51": {
+      "model": "astral_industries:block/monolith_arch_51",
+      "y": 90
+    },
+    "facing=south,form=51": {
+      "model": "astral_industries:block/monolith_arch_51",
+      "y": 180
+    },
+    "facing=west,form=51": {
+      "model": "astral_industries:block/monolith_arch_51",
+      "y": 270
+    },
+    "facing=north,form=52": {
+      "model": "astral_industries:block/monolith_arch_52"
+    },
+    "facing=east,form=52": {
+      "model": "astral_industries:block/monolith_arch_52",
+      "y": 90
+    },
+    "facing=south,form=52": {
+      "model": "astral_industries:block/monolith_arch_52",
+      "y": 180
+    },
+    "facing=west,form=52": {
+      "model": "astral_industries:block/monolith_arch_52",
+      "y": 270
+    },
+    "facing=north,form=53": {
+      "model": "astral_industries:block/monolith_arch_53"
+    },
+    "facing=east,form=53": {
+      "model": "astral_industries:block/monolith_arch_53",
+      "y": 90
+    },
+    "facing=south,form=53": {
+      "model": "astral_industries:block/monolith_arch_53",
+      "y": 180
+    },
+    "facing=west,form=53": {
+      "model": "astral_industries:block/monolith_arch_53",
+      "y": 270
+    },
+    "facing=north,form=54": {
+      "model": "astral_industries:block/monolith_arch_54"
+    },
+    "facing=east,form=54": {
+      "model": "astral_industries:block/monolith_arch_54",
+      "y": 90
+    },
+    "facing=south,form=54": {
+      "model": "astral_industries:block/monolith_arch_54",
+      "y": 180
+    },
+    "facing=west,form=54": {
+      "model": "astral_industries:block/monolith_arch_54",
+      "y": 270
+    },
+    "facing=north,form=55": {
+      "model": "astral_industries:block/monolith_arch_55"
+    },
+    "facing=east,form=55": {
+      "model": "astral_industries:block/monolith_arch_55",
+      "y": 90
+    },
+    "facing=south,form=55": {
+      "model": "astral_industries:block/monolith_arch_55",
+      "y": 180
+    },
+    "facing=west,form=55": {
+      "model": "astral_industries:block/monolith_arch_55",
+      "y": 270
+    },
+    "facing=north,form=56": {
+      "model": "astral_industries:block/monolith_arch_56"
+    },
+    "facing=east,form=56": {
+      "model": "astral_industries:block/monolith_arch_56",
+      "y": 90
+    },
+    "facing=south,form=56": {
+      "model": "astral_industries:block/monolith_arch_56",
+      "y": 180
+    },
+    "facing=west,form=56": {
+      "model": "astral_industries:block/monolith_arch_56",
+      "y": 270
+    },
+    "facing=north,form=57": {
+      "model": "astral_industries:block/monolith_arch_57"
+    },
+    "facing=east,form=57": {
+      "model": "astral_industries:block/monolith_arch_57",
+      "y": 90
+    },
+    "facing=south,form=57": {
+      "model": "astral_industries:block/monolith_arch_57",
+      "y": 180
+    },
+    "facing=west,form=57": {
+      "model": "astral_industries:block/monolith_arch_57",
+      "y": 270
+    },
+    "facing=north,form=58": {
+      "model": "astral_industries:block/monolith_arch_58"
+    },
+    "facing=east,form=58": {
+      "model": "astral_industries:block/monolith_arch_58",
+      "y": 90
+    },
+    "facing=south,form=58": {
+      "model": "astral_industries:block/monolith_arch_58",
+      "y": 180
+    },
+    "facing=west,form=58": {
+      "model": "astral_industries:block/monolith_arch_58",
+      "y": 270
+    },
+    "facing=north,form=59": {
+      "model": "astral_industries:block/monolith_arch_59"
+    },
+    "facing=east,form=59": {
+      "model": "astral_industries:block/monolith_arch_59",
+      "y": 90
+    },
+    "facing=south,form=59": {
+      "model": "astral_industries:block/monolith_arch_59",
+      "y": 180
+    },
+    "facing=west,form=59": {
+      "model": "astral_industries:block/monolith_arch_59",
+      "y": 270
+    },
+    "facing=north,form=60": {
+      "model": "astral_industries:block/monolith_arch_60"
+    },
+    "facing=east,form=60": {
+      "model": "astral_industries:block/monolith_arch_60",
+      "y": 90
+    },
+    "facing=south,form=60": {
+      "model": "astral_industries:block/monolith_arch_60",
+      "y": 180
+    },
+    "facing=west,form=60": {
+      "model": "astral_industries:block/monolith_arch_60",
+      "y": 270
+    },
+    "facing=north,form=61": {
+      "model": "astral_industries:block/monolith_arch_61"
+    },
+    "facing=east,form=61": {
+      "model": "astral_industries:block/monolith_arch_61",
+      "y": 90
+    },
+    "facing=south,form=61": {
+      "model": "astral_industries:block/monolith_arch_61",
+      "y": 180
+    },
+    "facing=west,form=61": {
+      "model": "astral_industries:block/monolith_arch_61",
+      "y": 270
+    },
+    "facing=north,form=62": {
+      "model": "astral_industries:block/monolith_arch_62"
+    },
+    "facing=east,form=62": {
+      "model": "astral_industries:block/monolith_arch_62",
+      "y": 90
+    },
+    "facing=south,form=62": {
+      "model": "astral_industries:block/monolith_arch_62",
+      "y": 180
+    },
+    "facing=west,form=62": {
+      "model": "astral_industries:block/monolith_arch_62",
+      "y": 270
+    },
+    "facing=north,form=63": {
+      "model": "astral_industries:block/monolith_arch_63"
+    },
+    "facing=east,form=63": {
+      "model": "astral_industries:block/monolith_arch_63",
+      "y": 90
+    },
+    "facing=south,form=63": {
+      "model": "astral_industries:block/monolith_arch_63",
+      "y": 180
+    },
+    "facing=west,form=63": {
+      "model": "astral_industries:block/monolith_arch_63",
+      "y": 270
+    },
+    "facing=north,form=64": {
+      "model": "astral_industries:block/monolith_arch_64"
+    },
+    "facing=east,form=64": {
+      "model": "astral_industries:block/monolith_arch_64",
+      "y": 90
+    },
+    "facing=south,form=64": {
+      "model": "astral_industries:block/monolith_arch_64",
+      "y": 180
+    },
+    "facing=west,form=64": {
+      "model": "astral_industries:block/monolith_arch_64",
+      "y": 270
+    },
+    "facing=north,form=65": {
+      "model": "astral_industries:block/monolith_arch_65"
+    },
+    "facing=east,form=65": {
+      "model": "astral_industries:block/monolith_arch_65",
+      "y": 90
+    },
+    "facing=south,form=65": {
+      "model": "astral_industries:block/monolith_arch_65",
+      "y": 180
+    },
+    "facing=west,form=65": {
+      "model": "astral_industries:block/monolith_arch_65",
+      "y": 270
+    },
+    "facing=north,form=66": {
+      "model": "astral_industries:block/monolith_arch_66"
+    },
+    "facing=east,form=66": {
+      "model": "astral_industries:block/monolith_arch_66",
+      "y": 90
+    },
+    "facing=south,form=66": {
+      "model": "astral_industries:block/monolith_arch_66",
+      "y": 180
+    },
+    "facing=west,form=66": {
+      "model": "astral_industries:block/monolith_arch_66",
+      "y": 270
+    },
+    "facing=north,form=67": {
+      "model": "astral_industries:block/monolith_arch_67"
+    },
+    "facing=east,form=67": {
+      "model": "astral_industries:block/monolith_arch_67",
+      "y": 90
+    },
+    "facing=south,form=67": {
+      "model": "astral_industries:block/monolith_arch_67",
+      "y": 180
+    },
+    "facing=west,form=67": {
+      "model": "astral_industries:block/monolith_arch_67",
+      "y": 270
+    },
+    "facing=north,form=68": {
+      "model": "astral_industries:block/monolith_arch_68"
+    },
+    "facing=east,form=68": {
+      "model": "astral_industries:block/monolith_arch_68",
+      "y": 90
+    },
+    "facing=south,form=68": {
+      "model": "astral_industries:block/monolith_arch_68",
+      "y": 180
+    },
+    "facing=west,form=68": {
+      "model": "astral_industries:block/monolith_arch_68",
+      "y": 270
+    },
+    "facing=north,form=69": {
+      "model": "astral_industries:block/monolith_arch_69"
+    },
+    "facing=east,form=69": {
+      "model": "astral_industries:block/monolith_arch_69",
+      "y": 90
+    },
+    "facing=south,form=69": {
+      "model": "astral_industries:block/monolith_arch_69",
+      "y": 180
+    },
+    "facing=west,form=69": {
+      "model": "astral_industries:block/monolith_arch_69",
+      "y": 270
+    },
+    "facing=north,form=70": {
+      "model": "astral_industries:block/monolith_arch_70"
+    },
+    "facing=east,form=70": {
+      "model": "astral_industries:block/monolith_arch_70",
+      "y": 90
+    },
+    "facing=south,form=70": {
+      "model": "astral_industries:block/monolith_arch_70",
+      "y": 180
+    },
+    "facing=west,form=70": {
+      "model": "astral_industries:block/monolith_arch_70",
+      "y": 270
+    },
+    "facing=north,form=71": {
+      "model": "astral_industries:block/monolith_arch_71"
+    },
+    "facing=east,form=71": {
+      "model": "astral_industries:block/monolith_arch_71",
+      "y": 90
+    },
+    "facing=south,form=71": {
+      "model": "astral_industries:block/monolith_arch_71",
+      "y": 180
+    },
+    "facing=west,form=71": {
+      "model": "astral_industries:block/monolith_arch_71",
+      "y": 270
+    },
+    "facing=north,form=72": {
+      "model": "astral_industries:block/monolith_arch_72"
+    },
+    "facing=east,form=72": {
+      "model": "astral_industries:block/monolith_arch_72",
+      "y": 90
+    },
+    "facing=south,form=72": {
+      "model": "astral_industries:block/monolith_arch_72",
+      "y": 180
+    },
+    "facing=west,form=72": {
+      "model": "astral_industries:block/monolith_arch_72",
+      "y": 270
+    },
+    "facing=north,form=73": {
+      "model": "astral_industries:block/monolith_arch_73"
+    },
+    "facing=east,form=73": {
+      "model": "astral_industries:block/monolith_arch_73",
+      "y": 90
+    },
+    "facing=south,form=73": {
+      "model": "astral_industries:block/monolith_arch_73",
+      "y": 180
+    },
+    "facing=west,form=73": {
+      "model": "astral_industries:block/monolith_arch_73",
+      "y": 270
+    },
+    "facing=north,form=74": {
+      "model": "astral_industries:block/monolith_arch_74"
+    },
+    "facing=east,form=74": {
+      "model": "astral_industries:block/monolith_arch_74",
+      "y": 90
+    },
+    "facing=south,form=74": {
+      "model": "astral_industries:block/monolith_arch_74",
+      "y": 180
+    },
+    "facing=west,form=74": {
+      "model": "astral_industries:block/monolith_arch_74",
+      "y": 270
+    },
+    "facing=north,form=75": {
+      "model": "astral_industries:block/monolith_arch_75"
+    },
+    "facing=east,form=75": {
+      "model": "astral_industries:block/monolith_arch_75",
+      "y": 90
+    },
+    "facing=south,form=75": {
+      "model": "astral_industries:block/monolith_arch_75",
+      "y": 180
+    },
+    "facing=west,form=75": {
+      "model": "astral_industries:block/monolith_arch_75",
+      "y": 270
+    },
+    "facing=north,form=76": {
+      "model": "astral_industries:block/monolith_arch_76"
+    },
+    "facing=east,form=76": {
+      "model": "astral_industries:block/monolith_arch_76",
+      "y": 90
+    },
+    "facing=south,form=76": {
+      "model": "astral_industries:block/monolith_arch_76",
+      "y": 180
+    },
+    "facing=west,form=76": {
+      "model": "astral_industries:block/monolith_arch_76",
+      "y": 270
+    },
+    "facing=north,form=77": {
+      "model": "astral_industries:block/monolith_arch_77"
+    },
+    "facing=east,form=77": {
+      "model": "astral_industries:block/monolith_arch_77",
+      "y": 90
+    },
+    "facing=south,form=77": {
+      "model": "astral_industries:block/monolith_arch_77",
+      "y": 180
+    },
+    "facing=west,form=77": {
+      "model": "astral_industries:block/monolith_arch_77",
+      "y": 270
+    },
+    "facing=north,form=78": {
+      "model": "astral_industries:block/monolith_arch_78"
+    },
+    "facing=east,form=78": {
+      "model": "astral_industries:block/monolith_arch_78",
+      "y": 90
+    },
+    "facing=south,form=78": {
+      "model": "astral_industries:block/monolith_arch_78",
+      "y": 180
+    },
+    "facing=west,form=78": {
+      "model": "astral_industries:block/monolith_arch_78",
+      "y": 270
+    },
+    "facing=north,form=79": {
+      "model": "astral_industries:block/monolith_arch_79"
+    },
+    "facing=east,form=79": {
+      "model": "astral_industries:block/monolith_arch_79",
+      "y": 90
+    },
+    "facing=south,form=79": {
+      "model": "astral_industries:block/monolith_arch_79",
+      "y": 180
+    },
+    "facing=west,form=79": {
+      "model": "astral_industries:block/monolith_arch_79",
+      "y": 270
+    },
+    "facing=north,form=80": {
+      "model": "astral_industries:block/monolith_arch_80"
+    },
+    "facing=east,form=80": {
+      "model": "astral_industries:block/monolith_arch_80",
+      "y": 90
+    },
+    "facing=south,form=80": {
+      "model": "astral_industries:block/monolith_arch_80",
+      "y": 180
+    },
+    "facing=west,form=80": {
+      "model": "astral_industries:block/monolith_arch_80",
+      "y": 270
+    },
+    "facing=north,form=81": {
+      "model": "astral_industries:block/monolith_arch_81"
+    },
+    "facing=east,form=81": {
+      "model": "astral_industries:block/monolith_arch_81",
+      "y": 90
+    },
+    "facing=south,form=81": {
+      "model": "astral_industries:block/monolith_arch_81",
+      "y": 180
+    },
+    "facing=west,form=81": {
+      "model": "astral_industries:block/monolith_arch_81",
+      "y": 270
+    },
+    "facing=north,form=82": {
+      "model": "astral_industries:block/monolith_arch_82"
+    },
+    "facing=east,form=82": {
+      "model": "astral_industries:block/monolith_arch_82",
+      "y": 90
+    },
+    "facing=south,form=82": {
+      "model": "astral_industries:block/monolith_arch_82",
+      "y": 180
+    },
+    "facing=west,form=82": {
+      "model": "astral_industries:block/monolith_arch_82",
+      "y": 270
+    },
+    "facing=north,form=83": {
+      "model": "astral_industries:block/monolith_arch_83"
+    },
+    "facing=east,form=83": {
+      "model": "astral_industries:block/monolith_arch_83",
+      "y": 90
+    },
+    "facing=south,form=83": {
+      "model": "astral_industries:block/monolith_arch_83",
+      "y": 180
+    },
+    "facing=west,form=83": {
+      "model": "astral_industries:block/monolith_arch_83",
+      "y": 270
+    },
+    "facing=north,form=84": {
+      "model": "astral_industries:block/monolith_arch_84"
+    },
+    "facing=east,form=84": {
+      "model": "astral_industries:block/monolith_arch_84",
+      "y": 90
+    },
+    "facing=south,form=84": {
+      "model": "astral_industries:block/monolith_arch_84",
+      "y": 180
+    },
+    "facing=west,form=84": {
+      "model": "astral_industries:block/monolith_arch_84",
+      "y": 270
+    },
+    "facing=north,form=85": {
+      "model": "astral_industries:block/monolith_arch_85"
+    },
+    "facing=east,form=85": {
+      "model": "astral_industries:block/monolith_arch_85",
+      "y": 90
+    },
+    "facing=south,form=85": {
+      "model": "astral_industries:block/monolith_arch_85",
+      "y": 180
+    },
+    "facing=west,form=85": {
+      "model": "astral_industries:block/monolith_arch_85",
+      "y": 270
+    },
+    "facing=north,form=86": {
+      "model": "astral_industries:block/monolith_arch_86"
+    },
+    "facing=east,form=86": {
+      "model": "astral_industries:block/monolith_arch_86",
+      "y": 90
+    },
+    "facing=south,form=86": {
+      "model": "astral_industries:block/monolith_arch_86",
+      "y": 180
+    },
+    "facing=west,form=86": {
+      "model": "astral_industries:block/monolith_arch_86",
+      "y": 270
+    },
+    "facing=north,form=87": {
+      "model": "astral_industries:block/monolith_arch_87"
+    },
+    "facing=east,form=87": {
+      "model": "astral_industries:block/monolith_arch_87",
+      "y": 90
+    },
+    "facing=south,form=87": {
+      "model": "astral_industries:block/monolith_arch_87",
+      "y": 180
+    },
+    "facing=west,form=87": {
+      "model": "astral_industries:block/monolith_arch_87",
+      "y": 270
+    },
+    "facing=north,form=88": {
+      "model": "astral_industries:block/monolith_arch_88"
+    },
+    "facing=east,form=88": {
+      "model": "astral_industries:block/monolith_arch_88",
+      "y": 90
+    },
+    "facing=south,form=88": {
+      "model": "astral_industries:block/monolith_arch_88",
+      "y": 180
+    },
+    "facing=west,form=88": {
+      "model": "astral_industries:block/monolith_arch_88",
+      "y": 270
+    }
+  }
+}

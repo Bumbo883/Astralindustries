@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astral_industries:block/xenotech_hull_corner"
+    },
+    "facing=east": {
+      "model": "astral_industries:block/xenotech_hull_corner",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astral_industries:block/xenotech_hull_corner",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astral_industries:block/xenotech_hull_corner",
+      "y": 270
+    }
+  }
+}

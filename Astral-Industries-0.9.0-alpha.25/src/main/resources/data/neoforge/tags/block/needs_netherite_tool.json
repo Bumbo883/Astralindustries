@@ -4,6 +4,8 @@
     "astral_industries:triton_crystal_ore",
     "astral_industries:proxima_crystal_ore",
     "astral_industries:frozen_nitrogen_deposit",
-    "astral_industries:superconductor_ore"
+    "astral_industries:superconductor_ore",
+    "astral_industries:xenoalloy_ore",
+    "astral_industries:resonant_crystal_cluster"
   ]
 }

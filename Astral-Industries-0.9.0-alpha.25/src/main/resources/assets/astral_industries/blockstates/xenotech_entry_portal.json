@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astral_industries:block/xenotech_entry_portal"
+    },
+    "facing=east": {
+      "model": "astral_industries:block/xenotech_entry_portal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astral_industries:block/xenotech_entry_portal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astral_industries:block/xenotech_entry_portal",
+      "y": 270
+    }
+  }
+}

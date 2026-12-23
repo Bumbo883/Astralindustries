@@ -49,6 +49,12 @@ public final class AstralIndustries {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 dev.astralindustries.orbit.PlanetaryMiningRules::onExplosionDetonate);
         dev.astralindustries.fauna.PlanetFauna.register(bus);
+        dev.astralindustries.proxima.ProximaDecor.register(bus);
+        dev.astralindustries.proxima.ProximaVault.register(bus);
+        dev.astralindustries.proxima.ProximaVaultSiteStructure.register(bus);
+        dev.astralindustries.proxima.ProximaResources.register(bus);
+        dev.astralindustries.proxima.ProximaLandscape.register(bus); dev.astralindustries.proxima.ProximaSiteStructure.register(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(dev.astralindustries.proxima.GraviticAnomaly::onLevelTick);
         AstralContent.register(bus);
         dev.astralindustries.industrial.PressRecipe.register(bus);
         dev.astralindustries.industrial.AlloyRecipe.register(bus);

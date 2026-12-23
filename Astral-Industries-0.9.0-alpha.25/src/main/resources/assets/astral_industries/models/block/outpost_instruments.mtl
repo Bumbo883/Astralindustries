@@ -1,0 +1,12 @@
+newmtl face
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #face
+newmtl frame
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #frame
+newmtl cap
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #cap

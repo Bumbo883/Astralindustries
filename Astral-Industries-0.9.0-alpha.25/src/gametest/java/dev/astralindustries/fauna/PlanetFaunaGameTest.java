@@ -30,7 +30,7 @@ public final class PlanetFaunaGameTest {
             var type = PlanetFauna.type(species);
             var entity = type.create(level, EntitySpawnReason.TRIGGERED);
             helper.assertTrue(entity != null && entity.species() == species, "Entity factory: " + species.id());
-            helper.assertTrue(entity.getMaxHealth() == species.health(), "Health: " + species.id());
+            helper.assertTrue(entity.getMaxHealth() == species.health(), "Health: " + species.id()); if(species==PlanetSpecies.VOID_GUARDIAN){ helper.assertTrue(entity.getHealth()==120.0F && entity.getMaxHealth()==120.0F,"Guardian full health"); helper.assertTrue(Math.abs(entity.getBbHeight()-3.1F)<.01F,"Guardian collision height");helper.assertTrue(Math.abs(entity.getScale()-3.1F/2.7F)<.001F,"Guardian proportional render scale"); }
             // PE-06.2: swimming fauna (Cryolume/Hunter) also flies without gravity, like the floater.
             helper.assertTrue(entity.isNoGravity() == (species == PlanetSpecies.AMBER_FLOATER || species.aquatic()),
                     "Only Titan's floater and swimming fauna should hover");
@@ -42,12 +42,19 @@ public final class PlanetFaunaGameTest {
                 // Sentinel and Custodian are structure-bound only: absent from every biome list by design.
                 // Two lunar species share the MOON habitat, so compare habitats, not enum identity.
                 boolean expectedInBiome = species.habitat() == habitat.habitat()
-                        && species != PlanetSpecies.LUNAR_SENTINEL && species != PlanetSpecies.VAULT_CUSTODIAN;
+                        && species != PlanetSpecies.LUNAR_SENTINEL && species != PlanetSpecies.VAULT_CUSTODIAN && species!=PlanetSpecies.VOID_GUARDIAN;
                 helper.assertTrue(list.unwrap().stream().anyMatch(entry -> entry.value().type() == type) == expectedInBiome,
                         "Biome spawn lists must keep " + species.id() + " exclusive to " + species.habitat());
             }
         }
 
+        var grazer=PlanetFauna.type(PlanetSpecies.PRISMATIC_GRAZER).create(level,EntitySpawnReason.TRIGGERED);
+        helper.assertTrue(grazer!=null && grazer.getTarget()==null && grazer.getMaxHealth()==22.0F,"Grazer is passive, correct health");
+        helper.assertTrue(grazer.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)==0.0,"Grazer does not attack");
+        helper.assertTrue(grazer.getMaxSpawnClusterSize()==1,"Grazer spawns alone");
+        var forest=biomes.getOrThrow(ResourceKey.create(Registries.BIOME,Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID,"proxima_crystal_fields"))).value();
+        helper.assertTrue(forest.getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.CREATURE).unwrap().stream().anyMatch(entry->entry.value().type()==PlanetFauna.type(PlanetSpecies.PRISMATIC_GRAZER)),"Grazer populated crystal forest");
+        grazer.discard();
         var triton = SurveyTarget.at(FlightSite.TRITON);
         var relay = triton.siteCenter(level.getSeed(), -3, 5);
         helper.assertTrue(PlanetSpecies.ICE_WARDEN.nearRelay(level.getSeed(), relay.atY(90)),

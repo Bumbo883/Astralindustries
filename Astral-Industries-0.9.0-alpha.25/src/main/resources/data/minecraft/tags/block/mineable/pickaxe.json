@@ -66,6 +66,26 @@
     "astral_industries:titan_depot_panel",
     "astral_industries:frozen_nitrogen_deposit",
     "astral_industries:superconductor_ore",
-    "astral_industries:triton_nitrogen_vent"
+    "astral_industries:triton_nitrogen_vent",
+    "astral_industries:ferric_exorock",
+    "astral_industries:prismatic_crystal",
+    "astral_industries:gravitic_stone",
+    "astral_industries:luminescent_veins",
+    "astral_industries:photonic_inlay",
+    "astral_industries:proxima_outpost_hull",
+    "astral_industries:monolith_rune",
+    "astral_industries:xenotech_lab_panel",
+    "astral_industries:xenotech_sample_display",
+    "astral_industries:proxima_vault_alloy_panel",
+    "astral_industries:xenoalloy_ore",
+    "astral_industries:resonant_crystal_cluster",
+    "astral_industries:outpost_hull_corner",
+    "astral_industries:outpost_hull_slope",
+    "astral_industries:outpost_antenna",
+    "astral_industries:outpost_arc_lamp",
+    "astral_industries:monolith_arch_stone",
+    "astral_industries:xenotech_hull_corner",
+    "astral_industries:xenotech_hull_slope",
+    "astral_industries:xenotech_wall_plate"
   ]
 }

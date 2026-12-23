@@ -60,6 +60,7 @@ Marcos abaixo são identificadores de planejamento, não números de release. Di
 | A05 | Scientific Discovery: telescópios, observatórios, dados e anomalias | A04 e progressão existente; descoberta sem RNG obrigatório |
 | A06 | Megastructure Engineering: Dyson/anel, entregas em lote e representação visual | A01–A05 conforme função; limites compartilhados e migração |
 | **PE** | **Planetary Exploration Overhaul (entre A06 e A07): PE-02/03 infraestrutura, PE-04–09 Lua→Próxima b um destino por vez, PE-10/11 consolidações, PE-12 integrações, PE-13 regressão** | A01 e A06; PE-00/01 já em A00/A01; PE-12 antes de A07; arte aprovada por asset |
+| **PEV** | **Planetary Visual Revitalization (after Alpha 31, before A07): Moon, Mars, Europa, Titan and Triton; terrain materials, decor and architecture, planet-specific visual identity** | Alpha 31 released/frozen; concept/art approval by planet, before/after real screenshots, survival, generation, migration and performance validation; preserve existing progression. |
 | A07 | Beyond the Event Horizon: EH-0 a EH-5, rota T6, cutscene, Eventide, ondas e cinco peças | A04–A06 e PE-12; buraco negro renderizado, retorno seguro e missão individual |
 | A08 | A.R.I.S.: EH-6 a EH-9, montagem na Terra, entidade, terminal, MK I–V, módulos, personalidade e mineração pós-missão | A02–A03 e A07; um por jogador; sem dependências circulares |
 | A09 | Astronomical Events: eventos dinâmicos, alertas A.R.I.S., oportunidades científicas | A04–A08; não bloquear a campanha ou destruir bases |

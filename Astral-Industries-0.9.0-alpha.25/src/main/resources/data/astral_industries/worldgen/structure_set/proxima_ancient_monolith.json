@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "astral_industries:proxima_ancient_monolith",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 11,
+    "salt": 18273642,
+    "exclusion_zone": {
+      "other_set": "astral_industries:proxima_expedition_sites",
+      "chunk_count": 5
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/outpost_hull_corner.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "all": "astral_industries:block/outpost_profile_metal",
+    "dark": "minecraft:block/polished_blackstone",
+    "cyan": "astral_industries:block/photonic_inlay",
+    "particle": "astral_industries:block/outpost_profile_metal"
+  }
+}

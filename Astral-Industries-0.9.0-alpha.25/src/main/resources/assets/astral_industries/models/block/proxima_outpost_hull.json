@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "astral_industries:block/outpost_profile_metal",
+    "particle": "astral_industries:block/outpost_profile_metal"
+  }
+}

@@ -23,6 +23,7 @@ public class RadioObservatoryBlock extends Block implements EntityBlock {
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof RadioObservatoryEntity observatory) {
+            dev.astralindustries.proxima.ProximaNarrative.outpost(serverPlayer,pos);
             serverPlayer.openMenu(new SimpleMenuProvider(
                     (id, inventory, owner) -> new CelestialDiscoveryMenu(id, inventory, observatory),
                     Component.translatable("screen.astral_industries.celestial_discovery")));
@@ -30,3 +31,4 @@ public class RadioObservatoryBlock extends Block implements EntityBlock {
         return InteractionResult.SUCCESS;
     }
 }
+

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "astral_industries:block/grav_vault_floor",
+    "particle": "astral_industries:block/grav_vault_floor"
+  }
+}

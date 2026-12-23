@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/resonant_crystal_cluster.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "all": "astral_industries:block/resonant_crystal_cluster",
+    "particle": "astral_industries:block/resonant_crystal_cluster"
+  }
+}

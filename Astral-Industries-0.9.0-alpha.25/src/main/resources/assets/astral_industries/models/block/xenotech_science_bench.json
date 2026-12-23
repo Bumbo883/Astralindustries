@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/outpost_science_bench.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "metal": "astral_industries:block/xeno_lab_metal",
+    "dark": "astral_industries:block/xeno_lab_dark",
+    "glass": "astral_industries:block/xeno_lab_cyan",
+    "particle": "astral_industries:block/xeno_lab_metal"
+  }
+}

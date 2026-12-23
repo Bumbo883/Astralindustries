@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "astral_industries:proxima_gravitational_vault",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 42,
+    "separation": 15,
+    "salt": 17352184,
+    "exclusion_zone": {
+      "other_set": "astral_industries:proxima_xenotech_lab",
+      "chunk_count": 7
+    }
+  }
+}

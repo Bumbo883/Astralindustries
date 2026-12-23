@@ -1,0 +1,7 @@
+package dev.astralindustries.proxima;
+import net.minecraft.core.BlockPos;import net.minecraft.network.chat.Component;import net.minecraft.server.level.ServerPlayer;import net.minecraft.world.InteractionResult;import net.minecraft.world.entity.player.Player;import net.minecraft.world.level.Level;import net.minecraft.world.level.BlockGetter;import net.minecraft.world.level.block.Block;import net.minecraft.world.level.block.state.BlockState;import net.minecraft.world.phys.BlockHitResult;import net.minecraft.world.phys.shapes.*;
+public final class MonolithReaderBlock extends Block {public MonolithReaderBlock(Properties p){super(p);}
+ public static boolean hasCore(BlockGetter l,BlockPos p){for(BlockPos q:BlockPos.betweenClosed(p.offset(-6,1,-6),p.offset(6,10,6)))if(l.getBlockState(q).is(ProximaDecor.CORE.get()))return true;return false;}
+ @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){return Shapes.or(Block.box(1,0,1,15,3,15),Block.box(4,3,4,12,12,12),Block.box(2,12,2,14,16,14));}
+ @Override protected InteractionResult useWithoutItem(BlockState s,Level l,BlockPos p,Player player,BlockHitResult h){if(player instanceof ServerPlayer server){boolean intact=hasCore(l,p);if(!intact||!ProximaNarrative.monolith(server,p))server.sendSystemMessage(Component.translatable(intact?"message.astral_industries.monolith_resonance":"message.astral_industries.monolith_no_core"));}return InteractionResult.SUCCESS;}
+}

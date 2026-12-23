@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "astral_industries:proxima_xenotech_lab",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 12,
+    "salt": 19283754,
+    "exclusion_zone": {
+      "other_set": "astral_industries:proxima_ancient_monolith",
+      "chunk_count": 5
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/xenotech_lab_panel_refined.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "face": "astral_industries:block/proxima_scientific_display",
+    "frame": "astral_industries:block/proxima_scientific_frame",
+    "cap": "astral_industries:block/proxima_scientific_cap",
+    "particle": "astral_industries:block/proxima_scientific_frame"
+  }
+}

@@ -115,7 +115,7 @@ public final class Machines {
     public static final DeferredBlock<MiningDroneBlock> MINING_DRONE = BLOCKS.registerBlock("mining_drone", MiningDroneBlock::new,
             p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<dev.astralindustries.orbit.RadioObservatoryBlock> RADIO_OBSERVATORY = BLOCKS.registerBlock("radio_observatory", dev.astralindustries.orbit.RadioObservatoryBlock::new,
-            p -> p.strength(3.5f).requiresCorrectToolForDrops());
+            p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<dev.astralindustries.orbit.OrbitalObservatoryBlock> ORBITAL_OBSERVATORY = BLOCKS.registerBlock("orbital_observatory", dev.astralindustries.orbit.OrbitalObservatoryBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops());
     public static final DeferredBlock<PlanetaryControllerBlock> PLANETARY_CONTROLLER = BLOCKS.registerBlock(

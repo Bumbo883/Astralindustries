@@ -1,0 +1,18 @@
+newmtl metal
+Kd 1 1 1
+map_Kd #metal
+newmtl dark
+Kd 1 1 1
+map_Kd #dark
+newmtl cyan
+Kd 1 1 1
+map_Kd #cyan
+newmtl glass
+Kd 1 1 1
+map_Kd #glass
+newmtl violet
+Kd 1 1 1
+map_Kd #violet
+newmtl screen
+Kd 1 1 1
+map_Kd #screen

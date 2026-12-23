@@ -24,7 +24,8 @@ public enum PlanetSpecies {
     // PE-06.2 deep-water fauna (approved boards): passive glowing Cryolume (sample by interaction,
     // 5-minute recovery) and the territorial Abyssal Hunter (16-block reach from its spawn point).
     CRYOLUME("cryolume", FlightSite.EUROPA, MobCategory.WATER_CREATURE, 1.9F, 1.7F, 8, 0.20, 0),
-    ABYSSAL_HUNTER("abyssal_hunter", FlightSite.EUROPA, MobCategory.MONSTER, 2.8F, 1.3F, 48, 0.36, 7), VAULT_CUSTODIAN("vault_custodian", FlightSite.TRITON, MobCategory.MONSTER, 1.90F, 3.0F, 60, 0.19, 7);
+    ABYSSAL_HUNTER("abyssal_hunter", FlightSite.EUROPA, MobCategory.MONSTER, 2.8F, 1.3F, 48, 0.36, 7), VAULT_CUSTODIAN("vault_custodian", FlightSite.TRITON, MobCategory.MONSTER, 1.90F, 3.0F, 60, 0.19, 7),
+    PRISMATIC_GRAZER("prismatic_grazer", FlightSite.PROXIMA_B, MobCategory.CREATURE, 1.50F, 1.50F, 22, 0.22, 0), VOID_GUARDIAN("void_guardian", FlightSite.PROXIMA_B, MobCategory.MONSTER, 1.30F, 2.70F, 120, 0.27, 8);
 
     private final String id;
     private final FlightSite habitat;
@@ -128,7 +129,7 @@ public enum PlanetSpecies {
         var state = level.getBlockState(pos.below());
         boolean surface = level.canSeeSky(pos);
         return switch (this) {
-            case BASALT_GRAZER -> surface && (state.is(Blocks.RED_SAND) || state.is(Blocks.RED_TERRACOTTA));
+            case PRISMATIC_GRAZER -> surface && (state.is(Blocks.BLACKSTONE) || state.is(dev.astralindustries.proxima.ProximaDecor.REGOLITH.get()) || state.is(dev.astralindustries.proxima.ProximaDecor.EXOROCK.get())); case BASALT_GRAZER -> surface && (state.is(Blocks.RED_SAND) || state.is(Blocks.RED_TERRACOTTA));
             case DUNE_BURROWER -> surface && state.is(Blocks.RED_SAND);
             case CRIMSON_STALKER -> (state.is(Blocks.RED_TERRACOTTA) || state.is(Blocks.BASALT))
                     && (!surface || level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
@@ -139,7 +140,7 @@ public enum PlanetSpecies {
             case ICE_WARDEN -> surface && (state.is(Blocks.PACKED_ICE) || state.is(Blocks.BLUE_ICE) || state.is(Blocks.SNOW_BLOCK))
                     && nearRelay(level.getLevel().getSeed(), pos);
             case REGOLITH_CRAWLER -> surface && (state.is(Machines.MOONSTONE.get()) || state.is(Blocks.SNOW_BLOCK));
-            case LUNAR_SENTINEL, VAULT_CUSTODIAN -> false;
+            case LUNAR_SENTINEL, VAULT_CUSTODIAN, VOID_GUARDIAN -> false;
             case CRYOLUME -> level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
                     && dev.astralindustries.europa.EuropaLabFeature.siteWithin(level.getLevel().getSeed(), pos, 48) != null;
             case ABYSSAL_HUNTER -> {

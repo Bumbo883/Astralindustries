@@ -39,3 +39,8 @@
 - A06 inc. 3 (AS-07): snapshot de megaestruturas no mapa estelar (`Dyson X/6 - Anel Y/50`) via slots do menu existente (sem canal novo). Print validado em jogo no Overworld após corrigir a fixture (o teste anterior tinha sido montado na dimensão orbital, sem chão) e o layout (y=218 cortado → y=196 sob o botão → y=172 livre). Evidência em `docs/release/a06-inc3/`. Suíte 52/52.
 - Próximo passo: fechamento do A06 após validação manual (print do mapa) ou próximo marco autorizado.
 - Bloqueios: nenhum técnico (Git CLI instalado via winget, escopo do instalador em Program Files).
+
+## Alpha 31 — The Proxima Expedition (2026-12-23)
+- Próxima b: identidade visual, biomas, árvores cristalinas, flora subterrânea e pulso gravitacional; xenoliga, cristal ressonante, Grazer e Void Guardian; posto, quatro monólitos determinísticos, laboratório e cofre único. Progresso pessoal, plano de localizações persistido e futura autorização de Eventide; rota indisponível.
+- Auditoria candidata: 115/115 GameTests, cinco seeds, modpack 201 JARs e jornada completa/reabertura, migração 2646 chunks planetários e 47 baús intactos, T6 ida/volta 42s cada. FPS normal, multiplayer simultâneo e dificuldade humana não verificados; mundos pré-gerados extensos podem exigir fallback de busca.
+- Próximo marco PEV após Alpha 31: revitalizar Lua, Marte, Europa, Titã e Tritão antes de Eventide; Próxima b congelada, identidade distinta e mecânicas preservadas. Um planeta de cada vez com conceito, capturas reais e regressão.

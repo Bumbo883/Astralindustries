@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astral_industries:block/proxima_vault_portal"
+    },
+    "facing=east": {
+      "model": "astral_industries:block/proxima_vault_portal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astral_industries:block/proxima_vault_portal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astral_industries:block/proxima_vault_portal",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,1 @@
+64ceaa2797381e3e437d58919df6235b985b4ec95c0f925a93274de355ee4be7  astral_industries-0.9.0-alpha.31.jar

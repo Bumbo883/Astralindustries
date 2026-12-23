@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "astral_industries:block/grav_vault_security_gate",
+    "particle": "astral_industries:block/grav_vault_security_gate"
+  },
+  "render_type": "minecraft:cutout"
+}

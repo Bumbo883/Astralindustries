@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/photonic_inlay_refined.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "face": "astral_industries:block/proxima_photonic_recess",
+    "frame": "astral_industries:block/proxima_photonic_frame",
+    "cap": "astral_industries:block/proxima_photonic_recess",
+    "particle": "astral_industries:block/proxima_photonic_frame"
+  }
+}

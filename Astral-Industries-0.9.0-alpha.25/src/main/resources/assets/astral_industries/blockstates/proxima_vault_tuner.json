@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "active=true,facing=north,open=true": {
+      "model": "astral_industries:block/proxima_vault_tuner"
+    },
+    "active=true,facing=north,open=false": {
+      "model": "astral_industries:block/proxima_vault_tuner"
+    },
+    "active=false,facing=north,open=true": {
+      "model": "astral_industries:block/proxima_vault_tuner"
+    },
+    "active=false,facing=north,open=false": {
+      "model": "astral_industries:block/proxima_vault_tuner"
+    },
+    "active=true,facing=east,open=true": {
+      "model": "astral_industries:block/proxima_vault_tuner",
+      "y": 90
+    },
+    "active=true,facing=east,open=false": {
+      "model": "astral_industries:block/proxima_vault_tuner",
+      "y": 90
+    },
+    "active=false,facing=east,open=true": {
+      "model": "astral_industries:block/proxima_vault_tuner",
+      "y": 90
+    },
+    "active=false,facing=east,open=false": {
+      "model": "astral_industries:block/proxima_vault_tuner",
+      "y": 90
+    },
+    "active=true,facing=south,open=true": {
+      "model": "astral_industries:block/proxima_vault_tuner",
+      "y": 180
+    },
+    "active=true,facing=south,open=false": {
+      "model": "astral_industries:block/proxima_vault_tuner",
+      "y": 180
+    },
+    "active=false,facing=south,open=true": {
+      "model": "astral_industries:block/proxima_vault_tuner",
+      "y": 180
+    },
+    "active=false,facing=south,open=false": {
+      "model": "astral_industries:block/proxima_vault_tuner",
+      "y": 180
+    },
+    "active=true,facing=west,open=true": {
+      "model": "astral_industries:block/proxima_vault_tuner",
+      "y": 270
+    },
+    "active=true,facing=west,open=false": {
+      "model": "astral_industries:block/proxima_vault_tuner",
+      "y": 270
+    },
+    "active=false,facing=west,open=true": {
+      "model": "astral_industries:block/proxima_vault_tuner",
+      "y": 270
+    },
+    "active=false,facing=west,open=false": {
+      "model": "astral_industries:block/proxima_vault_tuner",
+      "y": 270
+    }
+  }
+}
