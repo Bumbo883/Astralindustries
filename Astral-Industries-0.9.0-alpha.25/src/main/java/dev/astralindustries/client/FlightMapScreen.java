@@ -186,7 +186,9 @@ public final class FlightMapScreen extends AbstractContainerScreen<FlightMapMenu
         g.text(font, title, 10, 10, TEXT, false);
         if (menu.tier() == 0 || menu.origin() == null) return;
         g.text(font, text("origin", menu.origin().label(), menu.tier()), 12, 207, MUTED, false);
-        detail(g, text("megastructures", menu.dysonSectors(), menu.ringPairs()), 178, MUTED);
+        if (menu.dysonSectors() > 0 || menu.ringPairs() > 0) {
+            detailAt(g, text("megastructures", menu.dysonSectors(), menu.ringPairs()), 12, 219, 104, MUTED);
+        }
 
         FlightSite target = menu.destination(selected);
         Component name = target == null ? text(selected == FlightMapMenu.PRACTICE ? "practice" : "linked") : target.label();
@@ -215,23 +217,32 @@ public final class FlightMapScreen extends AbstractContainerScreen<FlightMapMenu
             return;
         }
         int currentFuel = menu.fuelAvailable(selected);
-        boolean sufficient = menu.hasDepartureFuel(selected);
-        detail(g, text(menu.usesCryogenic(selected) ? "cryogenic" : "standard",
-                currentFuel, menu.fuelCost(selected)), 145, sufficient ? TEXT : AMBER);
+        int oneWay = menu.fuelCost(selected);
         int roundTrip = menu.roundTripFuel(selected);
+        int departure = menu.departureFuel(selected);
+        boolean sufficient = menu.hasDepartureFuel(selected);
+        detail(g, text(menu.usesCryogenic(selected) ? "onboard_cryogenic" : "onboard_standard",
+                currentFuel), 145, sufficient ? TEXT : AMBER);
         if (roundTrip > 0) {
-            String key = menu.departureFuel(selected) > menu.fuelCost(selected) ? "departure_reserve" : "round_trip";
-            detail(g, text(key, roundTrip), 156, currentFuel >= roundTrip ? TEXT : AMBER);
+            detail(g, text("fuel_legs", oneWay, Math.max(0, roundTrip - oneWay)), 156,
+                    currentFuel >= roundTrip ? TEXT : AMBER);
+        } else {
+            detail(g, text("fuel_one_way", oneWay), 156, currentFuel >= oneWay ? TEXT : AMBER);
         }
+        detail(g, text("fuel_departure_minimum", departure), 167, sufficient ? TEXT : AMBER);
         if (menu.transitSeconds(selected) > 0) {
-            detail(g, text("transit", menu.transitSeconds(selected)), 167, TEXT);
+            detail(g, text("transit", menu.transitSeconds(selected)), 178, TEXT);
         }
     }
 
     private void detail(GuiGraphicsExtractor g, Component line, int y, int color) {
-        float scale = Math.min(1.0F, (float) DETAILS_WIDTH / Math.max(1, font.width(line)));
+        detailAt(g, line, DETAILS_X, y, DETAILS_WIDTH, color);
+    }
+
+    private void detailAt(GuiGraphicsExtractor g, Component line, int x, int y, int width, int color) {
+        float scale = Math.min(1.0F, (float) width / Math.max(1, font.width(line)));
         g.pose().pushMatrix();
-        g.pose().translate(DETAILS_X, y);
+        g.pose().translate(x, y);
         g.pose().scale(scale);
         g.text(font, line, 0, 0, color, false);
         g.pose().popMatrix();

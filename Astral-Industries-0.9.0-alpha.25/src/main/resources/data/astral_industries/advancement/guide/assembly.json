@@ -1,0 +1,48 @@
+{
+  "parent": "astral_industries:guide/plates",
+  "display": {
+    "icon": {
+      "id": "astral_industries:rocket_assembly_bench"
+    },
+    "title": {
+      "translate": "advancement.astral_industries.guide.assembly.title"
+    },
+    "description": {
+      "translate": "advancement.astral_industries.guide.assembly.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "astral_industries:rocket_assembly_bench"
+          }
+        ]
+      }
+    },
+    "has_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "astral_industries:rocket_launch_pad"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ],
+    [
+      "has_1"
+    ]
+  ]
+}

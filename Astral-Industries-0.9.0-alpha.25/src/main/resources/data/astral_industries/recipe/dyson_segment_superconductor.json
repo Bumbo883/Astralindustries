@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["PTP","RFS","PTP"],"key":{"P":"astral_industries:structural_alloy_plate","T":"astral_industries:triton_crystal","R":"astral_industries:refined_titan_compound","S":"astral_industries:superconducting_coil","F":"astral_industries:industrial_frame"},"result":{"id":"astral_industries:dyson_segment"}}

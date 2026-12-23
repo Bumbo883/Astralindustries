@@ -24,7 +24,9 @@
     ],
     [],
     [],
-    [],
+    [
+      "astral_industries:icy_moon_relief"
+    ],
     []
   ],
   "has_precipitation": false,

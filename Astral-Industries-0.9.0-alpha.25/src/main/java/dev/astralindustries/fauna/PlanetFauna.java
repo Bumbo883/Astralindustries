@@ -63,7 +63,7 @@ public final class PlanetFauna {
                         // Sentinel: NATURAL spawns (incl. structure spawn_overrides, which vanilla
                         // consults under NATURAL) are eligible ONLY inside the four approved lunar
                         // installations; deliberate QA invocation (command/egg) stays possible.
-                        if (species == PlanetSpecies.LUNAR_SENTINEL) {
+                        if (species == PlanetSpecies.VAULT_CUSTODIAN) return reason == net.minecraft.world.entity.EntitySpawnReason.EVENT || reason == net.minecraft.world.entity.EntitySpawnReason.COMMAND || reason == net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE; if (species == PlanetSpecies.LUNAR_SENTINEL) {
                             if (reason == net.minecraft.world.entity.EntitySpawnReason.NATURAL) {
                                 return level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
                                         && level.getLevel() instanceof net.minecraft.server.level.ServerLevel server
@@ -73,6 +73,16 @@ public final class PlanetFauna {
                                     || reason == net.minecraft.world.entity.EntitySpawnReason.COMMAND
                                     || reason == net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED
                                     || reason == net.minecraft.world.entity.EntitySpawnReason.EVENT;
+                        }
+                        if (species == PlanetSpecies.REGOLITH_CRAWLER
+                                && (reason == net.minecraft.world.entity.EntitySpawnReason.NATURAL
+                                    || reason == net.minecraft.world.entity.EntitySpawnReason.CHUNK_GENERATION)) {
+                            // Worldgen may not have surrounding entities loaded yet; single-creature
+                            // biome groups and reduced chance also constrain those initial placements.
+                            return species.canSpawn(level, pos, random)
+                                    && random.nextFloat() < 0.25F
+                                    && (reason != net.minecraft.world.entity.EntitySpawnReason.NATURAL
+                                        || dev.astralindustries.moon.LunarAlienSpawns.hasCrawlerCapacity(level.getLevel(), pos));
                         }
                         return species.canSpawn(level, pos, random);
                     },

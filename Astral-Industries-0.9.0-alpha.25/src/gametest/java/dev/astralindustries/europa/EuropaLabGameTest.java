@@ -1,6 +1,7 @@
 package dev.astralindustries.europa;
 
 import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.industrial.VaultSecurity;
 import dev.astralindustries.fauna.PlanetFauna;
 import dev.astralindustries.fauna.PlanetFaunaEntity;
 import dev.astralindustries.fauna.PlanetSpecies;
@@ -100,7 +101,7 @@ public final class EuropaLabGameTest {
         assertIs(h, at(f, 8, 2, 6), Blocks.WATER, "corridor flooded");
         if (!level.getBlockState(at(f, 2, 1, 2)).isAir()) h.fail("antechamber must be dry air");
         if (!level.getBlockState(at(f, 9, 1, 11)).isAir()) h.fail("lab must be dry air");
-        if (!level.getBlockState(at(f, 17, 1, 10)).isAir()) h.fail("energy room must be dry air");
+        if (!level.getBlockState(at(f, 16, 1, 10)).isAir()) h.fail("energy room must be dry air");
         // audit regression: sealed east side + hatch cells untouched by the bridge water
         assertIs(h, at(f, 5, 2, 2), Blocks.PRISMARINE_BRICKS, "antechamber east wall");
         assertIs(h, at(f, 6, 6, 2), Blocks.PRISMARINE_BRICKS, "solid mass above the antechamber");
@@ -110,7 +111,31 @@ public final class EuropaLabGameTest {
         assertIs(h, at(f, 10, 1, 10), Machines.GENERATOR.get(), "mounted generator");
         assertIs(h, at(f, 11, 1, 10), Machines.CABLE.get(), "FE cable");
         assertIs(h, at(f, 12, 1, 10), Machines.LAB_CONSOLE.get(), "lab console");
-        assertIs(h, at(f, 19, 1, 9), Blocks.CHEST, "cryo chest");
+        BlockPos reward = EuropaLabFeature.researchReward(at(f, 12, 1, 10));
+        assertIs(h, reward, VaultSecurity.SEALED_CABINET.get(), "sealed research reward");
+        h.assertTrue(level.getBlockEntity(reward) == null, "sealed cabinet must not contain loot or inventory");
+        feet(h, reward.offset(-2, 0, 0), "research compartment approach");
+        int protectedCells = 0;
+        for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 2; dy++) for (int dz = -1; dz <= 1; dz++) {
+            BlockPos q = reward.offset(dx, dy, dz);
+            BlockState expected = EuropaLabFeature.researchRewardState(dx, dy, dz);
+            assertIs(h, q, expected.getBlock(), "protected compartment cell");
+            if (!expected.isAir() && !q.equals(reward)) {
+                protectedCells++;
+                h.assertTrue(expected.getDestroySpeed(level, q) < 0, "reward shell must be unmineable");
+            }
+            h.assertTrue((q.getX() >> 4) == (reward.getX() >> 4) && (q.getZ() >> 4) == (reward.getZ() >> 4),
+                    "reward shell and original chest must stay inside one chunk");
+        }
+        h.assertTrue(protectedCells == 34, "all six faces must be reinforced");
+        // At every possible chunk alignment, shifting the cabinet must keep its whole shell
+        // in the same chunk as the legacy chest (including negative coordinates).
+        for (int x = -32; x <= 32; x++) {
+            BlockPos c = new BlockPos(x - 7, 30, 12);
+            BlockPos shifted = EuropaLabFeature.researchReward(c);
+            for (int dx = -1; dx <= 1; dx++)
+                h.assertTrue(((shifted.getX() + dx) >> 4) == (x >> 4), "mixed old/new chunk reward conflict");
+        }
         // walkable feet: antechamber and lab floors
         feet(h, at(f, 2, 1, 2), "antechamber");
         feet(h, at(f, 9, 1, 11), "lab");
@@ -241,6 +266,15 @@ public final class EuropaLabGameTest {
         LabConsoleBlock.LabConsoleEntity c = (LabConsoleBlock.LabConsoleEntity) consoleBe;
         h.assertFalse(c.reactivated(), "lab starts dormant");
         h.assertTrue(c.stored() == 0, "console starts empty");
+        BlockPos reward = EuropaLabFeature.researchReward(c.getBlockPos());
+        ServerPlayer p1 = h.makeMockServerPlayerInLevel();
+        c.use(p1);
+        h.assertFalse(c.reactivated(), "powerless console must not reactivate");
+        assertIs(h, reward, VaultSecurity.SEALED_CABINET.get(), "powerless cabinet stays sealed");
+        h.assertTrue(level.getBlockEntity(reward) == null, "powerless reward has no loot");
+        // Simulate a partially generated/damaged shell before the legitimate activation.
+        BlockPos roof = reward.above(2);
+        put(h, roof, Blocks.AIR.defaultBlockState());
         // mounted generator is empty; 1 coal feeds the console through the cable to 1,000 FE
         var genBe = level.getBlockEntity(at(f, 10, 1, 10));
         if (!(genBe instanceof dev.astralindustries.industrial.MachineEntity gen)) h.fail("generator entity missing");
@@ -248,14 +282,20 @@ public final class EuropaLabGameTest {
         g.inventory().setItem(0, new ItemStack(Items.COAL));
         for (int i = 0; i < 40; i++) g.tick();
         if (c.stored() < LabConsoleBlock.REACTIVATION_FE) h.fail("1 coal must fill the console to 1,000 FE; FE=" + c.stored());
-        ServerPlayer p1 = h.makeMockServerPlayerInLevel();
         c.use(p1);
         h.assertTrue(c.reactivated(), "console must reactivate the lab");
         h.assertTrue((OrbitalProgress.europaBitmask(p1) & (1 << OrbitalProgress.EuropaObjective.LAB.ordinal())) != 0,
                 "first player must complete LAB");
         h.assertTrue(c.stored() == 0, "reactivation must spend the 1,000 FE");
+        assertIs(h, reward, VaultSecurity.SEALED_CABINET.get(), "incomplete shell must fail closed");
+        h.assertTrue(level.getBlockEntity(reward) == null, "incomplete shell must expose no loot");
+        put(h, roof, VaultSecurity.ALLOY.get().defaultBlockState());
+        c.use(p1);
+        assertIs(h, reward, Blocks.CHEST, "legitimate activation unlocks the intact research reward");
+        feet(h, reward.west(), "unlocked grille");
+        h.assertTrue(c.stored() == 0, "retry must not consume additional energy");
         // cryo chest: rolled once, guaranteed canister + 2 crystals
-        var chestBe = level.getBlockEntity(at(f, 19, 1, 9));
+        var chestBe = level.getBlockEntity(EuropaLabFeature.researchReward(at(f, 12, 1, 10)));
         if (!(chestBe instanceof ChestBlockEntity chest)) h.fail("cryo chest missing");
         ChestBlockEntity labChest = (ChestBlockEntity) chestBe;
         labChest.unpackLootTable(p1);
@@ -277,6 +317,18 @@ public final class EuropaLabGameTest {
         var loaded = net.minecraft.world.level.block.entity.BlockEntity.loadStatic(c.getBlockPos(), c.getBlockState(), tag, level.registryAccess());
         if (!(loaded instanceof LabConsoleBlock.LabConsoleEntity lc)) h.fail("console must reload");
         h.assertTrue(((LabConsoleBlock.LabConsoleEntity) loaded).reactivated(), "reactivated state must persist");
+        // Mining a legitimately opened chest cannot recreate loot on another consultation.
+        put(h, reward, Blocks.AIR.defaultBlockState());
+        c.use(p2);
+        h.assertTrue(state(h, reward).isAir(), "removed opened chest must not reappear");
+        // Existing ordinary legacy chests are also not replaced or given a new loot table.
+        put(h, reward, Blocks.CHEST.defaultBlockState());
+        var legacy = level.getBlockEntity(reward);
+        h.assertTrue(legacy instanceof ChestBlockEntity, "legacy chest setup");
+        ((ChestBlockEntity) legacy).setItem(0, new ItemStack(Items.COAL, 7));
+        c.use(p2);
+        h.assertTrue(level.getBlockEntity(reward) == legacy && ((ChestBlockEntity) legacy).getItem(0).getCount() == 7,
+                "consulting a legacy chest must leave its contents untouched");
         // antechamber chest: fixed ice/bread/salts before reactivation
         var anteBe = level.getBlockEntity(at(f, 4, 1, 0));
         if (!(anteBe instanceof ChestBlockEntity ante)) h.fail("antechamber chest missing");
@@ -518,6 +570,11 @@ public final class EuropaLabGameTest {
                 h.fail("chunk slices differ from the one-pass layout at " + (x0 + i / (ny * nz)) + ","
                         + (y0 + (i / nz) % ny) + "," + (z0 + i % nz) + ": " + sliced[i] + " vs " + whole[i]);
         // water route: pool -> tunnel end above the hatch, and back
+        int shaftTop = Math.max(tunnelY + 3, poolTop + 4);
+        assertIs(h, new BlockPos(shaftX, shaftTop, tunnelZ - 1), Blocks.SEA_LANTERN, "shaft north anti-freeze light");
+        assertIs(h, new BlockPos(shaftX, shaftTop, tunnelZ + 2), Blocks.SEA_LANTERN, "shaft south anti-freeze light");
+        for (int z = tunnelZ; z <= tunnelZ + 1; z++)
+            assertIs(h, new BlockPos(shaftX, shaftTop, z), Blocks.WATER, "shaft exit remains open water");
         BlockPos pool = new BlockPos(shaftX, poolTop, tunnelZ);
         BlockPos tunnelEnd = new BlockPos(labX + 2, tunnelY, tunnelZ);
         BlockPos min = new BlockPos(shaftX, Math.min(tunnelY, poolTop) - 1, tunnelZ);

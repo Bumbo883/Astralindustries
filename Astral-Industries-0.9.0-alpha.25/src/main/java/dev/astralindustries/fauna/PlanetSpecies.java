@@ -24,7 +24,7 @@ public enum PlanetSpecies {
     // PE-06.2 deep-water fauna (approved boards): passive glowing Cryolume (sample by interaction,
     // 5-minute recovery) and the territorial Abyssal Hunter (16-block reach from its spawn point).
     CRYOLUME("cryolume", FlightSite.EUROPA, MobCategory.WATER_CREATURE, 1.9F, 1.7F, 8, 0.20, 0),
-    ABYSSAL_HUNTER("abyssal_hunter", FlightSite.EUROPA, MobCategory.MONSTER, 2.8F, 1.3F, 48, 0.36, 7);
+    ABYSSAL_HUNTER("abyssal_hunter", FlightSite.EUROPA, MobCategory.MONSTER, 2.8F, 1.3F, 48, 0.36, 7), VAULT_CUSTODIAN("vault_custodian", FlightSite.TRITON, MobCategory.MONSTER, 1.90F, 3.0F, 60, 0.19, 7);
 
     private final String id;
     private final FlightSite habitat;
@@ -139,7 +139,7 @@ public enum PlanetSpecies {
             case ICE_WARDEN -> surface && (state.is(Blocks.PACKED_ICE) || state.is(Blocks.BLUE_ICE) || state.is(Blocks.SNOW_BLOCK))
                     && nearRelay(level.getLevel().getSeed(), pos);
             case REGOLITH_CRAWLER -> surface && (state.is(Machines.MOONSTONE.get()) || state.is(Blocks.SNOW_BLOCK));
-            case LUNAR_SENTINEL -> false;
+            case LUNAR_SENTINEL, VAULT_CUSTODIAN -> false;
             case CRYOLUME -> level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
                     && dev.astralindustries.europa.EuropaLabFeature.siteWithin(level.getLevel().getSeed(), pos, 48) != null;
             case ABYSSAL_HUNTER -> {

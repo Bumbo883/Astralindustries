@@ -25,8 +25,11 @@ public final class FluidNetwork {
             props -> props.strength(2.5F).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<FluidTankBlock> TANK = BLOCKS.registerBlock("fluid_tank", FluidTankBlock::new,
             props -> props.strength(3.5F).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<FluidTankBlock> REINFORCED_TANK = BLOCKS.registerBlock(
+            "reinforced_fluid_tank", FluidTankBlock::new,
+            props -> props.strength(4.5F).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidTankEntity>> TANK_ENTITY =
-            ENTITIES.register("fluid_tank", () -> new BlockEntityType<>(FluidTankEntity::new, TANK.get()));
+            ENTITIES.register("fluid_tank", () -> new BlockEntityType<>(FluidTankEntity::new, TANK.get(), REINFORCED_TANK.get()));
     static final DeferredHolder<DataComponentType<?>, DataComponentType<FluidStackTemplate>> TANK_CONTENTS =
             COMPONENTS.registerComponentType("tank_contents", builder ->
                     builder.persistent(FluidStackTemplate.CODEC).networkSynchronized(FluidStackTemplate.STREAM_CODEC));
@@ -39,6 +42,7 @@ public final class FluidNetwork {
         COMPONENTS.register(bus);
         AstralContent.ITEMS.registerSimpleBlockItem(PIPE, props -> props);
         AstralContent.ITEMS.registerSimpleBlockItem(TANK, props -> props.stacksTo(1));
+        AstralContent.ITEMS.registerSimpleBlockItem(REINFORCED_TANK, props -> props.stacksTo(1));
         bus.addListener(FluidNetwork::registerCapabilities);
         bus.addListener(FluidNetwork::addCreativeItems);
     }
@@ -51,6 +55,7 @@ public final class FluidNetwork {
         if (event.getTabKey().equals(AstralContent.TAB.getKey())) {
             event.accept(PIPE.get());
             event.accept(TANK.get());
+            event.accept(REINFORCED_TANK.get());
         }
     }
 }

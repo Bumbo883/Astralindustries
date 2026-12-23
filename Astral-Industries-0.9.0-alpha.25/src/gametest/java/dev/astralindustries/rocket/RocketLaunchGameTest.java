@@ -104,7 +104,7 @@ public final class RocketLaunchGameTest {
 
     static void board(GameTestHelper helper) {
         // Give the vehicle its own flight corridor, away from neighboring test fixtures.
-        BlockPos pad = new BlockPos(2, 145, flightLaneZ(helper));
+        BlockPos pad = new BlockPos(flightLaneX(helper), 145, flightLaneZ(helper));
         BlockPos absolute = helper.absolutePos(pad);
         setDeck(helper, pad, 3, Machines.ROCKET_LAUNCH_PAD.get());
         var player = helper.makeMockServerPlayerInLevel();
@@ -120,6 +120,7 @@ public final class RocketLaunchGameTest {
         helper.assertValueEqual(RocketItem.fuelLevel(rocket.getItem()), RocketLaunchPadBlock.FUEL_COST + 1,
                 "Deploying should not consume flight fuel");
         helper.runAfterDelay(5, () -> {
+            helper.assertTrue(helper.getLevel().isPositionEntityTicking(rocket.blockPosition()), "QA fixture must be in an entity-ticking chunk");
             var menu = openFlightMap(helper, player, rocket);
             player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(AstralContent.TRITON_CHART.get()));
             helper.assertFalse(menu.clickMenuButton(player, FlightSite.TRITON.ordinal()), "A T1 must reject Triton");
@@ -133,6 +134,12 @@ public final class RocketLaunchGameTest {
             player.connection.disconnect(net.minecraft.network.chat.Component.literal("GameTest complete"));
             helper.succeed();
         });
+    }
+
+    private static int flightLaneX(GameTestHelper helper) {
+        // A narrow test fixture only keeps its own chunks entity-ticking. Stay in the origin chunk
+        // even when the randomly placed fixture origin is at x=15.
+        return 8 - Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(), 16);
     }
 
     private static int flightLaneZ(GameTestHelper helper) {
@@ -183,7 +190,7 @@ public final class RocketLaunchGameTest {
     }
 
     static void revalidateLaunchDeck(GameTestHelper helper) {
-        BlockPos pad = new BlockPos(2, 205, flightLaneZ(helper));
+        BlockPos pad = new BlockPos(flightLaneX(helper), 205, flightLaneZ(helper));
         BlockPos corner = pad.offset(1, 0, 1);
         BlockPos absolute = helper.absolutePos(pad);
         setDeck(helper, pad, 3, Machines.ROCKET_LAUNCH_PAD.get());
@@ -197,6 +204,7 @@ public final class RocketLaunchGameTest {
         helper.assertTrue(usePad(helper, pad, player).consumesAction(), "The T1 should deploy on the complete deck");
         var rocket = helper.getLevel().getEntitiesOfClass(BoardableRocketEntity.class, new AABB(absolute)).getFirst();
         helper.runAfterDelay(5, () -> {
+            helper.assertTrue(helper.getLevel().isPositionEntityTicking(rocket.blockPosition()), "QA fixture must be in an entity-ticking chunk");
             var menu = openFlightMap(helper, player, rocket);
             helper.setBlock(corner, Blocks.AIR);
             helper.assertFalse(menu.clickMenuButton(player, FlightMapMenu.PRACTICE),

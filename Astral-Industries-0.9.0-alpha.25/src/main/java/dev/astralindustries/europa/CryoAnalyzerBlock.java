@@ -61,9 +61,24 @@ public final class CryoAnalyzerBlock extends Block implements EntityBlock {
                 return;
             }
             if (stored() < ANALYSIS_FE) { msg(player, "station_no_energy"); return; }
-            if (!takeCryolite(player)) { msg(player, "station_need_cryolite"); return; }
-            energy.set(stored() - ANALYSIS_FE);
             boolean firstHere = !chestUnlocked;
+            // A partial compartment must not consume the first analysis fee or expose loot.
+            if (firstHere && level instanceof ServerLevel server
+                    && !EuropaStationFeature.stationRewardReady(server, getBlockPos())) {
+                msg(player, "vault_integrity_required");
+                return;
+            }
+            if (!takeCryolite(player)) { msg(player, "station_need_cryolite"); return; }
+            if (firstHere && level instanceof ServerLevel server
+                    && !EuropaStationFeature.releaseStationReward(server, getBlockPos())) {
+                // Placement failed after preflight (e.g. an external block placement hook).
+                // Refund the consumed item and leave energy / analysis state unchanged.
+                ItemStack refund = new ItemStack(AstralContent.CRYOLITE.get());
+                if (!player.getInventory().add(refund)) player.drop(refund, false);
+                msg(player, "vault_integrity_required");
+                return;
+            }
+            energy.set(stored() - ANALYSIS_FE);
             chestUnlocked = true; // per structure: every station's first valid analysis opens its own chest
             boolean alreadyDone = (OrbitalProgress.europaBitmask(player)
                     & (1 << OrbitalProgress.EuropaObjective.STATION.ordinal())) != 0;

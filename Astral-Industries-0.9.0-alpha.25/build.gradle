@@ -2,7 +2,7 @@ plugins {
     id 'java'
     id 'net.neoforged.moddev' version '2.0.148'
 }
-version = '0.9.0-alpha.29'
+version = '0.9.0-alpha.30'
 group = 'dev.astralindustries'
 base { archivesName = 'astral_industries' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -25,7 +25,7 @@ neoForge {
     version = project.neo_version
     runs {
         client { client() }
-        server { server(); programArgument '--nogui' }
+        server { server(); programArgument '--nogui'; if (providers.gradleProperty('depotQa').isPresent()) gameDirectory = project.layout.projectDirectory.dir('depot-server-qa') }
         if (industrialTests) {
             gameTestServer {
                 type = 'gameTestServer'
@@ -41,3 +41,6 @@ tasks.named('downloadAssets') {
     // NeoForm can use the same Java 25 toolchain required by this project.
     javaExecutable = javaToolchains.launcherFor(java.toolchain).map { it.executablePath.asFile.absolutePath }
 }
+
+
+

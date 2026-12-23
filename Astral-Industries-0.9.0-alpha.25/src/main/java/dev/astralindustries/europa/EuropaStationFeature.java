@@ -1,6 +1,7 @@
 package dev.astralindustries.europa;
 
 import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.industrial.VaultSecurity;
 import dev.astralindustries.registry.Machines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -88,9 +89,15 @@ public final class EuropaStationFeature extends Feature<NoneFeatureConfiguration
         set(level, o, 2, base + 2, 1, Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState());
         // analyzer / manual O2 / chest / east port (port IS the east wall block: outside cables connect)
         set(level, o, 5, base + 1, 2, Machines.CRYO_ANALYZER.get().defaultBlockState());
-        set(level, o, 6, base + 1, 2, Blocks.COPPER_BLOCK.defaultBlockState());
-        set(level, o, 7, base + 1, 2, Machines.MANUAL_OXYGEN.get().defaultBlockState());
-        chest(level, new BlockPos(o.getX() + 8, base + 1, o.getZ() + 2), Direction.WEST, "chests/europa_cryo_station");
+        // Preserve the reward location, but replace the vulnerable loot-bearing chest with
+        // a six-face enclosure. The O2 unit and bench move slightly to keep its approach clear.
+        set(level, o, 5, base + 1, 1, Blocks.COPPER_BLOCK.defaultBlockState());
+        set(level, o, 6, base + 1, 1, Machines.MANUAL_OXYGEN.get().defaultBlockState());
+        BlockPos reward = new BlockPos(o.getX() + 8, base + 1, o.getZ() + 2);
+        // World generation always uses the station's chunk origin: x=7..9, z=1..3,
+        // so no adjacent old chunk receives the shell or a duplicate reward.
+        for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 2; dy++) for (int dz = -1; dz <= 1; dz++)
+            level.setBlock(reward.offset(dx, dy, dz), EuropaLabFeature.researchRewardState(dx, dy, dz), 3);
         set(level, o, 10, base + 1, 6, Machines.STATION_PORT.get().defaultBlockState());
         // status lamp above the port: amber (lit redstone lamp) without energy, swapped to the teal
         // lantern by the port while the station is powered (R8 board: indicator on the east wall)
@@ -134,9 +141,42 @@ public final class EuropaStationFeature extends Feature<NoneFeatureConfiguration
                         set(level, o, x, y, z, Blocks.PACKED_ICE.defaultBlockState());
             }
     }
-    private static void chest(WorldGenLevel level, BlockPos p, Direction dir, String table) {
-        level.setBlock(p, Blocks.CHEST.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, dir), 2);
-        if (level.getBlockEntity(p) instanceof ChestBlockEntity c)
-            c.setLootTable(ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, table)), level.getRandom().nextLong());
+    /** The analyzer and reward stay at their original relative positions. */
+    static BlockPos stationReward(BlockPos analyzer) {
+        return analyzer.offset(3, 0, 0);
+    }
+
+    /** Legacy stations (ordinary chest or previously collected reward) are never rewritten.
+     *  A new, sealed reward is only ready when every expected block, including the lid space,
+     *  is present in loaded chunks. */
+    static boolean stationRewardReady(ServerLevel level, BlockPos analyzer) {
+        BlockPos reward = stationReward(analyzer);
+        if (!level.hasChunkAt(reward)) return false;
+        if (!level.getBlockState(reward).is(VaultSecurity.SEALED_CABINET.get())) return true;
+        for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 2; dy++) for (int dz = -1; dz <= 1; dz++) {
+            BlockPos q = reward.offset(dx, dy, dz);
+            if (!level.hasChunkAt(q) || !level.getBlockState(q).is(EuropaLabFeature.researchRewardState(dx, dy, dz).getBlock()))
+                return false;
+        }
+        return true;
+    }
+
+    /** Called exclusively during the analyzer's first legitimate analysis. No container
+     *  or loot table exists while sealed; no later analysis can generate a second reward. */
+    static boolean releaseStationReward(ServerLevel level, BlockPos analyzer) {
+        if (!stationRewardReady(level, analyzer)) return false;
+        BlockPos reward = stationReward(analyzer);
+        if (!level.getBlockState(reward).is(VaultSecurity.SEALED_CABINET.get())) return true;
+        if (!level.setBlockAndUpdate(reward, Blocks.CHEST.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST))) return false;
+        if (!(level.getBlockEntity(reward) instanceof ChestBlockEntity chest)) {
+            level.setBlockAndUpdate(reward, VaultSecurity.SEALED_CABINET.get().defaultBlockState());
+            return false;
+        }
+        chest.setLootTable(ResourceKey.create(Registries.LOOT_TABLE,
+                Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "chests/europa_cryo_station")),
+                net.minecraft.util.RandomSource.create(level.getSeed() ^ reward.asLong()).nextLong());
+        chest.setChanged();
+        for (int dy = 0; dy <= 1; dy++) level.setBlockAndUpdate(reward.offset(-1, dy, 0), Blocks.AIR.defaultBlockState());
+        return true;
     }
 }

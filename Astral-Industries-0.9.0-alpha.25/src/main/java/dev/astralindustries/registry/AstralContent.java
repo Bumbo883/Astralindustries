@@ -30,6 +30,7 @@ public final class AstralContent {
     public static final DeferredItem<Item> ADVANCED_CIRCUIT = ITEMS.registerSimpleItem("advanced_circuit", p -> p);
     public static final DeferredItem<Item> CARBON_FIBER = ITEMS.registerSimpleItem("carbon_fiber", p -> p);
     public static final DeferredItem<Item> EMPTY_OIL_CANISTER = ITEMS.registerSimpleItem("empty_oil_canister", p -> p);
+    public static final DeferredItem<Item> TITAN_POLYMER = ITEMS.registerSimpleItem("titan_polymer", p -> p);
     public static final DeferredItem<Item> CRUDE_OIL = ITEMS.registerSimpleItem("crude_oil", p -> p);
     public static final DeferredItem<Item> REFINED_OIL = ITEMS.registerSimpleItem("refined_oil", p -> p);
     public static final DeferredItem<dev.astralindustries.industrial.OilProspectorItem> OIL_PROSPECTOR =
@@ -171,6 +172,7 @@ public final class AstralContent {
             output.accept(CARBON_FIBER.get());
             output.accept(EMPTY_OIL_CANISTER.get());
             output.accept(CRUDE_OIL.get());
+            output.accept(TITAN_POLYMER.get());
             output.accept(REFINED_OIL.get());
             output.accept(OIL_PROSPECTOR.get());
             output.accept(ROCKET_FUEL.get());
@@ -244,6 +246,9 @@ public final class AstralContent {
             output.accept(TRITON_CHART.get());
             output.accept(PROXIMA_CHART.get());
             output.accept(TRITON_CRYSTAL.get());
+            output.accept(dev.astralindustries.industrial.TritonResources.FROZEN_NITROGEN.get());
+            output.accept(dev.astralindustries.industrial.TritonResources.SUPERCONDUCTOR.get());
+            output.accept(dev.astralindustries.industrial.TritonResources.COIL.get());
             output.accept(REFINED_TITAN_COMPOUND.get());
             output.accept(Machines.ASTERITE_ORE.get());
             output.accept(ASTERITE.get());

@@ -186,6 +186,8 @@ public final class Machines {
             p -> p.strength(4.0f, 6.0f).requiresCorrectToolForDrops());
     public static final DeferredBlock<Block> TRITON_CRYSTAL_ORE =
             BLOCKS.registerSimpleBlock("triton_crystal_ore", p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<Block> TRITON_GLACIAL_ICE =
+            BLOCKS.registerSimpleBlock("triton_glacial_ice", p -> p.strength(2.8f, 2.8f).friction(0.989f).requiresCorrectToolForDrops());
     public static final DeferredBlock<Block> TITAN_COMPOUND_ORE =
             BLOCKS.registerSimpleBlock("titan_compound_ore", p -> p.strength(3.5f).requiresCorrectToolForDrops());
     public static final DeferredBlock<StationRefuelerBlock> STATION_REFUELER =
@@ -199,8 +201,9 @@ public final class Machines {
             BLOCKS.registerSimpleBlock("martian_silica_ore", p -> p.strength(3.5f).requiresCorrectToolForDrops());
     public static final DeferredBlock<Block> MARTIAN_TITANIUM_ORE =
             BLOCKS.registerSimpleBlock("martian_titanium_ore", p -> p.strength(4.0f).requiresCorrectToolForDrops());
-    public static final DeferredBlock<net.minecraft.world.level.block.Block> EUROPA_ICE =
-            BLOCKS.registerSimpleBlock("europa_ice", p -> p.strength(2.0f).friction(0.98f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<dev.astralindustries.europa.EuropaIceBlock> EUROPA_ICE =
+            BLOCKS.registerBlock("europa_ice", dev.astralindustries.europa.EuropaIceBlock::new,
+                    p -> p.strength(2.0f).friction(0.98f).requiresCorrectToolForDrops());
     public static final DeferredBlock<net.minecraft.world.level.block.Block> LUNAR_IRON_ORE =
             BLOCKS.registerBlock("lunar_iron_ore", net.minecraft.world.level.block.Block::new,
                     p -> p.strength(3.0f).requiresCorrectToolForDrops());

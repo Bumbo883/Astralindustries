@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "astral_industries:triton_crystal_ore",
-    "astral_industries:proxima_crystal_ore"
+    "astral_industries:proxima_crystal_ore",
+    "astral_industries:frozen_nitrogen_deposit",
+    "astral_industries:superconductor_ore"
   ]
 }

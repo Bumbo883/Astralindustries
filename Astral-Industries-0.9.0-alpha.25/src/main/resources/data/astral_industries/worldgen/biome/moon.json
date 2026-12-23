@@ -32,8 +32,8 @@
       {
         "type": "astral_industries:regolith_crawler",
         "weight": 2,
-        "minCount": 2,
-        "maxCount": 3
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "misc": [],
@@ -42,7 +42,7 @@
         "type": "astral_industries:lunar_alien",
         "weight": 18,
         "minCount": 1,
-        "maxCount": 2
+        "maxCount": 1
       }
     ],
     "underground_water_creature": [],

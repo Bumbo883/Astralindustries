@@ -1,0 +1,6 @@
+{"type":"minecraft:chest","pools":[
+{"rolls":1,"entries":[{"type":"minecraft:item","name":"astral_industries:titan_polymer"}]},
+{"rolls":1,"entries":[{"type":"minecraft:item","name":"astral_industries:oxygen_canister"}]},
+{"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:glass","functions":[{"function":"minecraft:set_count","count":2}]}]},
+{"rolls":1,"conditions":[{"condition":"minecraft:random_chance","chance":0.5}],"entries":[{"type":"minecraft:item","name":"astral_industries:fluid_pipe","functions":[{"function":"minecraft:set_count","count":2}]}]}
+]}

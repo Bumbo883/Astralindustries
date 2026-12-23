@@ -1,0 +1,1 @@
+{"type":"minecraft:chest","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"astral_industries:superconducting_coil","functions":[{"function":"minecraft:set_count","count":2}]}]},{"rolls":1,"entries":[{"type":"minecraft:item","name":"astral_industries:advanced_circuit","functions":[{"function":"minecraft:set_count","count":2}]}]}]}

@@ -9,7 +9,9 @@
     [],
     [],
     [],
-    [ "astral_industries:survey_site" ],
+    [
+      "astral_industries:survey_site"
+    ],
     [],
     [
       "astral_industries:triton_crystal_fields_ore",
@@ -17,8 +19,12 @@
     ],
     [],
     [],
-    [],
-    []
+    [
+      "astral_industries:icy_moon_relief"
+    ],
+    [
+      "astral_industries:triton_resources", "astral_industries:triton_research_outposts"
+    ]
   ],
   "has_precipitation": false,
   "spawn_costs": {},
@@ -27,7 +33,14 @@
     "axolotls": [],
     "creature": [],
     "misc": [],
-    "monster": [{"type":"astral_industries:ice_warden","weight":6,"minCount":1,"maxCount":1}],
+    "monster": [
+      {
+        "type": "astral_industries:ice_warden",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []

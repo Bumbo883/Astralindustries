@@ -295,6 +295,10 @@ public final class MoonSurvival {
             reserve = Component.translatable("message.astral_industries.proxima_pressure_warning", reserve)
                     .withStyle(ChatFormatting.YELLOW);
         }
+        if(player instanceof ServerPlayer serverPlayer && site==FlightSite.TRITON){
+            Component geyser=dev.astralindustries.industrial.TritonResources.oxygenNotice(serverPlayer);
+            if(geyser!=null)reserve=reserve.copy().append(" | ").append(geyser.copy().withStyle(ChatFormatting.YELLOW));
+        }
         player.sendOverlayMessage(reserve);
     }
 

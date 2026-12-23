@@ -60,7 +60,7 @@ public final class PlanetFaunaRenderer
         state.species = entity.species();
         state.dim = entity.isDim();
         state.alert = entity.isAlert() || (state.species != PlanetSpecies.DUNE_BURROWER
-                && state.species != PlanetSpecies.CRIMSON_STALKER
+                && state.species != PlanetSpecies.CRIMSON_STALKER && state.species != PlanetSpecies.VAULT_CUSTODIAN
                 && (entity.isAggressive() || entity.getTarget() != null));
     }
 
@@ -91,7 +91,7 @@ public final class PlanetFaunaRenderer
             head = body.hasChild("head") ? body.getChild("head") : null;
             int moving = switch (species) {
                 case BASALT_GRAZER, AMBER_FLOATER, REGOLITH_CRAWLER, LUNAR_SENTINEL, CRIMSON_STALKER -> 4;
-                case CRYOLUME, ABYSSAL_HUNTER -> 4;
+                case CRYOLUME, ABYSSAL_HUNTER, VAULT_CUSTODIAN -> 4;
                 case ICEBREAKER, DUNE_BURROWER -> 6;
                 case ICE_WARDEN -> 3;
             };
@@ -111,7 +111,7 @@ public final class PlanetFaunaRenderer
                 case REGOLITH_CRAWLER -> regolith(mesh.getRoot());
                 case LUNAR_SENTINEL -> sentinel(mesh.getRoot());
                 case CRYOLUME -> cryolume(mesh.getRoot());
-                case ABYSSAL_HUNTER -> hunter(mesh.getRoot());
+                case ABYSSAL_HUNTER -> hunter(mesh.getRoot()); case VAULT_CUSTODIAN -> custodian(mesh.getRoot());
             }
             return LayerDefinition.create(mesh, 256, 96);
         }
@@ -325,6 +325,56 @@ public final class PlanetFaunaRenderer
          * small inset square visor, always-amber reactor bars, graphite arms (copper only at
          * cuffs), green oxidized-copper knee plates and visible graphite boots.
          */
+        private static void custodian(PartDefinition root) {
+            // Tapered armour, faceted shoulders and exposed mechanical joints.
+            var body = root.addOrReplaceChild("body", box(DETAIL,-4.7F,-40,-4.6F,9.4F,22,9.2F),PartPose.offset(0,24,0));
+            body.addOrReplaceChild("collar",box(SHELL,-7.5F,-43,-5.1F,15,4,10.2F),PartPose.ZERO);
+            body.addOrReplaceChild("waist",box(DETAIL,-3.6F,-25,-3.7F,7.2F,7,7.4F),PartPose.ZERO);
+            body.addOrReplaceChild("pelvis",box(SHELL,-5.8F,-20,-4.8F,11.6F,3.5F,9.6F),PartPose.ZERO);
+            body.addOrReplaceChild("reactor",box(DETAIL,-2.6F,-36,-6.5F,5.2F,8,2.4F),PartPose.ZERO);
+            body.addOrReplaceChild("chest_light",box(LIGHT,-1.05F,-34.5F,-6.85F,2.1F,5,0.45F),PartPose.ZERO);
+            body.addOrReplaceChild("spine",box(DETAIL,-2.8F,-40,4.2F,5.6F,18,2.5F),PartPose.ZERO);
+            var head=body.addOrReplaceChild("head",box(DETAIL,-4.9F,-7,-5.1F,9.8F,10,9),PartPose.offset(0,-40,-1));
+            head.addOrReplaceChild("helmet_crown",box(SHELL,-4.7F,-8,-4.8F,9.4F,2.5F,9.4F),PartPose.ZERO);
+            head.addOrReplaceChild("brow",box(SHELL,-4.9F,-5.5F,-5.8F,9.8F,2,3),PartPose.offsetAndRotation(0,0,0,-0.1F,0,0));
+            head.addOrReplaceChild("visor_recess",box(DETAIL,-3.9F,-3.5F,-5.45F,7.8F,5.4F,0.85F),PartPose.ZERO);
+            head.addOrReplaceChild("optic",box(LIGHT,-2.5F,-2.5F,-5.8F,5,2.8F,0.5F),PartPose.ZERO);
+            head.addOrReplaceChild("chin",box(SHELL,-3.7F,1.8F,-5.35F,7.4F,1.8F,7.5F),PartPose.ZERO);
+            for(int i=0;i<2;i++){
+                int side=i==0?-1:1;
+                body.addOrReplaceChild("chest"+i,box(SHELL,-3,-5,-1.6F,6,11,3.2F),
+                        PartPose.offsetAndRotation(side*5.4F,-36,-5.2F,0.07F,side*0.18F,side*0.31F));
+                body.addOrReplaceChild("rib"+i,box(SHELL,-2,-3,-1.6F,4,6.5F,3.2F),
+                        PartPose.offsetAndRotation(side*4.1F,-27,-4.2F,0,side*0.18F,side*0.23F));
+                body.addOrReplaceChild("back_vent"+i,box(SHELL,-2.8F,-4,-1.4F,5.6F,9,3.4F),
+                        PartPose.offsetAndRotation(side*4.7F,-35,5,0.09F,0,side*0.21F));
+                head.addOrReplaceChild("helmet_cheek"+i,box(SHELL,-1.6F,-3.6F,-4.6F,3.2F,7.2F,8.7F),
+                        PartPose.offsetAndRotation(side*4.5F,-1,0,0,side*0.11F,-side*0.23F));
+                var leg=body.addOrReplaceChild("move"+i,box(DETAIL,-2.6F,0,-2.7F,5.2F,15,5.4F),PartPose.offset(side*4.1F,-18,0));
+                leg.addOrReplaceChild("thigh",box(SHELL,-3.2F,-0.5F,-3.25F,6.4F,6.2F,6.5F),PartPose.offsetAndRotation(0,0,0,0,0,side*0.12F));
+                leg.addOrReplaceChild("knee",box(DETAIL,-3,6,-4.1F,6,3.6F,2.3F),PartPose.ZERO);
+                leg.addOrReplaceChild("knee_guard",box(SHELL,-2.3F,7,-4.65F,4.6F,3.4F,1.25F),PartPose.offsetAndRotation(0,0,0,0.16F,0,0));
+                leg.addOrReplaceChild("shin",box(SHELL,-3.3F,-2,-3.6F,6.6F,6.2F,6.8F),PartPose.offsetAndRotation(0,11,0,-0.12F,0,-side*0.11F));
+                leg.addOrReplaceChild("foot",box(DETAIL,-3.7F,14.7F,-5.1F,7.4F,3.3F,9.3F),PartPose.ZERO);
+                leg.addOrReplaceChild("toe",box(SKIN,-3.3F,15.4F,-6,6.6F,2.4F,3.1F),PartPose.ZERO);
+                leg.addOrReplaceChild("frost",box(SKIN,-1.2F,12,-4.0F,2.4F,3.4F,1.1F),PartPose.offset(side*1.5F,0,0));
+                var arm=body.addOrReplaceChild("move"+(i+2),box(DETAIL,-2.2F,0,-2.55F,4.4F,19,5.1F),
+                        PartPose.offsetAndRotation(side*11.1F,-39,0,0,0,-side*0.075F));
+                var shoulder=arm.addOrReplaceChild("shoulder",box(SHELL,-3.8F,-5,-4.4F,7.6F,8.5F,8.8F),
+                        PartPose.offsetAndRotation(side*0.35F,0,0,0,0,-side*0.29F));
+                shoulder.addOrReplaceChild("warning_stripe",CubeListBuilder.create().texOffs(0,64).addBox(-3.15F,-0.5F,-4.75F,6.3F,3.1F,0.45F),PartPose.ZERO);
+                shoulder.addOrReplaceChild("outer_edge",box(SHELL,-1.5F,-4,-3.7F,3,7.3F,7.2F),PartPose.offset(side*3.4F,-0.8F,0));
+                arm.addOrReplaceChild("elbow",box(DETAIL,-2.75F,7,-3.05F,5.5F,4.2F,6.1F),PartPose.ZERO);
+                arm.addOrReplaceChild("hydraulic",box(DETAIL,-1.15F,8,-3.35F,2.3F,6,1.1F),PartPose.offset(side*2.35F,0,0));
+                arm.addOrReplaceChild("hydraulic_light",box(LIGHT,-0.7F,9,-3.5F,1.4F,3.6F,0.4F),PartPose.ZERO);
+                var forearm=arm.addOrReplaceChild("forearm",box(SHELL,-3.2F,-1,-3.65F,6.4F,7.8F,7.3F),
+                        PartPose.offsetAndRotation(side*0.35F,13,0,-0.12F,0,side*0.10F));
+                forearm.addOrReplaceChild("bracer",box(DETAIL,-2.15F,0,-4.15F,4.3F,5.8F,1.1F),PartPose.ZERO);
+                forearm.addOrReplaceChild("status_light",box(LIGHT,-0.7F,0.8F,-4.45F,1.4F,3.2F,0.5F),PartPose.ZERO);
+                arm.addOrReplaceChild("gauntlet",box(DETAIL,-2.6F,20,-3.3F,5.2F,4,6.6F),PartPose.ZERO);
+                arm.addOrReplaceChild("frost_plate",box(SKIN,-3.1F,17,-4F,2.1F,3.4F,0.9F),PartPose.offset(side*0.35F,0,0));
+            }
+        }
         private static void sentinel(PartDefinition root) {
             var body = root.addOrReplaceChild("body", box(SKIN, -6, -6, -4.5F, 12, 7, 9), PartPose.offset(0, 14, 0));
             // Tapered torso stack (wide chest -> narrow waist) + back plate.
@@ -523,6 +573,14 @@ public final class PlanetFaunaRenderer
                     }
                     if (head != null) head.xRot += state.alert ? 0.30F : Mth.sin(age * 0.05F) * 0.05F;
                 }
+                case VAULT_CUSTODIAN -> {
+                    for(int i=0;i<2;i++)motion[i].xRot += Mth.cos(state.walkAnimationPos*0.55F+i*Mth.PI)*stride*0.42F;
+                    for(int i=2;i<4;i++){
+                        motion[i].xRot+=Mth.cos(state.walkAnimationPos*0.55F+(i-2)*Mth.PI)*stride*0.22F;
+                        if(state.alert)motion[i].xRot-=0.95F;
+                    }
+                    head.xRot+=state.alert?-0.12F:0;
+                }
                 case LUNAR_SENTINEL -> {
                     // Folded dormant stance (arms crossed in front, head bowed) vs erect alert.
                     body.y += state.alert ? 0 : 2.4F;
@@ -547,3 +605,4 @@ public final class PlanetFaunaRenderer
         }
     }
 }
+

@@ -1,6 +1,7 @@
 package dev.astralindustries.europa;
 
 import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.industrial.VaultSecurity;
 import dev.astralindustries.registry.Machines;
 import dev.astralindustries.rocket.FlightSite;
 import java.util.ArrayList;
@@ -364,7 +365,7 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
         if (include.test(sign)) EuropaStructureSites.wallSign(level, new BlockPos(f.labX(), labBase + 3, f.lz() + 2),
                 Direction.EAST, new String[]{"LABORATÓRIO", "CONGELADO"}, DyeColor.WHITE);
         chest(level, new BlockPos(f.labX() + 4, labBase + 1, f.lz()), "chests/europa_lab_antechamber", include);
-        chest(level, new BlockPos(f.labX() + 19, labBase + 1, f.lz() + 9), "chests/europa_lab", include);
+        // The research compartment deliberately contains no loot until the console is reactivated.
         return true;
     }
 
@@ -380,6 +381,52 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
         return Blocks.CHEST.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST);
     }
 
+    /** Keep the original chest and its entire protected compartment in the same chunk. At a
+     *  chunk edge the cabinet moves one cell inward, so upgrading a partial old site cannot
+     *  generate a second reward or block the old chest from a neighbouring new chunk. */
+    static BlockPos researchReward(BlockPos console) {
+        return new BlockPos(researchRewardX(console.getX() + 7), console.getY(), console.getZ() - 1);
+    }
+
+    private static int researchRewardX(int originalX) {
+        int localX = Math.floorMod(originalX, 16);
+        return originalX + (localX == 0 ? 1 : localX == 15 ? -1 : 0);
+    }
+
+    /** Compact 3x3x4 compartment. The two-cell west grille is removed only on unlock.
+     *  All six faces are protected, and the air above the cabinet permits a real chest lid. */
+    static BlockState researchRewardState(int dx, int dy, int dz) {
+        if (Math.abs(dx) > 1 || Math.abs(dz) > 1 || dy < -1 || dy > 2) return null;
+        if (dy == -1 || dy == 2) return VaultSecurity.ALLOY.get().defaultBlockState();
+        if (dx == -1 && dz == 0) return VaultSecurity.GRATE.get().defaultBlockState();
+        if (dx != 0 || dz != 0)
+            return (dy == 1 && dz != 0 ? VaultSecurity.GLASS.get() : VaultSecurity.PANEL.get()).defaultBlockState();
+        return dy == 0 ? VaultSecurity.SEALED_CABINET.get().defaultBlockState() : Blocks.AIR.defaultBlockState();
+    }
+
+    /** Called only by the legitimately reactivated console. Fail closed for an unavailable or
+     *  incomplete new compartment. Legacy or already-opened chests are never touched. */
+    static boolean releaseResearchReward(ServerLevel level, BlockPos console) {
+        BlockPos reward = researchReward(console);
+        if (!level.hasChunkAt(reward)) return false;
+        if (!level.getBlockState(reward).is(VaultSecurity.SEALED_CABINET.get())) return true;
+        for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 2; dy++) for (int dz = -1; dz <= 1; dz++) {
+            BlockPos q = reward.offset(dx, dy, dz);
+            BlockState expected = researchRewardState(dx, dy, dz);
+            if (!level.hasChunkAt(q) || !level.getBlockState(q).is(expected.getBlock())) return false;
+        }
+        if (!level.setBlockAndUpdate(reward, chestFacingWest())) return false;
+        if (!(level.getBlockEntity(reward) instanceof ChestBlockEntity chest)) {
+            level.setBlockAndUpdate(reward, VaultSecurity.SEALED_CABINET.get().defaultBlockState());
+            return false;
+        }
+        chest.setLootTable(ResourceKey.create(Registries.LOOT_TABLE,
+                Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "chests/europa_lab")),
+                net.minecraft.util.RandomSource.create(level.getSeed() ^ reward.asLong()).nextLong());
+        chest.setChanged();
+        for (int dy = 0; dy <= 1; dy++) level.setBlockAndUpdate(reward.offset(-1, dy, 0), Blocks.AIR.defaultBlockState());
+        return true;
+    }
     /** Vent seabed (3x3 at tunnel-4), 3x3 warm cavity kept open to the water, chimney and updraft. */
     private static BlockState ventState(Frame f, int x, int y, int z, int vx, int vz) {
         if (Math.abs(x - vx) > 1 || Math.abs(z - vz) > 1) return null;
@@ -399,6 +446,9 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
     static BlockState stateAt(Frame f, int x, int y, int z) {
         int labX = f.labX(), lz = f.lz(), base = f.base(), tunnelY = f.tunnelY();
         int rx = x - labX, rz = z - lz, dy = y - base;
+        int rewardX = researchRewardX(labX + 19);
+        BlockState rewardState = researchRewardState(x - rewardX, dy - 1, rz - 9);
+        if (rewardState != null) return rewardState;
         boolean inFoot = rx >= 0 && rx < LAB_W && rz >= 0 && rz < LAB_D;
         boolean tunnelZ = z == lz + 2 || z == lz + 3;
         BlockState vent = ventState(f, x, y, z, f.v1x(), lz + 8);
@@ -406,7 +456,8 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
         if (vent != null) return vent;
         int shaftLow = Math.min(tunnelY, f.poolTop()), shaftHigh = Math.max(tunnelY + 3, f.poolTop() + 4);
         if (x == f.shaftX() && tunnelZ && y >= shaftLow && y <= shaftHigh) return f.water();
-        if (x == f.shaftX() && (z == lz + 1 || z == lz + 4) && y >= shaftLow - 1 && y <= shaftHigh + 1) return f.pb();
+        // Keep the two-block shaft mouth lit so vanilla ice cannot seal the return route.
+        if (x == f.shaftX() && (z == lz + 1 || z == lz + 4) && y >= shaftLow - 1 && y <= shaftHigh + 1) return y == shaftHigh ? f.lantern() : f.pb();
         if (x == f.shaftX() + 1 && (z == lz + 1 || z == lz + 4) && y >= tunnelY + 4 && y <= shaftHigh + 1) return f.pb();
         if (x == f.shaftX() - 1 && (z == lz + 1 || z == lz + 4) && y >= shaftLow - 1
                 && y <= Math.min(tunnelY - 1, f.poolTop() - 1)) return f.pb();
@@ -439,7 +490,7 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
         if (rx == 2 && rz == 0 && dy == 2) return Machines.LAB_AIRLOCK_PANEL.get().defaultBlockState();
         if (rx == 0 && rz == 4 && dy == 1) return Machines.MANUAL_OXYGEN.get().defaultBlockState();
         if (rx == 4 && rz == 0 && dy == 1) return chestFacingWest();
-        if (rx == 19 && rz == 9 && dy == 1) return chestFacingWest();
+
         if (rx == 10 && rz == 10 && dy == 1) return Machines.GENERATOR.get().defaultBlockState();
         if (rx == 11 && rz == 10 && dy == 1) return Machines.CABLE.get().defaultBlockState();
         if (rx == 12 && rz == 10 && dy == 1) return Machines.LAB_CONSOLE.get().defaultBlockState();

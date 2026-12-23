@@ -107,6 +107,9 @@ public final class MachineEntity extends BlockEntity {
 
     private static final Identifier FLUID_OIL_REFINING = id("fluid_oil_refining");
     private static final Identifier FLUID_ROCKET_FUEL = id("fluid_rocket_fuel");
+    private static final Identifier FLUID_METHANE_FUEL = id("fluid_methane_fuel");
+    private static final Identifier FLUID_TITAN_POLYMER = id("fluid_titan_polymer");
+    private static final int METHANE_PER_POLYMER = 4 * PropellantFluids.MILLIBUCKETS_PER_BUCKET;
     private static final Identifier FLUID_CRYOGENIC_FUEL = id("fluid_cryogenic_fuel");
     private static final int CRYOGENIC_FUEL_UNITS_PER_BATCH = 16;
 
@@ -359,14 +362,15 @@ public final class MachineEntity extends BlockEntity {
     private boolean tickOilPump(ServerLevel world, int stored) {
         int cost = IndustrialConfig.OIL_PUMP_FE_PER_TICK.get();
         int batch = PropellantFluids.MILLIBUCKETS_PER_BUCKET;
-        var crude = FluidResource.of(OilFluids.STILL.get());
-        boolean useCanister = kind.accepts(0, inventory.getItem(0));
+        boolean titan = world.dimension().identifier().equals(dev.astralindustries.rocket.FlightSite.TITAN.dimension());
+        if ((!titan && !world.dimension().equals(net.minecraft.world.level.Level.OVERWORLD)) || stored < cost) return false;
+        var crude = FluidResource.of(titan ? MethaneFluids.STILL.get() : OilFluids.STILL.get());
+        boolean useCanister = !titan && kind.accepts(0, inventory.getItem(0));
         ItemStack output = inventory.getItem(1);
-        if (!world.dimension().equals(net.minecraft.world.level.Level.OVERWORLD) || stored < cost) return false;
         boolean canFillCanister = output.isEmpty()
                 || output.is(AstralContent.CRUDE_OIL.get()) && output.getCount() < output.getMaxStackSize();
         if (useCanister ? !canFillCanister : !fluidTanks.canProduce(crude, batch)) return false;
-        BlockPos deposit = oilBelow(world, getBlockPos());
+        BlockPos deposit = depositBelow(world, getBlockPos(), titan ? MethaneFluids::isDeposit : OilFluids::isDeposit);
         if (deposit == null) {
             if (progress > 0) {
                 progress = 0;
@@ -403,16 +407,49 @@ public final class MachineEntity extends BlockEntity {
         if (recipe != null || fluidTanks.getAmountAsInt(MachineFluidTanks.INPUT) == 0) {
             return process(recipe, input, stored, IndustrialConfig.OIL_REFINERY_FE_PER_TICK.get());
         }
+        var fluid = fluidTanks.getResource(MachineFluidTanks.INPUT);
+        if (fluid.getFluid() == MethaneFluids.STILL.get()) {
+            return tickTitanPolymer(world, fluid, stored);
+        }
         int bucket = PropellantFluids.MILLIBUCKETS_PER_BUCKET;
         return processFluid(FLUID_OIL_REFINING, PropellantFluids.REFINED_OIL.get(), bucket, bucket, stored,
                 IndustrialConfig.OIL_REFINERY_FE_PER_TICK.get());
     }
 
+    private boolean tickTitanPolymer(ServerLevel world, FluidResource methane, int stored) {
+        int cost = IndustrialConfig.OIL_REFINERY_FE_PER_TICK.get();
+        selectRecipe(FLUID_TITAN_POLYMER);
+        if (!world.dimension().identifier().equals(FlightSite.TITAN.dimension())
+                || !inventory.getItem(0).isEmpty()
+                || stored < cost || fluidTanks.getAmountAsInt(MachineFluidTanks.INPUT) < METHANE_PER_POLYMER) return false;
+        int slot = kind.inputSlots;
+        var result = new ItemStack(AstralContent.TITAN_POLYMER.get());
+        var existing = inventory.getItem(slot);
+        if (!existing.isEmpty() && (!ItemStack.isSameItemSameComponents(existing, result)
+                || existing.getCount() >= result.getMaxStackSize())) return false;
+        if (progress + 1 >= kind.workTicks()) {
+            try (Transaction tx = Transaction.openRoot()) {
+                if (fluidTanks.consume(methane, METHANE_PER_POLYMER, tx) != METHANE_PER_POLYMER) return false;
+                inventory.setItem(slot, result.copyWithCount(existing.getCount() + 1));
+                tx.commit();
+            }
+            progress = 0;
+        } else progress++;
+        energy.set(stored - cost);
+        setChanged();
+        return true;
+    }
+
     static BlockPos oilBelow(ServerLevel world, BlockPos pump) {
+        return depositBelow(world, pump, OilFluids::isDeposit);
+    }
+
+    private static BlockPos depositBelow(ServerLevel world, BlockPos pump,
+                                         java.util.function.Predicate<BlockState> isDeposit) {
         for (int depth = 1; depth <= 8 && pump.getY() - depth >= world.getMinY(); depth++) {
             BlockPos center = pump.below(depth);
             for (BlockPos pos : BlockPos.betweenClosed(center.offset(-1, 0, -1), center.offset(1, 0, 1))) {
-                if (world.hasChunkAt(pos) && OilFluids.isDeposit(world.getBlockState(pos))) return pos.immutable();
+                if (world.hasChunkAt(pos) && isDeposit.test(world.getBlockState(pos))) return pos.immutable();
             }
         }
         return null;
@@ -437,6 +474,11 @@ public final class MachineEntity extends BlockEntity {
         if (recipe == null && inventory.getItem(1).is(Items.COPPER_INGOT)) {
             var fluid = fluidTanks.getResource(MachineFluidTanks.INPUT).getFluid();
             int fuelUnit = PropellantFluids.MILLIBUCKETS_PER_FUEL_ITEM;
+            if (fluid == MethaneFluids.STILL.get() && inventory.getItem(0).isEmpty()) {
+                int bucket = PropellantFluids.MILLIBUCKETS_PER_BUCKET;
+                return processFluid(FLUID_METHANE_FUEL, PropellantFluids.ROCKET_FUEL.get(), 2 * bucket, bucket, stored,
+                        IndustrialConfig.ALLOY_SMELTER_FE_PER_TICK.get(), 1);
+            }
             if (fluid == PropellantFluids.REFINED_OIL.get() && inventory.getItem(0).isEmpty()) {
                 int bucket = PropellantFluids.MILLIBUCKETS_PER_BUCKET;
                 return processFluid(FLUID_ROCKET_FUEL, PropellantFluids.ROCKET_FUEL.get(), bucket, bucket, stored,

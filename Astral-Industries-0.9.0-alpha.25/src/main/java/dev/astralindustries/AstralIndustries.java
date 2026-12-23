@@ -12,12 +12,22 @@ public final class AstralIndustries {
     public AstralIndustries(IEventBus bus, net.neoforged.fml.ModContainer container) {
         RocketItem.register(bus);
         dev.astralindustries.industrial.OilFluids.register(bus);
+        dev.astralindustries.industrial.MethaneFluids.register(bus);
+        dev.astralindustries.industrial.TitanMethaneLakeFeature.register(bus);
+        dev.astralindustries.industrial.TitanChemicalPocket.register(bus);
+        dev.astralindustries.industrial.TitanDepotFeature.register(bus);
+        dev.astralindustries.industrial.TritonResources.register(bus);
+        dev.astralindustries.industrial.TritonOutposts.register(bus);
+        dev.astralindustries.industrial.VaultSecurity.register(bus);
+        dev.astralindustries.industrial.TritonVaultStructure.register(bus);
         dev.astralindustries.industrial.PropellantFluids.register(bus);
         dev.astralindustries.industrial.FluidNetwork.register(bus);
         dev.astralindustries.industrial.OilFieldFeature.register(bus);
         dev.astralindustries.industrial.OilRefiningRecipe.register(bus);
         MoonSurvival.register(bus);
         dev.astralindustries.moon.LunarCraterFeature.register(bus);
+        dev.astralindustries.mars.MarsReliefFeature.register(bus);
+        dev.astralindustries.worldgen.IcyMoonReliefFeature.register(bus);
         LunarOutpostStructure.register(bus);
         dev.astralindustries.mars.MarsSiteStructure.register(bus);
         dev.astralindustries.moon.MoonAnchorPlacement.register(bus);

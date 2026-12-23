@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["IPI","G G","IPI"],
+  "key": {"I":"minecraft:iron_ingot","G":"minecraft:glass","P":"astral_industries:titan_polymer"},
+  "result": {"id":"astral_industries:reinforced_fluid_tank"}
+}

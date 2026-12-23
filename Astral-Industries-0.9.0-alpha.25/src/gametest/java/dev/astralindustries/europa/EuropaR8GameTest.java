@@ -1,6 +1,7 @@
 package dev.astralindustries.europa;
 
 import dev.astralindustries.AstralIndustries;
+import dev.astralindustries.industrial.VaultSecurity;
 import dev.astralindustries.orbit.OrbitalProgress;
 import dev.astralindustries.registry.AstralContent;
 import dev.astralindustries.registry.Machines;
@@ -165,7 +166,7 @@ public final class EuropaR8GameTest {
             if (!level.getBlockState(new BlockPos(o.getX() + x, base + 2, o.getZ() + 8)).is(Blocks.LIGHT_BLUE_STAINED_GLASS)) h.fail("south lab window missing");
         // O2: 1 ice -> 1 new canister, no empty container
         player.getInventory().add(new ItemStack(Machines.EUROPA_ICE.get()));
-        BlockPos unit = new BlockPos(o.getX() + 7, base + 1, o.getZ() + 2);
+        BlockPos unit = new BlockPos(o.getX() + 6, base + 1, o.getZ() + 1);
         var hit2 = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(unit), net.minecraft.core.Direction.UP, unit, false);
         level.getBlockState(unit).useWithoutItem(level, player, hit2);
         int canisters = 0, ice = 0;
@@ -189,12 +190,51 @@ public final class EuropaR8GameTest {
         flat(level, o, base, 16, 16);
         EuropaStationFeature.buildLayout(level, o, base);
         var analyzer = analyzerAt(h, o, base);
-        analyzer.addEnergy(1000);
+        BlockPos reward = EuropaStationFeature.stationReward(analyzer.getBlockPos());
+        if (!level.getBlockState(reward).is(VaultSecurity.SEALED_CABINET.get())
+                || level.getBlockEntity(reward) != null) h.fail("station must generate sealed, inventoryless reward");
+        feet(h, reward.offset(-2, 0, 0), "station reward approach");
+        // All six faces and the cabinet are protected; the remaining inner cell is lid space.
+        int protectedCells = 0;
+        for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 2; dy++) for (int dz = -1; dz <= 1; dz++) {
+            BlockPos q = reward.offset(dx, dy, dz);
+            var expected = EuropaLabFeature.researchRewardState(dx, dy, dz);
+            var actual = level.getBlockState(q);
+            if (!actual.is(expected.getBlock())) h.fail("station shell layout mismatch " + q);
+            if (!actual.isAir()) {
+                protectedCells++;
+                if (actual.getDestroySpeed(level, q) >= 0) h.fail("mineable reward compartment " + q);
+                if (actual.getPistonPushReaction() != net.minecraft.world.level.material.PushReaction.BLOCK)
+                    h.fail("piston-movable reward compartment " + q);
+            }
+        }
+        if (protectedCells != 35) h.fail("station compartment must have 34 protected shell cells and sealed cabinet");
         ServerPlayer p1 = h.makeMockServerPlayerInLevel();
         ServerPlayer p2 = h.makeMockServerPlayerInLevel();
+        BlockPos ap = analyzer.getBlockPos();
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(ap),
+                net.minecraft.core.Direction.UP, ap, false);
         give(p1, AstralContent.CRYOLITE.get(), 2);
+        level.getBlockState(ap).useWithoutItem(level, p1, hit);
+        if (analyzer.chestUnlocked() || playerCount(p1, AstralContent.CRYOLITE.get()) != 2
+                || level.getBlockEntity(reward) != null) h.fail("powerless analysis must not open or consume cryolite");
+        analyzer.addEnergy(1000);
+        level.getBlockState(ap).useWithoutItem(level, p2, hit); // no cryolite
+        if (analyzer.chestUnlocked() || analyzer.stored() != 1000
+                || level.getBlockEntity(reward) != null) h.fail("analysis without cryolite must not open or spend energy");
         give(p2, AstralContent.CRYOLITE.get(), 2);
-        analyzer.use(p1);
+        // Simulate partial world generation. The first analysis must fail without spending either cost.
+        BlockPos roof = reward.above(2);
+        level.setBlock(roof, Blocks.AIR.defaultBlockState(), 3);
+        level.getBlockState(ap).useWithoutItem(level, p1, hit);
+        if (analyzer.chestUnlocked() || analyzer.stored() != 1000
+                || playerCount(p1, AstralContent.CRYOLITE.get()) != 2 || level.getBlockEntity(reward) != null)
+            h.fail("incomplete station shell must fail closed without charging");
+        level.setBlock(roof, VaultSecurity.ALLOY.get().defaultBlockState(), 3);
+        level.getBlockState(ap).useWithoutItem(level, p1, hit);
+        if (!level.getBlockState(reward.west()).isAir() || !level.getBlockState(reward.west().above()).isAir())
+            h.fail("legitimate analysis must clear both grille cells");
+        if (playerCount(p1, AstralContent.CRYOLITE.get()) != 1) h.fail("analysis must consume exactly one cryolite");
         if ((OrbitalProgress.europaBitmask(p1) & (1 << OrbitalProgress.EuropaObjective.STATION.ordinal())) == 0) h.fail("p1 objective");
         if (!analyzer.chestUnlocked()) h.fail("first analysis must unlock the chest");
         if (analyzer.stored() != 500) h.fail("analysis must cost 500 FE");
@@ -213,6 +253,11 @@ public final class EuropaR8GameTest {
             h.fail("refine must give one crystal; bit=" + OrbitalProgress.europaBitmask(p2) + " energy=" + analyzer.stored()
                     + " cryolite=" + playerCount(p2, AstralContent.CRYOLITE.get()) + " crystals=" + playerCount(p2, AstralContent.CRYOGENIC_CRYSTAL.get()));
         if (!first.equals(snapshot(chest))) h.fail("refine must not reroll chest");
+        // Removing the unlocked reward later cannot make subsequent refining respawn it.
+        level.setBlock(reward, Blocks.AIR.defaultBlockState(), 3);
+        analyzer.use(p1);
+        if (!level.getBlockState(reward).isAir() || level.getBlockEntity(reward) != null)
+            h.fail("refining must not regenerate a collected reward");
         h.succeed();
     }
 
@@ -239,18 +284,23 @@ public final class EuropaR8GameTest {
         if (!(a2be instanceof CryoAnalyzerBlock.CryoAnalyzerEntity)) h.fail("second analyzer missing");
         CryoAnalyzerBlock.CryoAnalyzerEntity a2 = (CryoAnalyzerBlock.CryoAnalyzerEntity) a2be;
         if (a2.chestUnlocked()) h.fail("second station chest must start locked");
+        // Old-generation station: ordinary legacy chest at the analyzer's original offset.
+        // The new release path must not replace it, change its deferred loot, or reroll it.
+        BlockPos chest2pos = EuropaStationFeature.stationReward(a2pos);
+        level.setBlock(chest2pos, Blocks.CHEST.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, net.minecraft.core.Direction.WEST), 3);
+        var legacyChest = (ChestBlockEntity) level.getBlockEntity(chest2pos);
+        var legacyLoot = net.minecraft.resources.ResourceKey.create(Registries.LOOT_TABLE,
+                Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "chests/europa_cryo_station"));
+        legacyChest.setLootTable(legacyLoot, 1237L);
         a2.addEnergy(1000);
         a2.use(p); // the unlock operation ends there: no crystal, even for a player already done
+        if (level.getBlockEntity(chest2pos) != legacyChest || !legacyLoot.equals(legacyChest.getLootTable()))
+            h.fail("legacy ordinary chest and its loot table must be preserved");
         if (!a2.chestUnlocked()) h.fail("second station chest must unlock on its own first analysis");
         if (playerCount(p, AstralContent.CRYOGENIC_CRYSTAL.get()) != 0) h.fail("unlock analysis must not give a crystal");
         if (a2.stored() != 500) h.fail("second analysis must cost 500 FE");
-        // this station's chest rolls its loot exactly once
-        BlockPos chest2pos = new BlockPos(o.getX() + 3, base + 1, o.getZ() + 5);
-        level.setBlock(chest2pos, Blocks.CHEST.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, net.minecraft.core.Direction.WEST), 3);
-        if (level.getBlockEntity(chest2pos) instanceof ChestBlockEntity c2)
-            c2.setLootTable(net.minecraft.resources.ResourceKey.create(Registries.LOOT_TABLE,
-                    Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "chests/europa_cryo_station")), 1237L);
-        ChestBlockEntity chest2 = (ChestBlockEntity) level.getBlockEntity(chest2pos);
+        // this station's original chest rolls its loot exactly once
+        ChestBlockEntity chest2 = legacyChest;
         chest2.unpackLootTable(p);
         String loot2 = snapshot(chest2);
         chest2.unpackLootTable(p);

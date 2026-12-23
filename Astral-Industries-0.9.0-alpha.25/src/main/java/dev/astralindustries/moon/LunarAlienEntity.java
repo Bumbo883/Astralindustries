@@ -40,7 +40,8 @@ public final class LunarAlienEntity extends Monster {
     @Override public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
         if (reason == EntitySpawnReason.NATURAL && level instanceof ServerLevelAccessor sla
                 && MoonSurvival.isMoon(sla.getLevel())) {
-            return SpawnPlacements.checkSpawnRules(getType(), sla, reason, blockPosition(),
+            return sla.getLevel().getRandom().nextInt(4) == 0
+                    && SpawnPlacements.checkSpawnRules(getType(), sla, reason, blockPosition(),
                     sla.getLevel().getRandom());
         }
         return super.checkSpawnRules(level, reason);

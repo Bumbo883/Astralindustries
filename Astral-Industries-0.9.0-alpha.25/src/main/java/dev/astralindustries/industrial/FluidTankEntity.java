@@ -16,16 +16,21 @@ public final class FluidTankEntity extends BlockEntity {
     public static final int CAPACITY = 16 * PropellantFluids.MILLIBUCKETS_PER_BUCKET;
     private static final String CONTENTS_KEY = "contents";
 
-    private final FluidStacksResourceHandler contents = new FluidStacksResourceHandler(1, CAPACITY) {
-        @Override
-        protected void onContentsChanged(int index, FluidStack previousContents) {
-            setChanged();
-        }
-    };
+    public static final int REINFORCED_CAPACITY = 2 * CAPACITY;
+    private final int capacity;
+    private final FluidStacksResourceHandler contents;
 
     public FluidTankEntity(BlockPos pos, BlockState state) {
         super(FluidNetwork.TANK_ENTITY.get(), pos, state);
+        capacity = state.is(FluidNetwork.REINFORCED_TANK.get()) ? REINFORCED_CAPACITY : CAPACITY;
+        contents = new FluidStacksResourceHandler(1, capacity) {
+            @Override protected void onContentsChanged(int index, FluidStack previousContents) {
+                setChanged();
+            }
+        };
     }
+
+    public int capacity() { return capacity; }
 
     public FluidStacksResourceHandler contents() {
         return contents;
@@ -69,6 +74,6 @@ public final class FluidTankEntity extends BlockEntity {
     }
 
     private void restore(FluidStack fluid) {
-        contents.set(0, FluidResource.of(fluid), Math.min(fluid.getAmount(), CAPACITY));
+        contents.set(0, FluidResource.of(fluid), Math.min(fluid.getAmount(), capacity));
     }
 }

@@ -42,6 +42,9 @@ public final class IndustrialJeiPlugin implements IModPlugin {
     private IRecipeType<RecipeHolder<DarkEnergyExtractionRecipe>> darkEnergyType;
 
     @Override public Identifier getPluginUid() { return ID; }
+    @Override public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime runtime) {
+        runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,dev.astralindustries.industrial.VaultSecurity.creativeBlocks().stream().map(b->new net.minecraft.world.item.ItemStack(b.get())).toList());
+    }
 
     @Override public void registerCategories(IRecipeCategoryRegistration registration) {
         var gui = registration.getJeiHelpers().getGuiHelper();

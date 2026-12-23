@@ -29,10 +29,10 @@ public final class FluidTankBlock extends Block implements EntityBlock {
             int amount = contents.getAmountAsInt(0);
             if (amount == 0) {
                 player.sendOverlayMessage(Component.translatable("message.astral_industries.fluid_tank_empty",
-                        FluidTankEntity.CAPACITY));
+                        tank.capacity()));
             } else {
                 player.sendOverlayMessage(Component.translatable("message.astral_industries.fluid_tank_contents",
-                        contents.getResource(0).toStack(amount).getHoverName(), amount, FluidTankEntity.CAPACITY));
+                        contents.getResource(0).toStack(amount).getHoverName(), amount, tank.capacity()));
             }
         }
         return InteractionResult.SUCCESS;

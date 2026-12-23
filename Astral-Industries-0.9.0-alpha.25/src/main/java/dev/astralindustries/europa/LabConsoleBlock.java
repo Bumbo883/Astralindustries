@@ -5,6 +5,7 @@ import dev.astralindustries.registry.Machines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -53,25 +54,23 @@ public final class LabConsoleBlock extends Block implements EntityBlock {
         public void addEnergy(int amount) { energy.set(Math.min(REACTIVATION_FE, stored() + Math.max(0, amount))); setChanged(); }
 
         public void use(ServerPlayer player) {
-            if (!reactivated) {
+            boolean newlyReactivated = !reactivated;
+            if (newlyReactivated) {
                 if (stored() < REACTIVATION_FE) { msg(player, "lab_console_no_energy"); return; }
                 energy.set(stored() - REACTIVATION_FE);
                 reactivated = true;
                 setChanged();
-                if (OrbitalProgress.completeEuropa(player, OrbitalProgress.EuropaObjective.LAB.ordinal())) {
-                    player.sendSystemMessage(Component.translatable("message.astral_industries.europa_objective_done",
-                            Component.translatable("screen.astral_industries.europa_objective_lab")));
-                }
-                msg(player, "lab_reactivated");
-                return;
             }
-            if (OrbitalProgress.completeEuropa(player, OrbitalProgress.EuropaObjective.LAB.ordinal())) {
-                player.sendSystemMessage(Component.translatable("message.astral_industries.europa_objective_done",
-                        Component.translatable("screen.astral_industries.europa_objective_lab")));
-                msg(player, "lab_reactivated");
-            } else {
-                msg(player, "lab_already_reactivated");
-            }
+            // The objective remains precisely the original 1,000 FE activation. A partially
+            // generated reward compartment cannot expose loot; the console may be consulted again
+            // at zero cost after the missing chunk arrives. Ordinary legacy chests stay untouched.
+            boolean rewardReady = level instanceof ServerLevel server
+                    && EuropaLabFeature.releaseResearchReward(server, getBlockPos());
+            boolean objectiveDone = OrbitalProgress.completeEuropa(player, OrbitalProgress.EuropaObjective.LAB.ordinal());
+            if (objectiveDone) player.sendSystemMessage(Component.translatable("message.astral_industries.europa_objective_done",
+                    Component.translatable("screen.astral_industries.europa_objective_lab")));
+            msg(player, !rewardReady ? "vault_integrity_required"
+                    : newlyReactivated || objectiveDone ? "lab_reactivated" : "lab_already_reactivated");
         }
 
         private static void msg(ServerPlayer player, String key) {

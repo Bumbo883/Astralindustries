@@ -81,8 +81,8 @@ public final class PlanetFaunaEntity extends PathfinderMob {
                 .add(Attributes.MOVEMENT_SPEED, species.speed())
                 .add(Attributes.FLYING_SPEED, 0.25)
                 .add(Attributes.ATTACK_DAMAGE, species.damage())
-                .add(Attributes.FOLLOW_RANGE, species == PlanetSpecies.ICE_WARDEN ? 13.0 : 18.0)
-                .add(Attributes.KNOCKBACK_RESISTANCE, species == PlanetSpecies.ICE_WARDEN ? 0.6 : 0.1);
+                .add(Attributes.FOLLOW_RANGE, (species == PlanetSpecies.ICE_WARDEN || species == PlanetSpecies.VAULT_CUSTODIAN) ? 13.0 : 18.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, species == PlanetSpecies.VAULT_CUSTODIAN ? 0.8 : species == PlanetSpecies.ICE_WARDEN ? 0.6 : 0.1);
     }
 
     private void installGoals() {
@@ -123,7 +123,7 @@ public final class PlanetFaunaEntity extends PathfinderMob {
             targetSelector.addGoal(1, new HurtByTargetGoal(this));
             targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true,
                     (target, level) -> isAlert() && isWithinHome(target.blockPosition())));
-        } else if (species == PlanetSpecies.DUNE_BURROWER || species == PlanetSpecies.CRIMSON_STALKER) {
+        } else if (species == PlanetSpecies.DUNE_BURROWER || species == PlanetSpecies.CRIMSON_STALKER || species == PlanetSpecies.VAULT_CUSTODIAN) {
             goalSelector.addGoal(2, new TelegraphAttack());
             goalSelector.addGoal(3, new MoveTowardsRestrictionGoal(this, 0.85));
             targetSelector.addGoal(1, new HurtByTargetGoal(this));
@@ -149,7 +149,7 @@ public final class PlanetFaunaEntity extends PathfinderMob {
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
                                         EntitySpawnReason reason, SpawnGroupData data) {
-        if (species == PlanetSpecies.ICE_WARDEN) setHomeTo(blockPosition(), 24);
+        if (species == PlanetSpecies.ICE_WARDEN) setHomeTo(blockPosition(), 24); if (species == PlanetSpecies.VAULT_CUSTODIAN) setHomeTo(blockPosition(), 8);
         if (species == PlanetSpecies.LUNAR_SENTINEL) setHomeTo(blockPosition(), 24);
         if (species == PlanetSpecies.CRIMSON_STALKER) setHomeTo(blockPosition(), 22);
         if (species == PlanetSpecies.DUNE_BURROWER) setHomeTo(blockPosition(), 28);
@@ -204,7 +204,7 @@ public final class PlanetFaunaEntity extends PathfinderMob {
             }
             if (species == PlanetSpecies.LUNAR_SENTINEL) tickSentinel();
             if ((species == PlanetSpecies.CRIMSON_STALKER || species == PlanetSpecies.DUNE_BURROWER
-                    || species == PlanetSpecies.ABYSSAL_HUNTER)
+                    || species == PlanetSpecies.ABYSSAL_HUNTER || species == PlanetSpecies.VAULT_CUSTODIAN)
                     && getTarget() != null && (!isWithinHome(getTarget().blockPosition()) || !isWithinHome(blockPosition()))) {
                 setTarget(null);
                 setAlert(false);
@@ -256,8 +256,8 @@ public final class PlanetFaunaEntity extends PathfinderMob {
     }
 
     @Override public int getMaxSpawnClusterSize() {
-        if (species == PlanetSpecies.ABYSSAL_HUNTER) return 1;
-        return species == PlanetSpecies.BASALT_GRAZER || species == PlanetSpecies.REGOLITH_CRAWLER ? 3 : 2;
+        if (species == PlanetSpecies.ABYSSAL_HUNTER || species == PlanetSpecies.REGOLITH_CRAWLER) return 1;
+        return species == PlanetSpecies.BASALT_GRAZER ? 3 : 2;
     }
 
     /** Slow swim to a nearby water point (Cryolume drift; Hunter territory patrol). */
@@ -303,7 +303,7 @@ public final class PlanetFaunaEntity extends PathfinderMob {
         @Override protected void checkAndPerformAttack(LivingEntity target) {
             if (windup == 0) {
                 if (!canPerformAttack(target)) return;
-                windup = species == PlanetSpecies.DUNE_BURROWER ? 15 : 12;
+                windup = species == PlanetSpecies.VAULT_CUSTODIAN ? 24 : species == PlanetSpecies.DUNE_BURROWER ? 15 : 12;
                 setAlert(true);
             }
             getNavigation().stop();

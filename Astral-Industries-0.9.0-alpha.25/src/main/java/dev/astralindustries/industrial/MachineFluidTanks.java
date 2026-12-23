@@ -35,10 +35,15 @@ final class MachineFluidTanks extends FluidStacksResourceHandler {
         if (!resource.isComponentsPatchEmpty()) return false;
         var fluid = resource.getFluid();
         return switch (machine.kind()) {
-            case OIL_PUMP -> index == OUTPUT && fluid == OilFluids.STILL.get();
-            case OIL_REFINERY -> index == INPUT ? fluid == OilFluids.STILL.get() : fluid == PropellantFluids.REFINED_OIL.get();
+            case OIL_PUMP -> index == OUTPUT && (fluid == OilFluids.STILL.get() || fluid == MethaneFluids.STILL.get());
+            case OIL_REFINERY -> index == INPUT
+                    ? fluid == OilFluids.STILL.get() || fluid == MethaneFluids.STILL.get()
+                        && (machine.getLevel() == null || machine.getLevel().dimension().identifier()
+                                .equals(dev.astralindustries.rocket.FlightSite.TITAN.dimension()))
+                    : fluid == PropellantFluids.REFINED_OIL.get();
             case ALLOY_SMELTER -> index == INPUT
                     ? fluid == PropellantFluids.REFINED_OIL.get() || fluid == PropellantFluids.ROCKET_FUEL.get()
+                        || fluid == MethaneFluids.STILL.get()
                     : fluid == PropellantFluids.ROCKET_FUEL.get() || fluid == PropellantFluids.CRYOGENIC_FUEL.get();
             default -> false;
         };

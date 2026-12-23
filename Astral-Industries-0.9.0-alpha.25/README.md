@@ -1,4 +1,4 @@
-# Astral Industries 0.9.0-alpha.26
+# Astral Industries 0.9.0-alpha.30 — Astral Horizons
 
 ## Progressão Lua–Marte
 

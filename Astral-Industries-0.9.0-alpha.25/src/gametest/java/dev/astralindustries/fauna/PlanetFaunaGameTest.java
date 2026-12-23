@@ -39,10 +39,10 @@ public final class PlanetFaunaGameTest {
             for (var habitat : PlanetSpecies.values()) {
                 var biome = biomes.getOrThrow(ResourceKey.create(Registries.BIOME, habitat.habitat().dimension())).value();
                 var list = biome.getMobSettings().getMobs(type.getCategory());
-                // The sentinel is structure-bound only: absent from every biome list by design.
+                // Sentinel and Custodian are structure-bound only: absent from every biome list by design.
                 // Two lunar species share the MOON habitat, so compare habitats, not enum identity.
                 boolean expectedInBiome = species.habitat() == habitat.habitat()
-                        && species != PlanetSpecies.LUNAR_SENTINEL;
+                        && species != PlanetSpecies.LUNAR_SENTINEL && species != PlanetSpecies.VAULT_CUSTODIAN;
                 helper.assertTrue(list.unwrap().stream().anyMatch(entry -> entry.value().type() == type) == expectedInBiome,
                         "Biome spawn lists must keep " + species.id() + " exclusive to " + species.habitat());
             }
