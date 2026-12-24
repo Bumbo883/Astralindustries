@@ -33,7 +33,7 @@ public final class EuropaMineFeature extends Feature<NoneFeatureConfiguration> {
         if (level.getLevel() instanceof ServerLevel server && !server.structureManager().shouldGenerateStructures()) return false;
         BlockPos o = ctx.origin();
         int cx = o.getX() >> 4, cz = o.getZ() >> 4;
-        if (!EuropaStructureSites.isMineChunk(level.getSeed(), cx, cz)) return false;
+        if (!EuropaPopulation.mineCell(cx>>3,cz>>3)||!EuropaStructureSites.isMineChunk(level.getSeed(), cx, cz)||EuropaPopulation.reservedLabChunk(level.getSeed(),cx,cz)) return false;
         int base = EuropaStructureSites.flatBase(level, o, 13, 11);
         if (base < 0) return false;
         // entrance profile from heights captured before any write (verify-then-build stays atomic)
@@ -148,6 +148,118 @@ public final class EuropaMineFeature extends Feature<NoneFeatureConfiguration> {
         for (int x = 10; x <= 12; x++)
             for (int z = 0; z <= 2; z++) set(level, o, x, base + 15, z, Blocks.SEA_LANTERN.defaultBlockState());
         set(level, o, 11, base + 16, 1, Blocks.COPPER_BLOCK.defaultBlockState());
+        // Alpha 33: ceramic cryogenic hangar, continuous arched shell, visible
+        // industrial extraction gallery. The approved tower, seven steps,
+        // signs, panel, resources and both chest block entities remain intact.
+        var hull=EuropaDecor.HULL.get().defaultBlockState();
+        var frame=EuropaDecor.FRAME.get().defaultBlockState();
+        var glass=EuropaDecor.GLASS.get().defaultBlockState();
+        var light=EuropaDecor.LIGHT.get().defaultBlockState();
+        for(int x=0;x<13;x++)for(int z=0;z<11;z++){
+            var floor=new BlockPos(o.getX()+x,base,o.getZ()+z);
+            if(level.getBlockState(floor).is(Blocks.PRISMARINE_BRICKS))
+                set(level,o,x,base,z,(x==5||x==7||z==6)?frame:hull);
+            for(int y=base+1;y<=base+4;y++){
+                var pos=new BlockPos(o.getX()+x,y,o.getZ()+z);var st=level.getBlockState(pos);
+                if(st.is(Blocks.PRISMARINE_BRICKS)||st.is(Blocks.COPPER_BLOCK)){
+                    if(x>=10&&z<=2)continue;
+                    boolean rib=x==3||x==9||(x==0||x==12)&&(z==0||z==10);
+                    var skin=(y==base+4||rib)?frame:hull;
+                    if((x==0||x==12)&&z>=3&&z<=8&&y>=base+2&&y<=base+3)skin=glass;
+                    if(z==10&&x>=4&&x<=8&&y<=base+3)skin=Blocks.AIR.defaultBlockState();
+                    if(z==10&&(x==3||x==9)&&y==base+3)skin=light;
+                    set(level,o,x,y,z,skin);
+                }
+            }
+            // The old flat copper ceiling is replaced only outside the tower footprint.
+            if(x>=10&&z<=2)continue;
+            var roof=new BlockPos(o.getX()+x,base+5,o.getZ()+z);
+            if(level.getBlockState(roof).is(Blocks.COPPER_BLOCK))set(level,o,x,base+5,z,Blocks.AIR.defaultBlockState());
+            boolean cap=z==0||z==10;
+            for(int row=0;row<5;row++){
+                if(!EuropaMineArchBlock.cell(x,row,cap))continue;
+                var pos=new BlockPos(o.getX()+x,base+5+row,o.getZ()+z);
+                // Do not overwrite any existing tower or functional block.
+                if(!level.getBlockState(pos).isAir())continue;
+                boolean rib=!cap&&(z==1||z==5||z==9);
+                set(level,o,x,base+5+row,z,EuropaDecor.MINE_ARCH.get().defaultBlockState()
+                        .setValue(EuropaMineArchBlock.FORM,EuropaMineArchBlock.form(x,row,cap))
+                        .setValue(EuropaMineArchBlock.RIB,rib));
+            }
+        }
+        // Front window strips and the 5-wide portal leave the established 3-lane route open.
+        for(int x:new int[]{1,2,10,11})for(int y=base+2;y<=base+3;y++)
+            set(level,o,x,y,10,glass);
+        for(int x:new int[]{3,9}){
+            set(level,o,x,base+1,10,frame);
+            set(level,o,x,base+2,10,frame);
+            set(level,o,x,base+3,10,light);
+        }
+        for(int x=4;x<=8;x++)set(level,o,x,base+4,10,frame);
+        // Round the upper portal corners outside the three required walking lanes.
+        set(level,o,4,base+3,10,EuropaDecor.CURVED_KEEL.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.WEST));
+        set(level,o,8,base+3,10,EuropaDecor.CURVED_KEEL.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.EAST));
+        // Existing sign stays mounted on the front portal. Reinforced lower skirting
+        // and cryogenic storage stay away from the chest and panel.
+        for(int x:new int[]{2,3})for(int z=3;z<=5;z++){
+            set(level,o,x,base+1,z,EuropaDecor.CRYO_CRATE.get().defaultBlockState());
+        }
+        set(level,o,6,base+4,7,Blocks.AIR.defaultBlockState());
+        for(int x:new int[]{0,12})for(int z:new int[]{2,5,8})set(level,o,x,base+4,z,light);
+        // Preserve the original iron steps and carve the two-cell headroom at the exit.
+        // Alternating lamps lie in the adjacent wall, never on the route itself.
+        for(int i=0;i<7;i++){
+            int z=8-i,walk=base-i;
+            set(level,o,11,walk+1,z,(i%2==0)?light:frame);
+            if(z>=3&&z<=7)set(level,o,8,walk+1,z,frame);
+        }
+        // Subsurface excavation gallery: icy roof, structural floor and lit ribs.
+        for(int x=2;x<=8;x++)for(int z=0;z<=5;z++){
+            var pos=new BlockPos(o.getX()+x,base-7,o.getZ()+z);
+            if(level.getBlockState(pos).is(Blocks.PRISMARINE_BRICKS))
+                set(level,o,x,base-7,z,(x==2||x==8||z==0||z==5)?frame:hull);
+            if((x==3||x==6)&&(z==1||z==4))set(level,o,x,base-2,z,light);
+        }
+        for(int z:new int[]{1,4})for(int y=base-6;y<=base-3;y++)set(level,o,2,y,z,frame);
+        // The coring head is scenic, not a free extraction machine; the original
+        // iron/copper base, vein and reward chest remain unchanged and collectible.
+                // A visible drill machine aligned with (not replacing) the original mineral vein.
+        set(level,o,4,base-6,1,frame);
+        set(level,o,4,base-5,1,EuropaDecor.CORING_HEAD.get().defaultBlockState());
+        set(level,o,4,base-6,2,frame);
+        set(level,o,4,base-5,2,EuropaDecor.CORING_MOTOR.get().defaultBlockState());
+        set(level,o,6,base-4,1,Blocks.AIR.defaultBlockState());
+        set(level,o,6,base-2,1,light);
+        // An additional service bay, within the original footprint.
+        for(int x=2;x<=7;x++)for(int z=6;z<=8;z++){
+            set(level,o,x,base-7,z,(x==2||x==7||z==8)?frame:hull);
+            for(int y=base-6;y<=base-3;y++)set(level,o,x,y,z,Blocks.AIR.defaultBlockState());
+            set(level,o,x,base-2,z,Blocks.PACKED_ICE.defaultBlockState());
+        }
+        for(int x:new int[]{2,7})for(int z:new int[]{6,8})for(int y=base-6;y<=base-3;y++)set(level,o,x,y,z,frame);
+        for(int x=3;x<=5;x++)set(level,o,x,base-6,8,EuropaDecor.CRYO_CRATE.get().defaultBlockState());
+        for(int x:new int[]{3,6})set(level,o,x,base-2,7,light);
+        // Half-height tread at the portal and a graphite extraction tower ring.
+                // Gentle ceramic transitions occupy the original floor cells, not the approach headroom.
+        for(int x=5;x<=7;x++)set(level,o,x,base,10,Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
+        set(level,o,8,base,8,Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.WEST));
+        // Follow natural apron elevations, adding half-step transitions only on ordinary ice.
+        // Preserve the resource blocks and the original flat-layout fixture.
+        if (apronHeights != null) for (int x=5;x<=7;x++) for(int band=0;band<3;band++) {
+            int floor = Math.max(apronHeights[x][band]-1,base-band-1);
+            int out = band<2 ? Math.max(apronHeights[x][band+1]-1,base-band-2) : apronHeights[x][3]-1;
+            BlockState surface=level.getBlockState(new BlockPos(o.getX()+x,floor,o.getZ()+11+band));
+            if(floor==out+1 && (surface.is(Blocks.PACKED_ICE)||surface.is(Blocks.BLUE_ICE)||surface.is(Blocks.SNOW_BLOCK)))
+                set(level,o,x,floor,11+band,Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
+        }
+        // Keep the seven original iron stair blocks in x=9 and create an adjacent
+        // continuous half-step lane in x=10 for easier ascent in Europa gravity.
+        for(int i=0;i<7;i++)set(level,o,10,base-i-1,8-i,Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH));
+        for(int x=9;x<=13;x++)for(int z=0;z<=3;z++)if(x==9||x==13||z==3)set(level,o,x,base+15,z,frame);
+        for(int x:new int[]{10,12})set(level,o,x,base+16,1,light);
+        set(level,o,3,base-6,4,EuropaDecor.CRYO_CRATE.get().defaultBlockState());
+        set(level,o,3,base-6,3,EuropaDecor.CRYO_CRATE.get().defaultBlockState());
+
     }
 
     private static void set(WorldGenLevel level, BlockPos o, int x, int y, int z, BlockState s) {
@@ -176,3 +288,9 @@ public final class EuropaMineFeature extends Feature<NoneFeatureConfiguration> {
             c.setLootTable(ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, table)), level.getRandom().nextLong());
     }
 }
+
+
+
+
+
+

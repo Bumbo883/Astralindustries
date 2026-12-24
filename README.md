@@ -2,7 +2,7 @@
 
 Mod de progressão industrial e exploração espacial para Minecraft 26.1.2 com NeoForge.
 
-A versão ativa é a [Alpha 32 - First Frontiers](Astral-Industries-0.9.0-alpha.25/README.md). Lua e Marte ganharam terrenos, arquitetura e jornadas próprias, com gravidade sincronizada. Veja as [pré-releases e JARs](https://github.com/Bumbo883/Astralindustries/releases) e o [roadmap atualizado](Astral-Industries-0.9.0-alpha.25/ROADMAP.md).
+A versão ativa é a [Alpha 33 - Ice and Amber](Astral-Industries-0.9.0-alpha.25/README.md). Europa e Titã ganharam terrenos, arquitetura, expedições e gravidade próprias. Veja as [pré-releases e JARs](https://github.com/Bumbo883/Astralindustries/releases) e o [changelog](CHANGELOG.md).
 
 Para compilar e rodar os GameTests no Windows, use Java 25 e execute `.\scripts\validate.ps1` na raiz.
 

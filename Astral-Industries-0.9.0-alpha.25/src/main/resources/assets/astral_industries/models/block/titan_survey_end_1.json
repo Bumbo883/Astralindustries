@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/titan_survey_end_1.obj",
+  "textures": {
+    "dark": "minecraft:block/polished_deepslate",
+    "all": "minecraft:block/sandstone_top",
+    "particle": "minecraft:block/sandstone_top",
+    "cyan": "minecraft:block/orange_terracotta"
+  },
+  "emissive_ambient": false,
+  "automatic_culling": false,
+  "loader": "neoforge:obj",
+  "flip_v": true
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "astral_industries:block/europa_glacial_strata",
+    "particle": "astral_industries:block/europa_glacial_strata"
+  }
+}

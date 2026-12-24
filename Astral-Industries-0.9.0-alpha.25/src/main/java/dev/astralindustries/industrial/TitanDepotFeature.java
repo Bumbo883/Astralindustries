@@ -75,7 +75,12 @@ public final class TitanDepotFeature extends Feature<NoneFeatureConfiguration> {
     private static void capabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, PANEL_ENTITY.get(), (panel, side) -> panel.energy());
     }
-    static boolean candidate(long seed, int cx, int cz) {
+        static boolean candidate(long seed, int cx, int cz) {
+        return legacyCandidate(seed,cx,cz) && TitanPopulation.depotRegion(cx,cz)
+                && TitanPopulation.awayFromVisibleSurvey(seed,cx,cz);
+    }
+    /** Retained for identifying older generated depots. */
+    static boolean legacyCandidate(long seed, int cx, int cz) {
         if (Math.abs((long)cx*16+8)<96 && Math.abs((long)cz*16+8)<96) return false;
         int rx=Math.floorDiv(cx, REGION), rz=Math.floorDiv(cz, REGION);
         var rand=RandomSource.create(seed ^ 0x4445504F54544954L ^ rx*341873128712L ^ rz*132897987541L);
@@ -120,7 +125,7 @@ public final class TitanDepotFeature extends Feature<NoneFeatureConfiguration> {
             // Structural walls are intentionally solid. No other blocks above the roof are touched.
             changes.put(origin.offset(x,0,z),floor);
             changes.put(origin.offset(x,4,z),wall);
-            for(int y=1;y<=3;y++) changes.put(origin.offset(x,y,z),c=='#'?wall:air);
+            for(int y=1;y<=3;y++) changes.put(origin.offset(x,y,z),c=='#'?(y==2?TitanDecor.SURVEY_PANEL.get().defaultBlockState():wall):air);
             if(c=='R'||c=='C'||c=='V'||c=='.') changes.put(origin.offset(x,0,z), (x==7||x==2||z==8||z==11)?yellow:floor);
         }
         for(int z=1;z<=6;z++){
@@ -143,32 +148,34 @@ public final class TitanDepotFeature extends Feature<NoneFeatureConfiguration> {
         changes.put(signPos,MARKER.get().defaultBlockState());
         changes.put(origin.offset(9,7,0),Blocks.LANTERN.defaultBlockState());
         // Decorative tanks and suspended copper skins are inert vanilla blocks, not reservoirs.
-        changes.put(origin.offset(2,1,10),Blocks.IRON_BLOCK.defaultBlockState());
-        changes.put(origin.offset(2,1,12),Blocks.IRON_BLOCK.defaultBlockState());
-        changes.put(origin.offset(2,2,10),Blocks.WAXED_EXPOSED_COPPER.defaultBlockState());
-        changes.put(origin.offset(2,2,12),Blocks.WAXED_EXPOSED_COPPER.defaultBlockState());
-        changes.put(origin.offset(2,3,10),Blocks.IRON_BLOCK.defaultBlockState());
-        changes.put(origin.offset(2,3,12),Blocks.IRON_BLOCK.defaultBlockState());
-        changes.put(origin.offset(3,3,10),Blocks.WAXED_EXPOSED_COPPER.defaultBlockState());
-        changes.put(origin.offset(4,3,12),Blocks.WAXED_EXPOSED_COPPER.defaultBlockState());
+        changes.put(origin.offset(2,1,10),TitanDecor.DEPOT_VAT.get().defaultBlockState().setValue(TitanDecor.DepotTankBlock.FORM,0));
+        changes.put(origin.offset(2,1,12),TitanDecor.DEPOT_VAT.get().defaultBlockState().setValue(TitanDecor.DepotTankBlock.FORM,0));
+        changes.put(origin.offset(2,2,10),TitanDecor.DEPOT_VAT.get().defaultBlockState().setValue(TitanDecor.DepotTankBlock.FORM,1));
+        changes.put(origin.offset(2,2,12),TitanDecor.DEPOT_VAT.get().defaultBlockState().setValue(TitanDecor.DepotTankBlock.FORM,1));
+        changes.put(origin.offset(2,3,10),TitanDecor.DEPOT_VAT.get().defaultBlockState().setValue(TitanDecor.DepotTankBlock.FORM,2));
+        changes.put(origin.offset(2,3,12),TitanDecor.DEPOT_VAT.get().defaultBlockState().setValue(TitanDecor.DepotTankBlock.FORM,2));
+        changes.put(origin.offset(3,3,10),TitanDecor.DEPOT_DUCT.get().defaultBlockState());
+        changes.put(origin.offset(4,3,12),TitanDecor.DEPOT_DUCT.get().defaultBlockState());
         for(BlockPos rel:new BlockPos[]{new BlockPos(8,3,7),new BlockPos(3,3,8),new BlockPos(7,3,12),
                 new BlockPos(11,3,11),new BlockPos(12,3,6)})
-            changes.put(origin.offset(rel),Blocks.LANTERN.defaultBlockState()
-                    .setValue(BlockStateProperties.HANGING,true));
+            changes.put(origin.offset(rel),TitanDecor.DEPOT_LIGHT.get().defaultBlockState());
         // Preserve the exact room footprint, but replace every adjacent solid face of
         // the stockpile with the same protected material used in Triton's vault.
         changes.putAll(rewardShell(origin));
         changes.put(origin.offset(13,1,11),PANEL.get().defaultBlockState());
+        changes.put(origin.offset(13,1,10),TitanDecor.SURVEY_BENCH.get().defaultBlockState());
+        changes.put(origin.offset(13,1,12),TitanDecor.SURVEY_CASE.get().defaultBlockState());
         // Control indicator is incorporated into the panel model, with clear headroom.
         BlockPos chestPos=origin.offset(12,1,7);
         changes.put(chestPos,VaultSecurity.SEALED_CABINET.get().defaultBlockState());
+        addExterior(world,origin,changes);
         for(var e:changes.entrySet()){
             BlockPos p=e.getKey(); BlockState state=world.getBlockState(p);
             if(!state.getFluidState().isEmpty() || state.hasBlockEntity()) return false;
             if(TitanMethaneLakeFeature.terrain(state)) continue;
             // Only the exposed entrance plus its stair clearance may intersect air; underground voids invalidate the site.
             int lx=p.getX()-origin.getX(),lz=p.getZ()-origin.getZ(),ly=p.getY()-origin.getY();
-            boolean exposed=(lz<=2 && lx>=5&&lx<=9&&ly>=6) || (lz>=1&&lz<=6&&lx>=6&&lx<=8&&ly>=5);
+            boolean exposed=(lz<=2 && lx>=5&&lx<=9&&ly>=6) || (lz>=1&&lz<=6&&lx>=6&&lx<=8&&ly>=5) || (lx>=2&&lx<=12&&lz>=1&&lz<=13&&ly>=5);
             if(!state.isAir()||!exposed) return false;
         }
         for(var e:changes.entrySet()) world.setBlock(e.getKey(),e.getValue(),Block.UPDATE_CLIENTS);
@@ -176,6 +183,59 @@ public final class TitanDepotFeature extends Feature<NoneFeatureConfiguration> {
         return true;
     }
 
+    /** Non-functional surface shell; no extra inventory, fuel machine or bypass. The original
+     * stairwell and reward shell remain verbatim. Only natural surface cells may be changed. */
+    private static void addExterior(LevelAccessor world,BlockPos origin,Map<BlockPos,BlockState> changes){
+        var frame=TitanDecor.SURVEY_FRAME.get().defaultBlockState();
+        var panel=TitanDecor.SURVEY_PANEL.get().defaultBlockState();
+        var air=Blocks.AIR.defaultBlockState();
+        for(int x=2;x<=12;x++)for(int z=1;z<=13;z++){
+            boolean stairs=x>=6&&x<=8&&z<=6;
+            if(!stairs){
+                changes.put(origin.offset(x,6,z),frame);
+                if(world.getBlockState(origin.offset(x,5,z)).isAir())changes.putIfAbsent(origin.offset(x,5,z),frame);
+            }
+            for(int y=7;y<=12;y++)changes.putIfAbsent(origin.offset(x,y,z),air);
+            boolean side=x==2||x==12,front=z==1,back=z==13;
+            if(side||front||back){
+                boolean opening=front&&x>=4&&x<=10;
+                if(!opening){
+                    changes.put(origin.offset(x,7,z),frame);
+                    boolean window=side&&z>=3&&z<=11||back&&x>=5&&x<=9;
+                    changes.put(origin.offset(x,8,z),window?Blocks.TINTED_GLASS.defaultBlockState():panel);
+                    changes.put(origin.offset(x,9,z),panel);
+                }else if(x==4||x==10){
+                    changes.put(origin.offset(x,9,z),panel);
+                }
+            }
+            var roof=(front||back?TitanDecor.DEPOT_END:z==5||z==9?TitanDecor.DEPOT_RIB:TitanDecor.DEPOT_ARCH).get();
+            changes.put(origin.offset(x,10,z),roof.defaultBlockState().setValue(TitanDecor.DepotArchBlock.FORM,x-2));
+        }
+        // Pressure vessel silhouettes, supported by the roof. These are decorative blocks, no fluid capability.
+        for(int x:new int[]{4,10})for(int z=4;z<=10;z++){
+            var tank=TitanDecor.DEPOT_TANK.get().defaultBlockState().setValue(TitanDecor.DepotTankBlock.FORM,z==4?0:z==10?2:z==6||z==8?3:1);
+            changes.put(origin.offset(x,12,z),tank);
+            if(z==5||z==9)changes.put(origin.offset(x,11,z),frame);
+        }
+        for(int x=5;x<=9;x++)changes.put(origin.offset(x,12,10),TitanDecor.DEPOT_DUCT.get().defaultBlockState());
+        for(int x=5;x<=9;x++)changes.put(origin.offset(x,9,1),TitanDecor.DEPOT_PORTAL.get().defaultBlockState().setValue(TitanDecor.SurveyArchBlock.FORM,x-5));
+        // Upper storage gallery is visual only: decorative cases, capped tanks and fixed lighting.
+        for(int x:new int[]{3,11})for(int z:new int[]{4,5,6,12})
+            changes.put(origin.offset(x,7,z),TitanDecor.SURVEY_CASE.get().defaultBlockState());
+        for(int x:new int[]{4,10}){
+            for(int y=7;y<=9;y++)changes.put(origin.offset(x,y,10),TitanDecor.DEPOT_VAT.get().defaultBlockState().setValue(TitanDecor.DepotTankBlock.FORM,y-7));
+            changes.put(origin.offset(x,7,12),TitanDecor.SURVEY_BENCH.get().defaultBlockState());
+            for(int z:new int[]{4,12})changes.put(origin.offset(x,9,z),TitanDecor.DEPOT_LIGHT.get().defaultBlockState());
+        }
+        for(int x=5;x<=9;x++)changes.put(origin.offset(x,9,10),TitanDecor.DEPOT_DUCT.get().defaultBlockState());
+        for(int x:new int[]{5,9})for(int z=2;z<=6;z++)
+            changes.put(origin.offset(x,7,z),Blocks.IRON_BARS.defaultBlockState().setValue(BlockStateProperties.NORTH,z!=2).setValue(BlockStateProperties.SOUTH,true));
+        for(int x=5;x<=9;x++)
+            changes.put(origin.offset(x,7,7),Blocks.IRON_BARS.defaultBlockState().setValue(BlockStateProperties.EAST,x<9).setValue(BlockStateProperties.WEST,x>5).setValue(BlockStateProperties.NORTH,x==5||x==9));        // Keep the approach open; the surface inside the shell is just a landing/gallery.
+        changes.put(origin.offset(3,7,3),TitanDecor.SURVEY_CASE.get().defaultBlockState());
+        changes.put(origin.offset(11,7,3),TitanDecor.SURVEY_CASE.get().defaultBlockState());
+        changes.put(origin.offset(7,9,13),Blocks.SEA_LANTERN.defaultBlockState());
+    }
     // G/B are the entire lockable room interior. Its floor, roof and all horizontal
     // neighbours are protected; the doorway is the sole removable boundary.
     static Map<BlockPos,BlockState> rewardShell(BlockPos origin){
@@ -218,6 +278,7 @@ public final class TitanDepotFeature extends Feature<NoneFeatureConfiguration> {
         @Override protected InteractionResult useWithoutItem(BlockState s,Level level,BlockPos pos,Player player,BlockHitResult hit){
             if(!level.isClientSide()&&level.getBlockEntity(pos) instanceof PanelEntity panel){
                 boolean success=panel.tryOpen();
+                if(success||panel.unlocked())TitanJourney.complete(player,TitanJourney.DEPOT);
                 player.sendOverlayMessage(success||panel.unlocked()?Component.translatable("message.astral_industries.depot_unlocked"):
                       Component.translatable(panel.hasLinkedGate()?"message.astral_industries.depot_locked":"message.astral_industries.depot_no_gate",COST-panel.stored()));
             }

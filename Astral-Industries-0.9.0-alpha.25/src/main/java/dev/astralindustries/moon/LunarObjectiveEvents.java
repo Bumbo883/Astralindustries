@@ -69,11 +69,16 @@ public final class LunarObjectiveEvents {
     public static void onEuropaChest(PlayerInteractEvent.RightClickBlock event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof ServerPlayer player)) return;
         if (dev.astralindustries.rocket.FlightSite.at(event.getLevel()) != dev.astralindustries.rocket.FlightSite.EUROPA) return;
-        if (!event.getLevel().getBlockState(event.getPos()).is(Blocks.CHEST)) return;
-        if (event.getLevel() instanceof ServerLevel server
-                && server.getBlockEntity(event.getPos()) instanceof ChestBlockEntity chest
-                && OBSERVATORY_LOOT.equals(chest.getLootTable())
-                && (OrbitalProgress.europaBitmask(player) & 1) == 0) {
+        if(!(event.getLevel() instanceof ServerLevel server))return;
+        var bp=event.getPos();var state=server.getBlockState(bp);
+        var id=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        boolean container=state.is(Blocks.CHEST)||"lootr".equals(id.getNamespace());
+        if(!container)return;
+        boolean loot=server.getBlockEntity(bp) instanceof ChestBlockEntity chest&&OBSERVATORY_LOOT.equals(chest.getLootTable());
+        boolean fixed=dev.astralindustries.europa.EuropaFissureFeature.isAnchorChunk(server.getSeed(),bp.getX()>>4,bp.getZ()>>4)
+            &&(bp.getX()&15)==12&&(bp.getZ()&15)==8
+            &&server.getBlockEntity(bp.offset(-4,0,-2)) instanceof dev.astralindustries.europa.AirlockPanelEntity;
+        if((loot||fixed)&&(OrbitalProgress.europaBitmask(player)&1)==0){
             OrbitalProgress.completeEuropa(player, OrbitalProgress.EuropaObjective.OBSERVATORY.ordinal());
             player.sendSystemMessage(Component.translatable("message.astral_industries.europa_objective_done",
                     Component.translatable("screen.astral_industries.europa_objective_observatory")));

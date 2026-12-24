@@ -44,6 +44,17 @@ public final class OrbitalProgress {
         int mask = europaBitmask(player);
         if ((mask & (1 << bit)) != 0) return false;
         player.setData(EUROPA_OBJECTIVES, mask | (1 << bit));
+        if(dev.astralindustries.rocket.FlightSite.at(player.level())==dev.astralindustries.rocket.FlightSite.EUROPA) dev.astralindustries.europa.EuropaJourney.announce(player);
+        return true;
+    }
+
+    private static final Supplier<AttachmentType<Integer>> TITAN_OBJECTIVES = ATTACHMENTS.register("titan_expeditions",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("titan_expeditions")).copyOnDeath().build());
+    public static int titanBitmask(Player p){return p.getData(TITAN_OBJECTIVES);}
+    public static boolean completeTitan(Player p,int bit){
+        int old=titanBitmask(p),next=old|bit;
+        if(old==next)return false;
+        p.setData(TITAN_OBJECTIVES,next);
         return true;
     }
 

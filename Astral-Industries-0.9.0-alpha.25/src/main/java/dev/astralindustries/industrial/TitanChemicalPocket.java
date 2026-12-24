@@ -63,15 +63,59 @@ public final class TitanChemicalPocket extends Feature<NoneFeatureConfiguration>
                 || !world.getBlockState(pos.above()).isAir()
                 || !world.getBlockState(pos.above(2)).isAir()) return false;
         // One shallow lee side gives a recognizable pocket; require a flat or downhill exit in another direction.
-        boolean bank = false, exit = false;
+        Direction exit = null;
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             var test = pos.relative(direction, RADIUS);
             int nearby = world.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, test.getX(), test.getZ()) - 1;
             if (!TitanMethaneLakeFeature.terrain(world.getBlockState(test.atY(nearby)))) return false;
-            bank |= nearby == y + 1 || nearby == y + 2;
-            exit |= nearby == y || nearby == y - 1;
+
+            if(exit==null&&(nearby==y||nearby==y-1)&&walkableExit(world,pos,direction))exit=direction;
         }
-        return bank && exit && world.setBlock(pos, VENT.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+        if(exit==null || !world.setBlock(pos, VENT.get().defaultBlockState(), Block.UPDATE_CLIENTS))return false;
+        shapePocket(world,pos,exit,world.getSeed());return true;
+    }
+
+    /** Validate every walking step, not only the terrain three blocks from the vent. */
+    static boolean walkableExit(net.minecraft.world.level.WorldGenLevel world,BlockPos vent,Direction d) {
+        int last=vent.getY()+1;
+        for(int n=1;n<=6;n++){
+            var p=vent.relative(d,n);
+            int y=world.getHeight(Heightmap.Types.OCEAN_FLOOR_WG,p.getX(),p.getZ());
+            if(Math.abs(y-last)>1||!TitanMethaneLakeFeature.terrain(world.getBlockState(p.atY(y-1)))
+                    ||!world.getBlockState(p.atY(y)).isAir()||!world.getBlockState(p.atY(y+1)).isAir())return false;
+            last=y;
+        }
+        return true;
+    }
+    /** A recognizable jagged pocket around the original hazard marker. Never touch the
+     * central vent or the chosen escape lane; add only on empty natural terrain. */
+    static void shapePocket(net.minecraft.world.level.LevelAccessor world,BlockPos vent,Direction exit,long seed) {
+        var back=exit.getOpposite();var side=exit.getClockWise();
+        for(int a=-3;a<=2;a++)for(int b=1;b<=3;b++){
+            if(b==1&&Math.abs(a)<2)continue;
+            if(b==3&&(a>1||a==-3))continue; if(b==2&&a==2)continue; if(b==1&&a>=1)continue;
+            var at=vent.relative(back,b).relative(side,a);
+            // Locate a natural ground cell within two blocks of the vent height.
+            BlockPos ground=null;
+            for(int dy=2;dy>=-2;dy--){
+                var p=at.above(dy);
+                if(TitanMethaneLakeFeature.terrain(world.getBlockState(p))&&world.getBlockState(p.above()).isAir()){ground=p;break;}
+            }
+            if(ground==null)continue;
+            if(!world.getBlockState(ground.above(2)).isAir())continue;
+            world.setBlock(ground,TitanDecor.CRUST.get().defaultBlockState(),Block.UPDATE_CLIENTS);
+            long hsh=dev.astralindustries.europa.EuropaLandscape.mix(seed^0x56454e5442414e4bL,ground.getX(),ground.getZ()); int height=(b>=2&&a<=0?2:1); if(b==1||a==-3)height=1;
+            for(int h=1;h<=height;h++){
+                var p=ground.above(h);if(!world.getBlockState(p).isAir())break;
+                world.setBlock(p,TitanDecor.SCARP.get().defaultBlockState().setValue(TitanDecor.VentRockBlock.FORM,Math.floorMod(hsh,4)+(h==height?4:0)),Block.UPDATE_CLIENTS);
+            }
+        }
+        // A dark, irregular ground seam leads to the glowing vent, not to a lootable ore.
+        for(Direction d:Direction.Plane.HORIZONTAL)if(d!=exit){
+            var p=vent.relative(d);
+            if(TitanMethaneLakeFeature.terrain(world.getBlockState(p))&&world.getBlockState(p.above()).isAir())
+                world.setBlock(p,TitanDecor.CRUST.get().defaultBlockState(),Block.UPDATE_CLIENTS);
+        }
     }
 
     static boolean isCandidate(long seed, int cx, int cz) {
@@ -83,7 +127,7 @@ public final class TitanChemicalPocket extends Feature<NoneFeatureConfiguration>
         if (Math.floorMod(cx, REGION_CHUNKS) != ox || Math.floorMod(cz, REGION_CHUNKS) != oz) return false;
         for (int dz = -1; dz <= 1; dz++) {
             for (int dx = -1; dx <= 1; dx++) {
-                if (TitanMethaneLakeFeature.isCandidate(seed, cx + dx, cz + dz)) return false;
+                if (TitanMethaneLakeFeature.legacyCandidate(seed,cx+dx,cz+dz)||TitanMethaneLakeFeature.isCandidate(seed, cx + dx, cz + dz)) return false;
             }
         }
         return true;

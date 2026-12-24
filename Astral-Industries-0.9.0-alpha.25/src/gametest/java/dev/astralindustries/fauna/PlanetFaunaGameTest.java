@@ -26,6 +26,56 @@ public final class PlanetFaunaGameTest {
     private static void checkHabitats(GameTestHelper helper) {
         var level = helper.getLevel();
         var biomes = level.registryAccess().lookupOrThrow(Registries.BIOME);
+        var capPos=helper.absolutePos(new BlockPos(2,2,2));
+        var iceA=PlanetFauna.type(PlanetSpecies.ICEBREAKER).create(level,EntitySpawnReason.TRIGGERED);
+        var iceB=PlanetFauna.type(PlanetSpecies.ICEBREAKER).create(level,EntitySpawnReason.TRIGGERED);
+        iceA.snapTo(capPos.getX()+.5,capPos.getY(),capPos.getZ()+.5,0,0);
+        iceB.snapTo(capPos.getX()+1.5,capPos.getY(),capPos.getZ()+.5,0,0);
+        helper.assertTrue(PlanetFauna.hasIcebreakerCapacity(level,capPos),"Empty Icebreaker region permits a natural spawn");
+        level.addFreshEntity(iceA);
+        helper.assertTrue(PlanetFauna.hasIcebreakerCapacity(level,capPos),"One Icebreaker permits a second natural spawn");
+        level.addFreshEntity(iceB);
+        helper.assertFalse(PlanetFauna.hasIcebreakerCapacity(level,capPos),"Two nearby Icebreakers block further natural spawns");
+        iceA.discard();iceB.discard();
+        helper.assertTrue(PlanetFauna.hasIcebreakerCapacity(level,capPos),"Capacity returns when mobs leave");
+
+        var amberA=PlanetFauna.type(PlanetSpecies.AMBER_FLOATER).create(level,EntitySpawnReason.TRIGGERED);
+        var amberB=PlanetFauna.type(PlanetSpecies.AMBER_FLOATER).create(level,EntitySpawnReason.TRIGGERED);
+        amberA.snapTo(capPos.getX()+.5,capPos.getY(),capPos.getZ()+.5,0,0);
+        amberB.snapTo(capPos.getX()+1.5,capPos.getY(),capPos.getZ()+.5,0,0);
+        helper.assertTrue(PlanetFauna.hasAmberFloaterCapacity(level,capPos),"Open Titan habitat");
+        helper.assertValueEqual(amberA.getMaxSpawnClusterSize(),1,"Amber floaters spawn individually");
+        level.addFreshEntity(amberA);
+        helper.assertTrue(PlanetFauna.hasAmberFloaterCapacity(level,capPos),"One local Amber Floater permits spawn");
+        level.addFreshEntity(amberB);
+        helper.assertFalse(PlanetFauna.hasAmberFloaterCapacity(level,capPos),"Two local Amber Floaters block further natural spawn");
+        amberA.discard();amberB.discard();
+        helper.assertTrue(PlanetFauna.hasAmberFloaterCapacity(level,capPos),"Capacity returns without deleting existing mobs");
+        // These entities extend PathfinderMob, whose vanilla obstruction check rejects liquid.
+        // Exercise actual entity obstruction (not only the spawn placement predicate).
+        var wet=helper.absolutePos(new BlockPos(8,8,8));
+        for(int x=-2;x<=2;x++)for(int y=0;y<=2;y++)for(int z=-2;z<=2;z++)
+            level.setBlockAndUpdate(wet.offset(x,y,z),net.minecraft.world.level.block.Blocks.WATER.defaultBlockState());
+        for(var aquatic: java.util.List.of(PlanetSpecies.CRYOLUME,PlanetSpecies.ABYSSAL_HUNTER)){
+            var swimmer=PlanetFauna.type(aquatic).create(level,EntitySpawnReason.TRIGGERED);
+            swimmer.snapTo(wet.getX()+.5,wet.getY(),wet.getZ()+.5,0,0);
+            helper.assertTrue(swimmer.canBreatheUnderwater(),"Aquatic species breathes underwater "+aquatic.id());
+            helper.assertTrue(swimmer.checkSpawnObstruction(level),"Aquatic obstruction permits open water "+aquatic.id());
+            level.setBlockAndUpdate(wet.east(),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            helper.assertFalse(swimmer.checkSpawnObstruction(level),"Aquatic obstruction rejects solid wall "+aquatic.id());
+            level.setBlockAndUpdate(wet.east(),net.minecraft.world.level.block.Blocks.WATER.defaultBlockState());
+        }
+        var territorial=PlanetFauna.type(PlanetSpecies.ABYSSAL_HUNTER).create(level,EntitySpawnReason.TRIGGERED);
+        territorial.snapTo(wet.getX()+.5,wet.getY(),wet.getZ()+.5,0,0);
+        helper.assertTrue(PlanetFauna.hasHunterCapacity(level,wet),"Empty brine pocket permits predator");
+        level.addFreshEntity(territorial);
+        helper.assertFalse(PlanetFauna.hasHunterCapacity(level,wet),"Occupied brine pocket rejects predator crowding");
+        territorial.discard();
+        helper.assertTrue(PlanetFauna.hasHunterCapacity(level,wet),"Vacant brine pocket permits predator again");
+        var land=PlanetFauna.type(PlanetSpecies.ICEBREAKER).create(level,EntitySpawnReason.TRIGGERED);
+        land.snapTo(wet.getX()+.5,wet.getY(),wet.getZ()+.5,0,0);
+        helper.assertFalse(land.checkSpawnObstruction(level),"Terrestrial obstruction still rejects water");
+
         for (var species : PlanetSpecies.values()) {
             var type = PlanetFauna.type(species);
             var entity = type.create(level, EntitySpawnReason.TRIGGERED);

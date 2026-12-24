@@ -134,8 +134,8 @@ public enum PlanetSpecies {
             case CRIMSON_STALKER -> dev.astralindustries.mars.MarsDecor.stalkerGround(state)
                     && (!surface || level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
                             pos.getX() + 6, pos.getZ()) > pos.getY() + 5);
-            case ICEBREAKER -> state.is(Blocks.PACKED_ICE) || state.is(Machines.EUROPA_ICE.get());
-            case AMBER_FLOATER -> surface && (state.is(Blocks.ORANGE_TERRACOTTA) || state.is(Blocks.BROWN_TERRACOTTA)
+            case ICEBREAKER -> dev.astralindustries.europa.EuropaDecor.icebreakerGround(state);
+            case AMBER_FLOATER -> surface && (dev.astralindustries.industrial.TitanDecor.ground(state) || state.is(Blocks.ORANGE_TERRACOTTA) || state.is(Blocks.BROWN_TERRACOTTA)
                     || state.is(Blocks.RED_TERRACOTTA));
             case ICE_WARDEN -> surface && (state.is(Blocks.PACKED_ICE) || state.is(Blocks.BLUE_ICE) || state.is(Blocks.SNOW_BLOCK))
                     && nearRelay(level.getLevel().getSeed(), pos);
@@ -167,3 +167,4 @@ public enum PlanetSpecies {
         return false;
     }
 }
+

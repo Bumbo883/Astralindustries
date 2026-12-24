@@ -1,4 +1,9 @@
-# Astral Industries 0.9.0-alpha.32 - First Frontiers
+# Astral Industries 0.9.0-alpha.33 - Ice and Amber
+
+## Ice and Amber - Europa e Titã
+- Europa: terreno glacial, observatório realmente submerso, mina, estação criogênica e laboratório congelado remodelados; quatro objetivos de pesquisa.
+- Titã: terreno âmbar, cinco grandes lagos de metano naturais, fissuras, posto de prospecção e depósito abandonado remodelados; jornada industrial opcional.
+- Gravidade sincronizada, fauna equilibrada, geração nova sem reescrever chunks antigos, nenhuma bomba ou refinaria gratuita. Consulte o [changelog](../CHANGELOG.md).
 
 ## First Frontiers — Lua e Marte
 - Lua: crateras e materiais próprios, posto, cúpula geodésica, bunker, nave acidentada e mineração remodelados; jornada de seis objetivos.

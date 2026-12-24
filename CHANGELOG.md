@@ -4,6 +4,37 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 
 ## [Unreleased]
 
+### [0.9.0-alpha.33] - Ice and Amber
+
+Two distant moons, two distinct identities. Alpha 33 reimagines Europa's frozen scientific frontier and Titan's amber industrial wilderness, with new architecture, purposeful expeditions, and more rewarding exploration. This is an alpha pre-release.
+
+## 🧊 Europa — Cryogenic Frontier
+- Refined glacial terrain, faceted ice formations, dark fractures, and a clear view of Jupiter.
+- Reimagined the Submerged Observatory as a genuinely underwater rounded capsule with a dry interior, working pressure doors, and a functional airlock.
+- Redesigned the Ice Mine, Cryogenic Research Station, Frozen Laboratory, and prospecting beacon while preserving scientific functions, ore deposits, access routes and rewards.
+- Connected four existing research objectives into the Cryogenic Expedition, with clearer guidance and better-spaced destinations.
+- Rebalanced Icebreakers and enabled natural Cryolume and Abyssal Hunter encounters in dedicated aquatic habitats, without overcrowding the safe laboratory route.
+
+## 🟠 Titan — Amber Frontier
+- Reworked the amber landscape, horizon, Saturn visibility, geological strata, and chemical fissures.
+- Introduced five rare large methane lakes per newly generated world, featuring irregular shorelines, varied depth and reserves, and subtle mist. Natural lakes no longer grant free extraction or refining equipment.
+- Redesigned the prospecting shelter and abandoned fuel depot with curved industrial forms, integrated beacons, decorative tanks, and furnished interiors.
+- Reduced visible structure density while preserving asterite veins and the depot's original protected 1,000 FE reward system.
+- Added the Amber Frontier Expedition: discover a shelter and methane lake, operate a powered pump, produce rocket fuel with methane and copper, and optionally restore the depot.
+- Reduced natural Amber Floater crowding without removing the species or deleting existing entities.
+
+## 🪐 Gravity and progression
+- Europa now uses approximately 13.4% and Titan approximately 13.8% of Earth's gravity, synchronized with the client; returning to Earth restores normal movement.
+- Optional expedition records persist individually, with no added travel restrictions. Existing Moon, Mars, Triton and Proxima b progression is preserved.
+- Collectible decorative components are hidden from JEI. Technical protected equipment remains non-collectible; loot and functional energy costs are preserved.
+
+## 🔧 Compatibility and validation
+- Minecraft 26.1.2 · NeoForge 26.1.2.130+ · Java 25.
+- 118/118 required GameTests passed on the official release build. The 7,083 internal file entries match the validated Dev.62 JAR except for the version metadata. Targeted staged Survival modpack tests validated T3 Europa and T4 Titan round trips, objectives, Lootr rewards and persistence. Titan's standalone fauna and old-save migration passed on the later density-adjusted candidate.
+- In the Titan legacy audit, all 170 existing full chunks and two storage containers remained unchanged; 81 Overworld chunks and four containers were preserved.
+- Terrain and structure updates only generate in unexplored chunks. Back up existing worlds first. These were staged tests, not a complete from-scratch campaign or multiplayer/visible-window performance benchmark.
+- Eventide and A.R.I.S. are planned for later Alpha milestones; not included in this release.
+
 ### [0.9.0-alpha.32] - First Frontiers
 
 **Alpha pre-release | Minecraft 26.1.2 | NeoForge 26.1.2.130+**

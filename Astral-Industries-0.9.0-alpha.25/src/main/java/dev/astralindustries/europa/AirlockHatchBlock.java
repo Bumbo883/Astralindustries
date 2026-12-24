@@ -30,7 +30,7 @@ public final class AirlockHatchBlock extends Block implements SimpleWaterloggedB
     public static final BooleanProperty OPEN = BooleanProperty.create("open");
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    private static final VoxelShape CLOSED = Block.box(0, 0, 0, 16, 4, 16);
+    private static final VoxelShape CLOSED = Block.box(0, 12, 0, 16, 16, 16); // flush with adjacent walking floor
 
     public AirlockHatchBlock(Properties properties) {
         super(properties);
@@ -112,3 +112,4 @@ public final class AirlockHatchBlock extends Block implements SimpleWaterloggedB
         return InteractionResult.SUCCESS;
     }
 }
+

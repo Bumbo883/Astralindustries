@@ -41,6 +41,7 @@ public final class MachineBlock extends Block implements EntityBlock {
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof MachineEntity machine) {
+            TitanJourney.inspectMachine(serverPlayer,machine);
             if (machine.tryRefillPlayer(serverPlayer)) return InteractionResult.SUCCESS;
             serverPlayer.openMenu(new SimpleMenuProvider(
                     (id, inventory, owner) -> new MachineMenu(id, inventory, machine), getName()),

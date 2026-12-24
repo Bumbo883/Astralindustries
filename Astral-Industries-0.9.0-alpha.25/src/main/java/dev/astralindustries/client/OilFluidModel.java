@@ -24,7 +24,7 @@ public final class OilFluidModel {
         event.register(new FluidModel.Unbaked(still, flowing, null, null, null), OilFluids.STILL, OilFluids.FLOWING);
         Material liquidStill = new Material(Identifier.withDefaultNamespace("block/water_still"));
         Material liquidFlow = new Material(Identifier.withDefaultNamespace("block/water_flow"));
-        event.register(new FluidModel.Unbaked(liquidStill, liquidFlow, null, (FluidTintSource) state -> 0xff2b8091),
+        event.register(new FluidModel.Unbaked(liquidStill, liquidFlow, null, (FluidTintSource) state -> 0xff303b40),
                 MethaneFluids.STILL, MethaneFluids.FLOWING);
         event.register(new FluidModel.Unbaked(liquidStill, liquidFlow, null, (FluidTintSource) state -> 0xffb8722b),
                 PropellantFluids.REFINED_OIL, PropellantFluids.FLOWING_REFINED_OIL);

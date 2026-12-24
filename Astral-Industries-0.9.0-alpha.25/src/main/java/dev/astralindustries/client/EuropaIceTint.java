@@ -19,9 +19,10 @@ public final class EuropaIceTint {
     @SubscribeEvent public static void register(RegisterColorHandlersEvent.BlockTintSources event) {
         event.register(List.of(new BlockTintSource() {
             @Override public int color(BlockState state) {
-                return state.getValue(EuropaIceBlock.STAINED) ? 0xffff947e : 0xffffffff;
+                return state.getValue(EuropaIceBlock.STAINED) ? 0xff91b8da : 0xffffffff;
             }
             @Override public Set<Property<?>> relevantProperties() { return Set.of(EuropaIceBlock.STAINED); }
         }), Machines.EUROPA_ICE.get());
     }
 }
+

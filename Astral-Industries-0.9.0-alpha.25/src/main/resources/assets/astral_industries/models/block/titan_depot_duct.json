@@ -1,0 +1,41 @@
+{
+  "elements": [
+    {
+      "from": [
+        0,
+        5,
+        5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "north": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        }
+      },
+      "to": [
+        16,
+        11,
+        11
+      ]
+    }
+  ],
+  "parent": "minecraft:block/block",
+  "textures": {
+    "copper": "minecraft:block/cut_copper",
+    "particle": "minecraft:block/cut_copper"
+  }
+}

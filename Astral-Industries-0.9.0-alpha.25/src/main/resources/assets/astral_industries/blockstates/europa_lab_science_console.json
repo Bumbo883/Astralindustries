@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "": {
+      "model": "astral_industries:block/europa_cryo_science_console",
+      "y": 180
+    }
+  }
+}

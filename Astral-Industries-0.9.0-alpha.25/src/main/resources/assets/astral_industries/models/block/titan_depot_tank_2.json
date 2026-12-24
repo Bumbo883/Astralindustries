@@ -1,0 +1,14 @@
+{
+  "textures": {
+    "particle": "minecraft:block/sandstone_top",
+    "cyan": "minecraft:block/orange_terracotta",
+    "all": "minecraft:block/sandstone_top",
+    "dark": "minecraft:block/polished_deepslate"
+  },
+  "model": "astral_industries:models/block/titan_depot_tank_2.obj",
+  "emissive_ambient": false,
+  "loader": "neoforge:obj",
+  "automatic_culling": false,
+  "parent": "minecraft:block/block",
+  "flip_v": true
+}

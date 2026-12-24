@@ -1,0 +1,172 @@
+{
+  "textures": {
+    "dark": "minecraft:block/polished_deepslate",
+    "mint": "minecraft:block/sea_lantern",
+    "cream": "minecraft:block/sandstone_top",
+    "particle": "minecraft:block/sandstone_top",
+    "amber": "minecraft:block/orange_terracotta"
+  },
+  "elements": [
+    {
+      "to": [
+        15,
+        12,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cream"
+        },
+        "up": {
+          "texture": "#cream"
+        },
+        "east": {
+          "texture": "#cream"
+        },
+        "south": {
+          "texture": "#cream"
+        },
+        "north": {
+          "texture": "#cream"
+        },
+        "west": {
+          "texture": "#cream"
+        }
+      },
+      "from": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#dark"
+        },
+        "up": {
+          "texture": "#dark"
+        },
+        "east": {
+          "texture": "#dark"
+        },
+        "south": {
+          "texture": "#dark"
+        },
+        "north": {
+          "texture": "#dark"
+        },
+        "west": {
+          "texture": "#dark"
+        }
+      },
+      "from": [
+        0,
+        11,
+        0
+      ]
+    },
+    {
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#dark"
+        },
+        "up": {
+          "texture": "#dark"
+        },
+        "east": {
+          "texture": "#dark"
+        },
+        "south": {
+          "texture": "#dark"
+        },
+        "north": {
+          "texture": "#dark"
+        },
+        "west": {
+          "texture": "#dark"
+        }
+      },
+      "from": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "to": [
+        14,
+        7,
+        1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#amber"
+        },
+        "up": {
+          "texture": "#amber"
+        },
+        "east": {
+          "texture": "#amber"
+        },
+        "south": {
+          "texture": "#amber"
+        },
+        "north": {
+          "texture": "#amber"
+        },
+        "west": {
+          "texture": "#amber"
+        }
+      },
+      "from": [
+        2,
+        5,
+        0
+      ]
+    },
+    {
+      "to": [
+        10,
+        9,
+        1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#mint"
+        },
+        "up": {
+          "texture": "#mint"
+        },
+        "east": {
+          "texture": "#mint"
+        },
+        "south": {
+          "texture": "#mint"
+        },
+        "north": {
+          "texture": "#mint"
+        },
+        "west": {
+          "texture": "#mint"
+        }
+      },
+      "from": [
+        6,
+        7,
+        0
+      ]
+    }
+  ],
+  "parent": "minecraft:block/block"
+}

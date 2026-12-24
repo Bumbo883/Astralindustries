@@ -105,14 +105,27 @@ public final class TitanDepotGameTest {
         loot.clearContent();loot.setChanged();
         h.assertTrue(!newPanel.tryOpen()&&loot.isEmpty(),"No refill");
         System.out.println("TITAN_SECURE PASS shell="+TitanDepotFeature.rewardShell(origin).size()+" legacy and new flow");
-        int count=0;
-        for(int z=-64;z<=64;z++)for(int x=-64;x<=64;x++)
+        int count=0, oldCount=0;
+        for(int z=-64;z<=64;z++)for(int x=-64;x<=64;x++) { if(TitanDepotFeature.legacyCandidate(42,x,z))oldCount++;
             if(TitanDepotFeature.candidate(42,x,z)){
-                count++;
+                count++; h.assertTrue(TitanPopulation.awayFromVisibleSurvey(42,x,z),"Depot separation");
                 for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)
                     h.assertTrue(!TitanMethaneLakeFeature.isCandidate(42,x+dx,z+dz)&&!TitanChemicalPocket.isCandidate(42,x+dx,z+dz),"Candidate buffer");
             }
-        h.assertTrue(count>0,"Candidate distribution not empty");
+        } h.assertTrue(count>0&&count<oldCount,"Depots are rarer, not eliminated"); System.out.println("TITAN_POPULATION seed=42 old="+oldCount+" new="+count);
+        for(long seed:new long[]{0,517}){
+            int before=0,after=0;
+            for(int z=-64;z<=64;z++)for(int x=-64;x<=64;x++){
+                if(TitanDepotFeature.legacyCandidate(seed,x,z))before++;
+                if(TitanDepotFeature.candidate(seed,x,z)){after++;h.assertTrue(TitanPopulation.awayFromVisibleSurvey(seed,x,z),"Depot separation");}
+            }
+            h.assertTrue(after>0&&after<before,"Rarer depots in other seeds");
+            System.out.println("TITAN_POPULATION seed="+seed+" old="+before+" new="+after);
+        }
+        var player=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        for(int b:new int[]{1,2,4,8,16})h.assertTrue(dev.astralindustries.orbit.OrbitalProgress.completeTitan(player,b),"New Titan goal");
+        h.assertTrue(!dev.astralindustries.orbit.OrbitalProgress.completeTitan(player,8),"No duplicate goal");
+        h.assertValueEqual(TitanJourney.next(dev.astralindustries.orbit.OrbitalProgress.titanBitmask(player)),0,"Core complete independently of optional depot");
         h.succeed();
     }
 }

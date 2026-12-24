@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "astral_industries:block/europa_door_frame",
+    "down": "astral_industries:block/europa_door_frame",
+    "up": "astral_industries:block/europa_door_frame",
+    "north": "astral_industries:block/europa_door_frame",
+    "south": "astral_industries:block/europa_door_frame",
+    "east": "astral_industries:block/europa_door_locked_lower",
+    "west": "astral_industries:block/europa_door_locked_lower"
+  }
+}

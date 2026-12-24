@@ -24,6 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** 2x3 manual door leaves: opens from both sides at 0 FE; toggles the connected 2x3 cluster. */
 public final class ManualDoorBlock extends Block implements SimpleWaterloggedBlock {
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty STATION_PANEL = net.minecraft.world.level.block.state.properties.IntegerProperty.create("station_panel",0,15);
     public static final BooleanProperty OPEN = BooleanProperty.create("open");
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty SEAL_SOUTH = BooleanProperty.create("seal_south");
@@ -31,9 +32,9 @@ public final class ManualDoorBlock extends Block implements SimpleWaterloggedBlo
     private static final VoxelShape SOUTH_FLUID_STOP = Block.box(0, 0, 15, 16, 16, 16);
     public ManualDoorBlock(Properties properties) {
         super(properties.dynamicShape());
-        registerDefaultState(stateDefinition.any().setValue(OPEN, false).setValue(WATERLOGGED, false).setValue(SEAL_SOUTH, false));
+        registerDefaultState(stateDefinition.any().setValue(OPEN, false).setValue(WATERLOGGED, false).setValue(SEAL_SOUTH, false).setValue(STATION_PANEL,0));
     }
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(OPEN, WATERLOGGED, SEAL_SOUTH); }
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(OPEN, WATERLOGGED, SEAL_SOUTH, STATION_PANEL); }
     @Override public VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
         if (!s.getValue(OPEN)) return Shapes.block();
         return s.getValue(SEAL_SOUTH) && c == CollisionContext.empty() ? SOUTH_FLUID_STOP : Shapes.empty();

@@ -1,9 +1,9 @@
 {
   "textures": {
     "particle": "minecraft:block/gray_concrete",
-    "steel": "minecraft:block/iron_block",
-    "case": "minecraft:block/gray_concrete",
-    "screen": "minecraft:block/black_concrete",
+    "steel": "minecraft:block/sandstone_top",
+    "case": "minecraft:block/polished_deepslate",
+    "screen": "minecraft:block/sea_lantern",
     "status": "minecraft:block/lime_concrete",
     "button": "minecraft:block/light_gray_concrete"
   },

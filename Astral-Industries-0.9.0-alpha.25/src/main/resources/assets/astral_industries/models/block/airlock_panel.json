@@ -1,1 +1,2 @@
-{"parent":"minecraft:block/cube_all","textures":{"all":"minecraft:block/prismarine_bricks"}}
+{"parent":"minecraft:block/cube_all","textures":{"all":"astral_industries:block/europa_airlock_controls"}}
+

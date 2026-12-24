@@ -1,5 +1,5 @@
 {
-  "textures": { "panel": "minecraft:block/prismarine_bricks" },
+  "textures": { "panel": "astral_industries:block/europa_pressure_door_face" },
   "elements": [
     { "from": [0, 0, 0], "to": [3, 16, 16], "faces": { "down": {"texture": "#panel"}, "up": {"texture": "#panel"}, "north": {"texture": "#panel"}, "south": {"texture": "#panel"}, "west": {"texture": "#panel"}, "east": {"texture": "#panel"} } },
     { "from": [13, 0, 0], "to": [16, 16, 16], "faces": { "down": {"texture": "#panel"}, "up": {"texture": "#panel"}, "north": {"texture": "#panel"}, "south": {"texture": "#panel"}, "west": {"texture": "#panel"}, "east": {"texture": "#panel"} } },
@@ -7,3 +7,4 @@
     { "from": [3, 0, 0], "to": [13, 2, 16], "faces": { "down": {"texture": "#panel"}, "up": {"texture": "#panel"}, "north": {"texture": "#panel"}, "south": {"texture": "#panel"}, "west": {"texture": "#panel"}, "east": {"texture": "#panel"} } }
   ]
 }
+

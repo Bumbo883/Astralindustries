@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/europa_mine_arch_38.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "all": "astral_industries:block/europa_ceramic_hull",
+    "dark": "astral_industries:block/europa_pressure_frame",
+    "cyan": "astral_industries:block/europa_amber_light",
+    "particle": "astral_industries:block/europa_ceramic_hull"
+  }
+}

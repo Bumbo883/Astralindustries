@@ -55,8 +55,8 @@ public final class EuropaSecurityNaturalQa {
                 if(!l.getBlockState(console).is(Machines.LAB_CONSOLE.get()))continue;
                 var reward=EuropaLabFeature.researchReward(console);
                 inspect(l,reward);
-                require(l.getBlockEntity(new BlockPos(o.getX()+4,y,o.getZ())) instanceof ChestBlockEntity,"Emergency chest remains free");
-                LOG.info("EUROPA_SECURITY_NATURAL LAB PASS console={} cabinet={} emergency={}",console,reward,new BlockPos(o.getX()+4,y,o.getZ()));
+                require(l.getBlockEntity(new BlockPos(o.getX()+4,y,o.getZ()+1)) instanceof ChestBlockEntity,"Emergency chest remains free");
+                LOG.info("EUROPA_SECURITY_NATURAL LAB PASS console={} cabinet={} emergency={}",console,reward,new BlockPos(o.getX()+4,y,o.getZ()+1));
                 return;
             }
         }

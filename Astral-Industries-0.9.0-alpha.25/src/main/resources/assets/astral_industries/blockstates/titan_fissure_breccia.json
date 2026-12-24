@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "form=0": {
+      "model": "astral_industries:block/titan_fissure_breccia_0"
+    },
+    "form=1": {
+      "model": "astral_industries:block/titan_fissure_breccia_0",
+      "y": 90
+    },
+    "form=2": {
+      "model": "astral_industries:block/titan_fissure_breccia_0",
+      "y": 180
+    },
+    "form=3": {
+      "model": "astral_industries:block/titan_fissure_breccia_0",
+      "y": 270
+    },
+    "form=4": {
+      "model": "astral_industries:block/titan_fissure_breccia_1"
+    },
+    "form=5": {
+      "model": "astral_industries:block/titan_fissure_breccia_1",
+      "y": 90
+    },
+    "form=6": {
+      "model": "astral_industries:block/titan_fissure_breccia_1",
+      "y": 180
+    },
+    "form=7": {
+      "model": "astral_industries:block/titan_fissure_breccia_1",
+      "y": 270
+    }
+  }
+}

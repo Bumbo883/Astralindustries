@@ -4,7 +4,9 @@
     "astral_industries:lunar_regolith",
     "astral_industries:lunar_dust",
     "astral_industries:martian_regolith",
-    "astral_industries:martian_dust"
+    "astral_industries:martian_dust",
+    "astral_industries:europa_frost",
+    "astral_industries:titan_amber_dune"
   ],
   "replace": false
 }

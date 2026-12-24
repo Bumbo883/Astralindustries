@@ -1,8 +1,28 @@
 {
   "variants": {
-    "locked=false,open=false": { "model": "astral_industries:block/airlock_door_closed" },
-    "locked=true,open=false": { "model": "astral_industries:block/airlock_door_closed" },
-    "locked=false,open=true": { "model": "astral_industries:block/airlock_door_open" },
-    "locked=true,open=true": { "model": "astral_industries:block/airlock_door_open" }
+    "locked=false,open=false,upper=false": {
+      "model": "astral_industries:block/europa_door_ready_lower"
+    },
+    "locked=false,open=true,upper=false": {
+      "model": "astral_industries:block/europa_door_open_lower"
+    },
+    "locked=true,open=false,upper=false": {
+      "model": "astral_industries:block/europa_door_locked_lower"
+    },
+    "locked=true,open=true,upper=false": {
+      "model": "astral_industries:block/europa_door_open_lower"
+    },
+    "locked=false,open=false,upper=true": {
+      "model": "astral_industries:block/europa_door_ready_upper"
+    },
+    "locked=false,open=true,upper=true": {
+      "model": "astral_industries:block/europa_door_open_upper"
+    },
+    "locked=true,open=false,upper=true": {
+      "model": "astral_industries:block/europa_door_locked_upper"
+    },
+    "locked=true,open=true,upper=true": {
+      "model": "astral_industries:block/europa_door_open_upper"
+    }
   }
 }

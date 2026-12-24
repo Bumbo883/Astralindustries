@@ -99,7 +99,9 @@ public final class EuropaLabGameTest {
         assertIs(h, at(f, 2, 1, 5), Machines.LAB_BARRIER_DOOR.get(), "internal barrier lower");
         assertIs(h, at(f, 2, 2, 5), Machines.LAB_BARRIER_DOOR.get(), "internal barrier upper");
         assertIs(h, at(f, 0, 1, 4), Machines.MANUAL_OXYGEN.get(), "manual O2 unit");
-        assertIs(h, at(f, 4, 1, 0), Blocks.CHEST, "antechamber chest");
+        assertIs(h, at(f, 4, 1, 1), Blocks.CHEST, "antechamber chest");
+        assertIs(h,at(f,4,2,1),Blocks.AIR,"emergency chest lid clearance");
+        h.assertFalse(level.getBlockState(at(f,4,1,0)).getCollisionShape(level,at(f,4,1,0)).isEmpty(),"north pressure wall must remain solid");
         // flooded corridor and dry rooms
         assertIs(h, at(f, 8, 2, 6), Blocks.WATER, "corridor flooded");
         if (!level.getBlockState(at(f, 2, 1, 2)).isAir()) h.fail("antechamber must be dry air");
@@ -109,7 +111,7 @@ public final class EuropaLabGameTest {
         assertIs(h, at(f, 5, 2, 2), Blocks.PRISMARINE_BRICKS, "antechamber east wall");
         assertIs(h, at(f, 6, 6, 2), Blocks.PRISMARINE_BRICKS, "solid mass above the antechamber");
         assertIs(h, at(f, 1, 6, 2), Blocks.WATER, "lab tunnel rides on the antechamber roof");
-        if (!level.getBlockState(at(f, 2, 2, 3)).isAir()) h.fail("antechamber interior must stay dry");
+        if(!level.getBlockState(at(f,2,2,3)).is(Blocks.LADDER)||!level.getFluidState(at(f,2,2,3)).isEmpty())h.fail("return ladder must exist and stay dry"); if(!level.getBlockState(at(f,2,2,2)).isAir()||!level.getFluidState(at(f,2,2,2)).isEmpty())h.fail("separate descent lane must stay clear and dry");
         // generator (mounted, empty) + cable + console; cryo chest in the energy room
         assertIs(h, at(f, 10, 1, 10), Machines.GENERATOR.get(), "mounted generator");
         assertIs(h, at(f, 11, 1, 10), Machines.CABLE.get(), "FE cable");
@@ -333,7 +335,7 @@ public final class EuropaLabGameTest {
         h.assertTrue(level.getBlockEntity(reward) == legacy && ((ChestBlockEntity) legacy).getItem(0).getCount() == 7,
                 "consulting a legacy chest must leave its contents untouched");
         // antechamber chest: fixed ice/bread/salts before reactivation
-        var anteBe = level.getBlockEntity(at(f, 4, 1, 0));
+        var anteBe = level.getBlockEntity(at(f, 4, 1, 1));
         if (!(anteBe instanceof ChestBlockEntity ante)) h.fail("antechamber chest missing");
         ChestBlockEntity anteChest = (ChestBlockEntity) anteBe;
         anteChest.unpackLootTable(p1);
@@ -434,6 +436,7 @@ public final class EuropaLabGameTest {
                     checkNoCellCollision(h, s, si, sj);
                 }
         }
+        EuropaPopulationProbe.validate(h);
         // audit regression (19/12): seed 0, macro cell (2,1) -> fissure chunk (19,8), lab X=338, riser at chunk (21,7)
         h.assertTrue(EuropaFissureFeature.bestAnchor(0L, 2, 1) == 24, "audit: seed 0 macro (2,1) anchor must be chunk (19,8)");
         var auditedPotential = EuropaLabFeature.potentialCell(0L, 2, 1);
@@ -573,15 +576,23 @@ public final class EuropaLabGameTest {
                 h.fail("chunk slices differ from the one-pass layout at " + (x0 + i / (ny * nz)) + ","
                         + (y0 + (i / nz) % ny) + "," + (z0 + i % nz) + ": " + sliced[i] + " vs " + whole[i]);
         // water route: pool -> tunnel end above the hatch, and back
-        int shaftTop = Math.max(tunnelY + 3, poolTop + 4);
+        int shaftTop = Math.max(tunnelY + 4, poolTop + 4);
         assertIs(h, new BlockPos(shaftX, shaftTop, tunnelZ - 1), Blocks.SEA_LANTERN, "shaft north anti-freeze light");
         assertIs(h, new BlockPos(shaftX, shaftTop, tunnelZ + 2), Blocks.SEA_LANTERN, "shaft south anti-freeze light");
         for (int z = tunnelZ; z <= tunnelZ + 1; z++)
             assertIs(h, new BlockPos(shaftX, shaftTop, z), Blocks.WATER, "shaft exit remains open water");
+        for (int z=tunnelZ;z<=tunnelZ+1;z++) {
+            for (int y=shaftTop+1;y<=shaftTop+2;y++)
+                assertIs(h,new BlockPos(shaftX,y,z),Blocks.AIR,"shaft mouth open above water");
+            int ledge=Math.max(shaftTop,tunnelY+4);
+            assertIs(h,new BlockPos(shaftX+1,ledge,z),Blocks.PACKED_ICE,"dry ledge above tunnel roof");
+            for (int y=ledge+1;y<=ledge+2;y++)
+                assertIs(h,new BlockPos(shaftX+1,y,z),Blocks.AIR,"exit ledge clear");
+        }
         BlockPos pool = new BlockPos(shaftX, poolTop, tunnelZ);
         BlockPos tunnelEnd = new BlockPos(labX + 2, tunnelY, tunnelZ);
         BlockPos min = new BlockPos(shaftX, Math.min(tunnelY, poolTop) - 1, tunnelZ);
-        BlockPos max = new BlockPos(labX + 2, Math.max(tunnelY + 3, poolTop + 4) + 1, tunnelZ + 1);
+        BlockPos max = new BlockPos(labX + 2, Math.max(tunnelY + 4, poolTop + 4) + 1, tunnelZ + 1);
         h.assertTrue(waterRoute(level, pool, tunnelEnd, min, max), "pool -> tunnel water route must be continuous (pool " + poolTop + ")");
         h.assertTrue(waterRoute(level, tunnelEnd, pool, min, max), "tunnel -> pool water route must be continuous (pool " + poolTop + ")");
         for (int x : new int[]{fx + 15, fx + 16, fx + 31, fx + 32})

@@ -122,6 +122,9 @@ public final class MoonGameTest {
         MoonSurvival.syncLunarGravity(player,true);helper.assertTrue(Math.abs(gravity.getValue()-original/6)<1e-5,"Moon gravity attribute must be one sixth");
         MoonSurvival.syncLunarGravity(player,true);helper.assertTrue(Math.abs(gravity.getValue()-original/6)<1e-5,"Repeated ticks must not stack gravity");
         MoonSurvival.syncLunarGravity(player,false);helper.assertTrue(Math.abs(gravity.getValue()-original)<1e-5,"Exiting Moon must restore gravity");
+        MoonSurvival.syncEuropanGravity(player,true);helper.assertTrue(Math.abs(gravity.getValue()-original*0.134)<1e-5,"Europa gravity must be 13.4 percent");
+        MoonSurvival.syncEuropanGravity(player,true);helper.assertTrue(Math.abs(gravity.getValue()-original*0.134)<1e-5,"Europa gravity must not stack");
+        MoonSurvival.syncEuropanGravity(player,false);helper.assertTrue(Math.abs(gravity.getValue()-original)<1e-5,"Exiting Europa restores gravity");
         helper.succeed();
     }
 

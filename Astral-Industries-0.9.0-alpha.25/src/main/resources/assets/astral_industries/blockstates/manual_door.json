@@ -1,6 +1,118 @@
 {
   "variants": {
-    "open=false": { "model": "astral_industries:block/manual_door_closed" },
-    "open=true": { "model": "astral_industries:block/manual_door_open" }
+    "open=false,station_panel=0": {
+      "model": "astral_industries:block/manual_door_closed"
+    },
+    "open=true,station_panel=0": {
+      "model": "astral_industries:block/manual_door_open"
+    },
+    "open=false,station_panel=1": {
+      "model": "astral_industries:block/europa_station_door_0"
+    },
+    "open=true,station_panel=1": {
+      "model": "astral_industries:block/europa_station_door_0_open"
+    },
+    "open=false,station_panel=7": {
+      "model": "astral_industries:block/europa_station_door_0",
+      "y": 270
+    },
+    "open=true,station_panel=7": {
+      "model": "astral_industries:block/europa_station_door_0_open",
+      "y": 270
+    },
+    "open=false,station_panel=2": {
+      "model": "astral_industries:block/europa_station_door_1"
+    },
+    "open=true,station_panel=2": {
+      "model": "astral_industries:block/europa_station_door_1_open"
+    },
+    "open=false,station_panel=8": {
+      "model": "astral_industries:block/europa_station_door_1",
+      "y": 270
+    },
+    "open=true,station_panel=8": {
+      "model": "astral_industries:block/europa_station_door_1_open",
+      "y": 270
+    },
+    "open=false,station_panel=3": {
+      "model": "astral_industries:block/europa_station_door_2"
+    },
+    "open=true,station_panel=3": {
+      "model": "astral_industries:block/europa_station_door_2_open"
+    },
+    "open=false,station_panel=9": {
+      "model": "astral_industries:block/europa_station_door_2",
+      "y": 270
+    },
+    "open=true,station_panel=9": {
+      "model": "astral_industries:block/europa_station_door_2_open",
+      "y": 270
+    },
+    "open=false,station_panel=4": {
+      "model": "astral_industries:block/europa_station_door_3"
+    },
+    "open=true,station_panel=4": {
+      "model": "astral_industries:block/europa_station_door_3_open"
+    },
+    "open=false,station_panel=10": {
+      "model": "astral_industries:block/europa_station_door_3",
+      "y": 270
+    },
+    "open=true,station_panel=10": {
+      "model": "astral_industries:block/europa_station_door_3_open",
+      "y": 270
+    },
+    "open=false,station_panel=5": {
+      "model": "astral_industries:block/europa_station_door_4"
+    },
+    "open=true,station_panel=5": {
+      "model": "astral_industries:block/europa_station_door_4_open"
+    },
+    "open=false,station_panel=11": {
+      "model": "astral_industries:block/europa_station_door_4",
+      "y": 270
+    },
+    "open=true,station_panel=11": {
+      "model": "astral_industries:block/europa_station_door_4_open",
+      "y": 270
+    },
+    "open=false,station_panel=6": {
+      "model": "astral_industries:block/europa_station_door_5"
+    },
+    "open=true,station_panel=6": {
+      "model": "astral_industries:block/europa_station_door_5_open"
+    },
+    "open=false,station_panel=12": {
+      "model": "astral_industries:block/europa_station_door_5",
+      "y": 270
+    },
+    "open=true,station_panel=12": {
+      "model": "astral_industries:block/europa_station_door_5_open",
+      "y": 270
+    },
+    "open=false,station_panel=13": {
+      "model": "astral_industries:block/europa_lab_single_door_0",
+      "y": 270
+    },
+    "open=true,station_panel=13": {
+      "model": "astral_industries:block/europa_lab_single_door_0_open",
+      "y": 270
+    },
+    "open=false,station_panel=14": {
+      "model": "astral_industries:block/europa_lab_single_door_1",
+      "y": 270
+    },
+    "open=true,station_panel=14": {
+      "model": "astral_industries:block/europa_lab_single_door_1_open",
+      "y": 270
+    },
+    "open=false,station_panel=15": {
+      "model": "astral_industries:block/europa_lab_single_door_2",
+      "y": 270
+    },
+    "open=true,station_panel=15": {
+      "model": "astral_industries:block/europa_lab_single_door_2_open",
+      "y": 270
+    }
   }
 }

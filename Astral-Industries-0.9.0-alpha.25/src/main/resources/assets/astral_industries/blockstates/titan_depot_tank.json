@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "form=3": {
+      "model": "astral_industries:block/titan_depot_tank_3"
+    },
+    "form=0": {
+      "model": "astral_industries:block/titan_depot_tank_0"
+    },
+    "form=2": {
+      "model": "astral_industries:block/titan_depot_tank_2"
+    },
+    "form=1": {
+      "model": "astral_industries:block/titan_depot_tank_1"
+    }
+  }
+}

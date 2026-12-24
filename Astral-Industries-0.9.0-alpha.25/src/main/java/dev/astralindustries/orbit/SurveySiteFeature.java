@@ -86,7 +86,22 @@ public final class SurveySiteFeature extends Feature<NoneFeatureConfiguration> {
             }
         } else {
             if (target == SurveyTarget.MARS) buildMarsShelter(level, base, foundation, shell);
-            else buildRelay(level, base, foundation, shell);
+            else if(target==SurveyTarget.EUROPA) {
+                int rx=Math.floorDiv(center.getX(),SurveyTarget.REGION),rz=Math.floorDiv(center.getZ(),SurveyTarget.REGION);
+                if(structuresEnabled(level)&&dev.astralindustries.europa.EuropaPopulation.markerRegion(rx,rz)){
+                    buildRelay(level,base,foundation,dev.astralindustries.europa.EuropaDecor.HULL.get());
+                    var frame=dev.astralindustries.europa.EuropaDecor.FRAME.get().defaultBlockState();
+                    var lamp=dev.astralindustries.europa.EuropaDecor.LAMP.get().defaultBlockState();
+                    for(int x:new int[]{-2,2})for(int z:new int[]{-2,2}){
+                        setBlock(level,base.offset(x,0,z),frame);
+                        setBlock(level,base.offset(x,x==z?2:1,z),lamp);
+                    }
+                    setBlock(level,base.offset(1,0,1),Blocks.CHISELED_COPPER.defaultBlockState());
+                }
+            } else if(target==SurveyTarget.TITAN){
+                var lake=dev.astralindustries.industrial.TitanLakePlan.atChunk(level.getSeed(),center.getX()>>4,center.getZ()>>4);
+                if(structuresEnabled(level)&&dev.astralindustries.industrial.TitanPopulation.visibleSurvey(level.getSeed(),center))buildTitanSurvey(level,base,foundation);
+            } else buildRelay(level, base, foundation, shell);
             if (target == SurveyTarget.MARS && structuresEnabled(level)) {
                 BlockPos chestPos = base.offset(3, 0, 0);
                 setBlock(level, chestPos, Blocks.CHEST.defaultBlockState()
@@ -340,6 +355,60 @@ public final class SurveySiteFeature extends Feature<NoneFeatureConfiguration> {
         // Original central lightning rod/beacon and copper survey marker stay intact.
         setBlock(level,base.offset(-2,1,1),dev.astralindustries.mars.MarsDecor.LAMP.get().defaultBlockState().setValue(face,net.minecraft.core.Direction.WEST));
         setBlock(level,base.offset(2,1,1),dev.astralindustries.mars.MarsDecor.LAMP.get().defaultBlockState().setValue(face,net.minecraft.core.Direction.EAST));
+    }
+    /** Natural prospecting beacon, never a fuel-processing facility. The center marker and
+     * asterite seam stay in their original coordinate system. */
+    private void buildTitanSurvey(WorldGenLevel level,BlockPos base,Block foundation){
+        var decor=dev.astralindustries.industrial.TitanDecor.class;
+        var frame=dev.astralindustries.industrial.TitanDecor.SURVEY_FRAME.get().defaultBlockState();
+        var panel=dev.astralindustries.industrial.TitanDecor.SURVEY_PANEL.get().defaultBlockState();
+        for(int x=-3;x<=3;x++)for(int z=-5;z<=4;z++){
+            if(Math.abs(x)==3&&(z==-5||z>=2)||Math.abs(x)==2&&z==4)continue;
+            var foot=base.offset(x,-1,z);
+            boolean supported=false;
+            for(int d=0;d<=5;d++){var state=level.getBlockState(foot.below(d));if(!state.isAir()){supported=true;break;}}
+            if(!supported)return;
+            for(int y=-1;y<=4;y++){
+                var s=level.getBlockState(base.offset(x,y,z));
+                if(!s.isAir()&&!s.is(foundation)&&!s.is(Blocks.ORANGE_TERRACOTTA)&&!s.is(Blocks.RED_TERRACOTTA)&&!dev.astralindustries.industrial.TitanDecor.ground(s))return;
+            }
+        }
+        for(int x=-3;x<=3;x++)for(int z=-5;z<=4;z++){
+            if(Math.abs(x)==3&&(z==-5||z>=2)||Math.abs(x)==2&&z==4)continue;
+            var foot=base.offset(x,-1,z);
+            for(int d=1;d<=5&&level.getBlockState(foot.below(d)).isAir();d++)setBlock(level,foot.below(d),foundation.defaultBlockState());
+            for(int y=0;y<=4;y++)if(!level.getBlockState(base.offset(x,y,z)).isAir())setBlock(level,base.offset(x,y,z),Blocks.AIR.defaultBlockState());
+            setBlock(level,foot,frame);
+        }
+        setBlock(level,base.below(),Blocks.CUT_COPPER.defaultBlockState());
+        // Open-ended curved shell. Structural ribs at both ends and center, cream panel spans.
+        for(int z=-5;z<=-1;z++)for(int x=-2;x<=2;x++){
+            var arch=(z==-5?dev.astralindustries.industrial.TitanDecor.SURVEY_END:z==-1||z==-3?dev.astralindustries.industrial.TitanDecor.SURVEY_RIB:dev.astralindustries.industrial.TitanDecor.SURVEY_ARCH).get();
+            setBlock(level,base.offset(x,3,z),arch.defaultBlockState().setValue(dev.astralindustries.industrial.TitanDecor.SurveyArchBlock.FORM,x+2));
+        }
+        for(int x:new int[]{-2,2})for(int z=-5;z<=-1;z++){
+            setBlock(level,base.offset(x,0,z),frame);
+            setBlock(level,base.offset(x,1,z),z==-5||z==-1?panel:Blocks.TINTED_GLASS.defaultBlockState());
+            setBlock(level,base.offset(x,2,z),panel);
+        }
+        for(int x=-1;x<=1;x++){
+            setBlock(level,base.offset(x,0,-5),frame);
+            setBlock(level,base.offset(x,1,-5),Blocks.TINTED_GLASS.defaultBlockState());
+            setBlock(level,base.offset(x,2,-5),panel);
+        }
+        setBlock(level,base.offset(-1,0,-4),dev.astralindustries.industrial.TitanDecor.SURVEY_BENCH.get().defaultBlockState());
+        setBlock(level,base.offset(1,0,-4),dev.astralindustries.industrial.TitanDecor.SURVEY_CASE.get().defaultBlockState());
+        setBlock(level,base.offset(0,2,-5),Blocks.SEA_LANTERN.defaultBlockState());
+        // Original prospecting marker outside the shelter: no pump, refinery, crafting station or free supplies.
+        for(int y=0;y<4;y++)setBlock(level,base.above(y),Blocks.LIGHTNING_ROD.defaultBlockState());
+        setBlock(level,base.above(4),dev.astralindustries.industrial.TitanDecor.SURVEY_BEACON.get().defaultBlockState());
+        setBlock(level,base.offset(1,0,1),dev.astralindustries.industrial.TitanDecor.SURVEY_MARKER.get().defaultBlockState());
+        // Align the southern approach to the local terrain when one step is needed.
+        for(int x=-1;x<=1;x++){
+            var p=base.offset(x,-1,5);var under=level.getBlockState(p.below());
+            if(level.getBlockState(p).isAir()&&!under.isAir())
+                setBlock(level,p,Blocks.POLISHED_DEEPSLATE_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,net.minecraft.core.Direction.NORTH));
+        }
     }
     private void buildRelay(WorldGenLevel level, BlockPos base, Block foundation, Block shell) {
         for (int x = -3; x <= 3; x++) {

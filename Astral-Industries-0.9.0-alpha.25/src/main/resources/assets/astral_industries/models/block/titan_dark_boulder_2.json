@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/titan_dark_boulder_2.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "all": "astral_industries:block/titan_hydrocarbon_crust",
+    "particle": "astral_industries:block/titan_hydrocarbon_crust"
+  }
+}

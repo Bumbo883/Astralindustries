@@ -53,7 +53,7 @@ public final class PlanetFauna {
                 event.register(type(species), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                         (type, level, reason, pos, random) -> reason
                                         == net.minecraft.world.entity.EntitySpawnReason.NATURAL
-                                ? species.canSpawn(level, pos, random)
+                                ? species.canSpawn(level, pos, random) && (species!=PlanetSpecies.ABYSSAL_HUNTER || hasHunterCapacity(level.getLevel(),pos))
                                 : level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER),
                         RegisterSpawnPlacementsEvent.Operation.REPLACE);
                 continue;
@@ -82,6 +82,13 @@ public final class PlanetFauna {
                             var bounds = new net.minecraft.world.phys.AABB(pos).inflate(96,128,96);
                             return server.getEntitiesOfClass(PlanetFaunaEntity.class,bounds,e->e.species()==species && e.isAlive()).size()<5
                                 && server.getEntitiesOfClass(PlanetFaunaEntity.class,new net.minecraft.world.phys.AABB(pos).inflate(24,32,24),e->e.species()==species && e.isAlive()).size()<2;
+                        }
+                        if (species == PlanetSpecies.AMBER_FLOATER && reason == net.minecraft.world.entity.EntitySpawnReason.NATURAL) {
+                            return species.canSpawn(level,pos,random)&&hasAmberFloaterCapacity(level.getLevel(),pos);
+                        }
+                        if (species == PlanetSpecies.ICEBREAKER && reason == net.minecraft.world.entity.EntitySpawnReason.NATURAL) {
+                            return species.canSpawn(level, pos, random)
+                                    && hasIcebreakerCapacity(level.getLevel(), pos);
                         }
                         if (species == PlanetSpecies.REGOLITH_CRAWLER
                                 && (reason == net.minecraft.world.entity.EntitySpawnReason.NATURAL
@@ -121,5 +128,51 @@ public final class PlanetFauna {
         return false;
     }
 
+    /** Sparse Titan fauna; limit natural additions without deleting saved creatures. */
+    public static boolean hasAmberFloaterCapacity(net.minecraft.server.level.ServerLevel level,net.minecraft.core.BlockPos pos){
+        double x=pos.getX()+.5,z=pos.getZ()+.5;
+        if(countAmber(level,x,z,32)>=2||countAmber(level,x,z,128)>=7)return false;
+        for(var p:level.players()){
+            double dx=p.getX()-x,dz=p.getZ()-z;
+            if(!p.isSpectator()&&dx*dx+dz*dz<=128*128&&countAmber(level,p.getX(),p.getZ(),128)>=7)return false;
+        }
+        return true;
+    }
+    private static int countAmber(net.minecraft.server.level.ServerLevel level,double x,double z,int radius){
+        var box=new net.minecraft.world.phys.AABB(x-radius,-2048,z-radius,x+radius,2048,z+radius);
+        return level.getEntitiesOfClass(PlanetFaunaEntity.class,box,e->{
+            double dx=e.getX()-x,dz=e.getZ()-z;
+            return e.isAlive()&&e.species()==PlanetSpecies.AMBER_FLOATER&&dx*dx+dz*dz<=radius*radius;
+        }).size();
+    }
+
+    // Natural spawns only. Preserve existing mobs, commands and other planets.
+    public static boolean hasIcebreakerCapacity(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos) {
+        double x=pos.getX()+0.5, z=pos.getZ()+0.5;
+        if (countIcebreakers(level,x,z,24)>=2 || countIcebreakers(level,x,z,64)>=7) return false;
+        for (var player:level.players()) {
+            double dx=player.getX()-x,dz=player.getZ()-z;
+            if (!player.isSpectator() && dx*dx+dz*dz<=128*128
+                    && countIcebreakers(level,player.getX(),player.getZ(),128)>=7) return false;
+        }
+        return true;
+    }
+
+    private static int countIcebreakers(net.minecraft.server.level.ServerLevel level,double x,double z,int radius) {
+        var box=new net.minecraft.world.phys.AABB(x-radius,-2048,z-radius,x+radius,2048,z+radius);
+        return level.getEntitiesOfClass(PlanetFaunaEntity.class,box,e-> {
+            double dx=e.getX()-x,dz=e.getZ()-z;
+            return e.isAlive() && e.species()==PlanetSpecies.ICEBREAKER && dx*dx+dz*dz<=radius*radius;
+        }).size();
+    }
+
+    /** A single territorial predator per small brine pocket. Existing/egg/command mobs
+     * are not removed or changed; natural spawning alone consults this local cap. */
+    public static boolean hasHunterCapacity(net.minecraft.server.level.ServerLevel level,net.minecraft.core.BlockPos pos) {
+        var box=new net.minecraft.world.phys.AABB(pos).inflate(24,48,24);
+        return level.getEntitiesOfClass(PlanetFaunaEntity.class,box,e->e.isAlive()
+                && e.species()==PlanetSpecies.ABYSSAL_HUNTER
+                && Math.pow(e.getX()-pos.getX()-.5,2)+Math.pow(e.getZ()-pos.getZ()-.5,2)<=24*24).isEmpty();
+    }
     private PlanetFauna() {}
 }

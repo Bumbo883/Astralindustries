@@ -1,0 +1,37 @@
+{
+  "variants": {
+    "form=4": {
+      "model": "astral_industries:block/titan_depot_rib_4"
+    },
+    "form=3": {
+      "model": "astral_industries:block/titan_depot_rib_3"
+    },
+    "form=9": {
+      "model": "astral_industries:block/titan_depot_rib_9"
+    },
+    "form=8": {
+      "model": "astral_industries:block/titan_depot_rib_8"
+    },
+    "form=1": {
+      "model": "astral_industries:block/titan_depot_rib_1"
+    },
+    "form=7": {
+      "model": "astral_industries:block/titan_depot_rib_7"
+    },
+    "form=10": {
+      "model": "astral_industries:block/titan_depot_rib_10"
+    },
+    "form=5": {
+      "model": "astral_industries:block/titan_depot_rib_5"
+    },
+    "form=2": {
+      "model": "astral_industries:block/titan_depot_rib_2"
+    },
+    "form=6": {
+      "model": "astral_industries:block/titan_depot_rib_6"
+    },
+    "form=0": {
+      "model": "astral_industries:block/titan_depot_rib_0"
+    }
+  }
+}

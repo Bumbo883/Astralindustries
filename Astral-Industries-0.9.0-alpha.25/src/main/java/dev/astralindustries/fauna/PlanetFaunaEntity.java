@@ -86,6 +86,20 @@ public final class PlanetFaunaEntity extends PathfinderMob {
     }
 
     @Override protected net.minecraft.world.phys.AABB getAttackBoundingBox(double reach) { return super.getAttackBoundingBox(species==PlanetSpecies.VOID_GUARDIAN ? reach+.65 : reach); }
+
+    /** PathfinderMob's default obstruction test rejects every liquid. Aquatic species need
+     *  a real submerged body-sized opening, while all terrestrial species keep vanilla checks. */
+    @Override public boolean checkSpawnObstruction(net.minecraft.world.level.LevelReader level) {
+        if(!species.aquatic())return super.checkSpawnObstruction(level);
+        var head=BlockPos.containing(getX(),getBoundingBox().maxY-0.01,getZ());
+        return level.getFluidState(blockPosition()).is(net.minecraft.tags.FluidTags.WATER)
+                && level.getFluidState(head).is(net.minecraft.tags.FluidTags.WATER)
+                && level.noCollision(this) && level.isUnobstructed(this);
+    }
+    @Override public boolean canBreatheUnderwater() {
+        return species!=null && species.aquatic() || super.canBreatheUnderwater();
+    }
+
     private void installGoals() {
         if (species == PlanetSpecies.AMBER_FLOATER) {
             goalSelector.addGoal(1, new DriftGoal());
@@ -257,7 +271,7 @@ public final class PlanetFaunaEntity extends PathfinderMob {
     }
 
     @Override public int getMaxSpawnClusterSize() {
-        if (species == PlanetSpecies.ABYSSAL_HUNTER || species == PlanetSpecies.REGOLITH_CRAWLER || species == PlanetSpecies.PRISMATIC_GRAZER) return 1;
+        if (species == PlanetSpecies.ABYSSAL_HUNTER || species == PlanetSpecies.REGOLITH_CRAWLER || species == PlanetSpecies.PRISMATIC_GRAZER || species == PlanetSpecies.AMBER_FLOATER) return 1;
         return species == PlanetSpecies.BASALT_GRAZER ? 3 : 2;
     }
 

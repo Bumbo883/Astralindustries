@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "form=3": {
+      "model": "astral_industries:block/titan_survey_rib_3"
+    },
+    "form=0": {
+      "model": "astral_industries:block/titan_survey_rib_0"
+    },
+    "form=4": {
+      "model": "astral_industries:block/titan_survey_rib_4"
+    },
+    "form=2": {
+      "model": "astral_industries:block/titan_survey_rib_2"
+    },
+    "form=1": {
+      "model": "astral_industries:block/titan_survey_rib_1"
+    }
+  }
+}

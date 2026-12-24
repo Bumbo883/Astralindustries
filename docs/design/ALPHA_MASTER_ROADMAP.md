@@ -69,6 +69,16 @@ Marcos abaixo são identificadores de planejamento, não números de release. Di
 
 AS-01 a AS-08 são detalhados no Astral Sky; a representação de megaestruturas liga A04 a A06. AS-09 corresponde aos eventos A09; AS-10 é contínuo e finalizado em A10. PE-00/PE-01 são antecipados para A00/A01; os demais PE ocupam o bloco entre A06 e A07. VO-00/VO-01 começam na fundação e a aprovação artística é contínua em toda a Alpha; o bloco VO entre A09 e A10 executa a revisão global e VO-14 aprova a saída. Nenhuma feature planejada de Eventide/IA, PE ou VO deve ficar deliberadamente pendente para a Beta. Não renumerar A00–A10, PE, AS, EH, TA ou VO. Ajustar sequência se auditoria justificar, sem perder a missão ou criar duplicação.
 
+### Decisoes de 24/12/2026 - revisao pre-Eventide
+
+A sequencia atualizada, sem alterar os IDs dos marcos, e: fechar a reformulacao e a expedicao de cada mundo; revisar modelos, animacoes e comportamentos dos mobs de Lua, Marte, Europa e Tita (preservar os consensos de Proxima b e Tritao); revisar a infraestrutura orbital A03 existente; executar a revisao visual/mecanica global antes de A07 Eventide. A auditoria VO-14 final permanece antes de A10. A.R.I.S. MK I-V continua na Alpha.
+
+**A03 - aprofundamento da estacao orbital existente:** auditar a base que ja existe e preservar o que funciona. Dar uma identidade propria aos habitats, expansao modular, docas e acoplamento, abastecimento/propulsao, energia, pressao e oxigenio, armazenamento/logistica, pesquisa e objetivos de progressao. A estacao deve ser uma base util e significativa, nao apenas ponto de passagem. Conceitos e escopo tecnico sujeitos a aprovacao antes da implementacao; validar em sobrevivencia, multiplayer, reconexao e migracao, sem duplicacao de recursos.
+
+**Revisao global pre-Eventide:** Overworld e todos os ceus noturnos planetarios e orbitais, itens, blocos, maquinas, interfaces e mecanicas; refazer cutscenes de lancamento/pouso, animacoes de decolagem/pouso, contagem regressiva e HUD de oxigenio com leitura de traje espacial. Preservar a identidade e as mecanicas ja aprovadas. Direcao autoral inspirada na sensacao de liberdade e solidao cosmica de Interestelar, sem copiar assets ou trilhas.
+
+**Beta:** Lucas fara uma prova pessoal em Sobrevivencia do zero em seu modpack, substituindo os mods espaciais sobrepostos pelo Astral Industries; feedback para balanceamento, desempenho, compatibilidade e maturacao. Sem novo planeta de grande porte antes da 1.0 sem decisao especifica.
+
 ## 5. Progressão integrada do jogador
 
 Terra → Lua → Marte → Europa → Titã → Tritão → Próxima b (T6, Dyson/antimatéria) → descoberta da anomalia → Eventide → cinco peças → montagem na Terra → A.R.I.S. MK I–V. A exploração planetária aprofunda cada destino entre A06 e A07, mantendo todos úteis no endgame; a revisão visual global consolida a identidade do T1 ao endgame sem alterar mecânicas aprovadas. Logística, bases, pesquisa e megaestruturas evoluem em paralelo. Os requisitos reais dos destinos seguem a branch; não substituir indiscriminadamente cartas, recursos e receitas existentes.

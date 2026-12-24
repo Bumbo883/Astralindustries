@@ -240,7 +240,7 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
         int sx = site.poolShaftX(), sz = site.tunnelZ(), lx = site.labOrigin().getX();
         int tunnel = tunnelYFor(labBase);
         double shaft = boxDistanceSquared(x, y, z, sx, Math.min(tunnel, poolTop), sz,
-                sx + 1, Math.max(tunnel + 3, poolTop + 4) + 2, sz + 2);
+                sx + 1, Math.max(tunnel + 4, poolTop + 4) + 2, sz + 2);
         double link = boxDistanceSquared(x, y, z, sx, tunnel, sz, lx + 3, tunnel + 4, sz + 2);
         double hatch = boxDistanceSquared(x, y, z, lx + 2, labBase + 1, sz,
                 lx + 3, tunnel + 4, sz + 2);
@@ -285,7 +285,7 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
                         site.poolShaftX(), 0, l.getZ(), l.getX() + LAB_W, 0, l.getZ() + LAB_D);
                 if (routeXZ >= HUNTER_CLEARANCE * HUNTER_CLEARANCE) continue;
                 int ref = genHeight(level, site.labCenter().getX(), site.labCenter().getZ());
-                int poolTop = genHeight(level, f.getX() + 3, f.getZ() + 7) - 5;
+                int poolTop = naturalPoolTop(level, site);
                 if (!hasHunterRouteClearance(site, labBaseFor(ref), poolTop,
                         pos.getX() + .5, pos.getY(), pos.getZ() + .5)) return false;
             }
@@ -308,12 +308,13 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
         List<LabSite> sites = sitesForChunk(level.getSeed(), cx, cz);
         boolean wrote = false;
         for (LabSite site : sites) {
+            if(!EuropaPopulation.allowsLab(level.getSeed(),site)) continue;
             int ref = genHeight(level, site.labCenter().getX(), site.labCenter().getZ());
             if (ref <= 0) continue;
             int labBase = labBaseFor(ref);
             if (labBase - 6 < level.getMinY() + 8 || labBase + 16 >= level.getMaxY()) continue;
             if (!footprintOnIce(level, site)) continue;
-            int poolTop = genHeight(level, site.fissureOrigin().getX() + 3, site.fissureOrigin().getZ() + 7) - 5;
+            int poolTop = naturalPoolTop((ServerLevel) level.getLevel(), site);
             wrote |= buildLayout(level, site, labBase, poolTop, pos -> (pos.getX() >> 4) == cx && (pos.getZ() >> 4) == cz);
         }
         return wrote;
@@ -340,6 +341,15 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
         return genHeight((ServerLevel) level.getLevel(), x, z);
     }
 
+    private static int naturalPoolTop(ServerLevel level, LabSite site) {
+        int fx=site.fissureOrigin().getX(), fz=site.fissureOrigin().getZ();
+        int h=genHeight(level,fx+3,fz+7);
+        // The dedicated shaft and its dry exit ledge must reach the actual local ice surface.
+        for(int x=site.poolShaftX();x<=site.poolShaftX()+1;x++)
+            for(int z=site.tunnelZ();z<=site.tunnelZ()+1;z++)
+                h=Math.max(h,genHeight(level,x,z));
+        return h-5;
+    }
     private static int genHeight(ServerLevel server, int x, int z) {
         var source = server.getChunkSource();
         return source.getGenerator().getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, server,
@@ -352,7 +362,7 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
                                       Predicate<BlockPos> include) {
         Frame f = frame(site, labBase, poolTop);
         int yMin = Math.min(labBase - 6, Math.min(f.tunnelY(), poolTop) - 2);
-        int yMax = Math.max(labBase + 10, Math.max(f.tunnelY() + 4, poolTop + 5));
+        int yMax = Math.max(labBase + 10, Math.max(f.tunnelY() + 6, poolTop + 6));
         for (int x = f.shaftX() - 1; x <= f.labX() + LAB_W; x++)
             for (int y = yMin; y <= yMax; y++)
                 for (int z = f.lz() - 5; z <= f.lz() + LAB_D; z++) {
@@ -364,7 +374,7 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos sign = new BlockPos(f.labX() + 1, labBase + 3, f.lz() + 2);
         if (include.test(sign)) EuropaStructureSites.wallSign(level, new BlockPos(f.labX(), labBase + 3, f.lz() + 2),
                 Direction.EAST, new String[]{"LABORATÓRIO", "CONGELADO"}, DyeColor.WHITE);
-        chest(level, new BlockPos(f.labX() + 4, labBase + 1, f.lz()), "chests/europa_lab_antechamber", include);
+        chest(level, new BlockPos(f.labX() + 4, labBase + 1, f.lz()+1), "chests/europa_lab_antechamber", include);
         // The research compartment deliberately contains no loot until the console is reactivated.
         return true;
     }
@@ -443,7 +453,65 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
 
     /** Cell rule set for the whole layout; null keeps the terrain. Precedence, most specific first:
      *  vents, pool shaft, link tunnel, then the lab (skirt, solid mass, roof, interior, partitions). */
-    static BlockState stateAt(Frame f, int x, int y, int z) {
+    /** Cosmetic dry-room and portal skin. Preserve the original deterministic layout, all
+     * water, vents, floor/cap seals, reward compartment, functional cells, and chunk union. */
+    static BlockState stateAt(Frame f,int x,int y,int z){
+        BlockState st=originalStateAt(f,x,y,z);
+        int rx=x-f.labX(),rz=z-f.lz(),dy=y-f.base();
+        if(st==null)return null;
+        // The sealed cabinet, barriers, pressure hatch, oxygen, generator and cable retain their exact state.
+        if(st.is(Machines.MANUAL_DOOR.get())){
+            if(rz==8&&(rx==9||rx==10))return st.setValue(ManualDoorBlock.STATION_PANEL,1+(dy-1)*2+(rx-9));
+            if(rx==14&&rz==11)return st.setValue(ManualDoorBlock.STATION_PANEL,12+dy);
+            return st;
+        }
+        var hull=EuropaDecor.HULL.get().defaultBlockState();var frame=EuropaDecor.FRAME.get().defaultBlockState();var amber=EuropaDecor.LIGHT.get().defaultBlockState();
+        // Recess the dry-room lamps into the ceiling; never change the shaft/vent anti-freeze lighting.
+        boolean lamp=(rx==9&&rz==9)||(rx==17&&rz==11);
+        if(lamp&&dy==3&&st.is(Blocks.SEA_LANTERN))return Blocks.AIR.defaultBlockState();
+        if(lamp&&dy==4&&st.is(Blocks.PRISMARINE_BRICKS))return amber;
+        // Existing pressure boundary between the research wing and the original subterranean mass.
+        if(rx==4&&rz>=9&&rz<=14&&dy>=1&&dy<=3&&st.is(Blocks.DEEPSLATE))return dy==3?frame:hull;
+        // Dry antechamber egress: one lane remains open to descend, one supported climbing lane for return.
+        if(rz==3&&dy>=1&&dy<=3&&st.isAir()){
+            if(rx==1)return frame;
+            if(rx==2)return Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING,Direction.EAST);
+        }
+        if(rx>=5&&rx<=20&&rz>=9&&rz<=14){
+            if(st.is(Blocks.PRISMARINE_BRICKS)||st.is(Blocks.COPPER_BLOCK)){
+                // Preserve full-block floor, ceiling and exterior sealed walls; only their material changes.
+                if(dy==0)return (rx==9||rx==10||rz==11)?frame:hull;
+                if(dy==4)return (rx==6||rx==13||rx==16||rz==11)?frame:hull;
+                if(dy>=1&&dy<=3)return dy==3&&(rx%3==0||rz==14)?amber:(dy==3||rx==14)?frame:hull;
+            }
+            if(st.isAir()&&dy>=1&&dy<=2){
+                // Two-stage contained samples near the science bench; keep the central aisle,
+                // door at 14,11 and the entire reward approach unobstructed.
+                if((rx==7||rx==9)&&rz==13)return (dy==1?EuropaDecor.LAB_SPECIMEN_LOWER:EuropaDecor.LAB_SPECIMEN_UPPER).get().defaultBlockState();
+                if(rx==8&&rz==13)return dy==1?frame:EuropaDecor.LAB_SCIENCE_CONSOLE.get().defaultBlockState();
+                if(rx==6&&rz==12&&dy==1)return EuropaDecor.CRYO_CRATE.get().defaultBlockState();
+                if(rx==12&&rz==13)return dy==1?frame:EuropaDecor.LAB_CRYO_COIL.get().defaultBlockState();
+                if(rx==16&&rz==13&&dy==1)return EuropaDecor.CRYO_CRATE.get().defaultBlockState();
+                if(rx==17&&rz==13&&dy==1)return EuropaDecor.LAB_SCIENCE_CONSOLE.get().defaultBlockState();
+            }
+        }
+        // Antechamber: leave the east wall, north emergency-chest wall and hatch floor/roof intact.
+        if(rx>=0&&rx<=4&&rz>=0&&rz<=5){
+            if(st.is(Blocks.PRISMARINE_BRICKS)&&dy==4&&(rx!=2||(rz!=2&&rz!=3)))return rx==1||rx==3?frame:hull;
+            if(st.is(Blocks.PRISMARINE_BRICKS)&&rz==0&&rx>=1&&rx<=3&&dy>=1&&dy<=3)return dy==3?amber:hull;
+            if(st.is(Blocks.PRISMARINE_BRICKS)&&dy>=1&&dy<=3&&(rx==0||rz==5))
+                return dy==3?frame:hull;
+            if(st.is(Blocks.PRISMARINE_BRICKS)&&dy==0&&rx>=1&&rx<=3&&(rz==1||rz==4))return frame;
+            // Supplies are stored on the side of the chamber, not on the 2-cell hatch descent.
+            if(st.isAir()&&rx==4&&rz==4&&dy==1)return EuropaDecor.CRYO_CRATE.get().defaultBlockState();
+        }
+        // Distinguish the submerged corridor using pressure-safe solid wall bands only;
+        // no edits to water, vents, shaft, hatch, underlying original ice or six-face reward.
+        if(rx>=5&&rx<=20&&rz==8&&dy>=1&&dy<=3&&st.is(Blocks.PRISMARINE_BRICKS))return dy==3?frame:hull;
+        return st;
+    }
+
+    private static BlockState originalStateAt(Frame f, int x, int y, int z) {
         int labX = f.labX(), lz = f.lz(), base = f.base(), tunnelY = f.tunnelY();
         int rx = x - labX, rz = z - lz, dy = y - base;
         int rewardX = researchRewardX(labX + 19);
@@ -454,10 +522,16 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
         BlockState vent = ventState(f, x, y, z, f.v1x(), lz + 8);
         if (vent == null) vent = ventState(f, x, y, z, f.v2x(), lz - 4);
         if (vent != null) return vent;
-        int shaftLow = Math.min(tunnelY, f.poolTop()), shaftHigh = Math.max(tunnelY + 3, f.poolTop() + 4);
+        int shaftLow = Math.min(tunnelY, f.poolTop()), shaftHigh = Math.max(tunnelY + 4, f.poolTop() + 4);
         if (x == f.shaftX() && tunnelZ && y >= shaftLow && y <= shaftHigh) return f.water();
+        // Clear the actual mouth above each water lane; packed ice used to cap both lanes.
+        if (x == f.shaftX() && tunnelZ && y > shaftHigh && y <= shaftHigh + 2) return Blocks.AIR.defaultBlockState();
+        // A solid ice ledge at water level provides a step back onto the surface.
+        int ledgeY=Math.max(shaftHigh,tunnelY+4);
+        if (x == f.shaftX()+1 && tunnelZ && y == ledgeY) return Blocks.PACKED_ICE.defaultBlockState();
+        if (x == f.shaftX()+1 && tunnelZ && y > ledgeY && y <= ledgeY+2) return Blocks.AIR.defaultBlockState();
         // Keep the two-block shaft mouth lit so vanilla ice cannot seal the return route.
-        if (x == f.shaftX() && (z == lz + 1 || z == lz + 4) && y >= shaftLow - 1 && y <= shaftHigh + 1) return y == shaftHigh ? f.lantern() : f.pb();
+        if (x == f.shaftX() && (z == lz + 1 || z == lz + 4) && y >= shaftLow - 1 && y <= shaftHigh + 1) return y == shaftHigh ? f.lantern() : y==shaftHigh+1?EuropaDecor.FRAME.get().defaultBlockState():f.pb();
         if (x == f.shaftX() + 1 && (z == lz + 1 || z == lz + 4) && y >= tunnelY + 4 && y <= shaftHigh + 1) return f.pb();
         if (x == f.shaftX() - 1 && (z == lz + 1 || z == lz + 4) && y >= shaftLow - 1
                 && y <= Math.min(tunnelY - 1, f.poolTop() - 1)) return f.pb();
@@ -489,7 +563,7 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
         }
         if (rx == 2 && rz == 0 && dy == 2) return Machines.LAB_AIRLOCK_PANEL.get().defaultBlockState();
         if (rx == 0 && rz == 4 && dy == 1) return Machines.MANUAL_OXYGEN.get().defaultBlockState();
-        if (rx == 4 && rz == 0 && dy == 1) return chestFacingWest();
+        if (rx == 4 && rz == 1 && dy == 1) return chestFacingWest();
 
         if (rx == 10 && rz == 10 && dy == 1) return Machines.GENERATOR.get().defaultBlockState();
         if (rx == 11 && rz == 10 && dy == 1) return Machines.CABLE.get().defaultBlockState();

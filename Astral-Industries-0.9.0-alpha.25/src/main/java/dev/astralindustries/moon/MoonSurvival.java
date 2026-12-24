@@ -25,6 +25,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class MoonSurvival {
     public static final Identifier MOON_DIMENSION = Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "moon");
+    private static final Identifier TITAN_GRAVITY = Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID,"titan_gravity");
+    private static final Identifier EUROPAN_GRAVITY = Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "europan_gravity");
     private static final Identifier MARTIAN_GRAVITY = Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "martian_gravity");
     private static final Identifier LUNAR_GRAVITY = Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "lunar_gravity");
     public static final int BASE_OXYGEN_TICKS = 12_000;
@@ -167,6 +169,8 @@ public final class MoonSurvival {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         syncLunarGravity(player,isMoon(player.level()));
         syncMartianGravity(player,FlightSite.at(player.level())==FlightSite.MARS);
+        syncEuropanGravity(player,FlightSite.at(player.level())==FlightSite.EUROPA);
+        syncTitanGravity(player,FlightSite.at(player.level())==FlightSite.TITAN);
         if (requiresOxygen(player.level())) {
             FlightSite site = FlightSite.at(player.level());
             if (sheltered(player)) {
@@ -185,7 +189,7 @@ public final class MoonSurvival {
                 applyEuropaDeepPressure(player);
                 applyVentEffects(player);
             }
-            if (site == FlightSite.EUROPA || site == FlightSite.TITAN || site == FlightSite.TRITON || site == FlightSite.PROXIMA_B) applyLowGravity(player);
+            if (site == FlightSite.TRITON || site == FlightSite.PROXIMA_B) applyLowGravity(player);
 
         } else if (player.hasData(OXYGEN) && oxygen(player) < MAX_OXYGEN_TICKS) {
             player.setData(OXYGEN, Math.min(oxygenCapacity(player), oxygen(player) + 20));
@@ -247,10 +251,13 @@ public final class MoonSurvival {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         syncLunarGravity(player,isMoon(player.level()));
         syncMartianGravity(player,FlightSite.at(player.level())==FlightSite.MARS);
+        syncEuropanGravity(player,FlightSite.at(player.level())==FlightSite.EUROPA);
+        syncTitanGravity(player,FlightSite.at(player.level())==FlightSite.TITAN);
         player.removeData(HABITAT_MARK);
         player.removeData(SHELTER_MARK);
         if (isMoon(player.level())) LunarJourney.announce(player);
         if (FlightSite.at(player.level())==FlightSite.MARS) dev.astralindustries.mars.MarsJourney.announce(player);
+        if (FlightSite.at(player.level())==FlightSite.EUROPA) dev.astralindustries.europa.EuropaJourney.announce(player);
         // Interdimensional pilots are seated in the arrival vehicle immediately after this event.
         if (!requiresOxygen(player.level()) || hasFullPressureSuit(player)) return;
         player.sendOverlayMessage(Component.translatable(requiresReinforcedPressure(FlightSite.at(player.level()))
@@ -317,6 +324,22 @@ public final class MoonSurvival {
         if(moon){
             if(!gravity.hasModifier(LUNAR_GRAVITY))gravity.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(LUNAR_GRAVITY,-5.0/6.0,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }else if(gravity.hasModifier(LUNAR_GRAVITY))gravity.removeModifier(LUNAR_GRAVITY);
+    }
+
+    static void syncTitanGravity(Player player,boolean titan){
+        var gravity=player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY);
+        if(gravity==null)return;
+        if(titan){
+            if(!gravity.hasModifier(TITAN_GRAVITY))gravity.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(TITAN_GRAVITY,-0.862,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        }else if(gravity.hasModifier(TITAN_GRAVITY))gravity.removeModifier(TITAN_GRAVITY);
+    }
+
+    static void syncEuropanGravity(Player player, boolean europa) {
+        var gravity=player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY);
+        if(gravity==null)return;
+        if(europa){
+            if(!gravity.hasModifier(EUROPAN_GRAVITY))gravity.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(EUROPAN_GRAVITY,-0.866,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        }else if(gravity.hasModifier(EUROPAN_GRAVITY))gravity.removeModifier(EUROPAN_GRAVITY);
     }
 
     static void syncMartianGravity(Player player, boolean mars) {

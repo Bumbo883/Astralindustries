@@ -51,10 +51,10 @@ public final class EuropaFissureFeature extends Feature<NoneFeatureConfiguration
         if (!structuresEnabled(level)) return false;
         BlockPos origin = context.origin();
         int chunkX = origin.getX() >> 4, chunkZ = origin.getZ() >> 4;
-        if (!isAnchorChunk(level.getSeed(), chunkX, chunkZ)) return false;
+        if (!EuropaPopulation.observatoryCell(chunkX>>3,chunkZ>>3)||!isAnchorChunk(level.getSeed(), chunkX, chunkZ)) return false;
         int W = chooseWaterline(level, origin);
         if (W < 0) return false;
-        return buildLayout(level, origin, W);
+        return buildSubmergedLayout(level, origin, W);
     }
 
     /** No fissure overlapping a survey site: scoring uses the distance to the nearest Europa survey-site center. */
@@ -150,7 +150,7 @@ public final class EuropaFissureFeature extends Feature<NoneFeatureConfiguration
                 if (cx != 0 && cx != 15 && cz != 0 && cz != 15) continue;
                 if (cx == 0 && cz >= 1 && cz <= 13) continue;   // stair approach: flush with the natural surface
                 int h = height(level, o, cx, cz);
-                for (int y = Math.min(h, W + 8); y <= W + 8; y++) {
+                for (int y = Math.min(h, W + 4); y <= W + 4; y++) {
                     if (level.getBlockState(at(o, cx, y, cz)).isAir())
                         set(level, at(o, cx, y, cz), Blocks.PACKED_ICE.defaultBlockState());
                 }
@@ -203,8 +203,8 @@ public final class EuropaFissureFeature extends Feature<NoneFeatureConfiguration
         }
         // 7. door openings (walkway west / dry room east)
         for (int y = W + 4; y <= W + 5; y++) {
-            set(level, at(o, 6, y, 8), Machines.AIRLOCK_DOOR_WEST.get().defaultBlockState());
-            set(level, at(o, 10, y, 8), Machines.AIRLOCK_DOOR_EAST.get().defaultBlockState());
+            set(level, at(o, 6, y, 8), Machines.AIRLOCK_DOOR_WEST.get().defaultBlockState().setValue(AirlockDoorBlock.UPPER,y==W+5));
+            set(level, at(o, 10, y, 8), Machines.AIRLOCK_DOOR_EAST.get().defaultBlockState().setValue(AirlockDoorBlock.UPPER,y==W+5));
         }
         // 8. panel on the chamber north wall (interior bottom level)
         set(level, at(o, 8, W + 4, 6), Machines.AIRLOCK_PANEL.get().defaultBlockState());
@@ -274,9 +274,213 @@ public final class EuropaFissureFeature extends Feature<NoneFeatureConfiguration
             for (int cz = 2 + steps; cz <= 7; cz++)
                 set(level, at(o, 1, W + 3, cz), Machines.EUROPA_ICE.get().defaultBlockState());
         set(level, at(o, 2, W + 3, 7), Machines.EUROPA_ICE.get().defaultBlockState());
+        // Keep the original sealed full-block boundaries, door/hatch/panel and functional contents.
+        var hull=EuropaDecor.HULL.get().defaultBlockState();
+        var frame=EuropaDecor.FRAME.get().defaultBlockState();
+        var glass=EuropaDecor.GLASS.get().defaultBlockState();
+        var light=EuropaDecor.LIGHT.get().defaultBlockState();
+        for(int x=6;x<=14;x++) for(int z=6;z<=11;z++) for(int y=W+3;y<=W+7;y++){
+            var pos=at(o,x,y,z);
+            if(!level.getBlockState(pos).is(Blocks.PRISMARINE_BRICKS)) continue;
+            var skin=y==W+3?frame:hull;
+            if((z==6||z==(x<=10?10:11)) && (x==6||x==10||x==14) && y<=W+6) skin=frame;
+            if(x>=11&&x<=13&&(z==6||z==11)&&y>=W+5&&y<=W+6) skin=glass;
+            if(x==14&&z>=7&&z<=10&&y>=W+5&&y<=W+6) skin=glass;
+            set(level,pos,skin);
+        }
+        // Faceted crown above the intact roof.
+        for(int x=6;x<=14;x++) for(int z=6;z<=(x<=10?10:11);z++){
+            int far=x<=10?10:11;
+            BlockState roof=hull;
+            if((x==6||x==14)&&(z==6||z==far)) roof=EuropaDecor.CORNER.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,x==6?(z==6?Direction.NORTH:Direction.WEST):(z==6?Direction.EAST:Direction.SOUTH));
+            else if(z==6) roof=EuropaDecor.SLOPE.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
+            else if(z==far) roof=EuropaDecor.SLOPE.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH);
+            else if(x==6) roof=EuropaDecor.SLOPE.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.WEST);
+            else if(x==14) roof=EuropaDecor.SLOPE.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.EAST);
+            if(z==8&&(x==9||x==11||x==13)) roof=frame;
+            set(level,at(o,x,W+8,z),roof);
+        }
+        for(int z:new int[]{7,9}) set(level,at(o,6,W+6,z),light);
+        // Original chamber wall light retained.
+        // Original room ceiling light retained.
+        // Expose the dry-room panoramic strip without moving the pressure hull or
+        // disturbing the pool, landing terrain, or any resource/structure blocks.
+        for(int x=11;x<=14;x++) for(int z:new int[]{4,5,12,13}) for(int y=(z==5||z==12?W+4:W+6);y<=W+8;y++){
+            var pos=at(o,x,y,z);var st=level.getBlockState(pos);
+            if(st.is(Blocks.PACKED_ICE)||st.is(Blocks.BLUE_ICE)||st.is(Blocks.SNOW_BLOCK))set(level,pos,Blocks.AIR.defaultBlockState());
+        }
+        for(int z=7;z<=10;z++)for(int y=W+5;y<=W+8;y++){
+            var pos=at(o,15,y,z);var st=level.getBlockState(pos);
+            if(st.is(Blocks.PACKED_ICE)||st.is(Blocks.BLUE_ICE)||st.is(Blocks.SNOW_BLOCK))set(level,pos,Blocks.AIR.defaultBlockState());
+        }
+        // The original rim remains solid below the water; use the new glacial palette above it.
+        for(int x=0;x<16;x++)for(int z=0;z<16;z++){
+            if(x!=0&&x!=15&&z!=0&&z!=15)continue;
+            if(x==0&&z<=13)continue;
+            for(int y=W+1;y<=W+8;y++){
+                var pos=at(o,x,y,z);var st=level.getBlockState(pos);
+                if(st.is(Blocks.PACKED_ICE))set(level,pos,(y>=W+6?EuropaDecor.FROST:EuropaDecor.STRATA).get().defaultBlockState());
+            }
+        }
+        // Reconnect original rail segments and retain the head/feet path.
+        for(int x=3;x<=5;x++) for(int z:new int[]{7,10}){
+            var pos=at(o,x,W+4,z);var st=level.getBlockState(pos);
+            if(st.is(Blocks.IRON_BARS))set(level,pos,st.setValue(BlockStateProperties.EAST,x<5).setValue(BlockStateProperties.WEST,x>3));
+        }
+        for(int z:new int[]{7,9})for(int y=W-5;y<=W+2;y++){
+            var pos=at(o,3,y,z);var st=level.getBlockState(pos);
+            if(st.isAir()||st.is(Blocks.WATER))set(level,pos,frame);
+        }
         return true;
     }
 
+    /** Alpha 33: excavate one contained water-filled pocket beneath the existing ice,
+     * with a dry access shaft, the original offset-based eclusa, and submerged capsule.
+     * No writes outside the anchor chunk or into the lab link at local z=1..4 / x>=6. */
+    public static boolean buildSubmergedLayout(WorldGenLevel level, BlockPos o, int W) {
+        int base=W-10; // capsule floor. Crown at W-5, all pressure rooms below water.
+        if(base-5<level.getMinY()+8 || W+10>=level.getMaxY())return false;
+        int entry=height(level,o,2,8)-1;
+        if(entry<W+1 || entry>W+14)return false;
+        var hull=EuropaDecor.HULL.get().defaultBlockState();
+        var frame=EuropaDecor.FRAME.get().defaultBlockState();
+        var glass=EuropaDecor.GLASS.get().defaultBlockState();
+        var light=EuropaDecor.LIGHT.get().defaultBlockState();
+        var water=Blocks.WATER.defaultBlockState();
+        var air=Blocks.AIR.defaultBlockState();
+        var ice=Blocks.PACKED_ICE.defaultBlockState();
+        // Flooded pocket, ice roof W+1; preserve the outer edge and native topography.
+        for(int x=1;x<=14;x++)for(int z=5;z<=14;z++){
+            for(int y=base-4;y<=W;y++) set(level,at(o,x,y,z),water);
+            set(level,at(o,x,base-5,z),Blocks.DEEPSLATE.defaultBlockState());
+            set(level,at(o,x,W+1,z),ice);
+        }
+        // Thin ice lens in an irregular oval: expose the cap without excavating fuel ice or ore.
+        for(int x=5;x<=13;x++)for(int z=5;z<=13;z++){
+            double d=Math.pow((x-8.5)/5.2,2)+Math.pow((z-9)/4.5,2);
+            if(d>1)continue;
+            int top=height(level,o,x,z)-1,keep=W+(d>.78?3:d>.55?2:1);
+            for(int y=keep+1;y<=top;y++){
+                var pos=at(o,x,y,z);var st=level.getBlockState(pos);
+                if(st.is(Blocks.PACKED_ICE)||st.is(Blocks.BLUE_ICE)||st.is(Blocks.SNOW_BLOCK))set(level,pos,air);
+            }
+            var cap=at(o,x,W+1,z);
+            if(d<.55&&level.getBlockState(cap).is(Blocks.PACKED_ICE))set(level,cap,EuropaDecor.STRATA.get().defaultBlockState());
+        }
+        // Separate open fissure for diving: connect to the original lab shaft x=6,z=2..3.
+        // The lab feature alone owns its corridor; never write its x>=6,z<=4 volume.
+        for(int x=1;x<=5;x++)for(int z=1;z<=4;z++){
+            for(int y=base-4;y<=W;y++)set(level,at(o,x,y,z),water);
+            if(x>=2&&x<=4&&z>=2&&z<=3){
+                int top=height(level,o,x,z)-1;
+                for(int y=W+1;y<=top;y++) set(level,at(o,x,y,z),air);
+            }else set(level,at(o,x,W+1,z),ice);
+        }
+        // Airtight pressure vessel. Every original chamber and machine offset is retained
+        // relative to its panel, but the entire vessel is translated below the waterline.
+        for(int x=6;x<=14;x++)for(int z=6;z<=11;z++){
+            if(!(x<=10&&z<=10||x>=10))continue;
+            for(int y=base;y<=base+4;y++){
+                boolean wall=x==6||x==10||x==14||z==6||z==(x<=10?10:11);
+                BlockState st=y==base?frame:y==base+4?hull:wall?hull:air;
+                if(wall&&y>=base+2&&y<=base+3&&((x>=11&&x<=13&&(z==6||z==11))||(x==14&&z>=7&&z<=10)))st=glass;
+                if(y>=base+1&&y<=base+3&&wall&&(x==6||x==10||x==14)&&(z==6||z==(x<=10?10:11)))st=frame;
+                set(level,at(o,x,y,z),st);
+            }
+        }
+        // The existing 3x3 airlock and pressure doors operate unchanged.
+        for(int y=base+1;y<=base+2;y++){
+            set(level,at(o,6,y,8),Machines.AIRLOCK_DOOR_WEST.get().defaultBlockState().setValue(AirlockDoorBlock.UPPER,y==base+2));
+            set(level,at(o,10,y,8),Machines.AIRLOCK_DOOR_EAST.get().defaultBlockState().setValue(AirlockDoorBlock.UPPER,y==base+2));
+        }
+        for(int z=8;z<=9;z++){
+            set(level,at(o,7,base,z),Machines.AIRLOCK_HATCH.get().defaultBlockState());
+            for(int y=base-2;y<=base-1;y++)set(level,at(o,7,y,z),air);
+        }
+        set(level,at(o,8,base+1,6),Machines.AIRLOCK_PANEL.get().defaultBlockState());
+        set(level,at(o,9,base+3,6),Blocks.SEA_LANTERN.defaultBlockState());
+        set(level,at(o,12,base+3,8),Blocks.SEA_LANTERN.defaultBlockState());
+        set(level,at(o,12,base+3,9),Machines.OBSERVATORY_SHELTER.get().defaultBlockState());
+        BlockPos chest=at(o,12,base+1,8);
+        set(level,chest,Blocks.CHEST.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.WEST));
+        if(level.getBlockEntity(chest) instanceof ChestBlockEntity ce)ce.setLootTable(ResourceKey.create(Registries.LOOT_TABLE,
+                Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID,"chests/europa_observatory")),level.getRandom().nextLong());
+        set(level,at(o,13,base+1,8),Blocks.CRAFTING_TABLE.defaultBlockState());
+        set(level,at(o,12,base+1,10),Machines.OXYGENATOR.get().defaultBlockState());
+        set(level,at(o,13,base+1,10),Machines.MANUAL_OXYGEN.get().defaultBlockState());
+        // Round the outer vertical corners and underside. The pressure shell still has
+        // full-block collision, and no functional aperture or interior cell is moved.
+        for(int x:new int[]{6,14})for(int z:new int[]{6,x==6?10:11}){
+            var facing=x==6?(z==6?Direction.NORTH:Direction.WEST):(z==6?Direction.EAST:Direction.SOUTH);
+            for(int y=base+1;y<=base+4;y++)set(level,at(o,x,y,z),EuropaDecor.CURVED_WALL.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,facing));
+        }
+        for(int x=6;x<=14;x++)for(int z=6;z<=(x<=10?10:11);z++){
+            if(x==7&&(z==8||z==9))continue;
+            int far=x<=10?10:11;BlockState underside=null;
+            if((x==6||x==14)&&(z==6||z==far))underside=EuropaDecor.CURVED_KEEL_CORNER.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,x==6?(z==6?Direction.NORTH:Direction.WEST):(z==6?Direction.EAST:Direction.SOUTH));
+            else if(z==6)underside=EuropaDecor.CURVED_KEEL.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
+            else if(z==far)underside=EuropaDecor.CURVED_KEEL.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH);
+            else if(x==6)underside=EuropaDecor.CURVED_KEEL.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.WEST);
+            else if(x==14)underside=EuropaDecor.CURVED_KEEL.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.EAST);
+            if(underside!=null)set(level,at(o,x,base,z),underside);
+        }
+        // Rounded crown, entirely submerged. The sealed roof underneath is never replaced.
+        for(int x=6;x<=14;x++)for(int z=6;z<=(x<=10?10:11);z++){
+            int far=x<=10?10:11;BlockState crown=hull;
+            if((x==6||x==14)&&(z==6||z==far))crown=EuropaDecor.CORNER.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,x==6?(z==6?Direction.NORTH:Direction.WEST):(z==6?Direction.EAST:Direction.SOUTH));
+            else if(z==6)crown=EuropaDecor.SLOPE.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
+            else if(z==far)crown=EuropaDecor.SLOPE.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH);
+            else if(x==6)crown=EuropaDecor.SLOPE.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.WEST);
+            else if(x==14)crown=EuropaDecor.SLOPE.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.EAST);
+            set(level,at(o,x,base+5,z),crown);
+        }
+        // A low graphite keel with integrated supports to the ice floor. Keep hatch route clear.
+        for(int x=9;x<=14;x++)for(int z=7;z<=10;z++)set(level,at(o,x,base-1,z),frame);
+        for(int x:new int[]{10,13})for(int z:new int[]{7,10})
+            for(int y=base-4;y<base-1;y++)set(level,at(o,x,y,z),frame);
+        // Dry horizontal access pressure tube. All faces sealed; two-block headroom.
+        for(int x=1;x<=5;x++)for(int z=7;z<=9;z++)for(int y=base;y<=base+3;y++){
+            BlockState st=(x==1||z!=8||y==base||y==base+3)?hull:air;
+            if(y==base)st=frame;
+            set(level,at(o,x,y,z),st);
+        }
+        for(int x=3;x<=5;x++){
+            set(level,at(o,x,base+2,7),glass);
+            set(level,at(o,x,base+3,8),light);
+        }
+        // Surface opening: compact shaft with a ladder and a low amber collar, no large building.
+        for(int y=base+1;y<=entry+1;y++){
+            for(int[] d:new int[][]{{1,8},{3,8},{2,7},{2,9}}){
+                // At the bottom the east side opens to the connecting dry tube.
+                if(d[0]==3&&y<=base+2)continue;
+                set(level,at(o,d[0],y,d[1]),hull);
+            }
+            set(level,at(o,2,y,8),Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.EAST));
+        }
+        set(level,at(o,1,entry+1,8),light);
+        set(level,at(o,3,entry+1,8),light);
+        for(int x=1;x<=3;x++)for(int z=7;z<=9;z++)if(x!=2||z!=8)set(level,at(o,x,entry,z),hull);
+        // Level entry on the north approach; no jump over an obstructing collar.
+        set(level,at(o,2,entry+1,7),air);
+        for(int z=6;z<=7;z++){
+            set(level,at(o,2,entry,z),hull);
+            for(int y=entry+1;y<=entry+3;y++)set(level,at(o,2,y,z),air);
+        }
+        // Restore the thin-ice edge alongside the entrance, without blocking the diving fissure.
+        for(int x=4;x<=5;x++)for(int z=7;z<=10;z++){
+            int top=height(level,o,x,z)-1;
+            int goal=Math.min(entry,Math.max(W+2,top+(x==4?1:0)));
+            for(int y=W+2;y<=goal;y++){
+                var pos=at(o,x,y,z);
+                if(level.getBlockState(pos).isAir())set(level,pos,EuropaDecor.STRATA.get().defaultBlockState());
+            }
+        }
+        // Top of ladder clear, with a walkable approach from the natural ice.
+        for(int y=entry+2;y<=entry+3;y++)set(level,at(o,2,y,8),air);
+        // Lighting outside the capsule, not in the controlled chamber.
+        for(int z:new int[]{7,9})set(level,at(o,6,base+3,z),light);
+        return true;
+    }
     private static void setWall(WorldGenLevel level, BlockPos o, int cx, int y, int cz, BlockState state) {
         set(level, at(o, cx, y, cz), state);
     }
@@ -290,3 +494,12 @@ public final class EuropaFissureFeature extends Feature<NoneFeatureConfiguration
                 || server.structureManager().shouldGenerateStructures();
     }
 }
+
+
+
+
+
+
+
+
+

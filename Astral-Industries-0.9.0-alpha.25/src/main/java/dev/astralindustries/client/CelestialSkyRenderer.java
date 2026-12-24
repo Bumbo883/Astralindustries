@@ -92,7 +92,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             .withCull(false)
             .build();
 
-    private record TexturedQuad(String bodyId, Vector3f dir, float radius, float distOff) {}
+    private record TexturedQuad(String bodyId, Vector3f dir, float radius, float distOff, int tint) { TexturedQuad(String bodyId, Vector3f dir, float radius,float distOff){this(bodyId,dir,radius,distOff,0xFFFFFFFF);} }
 
     // Retained one frame: closing GPU buffers in the same frame a draw is recorded can drop the draw.
     private static final java.util.List<com.mojang.blaze3d.buffers.GpuBuffer> PENDING_CLOSE = new ArrayList<>();
@@ -104,7 +104,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             "earth", new Profile(1.0F, 0.15F),
             "moon", new Profile(2.0F, 0.92F),
             "mars", new Profile(0.45F, 0.0F),
-            "europa", new Profile(0.8F, 0.05F),
+            "europa", new Profile(1.8F, 1.0F),
             "titan", new Profile(0.25F, 0.0F),
             "triton", new Profile(0.7F, 0.05F),
             "proxima_b", new Profile(1.8F, 0.75F));
@@ -212,6 +212,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
                     && body.type() != dev.astralindustries.orbit.CelestialBody.Type.BLACK_HOLE) continue;
             float radius = catalog.skyDiscRadius(observer, body.id(),
                     (float) Math.max(0.9, Math.min(28.0, Math.tan(angular) * DISTANCE)));
+            boolean titanHaze=observer.equals("titan"); if(titanHaze&&body.id().equals("saturn"))radius*=.72F;
             int color = COLORS.getOrDefault(body.id(), 0xFFFFFFFF);
             var dir = new Vector3f((float) dirVec.x, (float) dirVec.y, (float) dirVec.z).normalize();
 
@@ -224,19 +225,19 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
                 }
                 quads.add(new TexturedQuad(body.id(), dir, radius, 0.0F));
             } else {
-                if (body.ringed()) saturnRing(builder, spans, cursor, dir, radius, false);
+                if (body.ringed()) saturnRing(builder, spans, cursor, dir, radius, false, titanHaze?100:255);
                 if (body.id().equals("earth")) {
                     fan(builder, spans, cursor, dir, radius * 1.05F, (110 << 24) | 0x78C3FF, 0.8F);
                 }
-                quads.add(new TexturedQuad(body.id(), dir, radius, 0.0F));
+                quads.add(new TexturedQuad(body.id(), dir, radius, 0.0F,titanHaze?0x65FFFFFF:0xFFFFFFFF));
                 if (body.type() == dev.astralindustries.orbit.CelestialBody.Type.MOON) {
                     phaseShadow(overlayBuilder, overlaySpans, overlayCursor, catalog, observer, body.id(),
-                            dir, radius, epoch, 0xFF23232E, 95);
+                            dir, radius, epoch, 0xFF23232E, titanHaze?32:95);
                 } else if (body.type() == dev.astralindustries.orbit.CelestialBody.Type.PLANET) {
                     phaseShadow(overlayBuilder, overlaySpans, overlayCursor, catalog, observer, body.id(),
-                            dir, radius, epoch, mix(color, sky.skyColor, 0.78F), 70);
+                            dir, radius, epoch, mix(color, sky.skyColor, 0.78F), titanHaze?24:70);
                 }
-                if (body.ringed()) saturnRing(overlayBuilder, overlaySpans, overlayCursor, dir, radius, true);
+                if (body.ringed()) saturnRing(overlayBuilder, overlaySpans, overlayCursor, dir, radius, true, titanHaze?100:255);
             }
         }
 
@@ -255,8 +256,8 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             int alpha = (int) (255 * Math.min(1.0F, starAlpha));
             for (var star : STARS) {
                 if (star.dir.y < -0.05F) continue;
-                int perStarAlpha = (int) (alpha * (observer.equals("moon") ? Math.max(.60F, star.brightness()) : star.brightness()));
-                fan(builder, spans, cursor, star.dir, star.size() * (observer.equals("moon") ? .72F : .9F),
+                int perStarAlpha = (int) (alpha * (observer.equals("moon") ? Math.max(.60F, star.brightness()) : observer.equals("europa") ? Math.max(.88F, star.brightness()) : star.brightness()));
+                fan(builder, spans, cursor, star.dir, star.size() * (observer.equals("moon") ? .72F : observer.equals("europa") ? .38F : .9F),
                         perStarAlpha << 24 | (star.tint() & 0xFFFFFF), 0, 8, new Vector3f());
             }
         }
@@ -325,12 +326,12 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             var v = basis[1];
             float r = quad.radius();
             float dist = DISTANCE + quad.distOff();
-            texVertex(tb, discPt(quad.dir(), u, v, dist, -r, r), 0.0F, 0.0F);
-            texVertex(tb, discPt(quad.dir(), u, v, dist, r, r), 1.0F, 0.0F);
-            texVertex(tb, discPt(quad.dir(), u, v, dist, r, -r), 1.0F, 1.0F);
-            texVertex(tb, discPt(quad.dir(), u, v, dist, -r, r), 0.0F, 0.0F);
-            texVertex(tb, discPt(quad.dir(), u, v, dist, r, -r), 1.0F, 1.0F);
-            texVertex(tb, discPt(quad.dir(), u, v, dist, -r, -r), 0.0F, 1.0F);
+            texVertex(tb, discPt(quad.dir(), u, v, dist, -r, r), 0.0F, 0.0F,quad.tint());
+            texVertex(tb, discPt(quad.dir(), u, v, dist, r, r), 1.0F, 0.0F,quad.tint());
+            texVertex(tb, discPt(quad.dir(), u, v, dist, r, -r), 1.0F, 1.0F,quad.tint());
+            texVertex(tb, discPt(quad.dir(), u, v, dist, -r, r), 0.0F, 0.0F,quad.tint());
+            texVertex(tb, discPt(quad.dir(), u, v, dist, r, -r), 1.0F, 1.0F,quad.tint());
+            texVertex(tb, discPt(quad.dir(), u, v, dist, -r, -r), 0.0F, 1.0F,quad.tint());
             var mesh = tb.buildOrThrow();
             try {
                 if (mesh.vertexBuffer() == null) continue;
@@ -354,8 +355,8 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         }
     }
 
-    private static void texVertex(BufferBuilder builder, Vector3f p, float u, float v) {
-        builder.addVertex(p.x, p.y, p.z).setColor(0xFFFFFFFF).setUv(u, v);
+    private static void texVertex(BufferBuilder builder, Vector3f p, float u, float v,int tint) {
+        builder.addVertex(p.x, p.y, p.z).setColor(tint).setUv(u, v);
     }
 
     private static void fan(BufferBuilder builder, List<Span> spans, int[] cursor, Vector3f dir, float radius, int argb, float distanceOffset) {
@@ -569,7 +570,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
     }
 
     /** Saturn-style wide multi-band ring (lot C, owner reference): back half behind the disc, front arc after it. */
-    private static void saturnRing(BufferBuilder builder, List<Span> spans, int[] cursor, Vector3f dir, float radius, boolean front) {
+    private static void saturnRing(BufferBuilder builder, List<Span> spans, int[] cursor, Vector3f dir, float radius, boolean front,int opacity) {
         var basis = discBasis(dir);
         var u = basis[0];
         var v = basis[1];
@@ -597,7 +598,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
                     float yr = x * sinT + y * cosT;
                     pts.add(discPt(dir, u, v, dist, xr, yr));
                 }
-                polyFan(builder, spans, cursor, pts, colors[b]);
+                polyFan(builder, spans, cursor, pts, (opacity<<24)|(colors[b]&0xFFFFFF));
             }
         }
     }
@@ -791,3 +792,5 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         return 0xFF000000 | red << 16 | green << 8 | blue;
     }
 }
+
+

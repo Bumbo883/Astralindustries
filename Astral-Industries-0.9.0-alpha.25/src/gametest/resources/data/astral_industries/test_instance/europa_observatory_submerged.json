@@ -1,0 +1,10 @@
+{
+  "max_ticks": 400,
+  "structure": "minecraft:empty",
+  "environment": "minecraft:default",
+  "type": "minecraft:function",
+  "function": "astral_industries:europa_observatory_submerged",
+  "required": true,
+  "padding": 20
+}
+

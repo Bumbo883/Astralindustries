@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astral_industries:block/europa_approach_lamp"
+    },
+    "facing=east": {
+      "model": "astral_industries:block/europa_approach_lamp",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astral_industries:block/europa_approach_lamp",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astral_industries:block/europa_approach_lamp",
+      "y": 270
+    }
+  }
+}

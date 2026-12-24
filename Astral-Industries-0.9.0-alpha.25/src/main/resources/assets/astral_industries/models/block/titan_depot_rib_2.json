@@ -1,0 +1,14 @@
+{
+  "automatic_culling": false,
+  "loader": "neoforge:obj",
+  "emissive_ambient": false,
+  "parent": "minecraft:block/block",
+  "textures": {
+    "cyan": "minecraft:block/orange_terracotta",
+    "all": "minecraft:block/sandstone_top",
+    "particle": "minecraft:block/sandstone_top",
+    "dark": "minecraft:block/polished_deepslate"
+  },
+  "flip_v": true,
+  "model": "astral_industries:models/block/titan_depot_rib_2.obj"
+}

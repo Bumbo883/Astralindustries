@@ -1,0 +1,790 @@
+{
+  "variants": {
+    "form=0,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_0"
+    },
+    "form=0,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_0_rib"
+    },
+    "form=1,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_1"
+    },
+    "form=1,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_1_rib"
+    },
+    "form=2,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=2,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=3,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=3,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=4,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=4,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=5,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_5"
+    },
+    "form=5,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_5_rib"
+    },
+    "form=6,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_6"
+    },
+    "form=6,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_6_rib"
+    },
+    "form=7,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_7"
+    },
+    "form=7,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_7_rib"
+    },
+    "form=8,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=8,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=9,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=9,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=10,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=10,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=11,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_11"
+    },
+    "form=11,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_11_rib"
+    },
+    "form=12,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_12"
+    },
+    "form=12,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_12_rib"
+    },
+    "form=13,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=13,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=14,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=14,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=15,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=15,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=16,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=16,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=17,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_17"
+    },
+    "form=17,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_17_rib"
+    },
+    "form=18,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_18"
+    },
+    "form=18,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_18_rib"
+    },
+    "form=19,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=19,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=20,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=20,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=21,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=21,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=22,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_22"
+    },
+    "form=22,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_22_rib"
+    },
+    "form=23,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_23"
+    },
+    "form=23,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_23_rib"
+    },
+    "form=24,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=24,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=25,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=25,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=26,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=26,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=27,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=27,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=28,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_28"
+    },
+    "form=28,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_28_rib"
+    },
+    "form=29,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=29,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=30,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=30,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=31,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=31,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=32,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=32,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=33,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_33"
+    },
+    "form=33,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_33_rib"
+    },
+    "form=34,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=34,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=35,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=35,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=36,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=36,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=37,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=37,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=38,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_38"
+    },
+    "form=38,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_38_rib"
+    },
+    "form=39,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=39,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=40,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=40,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=41,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=41,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=42,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_42"
+    },
+    "form=42,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_42_rib"
+    },
+    "form=43,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_43"
+    },
+    "form=43,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_43_rib"
+    },
+    "form=44,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=44,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=45,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=45,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=46,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=46,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=47,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_47"
+    },
+    "form=47,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_47_rib"
+    },
+    "form=48,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_48"
+    },
+    "form=48,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_48_rib"
+    },
+    "form=49,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=49,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=50,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=50,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=51,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_51"
+    },
+    "form=51,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_51_rib"
+    },
+    "form=52,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_52"
+    },
+    "form=52,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_52_rib"
+    },
+    "form=53,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=53,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=54,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=54,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=55,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_55"
+    },
+    "form=55,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_55_rib"
+    },
+    "form=56,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_56"
+    },
+    "form=56,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_56_rib"
+    },
+    "form=57,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_57"
+    },
+    "form=57,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_57_rib"
+    },
+    "form=58,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=58,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=59,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=59,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=60,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_60"
+    },
+    "form=60,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_60_rib"
+    },
+    "form=61,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_61"
+    },
+    "form=61,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_61_rib"
+    },
+    "form=62,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=62,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=63,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=63,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=64,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=64,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=65,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_65"
+    },
+    "form=65,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_65_rib"
+    },
+    "form=66,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_66"
+    },
+    "form=66,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_66_rib"
+    },
+    "form=67,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=67,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=68,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=68,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=69,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=69,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=70,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_70"
+    },
+    "form=70,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_70_rib"
+    },
+    "form=71,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_71"
+    },
+    "form=71,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_71_rib"
+    },
+    "form=72,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_72"
+    },
+    "form=72,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_72_rib"
+    },
+    "form=73,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=73,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=74,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=74,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=75,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_75"
+    },
+    "form=75,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_75_rib"
+    },
+    "form=76,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_76"
+    },
+    "form=76,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_76_rib"
+    },
+    "form=77,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_77"
+    },
+    "form=77,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_77_rib"
+    },
+    "form=78,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=78,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=79,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=79,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=80,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_80"
+    },
+    "form=80,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_80_rib"
+    },
+    "form=81,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_81"
+    },
+    "form=81,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_81_rib"
+    },
+    "form=82,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_82"
+    },
+    "form=82,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_82_rib"
+    },
+    "form=83,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_83"
+    },
+    "form=83,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_83_rib"
+    },
+    "form=84,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=84,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=85,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_85"
+    },
+    "form=85,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_85_rib"
+    },
+    "form=86,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_86"
+    },
+    "form=86,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_86_rib"
+    },
+    "form=87,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_87"
+    },
+    "form=87,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_87_rib"
+    },
+    "form=88,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_88"
+    },
+    "form=88,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_88_rib"
+    },
+    "form=89,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=89,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=90,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_90"
+    },
+    "form=90,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_90_rib"
+    },
+    "form=91,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_91"
+    },
+    "form=91,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_91_rib"
+    },
+    "form=92,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_92"
+    },
+    "form=92,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_92_rib"
+    },
+    "form=93,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_93"
+    },
+    "form=93,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_93_rib"
+    },
+    "form=94,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=94,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=95,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_95"
+    },
+    "form=95,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_95_rib"
+    },
+    "form=96,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_96"
+    },
+    "form=96,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_96_rib"
+    },
+    "form=97,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_97"
+    },
+    "form=97,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_97_rib"
+    },
+    "form=98,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_98"
+    },
+    "form=98,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_98_rib"
+    },
+    "form=99,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=99,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=100,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_100"
+    },
+    "form=100,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_100_rib"
+    },
+    "form=101,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_101"
+    },
+    "form=101,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_101_rib"
+    },
+    "form=102,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_102"
+    },
+    "form=102,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_102_rib"
+    },
+    "form=103,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_103"
+    },
+    "form=103,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_103_rib"
+    },
+    "form=104,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=104,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=105,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_105"
+    },
+    "form=105,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_105_rib"
+    },
+    "form=106,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_106"
+    },
+    "form=106,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_106_rib"
+    },
+    "form=107,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_107"
+    },
+    "form=107,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_107_rib"
+    },
+    "form=108,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_108"
+    },
+    "form=108,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_108_rib"
+    },
+    "form=109,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=109,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=110,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_110"
+    },
+    "form=110,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_110_rib"
+    },
+    "form=111,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_111"
+    },
+    "form=111,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_111_rib"
+    },
+    "form=112,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_112"
+    },
+    "form=112,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_112_rib"
+    },
+    "form=113,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_113"
+    },
+    "form=113,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_113_rib"
+    },
+    "form=114,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=114,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=115,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_115"
+    },
+    "form=115,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_115_rib"
+    },
+    "form=116,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_116"
+    },
+    "form=116,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_116_rib"
+    },
+    "form=117,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_117"
+    },
+    "form=117,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_117_rib"
+    },
+    "form=118,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=118,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=119,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=119,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=120,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_120"
+    },
+    "form=120,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_120_rib"
+    },
+    "form=121,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_121"
+    },
+    "form=121,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_121_rib"
+    },
+    "form=122,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_122"
+    },
+    "form=122,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_122_rib"
+    },
+    "form=123,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=123,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=124,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=124,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=125,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_125"
+    },
+    "form=125,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_125_rib"
+    },
+    "form=126,rib=false": {
+      "model": "astral_industries:block/europa_mine_arch_126"
+    },
+    "form=126,rib=true": {
+      "model": "astral_industries:block/europa_mine_arch_126_rib"
+    },
+    "form=127,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=127,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=128,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=128,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=129,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=129,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=130,rib=false": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=130,rib=true": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    }
+  }
+}

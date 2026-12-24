@@ -22,6 +22,7 @@ public final class EuropaFissureGameTest {
     @SubscribeEvent
     public static void register(RegisterEvent event) {
         registerTest(event, "europa_fissure_anchor", EuropaFissureGameTest::anchor);
+        registerTest(event, "europa_observatory_submerged", EuropaFissureGameTest::submerged);
         registerTest(event, "europa_fissure_biome_injection", EuropaFissureGameTest::biomeInjection);
         registerTest(event, "europa_fissure_walk", EuropaFissureGameTest::walk);
         registerTest(event, "europa_fissure_steps9", EuropaFissureGameTest::steps9);
@@ -33,6 +34,29 @@ public final class EuropaFissureGameTest {
                 Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, name), fn));
     }
 
+    /** The new natural generator itself, not the legacy staircase layout. */
+    private static void submerged(GameTestHelper helper){
+        var level=helper.getLevel();BlockPos o=helper.absolutePos(new BlockPos(0,0,0));
+        int W=o.getY()+32,base=W-10;
+        for(int x=0;x<16;x++)for(int z=0;z<16;z++)for(int y=base-6;y<=W+7;y++)
+            level.setBlock(at(o,x,y,z),y<=W+4?Blocks.PACKED_ICE.defaultBlockState():Blocks.AIR.defaultBlockState(),3);
+        for(int dx:new int[]{0,15})for(int dz:new int[]{0,15})Heightmap.primeHeightmaps(level.getChunkAt(o.offset(dx,0,dz)),java.util.EnumSet.of(Heightmap.Types.WORLD_SURFACE_WG));
+        helper.assertTrue(EuropaFissureFeature.buildSubmergedLayout(level,o,W),"new capsule generated");
+        for(int x=6;x<=14;x++)for(int z=6;z<=(x<=10?10:11);z++)
+            helper.assertTrue(level.getFluidState(at(o,x,base+6,z)).is(net.minecraft.tags.FluidTags.WATER),"crown fully under water");
+        for(int y=base+1;y<=W+4;y++)assertBlock(helper,at(o,2,y,8),Blocks.LADDER,"entry ladder");
+        for(int x=3;x<=5;x++)for(int y=base+1;y<=base+2;y++)helper.assertTrue(level.getBlockState(at(o,x,y,8)).isAir(),"dry entry tube unobstructed");
+        assertBlock(helper,at(o,12,base+1,8),Blocks.CHEST,"observatory loot");
+        var sensor=(ObservatoryShelterBlock.ShelterEntity)level.getBlockEntity(at(o,12,base+3,9));
+        helper.assertTrue(sensor!=null&&sensor.sealedAirCells()!=null,"dry room sealed");
+        var panel=(AirlockPanelEntity)level.getBlockEntity(at(o,8,base+1,6));
+        helper.assertTrue(panel.volumesClear()&&panel.canOpenDoor(),"initial dry gate");
+        var hatchPos=at(o,7,base,8); helper.assertTrue(level.getBlockState(hatchPos).getCollisionShape(level,hatchPos).max(net.minecraft.core.Direction.Axis.Y)==1.0,"closed hatch flush with walking floor");
+        panel.handleUse(null);helper.assertTrue(panel.isFlooded()&&!panel.canOpenDoor()&&panel.canOpenHatch(),"flood interlock");
+        helper.assertTrue(sensor.sealedAirCells()!=null,"flooded chamber leaves dry room sealed");
+        panel.handleUse(null);helper.assertTrue(!panel.isFlooded()&&panel.canOpenDoor()&&panel.volumesClear(),"drain cycle");
+        helper.succeed();
+    }
     private static void anchor(GameTestHelper helper) {
         long seed = 42L;
         for (int cellX = -3; cellX <= 3; cellX++)
@@ -258,3 +282,5 @@ public final class EuropaFissureGameTest {
 
     private EuropaFissureGameTest() {}
 }
+
+

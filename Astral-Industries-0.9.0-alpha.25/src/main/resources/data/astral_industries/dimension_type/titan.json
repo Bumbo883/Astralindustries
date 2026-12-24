@@ -8,15 +8,15 @@
       "explodes": true
     },
     "minecraft:gameplay/respawn_anchor_works": false,
-    "minecraft:visual/ambient_light_color": "#e5a56e",
-    "minecraft:visual/fog_color": "#c27636",
-    "minecraft:visual/sky_color": "#b3672b",
-    "minecraft:visual/sky_light_color": "#ffc57f",
+    "minecraft:visual/ambient_light_color": "#d6b18c",
+    "minecraft:visual/fog_color": "#b17d50",
+    "minecraft:visual/sky_color": "#bf895b",
+    "minecraft:visual/sky_light_color": "#f3d2a1",
     "minecraft:visual/sky_light_factor": 0.68,
-    "minecraft:visual/fog_start_distance": 10,
-    "minecraft:visual/fog_end_distance": 48,
-    "minecraft:visual/sky_fog_end_distance": 52,
-    "minecraft:visual/cloud_fog_end_distance": 52
+    "minecraft:visual/fog_start_distance": 38,
+    "minecraft:visual/fog_end_distance": 112,
+    "minecraft:visual/sky_fog_end_distance": 128,
+    "minecraft:visual/cloud_fog_end_distance": 128
   },
   "coordinate_scale": 1,
   "default_clock": "minecraft:overworld",

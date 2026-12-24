@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "astral_industries:block/europa_refrozen_band",
+    "particle": "astral_industries:block/europa_refrozen_band"
+  }
+}

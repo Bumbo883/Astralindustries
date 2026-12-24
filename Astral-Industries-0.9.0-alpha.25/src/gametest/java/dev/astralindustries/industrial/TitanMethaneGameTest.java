@@ -45,6 +45,8 @@ public final class TitanMethaneGameTest {
         if (realTitan) {
             helper.assertTrue(findNaturallyGeneratedLake(titan) != null, "At least one naturally generated lake in 16 nearby candidate regions");
         }
+        var plans=TitanLakePlan.lakes(42);helper.assertValueEqual(plans.size(),5,"Five rare world landmarks");
+        for(var lake:plans){helper.assertTrue(lake.shore(42,lake.x(),lake.z())<0,"Wet center");helper.assertTrue(lake.shore(42,lake.x()+lake.bound(),lake.z())>0,"Finite footprint");for(var other:plans)if(other!=lake)helper.assertTrue(Math.hypot(lake.x()-other.x(),lake.z()-other.z())>lake.bound()+other.bound(),"Separated lakes");}
         var center = new BlockPos(4104, 175, 4104);
         titan.getChunk(center);
         for (var pos : BlockPos.betweenClosed(center.offset(-3, 0, -3), center.offset(3, 0, 3))) {
@@ -63,9 +65,46 @@ public final class TitanMethaneGameTest {
             if (MethaneFluids.isDeposit(titan.getBlockState(pos))) count++;
         }
         helper.assertValueEqual(count, 21, "Finite source count");
+        // Flat natural shelf: retain every original source and never create extra deposits.
+        for(var p:BlockPos.betweenClosed(center.offset(-6,0,-6),center.offset(6,0,6))){
+            if(Math.abs(p.getX()-center.getX())<=3&&Math.abs(p.getZ()-center.getZ())<=3)continue;
+            titan.setBlockAndUpdate(p.below(),Blocks.BROWN_TERRACOTTA.defaultBlockState());
+            titan.setBlockAndUpdate(p,Blocks.BROWN_TERRACOTTA.defaultBlockState());
+            titan.setBlockAndUpdate(p.above(),Blocks.AIR.defaultBlockState());
+        }
+        var protectedBank=center.east(4);titan.setBlockAndUpdate(protectedBank,Blocks.BRICKS.defaultBlockState());
+        helper.assertTrue(TitanMethaneLakeFeature.expandBasin(titan,center,42)>0,"Irregular flowing shore generated");
+        int sources=0,flowing=0;
+        for(var p:BlockPos.betweenClosed(center.offset(-6,0,-6),center.offset(6,0,6))){
+            if(MethaneFluids.isDeposit(titan.getBlockState(p)))sources++;
+            else if(titan.getBlockState(p).is(MethaneFluids.POOL.get()))flowing++;
+        }
+        helper.assertValueEqual(sources,21,"Expanded lake must retain finite source count");
+        helper.assertTrue(flowing>0,"Shore is visual and non-extractable flowing methane");
+        helper.assertTrue(titan.getBlockState(protectedBank).is(Blocks.BRICKS),"No construction is overwritten");
         helper.assertTrue(!MethaneFluids.STILL.get().getFluidType().canConvertToSource(
                 MethaneFluids.STILL.get().defaultFluidState(), titan, center), "Flowing methane must never become a new source");
 
+        int[] varied=new int[3];
+        for(int kind=0;kind<3;kind++){
+            var c=center.offset(32+kind*32,0,32);titan.getChunk(c);
+            long seed=0;while(TitanMethaneLakeFeature.lakeClass(seed,c)!=kind)seed++;
+            for(var p:BlockPos.betweenClosed(c.offset(-7,0,-7),c.offset(7,0,7))){
+                titan.setBlockAndUpdate(p.below(),Blocks.BROWN_TERRACOTTA.defaultBlockState());
+                titan.setBlockAndUpdate(p,Blocks.BROWN_TERRACOTTA.defaultBlockState());
+                titan.setBlockAndUpdate(p.above(),Blocks.AIR.defaultBlockState());
+            }
+            var protectedCell=c.east(4);titan.setBlockAndUpdate(protectedCell,Blocks.BRICKS.defaultBlockState());
+            helper.assertTrue(TitanMethaneLakeFeature.placeBasin(titan,c),"Base lake");
+            varied[kind]=TitanMethaneLakeFeature.varyBasin(titan,c,seed);
+            int actual=0;
+            for(var p:BlockPos.betweenClosed(c.offset(-7,0,-7),c.offset(7,0,7)))
+                if(MethaneFluids.isDeposit(titan.getBlockState(p)))actual++;
+            helper.assertValueEqual(actual,varied[kind],"Finite actual source count");
+            helper.assertTrue(titan.getBlockState(protectedCell).is(Blocks.BRICKS),"Varied basin preserves construction");
+            helper.assertTrue(actual>=21 && actual<=130,"Bounded reserve");
+        }
+        helper.assertTrue(varied[0]<varied[1] && varied[1]<varied[2],"Small, elongated, and wide reserves differ");
         var methane = FluidResource.of(MethaneFluids.STILL.get());
         var fuel = FluidResource.of(PropellantFluids.ROCKET_FUEL.get());
         var crude = FluidResource.of(OilFluids.STILL.get());
@@ -101,6 +140,7 @@ public final class TitanMethaneGameTest {
             for (int i = 0; i < 160; i++) pump.tick();
             helper.assertValueEqual(sourceCount(titan, center), 19, "Two sources consumed");
             helper.assertValueEqual(pump.stored(), 480, "Two pumping batches consume energy");
+            helper.assertValueEqual(pump.titanEvidence(),1,"Actual extraction records evidence");
             helper.assertValueEqual(pump.fluidTanks().getAmountAsInt(MachineFluidTanks.OUTPUT), 2_000, "Two sources yield exactly two buckets");
         } else {
             try (Transaction tx = Transaction.openRoot()) {
@@ -139,24 +179,16 @@ public final class TitanMethaneGameTest {
         helper.assertValueEqual(fuelTank.getResource(0), fuel, "Output is the existing propellant type");
         helper.assertValueEqual(smelter.fluidTanks().getAmountAsInt(MachineFluidTanks.INPUT), 0, "Methane was consumed");
         helper.assertTrue(smelter.inventory().isEmpty(), "Copper was consumed exactly once");
+        helper.assertValueEqual(smelter.titanEvidence(),realTitan?2:0,"Evidence requires methane fuel production on Titan");
         helper.succeed();
     }
 
     private static BlockPos findNaturallyGeneratedLake(ServerLevel level) {
-        for (int cz = 4; cz < 20; cz++) {
-            for (int cx = 4; cx < 20; cx++) {
-                if (!TitanMethaneLakeFeature.isCandidate(level.getSeed(), cx, cz)) continue;
-                level.getChunk(cx, cz);
-                int x = (cx << 4) + 8;
-                int z = (cz << 4) + 8;
-                int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
-                var p = new BlockPos(x, top, z);
-                if (MethaneFluids.isDeposit(level.getBlockState(p)) && sourceCount(level, p) == 21) {
-                    org.slf4j.LoggerFactory.getLogger(TitanMethaneGameTest.class)
-                            .info("Natural Titan methane basin: seed={}, center={}, sources=21", level.getSeed(), p);
-                    return p;
-                }
-            }
+        for(var lake:TitanLakePlan.lakes(level.getSeed())){
+            var center=lake.center();level.getChunk(center);
+            int top=lake.level(level);
+            var p=center.atY(top);
+            if(MethaneFluids.isDeposit(level.getBlockState(p)))return p;
         }
         return null;
     }

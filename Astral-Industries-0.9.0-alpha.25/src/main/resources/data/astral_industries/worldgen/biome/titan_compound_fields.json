@@ -1,6 +1,7 @@
 {
   "carvers": [],
   "downfall": 0,
+  "creature_spawn_probability": 0.05,
   "effects": {
     "water_color": 9975851
   },
@@ -25,7 +26,9 @@
     ],
     [],
     [],
-    []
+    [
+      "astral_industries:titan_landscape"
+    ]
   ],
   "has_precipitation": false,
   "spawn_costs": {},
@@ -37,7 +40,7 @@
         "type": "astral_industries:amber_floater",
         "weight": 11,
         "minCount": 1,
-        "maxCount": 2
+        "maxCount": 1
       }
     ],
     "misc": [],

@@ -1,3 +1,7 @@
+# Alpha 33 - Ice and Amber (validado em candidatas)
+
+- Europa e Titã: revitalização, expedições opcionais, gravidade, fauna e migração. Próximos marcos: revitalização restante; fauna de Lua, Marte, Europa e Titã; revisão orbital e auditoria visual/mecânica global antes de Eventide e A.R.I.S. Consulte [roadmap mestre](../docs/design/ALPHA_MASTER_ROADMAP.md).
+
 # Roadmap
 
 - **0.1 alpha.1–0.4 alpha.8 — concluídas:** indústria e energia, foguetes e plataforma de lançamento, Lua/Moonstone, oxigênio, habitats pressurizados e posto lunar.

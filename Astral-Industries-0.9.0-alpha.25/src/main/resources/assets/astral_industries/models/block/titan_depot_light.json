@@ -1,0 +1,74 @@
+{
+  "textures": {
+    "light": "minecraft:block/sea_lantern",
+    "particle": "minecraft:block/sea_lantern",
+    "dark": "minecraft:block/polished_deepslate"
+  },
+  "elements": [
+    {
+      "to": [
+        15,
+        16,
+        12
+      ],
+      "faces": {
+        "south": {
+          "texture": "#dark"
+        },
+        "east": {
+          "texture": "#dark"
+        },
+        "west": {
+          "texture": "#dark"
+        },
+        "north": {
+          "texture": "#dark"
+        },
+        "up": {
+          "texture": "#dark"
+        },
+        "down": {
+          "texture": "#dark"
+        }
+      },
+      "from": [
+        1,
+        13,
+        4
+      ]
+    },
+    {
+      "to": [
+        14,
+        13,
+        11
+      ],
+      "faces": {
+        "south": {
+          "texture": "#light"
+        },
+        "east": {
+          "texture": "#light"
+        },
+        "west": {
+          "texture": "#light"
+        },
+        "north": {
+          "texture": "#light"
+        },
+        "up": {
+          "texture": "#light"
+        },
+        "down": {
+          "texture": "#light"
+        }
+      },
+      "from": [
+        2,
+        11,
+        5
+      ]
+    }
+  ],
+  "parent": "minecraft:block/block"
+}

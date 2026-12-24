@@ -1,0 +1,895 @@
+{
+  "variants": {
+    "form=0": {
+      "model": "astral_industries:block/europa_station_roof_0"
+    },
+    "form=1": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=2": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=3": {
+      "model": "astral_industries:block/europa_station_roof_3"
+    },
+    "form=4": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=5": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=6": {
+      "model": "astral_industries:block/europa_station_roof_6"
+    },
+    "form=7": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=8": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=9": {
+      "model": "astral_industries:block/europa_station_roof_9"
+    },
+    "form=10": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=11": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=12": {
+      "model": "astral_industries:block/europa_station_roof_12"
+    },
+    "form=13": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=14": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=15": {
+      "model": "astral_industries:block/europa_station_roof_15"
+    },
+    "form=16": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=17": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=18": {
+      "model": "astral_industries:block/europa_station_roof_18"
+    },
+    "form=19": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=20": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=21": {
+      "model": "astral_industries:block/europa_station_roof_21"
+    },
+    "form=22": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=23": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=24": {
+      "model": "astral_industries:block/europa_station_roof_24"
+    },
+    "form=25": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=26": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=27": {
+      "model": "astral_industries:block/europa_station_roof_27"
+    },
+    "form=28": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=29": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=30": {
+      "model": "astral_industries:block/europa_station_roof_30"
+    },
+    "form=31": {
+      "model": "astral_industries:block/europa_station_roof_31"
+    },
+    "form=32": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=33": {
+      "model": "astral_industries:block/europa_station_roof_33"
+    },
+    "form=34": {
+      "model": "astral_industries:block/europa_station_roof_34"
+    },
+    "form=35": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=36": {
+      "model": "astral_industries:block/europa_station_roof_36"
+    },
+    "form=37": {
+      "model": "astral_industries:block/europa_station_roof_37"
+    },
+    "form=38": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=39": {
+      "model": "astral_industries:block/europa_station_roof_39"
+    },
+    "form=40": {
+      "model": "astral_industries:block/europa_station_roof_40"
+    },
+    "form=41": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=42": {
+      "model": "astral_industries:block/europa_station_roof_42"
+    },
+    "form=43": {
+      "model": "astral_industries:block/europa_station_roof_43"
+    },
+    "form=44": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=45": {
+      "model": "astral_industries:block/europa_station_roof_45"
+    },
+    "form=46": {
+      "model": "astral_industries:block/europa_station_roof_46"
+    },
+    "form=47": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=48": {
+      "model": "astral_industries:block/europa_station_roof_48"
+    },
+    "form=49": {
+      "model": "astral_industries:block/europa_station_roof_49"
+    },
+    "form=50": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=51": {
+      "model": "astral_industries:block/europa_station_roof_51"
+    },
+    "form=52": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=53": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=54": {
+      "model": "astral_industries:block/europa_station_roof_54"
+    },
+    "form=55": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=56": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=57": {
+      "model": "astral_industries:block/europa_station_roof_57"
+    },
+    "form=58": {
+      "model": "astral_industries:block/europa_station_roof_58"
+    },
+    "form=59": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=60": {
+      "model": "astral_industries:block/europa_station_roof_60"
+    },
+    "form=61": {
+      "model": "astral_industries:block/europa_station_roof_61"
+    },
+    "form=62": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=63": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=64": {
+      "model": "astral_industries:block/europa_station_roof_64"
+    },
+    "form=65": {
+      "model": "astral_industries:block/europa_station_roof_65"
+    },
+    "form=66": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=67": {
+      "model": "astral_industries:block/europa_station_roof_67"
+    },
+    "form=68": {
+      "model": "astral_industries:block/europa_station_roof_68"
+    },
+    "form=69": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=70": {
+      "model": "astral_industries:block/europa_station_roof_70"
+    },
+    "form=71": {
+      "model": "astral_industries:block/europa_station_roof_71"
+    },
+    "form=72": {
+      "model": "astral_industries:block/europa_station_roof_72"
+    },
+    "form=73": {
+      "model": "astral_industries:block/europa_station_roof_73"
+    },
+    "form=74": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=75": {
+      "model": "astral_industries:block/europa_station_roof_75"
+    },
+    "form=76": {
+      "model": "astral_industries:block/europa_station_roof_76"
+    },
+    "form=77": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=78": {
+      "model": "astral_industries:block/europa_station_roof_78"
+    },
+    "form=79": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=80": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=81": {
+      "model": "astral_industries:block/europa_station_roof_81"
+    },
+    "form=82": {
+      "model": "astral_industries:block/europa_station_roof_82"
+    },
+    "form=83": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=84": {
+      "model": "astral_industries:block/europa_station_roof_84"
+    },
+    "form=85": {
+      "model": "astral_industries:block/europa_station_roof_85"
+    },
+    "form=86": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=87": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=88": {
+      "model": "astral_industries:block/europa_station_roof_88"
+    },
+    "form=89": {
+      "model": "astral_industries:block/europa_station_roof_89"
+    },
+    "form=90": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=91": {
+      "model": "astral_industries:block/europa_station_roof_91"
+    },
+    "form=92": {
+      "model": "astral_industries:block/europa_station_roof_92"
+    },
+    "form=93": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=94": {
+      "model": "astral_industries:block/europa_station_roof_94"
+    },
+    "form=95": {
+      "model": "astral_industries:block/europa_station_roof_95"
+    },
+    "form=96": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=97": {
+      "model": "astral_industries:block/europa_station_roof_97"
+    },
+    "form=98": {
+      "model": "astral_industries:block/europa_station_roof_98"
+    },
+    "form=99": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=100": {
+      "model": "astral_industries:block/europa_station_roof_100"
+    },
+    "form=101": {
+      "model": "astral_industries:block/europa_station_roof_101"
+    },
+    "form=102": {
+      "model": "astral_industries:block/europa_station_roof_102"
+    },
+    "form=103": {
+      "model": "astral_industries:block/europa_station_roof_103"
+    },
+    "form=104": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=105": {
+      "model": "astral_industries:block/europa_station_roof_105"
+    },
+    "form=106": {
+      "model": "astral_industries:block/europa_station_roof_106"
+    },
+    "form=107": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=108": {
+      "model": "astral_industries:block/europa_station_roof_108"
+    },
+    "form=109": {
+      "model": "astral_industries:block/europa_station_roof_109"
+    },
+    "form=110": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=111": {
+      "model": "astral_industries:block/europa_station_roof_111"
+    },
+    "form=112": {
+      "model": "astral_industries:block/europa_station_roof_112"
+    },
+    "form=113": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=114": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=115": {
+      "model": "astral_industries:block/europa_station_roof_115"
+    },
+    "form=116": {
+      "model": "astral_industries:block/europa_station_roof_116"
+    },
+    "form=117": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=118": {
+      "model": "astral_industries:block/europa_station_roof_118"
+    },
+    "form=119": {
+      "model": "astral_industries:block/europa_station_roof_119"
+    },
+    "form=120": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=121": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=122": {
+      "model": "astral_industries:block/europa_station_roof_122"
+    },
+    "form=123": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=124": {
+      "model": "astral_industries:block/europa_station_roof_124"
+    },
+    "form=125": {
+      "model": "astral_industries:block/europa_station_roof_125"
+    },
+    "form=126": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=127": {
+      "model": "astral_industries:block/europa_station_roof_127"
+    },
+    "form=128": {
+      "model": "astral_industries:block/europa_station_roof_128"
+    },
+    "form=129": {
+      "model": "astral_industries:block/europa_station_roof_129"
+    },
+    "form=130": {
+      "model": "astral_industries:block/europa_station_roof_130"
+    },
+    "form=131": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=132": {
+      "model": "astral_industries:block/europa_station_roof_132"
+    },
+    "form=133": {
+      "model": "astral_industries:block/europa_station_roof_133"
+    },
+    "form=134": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=135": {
+      "model": "astral_industries:block/europa_station_roof_135"
+    },
+    "form=136": {
+      "model": "astral_industries:block/europa_station_roof_136"
+    },
+    "form=137": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=138": {
+      "model": "astral_industries:block/europa_station_roof_138"
+    },
+    "form=139": {
+      "model": "astral_industries:block/europa_station_roof_139"
+    },
+    "form=140": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=141": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=142": {
+      "model": "astral_industries:block/europa_station_roof_142"
+    },
+    "form=143": {
+      "model": "astral_industries:block/europa_station_roof_143"
+    },
+    "form=144": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=145": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=146": {
+      "model": "astral_industries:block/europa_station_roof_146"
+    },
+    "form=147": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=148": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=149": {
+      "model": "astral_industries:block/europa_station_roof_149"
+    },
+    "form=150": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=151": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=152": {
+      "model": "astral_industries:block/europa_station_roof_152"
+    },
+    "form=153": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=154": {
+      "model": "astral_industries:block/europa_station_roof_154"
+    },
+    "form=155": {
+      "model": "astral_industries:block/europa_station_roof_155"
+    },
+    "form=156": {
+      "model": "astral_industries:block/europa_station_roof_156"
+    },
+    "form=157": {
+      "model": "astral_industries:block/europa_station_roof_157"
+    },
+    "form=158": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=159": {
+      "model": "astral_industries:block/europa_station_roof_159"
+    },
+    "form=160": {
+      "model": "astral_industries:block/europa_station_roof_160"
+    },
+    "form=161": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=162": {
+      "model": "astral_industries:block/europa_station_roof_162"
+    },
+    "form=163": {
+      "model": "astral_industries:block/europa_station_roof_163"
+    },
+    "form=164": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=165": {
+      "model": "astral_industries:block/europa_station_roof_165"
+    },
+    "form=166": {
+      "model": "astral_industries:block/europa_station_roof_166"
+    },
+    "form=167": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=168": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=169": {
+      "model": "astral_industries:block/europa_station_roof_169"
+    },
+    "form=170": {
+      "model": "astral_industries:block/europa_station_roof_170"
+    },
+    "form=171": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=172": {
+      "model": "astral_industries:block/europa_station_roof_172"
+    },
+    "form=173": {
+      "model": "astral_industries:block/europa_station_roof_173"
+    },
+    "form=174": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=175": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=176": {
+      "model": "astral_industries:block/europa_station_roof_176"
+    },
+    "form=177": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=178": {
+      "model": "astral_industries:block/europa_station_roof_178"
+    },
+    "form=179": {
+      "model": "astral_industries:block/europa_station_roof_179"
+    },
+    "form=180": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=181": {
+      "model": "astral_industries:block/europa_station_roof_181"
+    },
+    "form=182": {
+      "model": "astral_industries:block/europa_station_roof_182"
+    },
+    "form=183": {
+      "model": "astral_industries:block/europa_station_roof_183"
+    },
+    "form=184": {
+      "model": "astral_industries:block/europa_station_roof_184"
+    },
+    "form=185": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=186": {
+      "model": "astral_industries:block/europa_station_roof_186"
+    },
+    "form=187": {
+      "model": "astral_industries:block/europa_station_roof_187"
+    },
+    "form=188": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=189": {
+      "model": "astral_industries:block/europa_station_roof_189"
+    },
+    "form=190": {
+      "model": "astral_industries:block/europa_station_roof_190"
+    },
+    "form=191": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=192": {
+      "model": "astral_industries:block/europa_station_roof_192"
+    },
+    "form=193": {
+      "model": "astral_industries:block/europa_station_roof_193"
+    },
+    "form=194": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=195": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=196": {
+      "model": "astral_industries:block/europa_station_roof_196"
+    },
+    "form=197": {
+      "model": "astral_industries:block/europa_station_roof_197"
+    },
+    "form=198": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=199": {
+      "model": "astral_industries:block/europa_station_roof_199"
+    },
+    "form=200": {
+      "model": "astral_industries:block/europa_station_roof_200"
+    },
+    "form=201": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=202": {
+      "model": "astral_industries:block/europa_station_roof_202"
+    },
+    "form=203": {
+      "model": "astral_industries:block/europa_station_roof_203"
+    },
+    "form=204": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=205": {
+      "model": "astral_industries:block/europa_station_roof_205"
+    },
+    "form=206": {
+      "model": "astral_industries:block/europa_station_roof_206"
+    },
+    "form=207": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=208": {
+      "model": "astral_industries:block/europa_station_roof_208"
+    },
+    "form=209": {
+      "model": "astral_industries:block/europa_station_roof_209"
+    },
+    "form=210": {
+      "model": "astral_industries:block/europa_station_roof_210"
+    },
+    "form=211": {
+      "model": "astral_industries:block/europa_station_roof_211"
+    },
+    "form=212": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=213": {
+      "model": "astral_industries:block/europa_station_roof_213"
+    },
+    "form=214": {
+      "model": "astral_industries:block/europa_station_roof_214"
+    },
+    "form=215": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=216": {
+      "model": "astral_industries:block/europa_station_roof_216"
+    },
+    "form=217": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=218": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=219": {
+      "model": "astral_industries:block/europa_station_roof_219"
+    },
+    "form=220": {
+      "model": "astral_industries:block/europa_station_roof_220"
+    },
+    "form=221": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=222": {
+      "model": "astral_industries:block/europa_station_roof_222"
+    },
+    "form=223": {
+      "model": "astral_industries:block/europa_station_roof_223"
+    },
+    "form=224": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=225": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=226": {
+      "model": "astral_industries:block/europa_station_roof_226"
+    },
+    "form=227": {
+      "model": "astral_industries:block/europa_station_roof_227"
+    },
+    "form=228": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=229": {
+      "model": "astral_industries:block/europa_station_roof_229"
+    },
+    "form=230": {
+      "model": "astral_industries:block/europa_station_roof_230"
+    },
+    "form=231": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=232": {
+      "model": "astral_industries:block/europa_station_roof_232"
+    },
+    "form=233": {
+      "model": "astral_industries:block/europa_station_roof_233"
+    },
+    "form=234": {
+      "model": "astral_industries:block/europa_station_roof_234"
+    },
+    "form=235": {
+      "model": "astral_industries:block/europa_station_roof_235"
+    },
+    "form=236": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=237": {
+      "model": "astral_industries:block/europa_station_roof_237"
+    },
+    "form=238": {
+      "model": "astral_industries:block/europa_station_roof_238"
+    },
+    "form=239": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=240": {
+      "model": "astral_industries:block/europa_station_roof_240"
+    },
+    "form=241": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=242": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=243": {
+      "model": "astral_industries:block/europa_station_roof_243"
+    },
+    "form=244": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=245": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=246": {
+      "model": "astral_industries:block/europa_station_roof_246"
+    },
+    "form=247": {
+      "model": "astral_industries:block/europa_station_roof_247"
+    },
+    "form=248": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=249": {
+      "model": "astral_industries:block/europa_station_roof_249"
+    },
+    "form=250": {
+      "model": "astral_industries:block/europa_station_roof_250"
+    },
+    "form=251": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=252": {
+      "model": "astral_industries:block/europa_station_roof_252"
+    },
+    "form=253": {
+      "model": "astral_industries:block/europa_station_roof_253"
+    },
+    "form=254": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=255": {
+      "model": "astral_industries:block/europa_station_roof_255"
+    },
+    "form=256": {
+      "model": "astral_industries:block/europa_station_roof_256"
+    },
+    "form=257": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=258": {
+      "model": "astral_industries:block/europa_station_roof_258"
+    },
+    "form=259": {
+      "model": "astral_industries:block/europa_station_roof_259"
+    },
+    "form=260": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=261": {
+      "model": "astral_industries:block/europa_station_roof_261"
+    },
+    "form=262": {
+      "model": "astral_industries:block/europa_station_roof_262"
+    },
+    "form=263": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=264": {
+      "model": "astral_industries:block/europa_station_roof_264"
+    },
+    "form=265": {
+      "model": "astral_industries:block/europa_station_roof_265"
+    },
+    "form=266": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=267": {
+      "model": "astral_industries:block/europa_station_roof_267"
+    },
+    "form=268": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=269": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=270": {
+      "model": "astral_industries:block/europa_station_roof_270"
+    },
+    "form=271": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=272": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=273": {
+      "model": "astral_industries:block/europa_station_roof_273"
+    },
+    "form=274": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=275": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=276": {
+      "model": "astral_industries:block/europa_station_roof_276"
+    },
+    "form=277": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=278": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=279": {
+      "model": "astral_industries:block/europa_station_roof_279"
+    },
+    "form=280": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=281": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=282": {
+      "model": "astral_industries:block/europa_station_roof_282"
+    },
+    "form=283": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=284": {
+      "model": "astral_industries:block/europa_pressure_frame"
+    },
+    "form=285": {
+      "model": "astral_industries:block/europa_station_roof_285"
+    },
+    "form=286": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=287": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=288": {
+      "model": "astral_industries:block/europa_station_roof_288"
+    },
+    "form=289": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=290": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=291": {
+      "model": "astral_industries:block/europa_station_roof_291"
+    },
+    "form=292": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=293": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=294": {
+      "model": "astral_industries:block/europa_station_roof_294"
+    },
+    "form=295": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    },
+    "form=296": {
+      "model": "astral_industries:block/europa_ceramic_hull"
+    }
+  }
+}

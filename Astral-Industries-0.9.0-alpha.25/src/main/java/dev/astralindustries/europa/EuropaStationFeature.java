@@ -34,7 +34,7 @@ public final class EuropaStationFeature extends Feature<NoneFeatureConfiguration
         if (level.getLevel() instanceof ServerLevel server && !server.structureManager().shouldGenerateStructures()) return false;
         BlockPos o = ctx.origin();
         int cx = o.getX() >> 4, cz = o.getZ() >> 4;
-        if (!EuropaStructureSites.isStationChunk(level.getSeed(), cx, cz)) return false;
+        if (!EuropaPopulation.stationCell(cx>>3,cz>>3)||!EuropaStructureSites.isStationChunk(level.getSeed(), cx, cz)||EuropaPopulation.reservedLabChunk(level.getSeed(),cx,cz)) return false;
         int base = EuropaStructureSites.flatBase(level, o, 11, 9);
         if (base < 0) return false;
         // entrance profile from heights captured before any write (verify-then-build stays atomic)
@@ -120,6 +120,74 @@ public final class EuropaStationFeature extends Feature<NoneFeatureConfiguration
         EuropaStructureSites.wallSign(level, new BlockPos(o.getX() + 4, base + 4, o.getZ() + 8), Direction.SOUTH,
                 new String[]{"ESTAÇÃO", "CRIOGÊNICA"}, net.minecraft.world.item.DyeColor.CYAN);
         apron(level, o, base, 3, 6, 9, apronHeights);
+        // Ceramic research capsule; keep the two manual doors, analyzer, port, O2 and reward.
+        var hull=EuropaDecor.HULL.get().defaultBlockState();
+        var frame=EuropaDecor.FRAME.get().defaultBlockState();
+        var glass=EuropaDecor.GLASS.get().defaultBlockState();
+        var light=EuropaDecor.LIGHT.get().defaultBlockState();
+        for(int x=0;x<11;x++)for(int z=0;z<9;z++){
+            BlockPos floor=new BlockPos(o.getX()+x,base,o.getZ()+z);
+            if(level.getBlockState(floor).is(Blocks.PRISMARINE_BRICKS))set(level,o,x,base,z,(x==4||z==4)?frame:hull);
+            if(x==0||x==10||z==0||z==8)for(int y=base+1;y<=base+4;y++){
+                BlockPos pos=new BlockPos(o.getX()+x,y,o.getZ()+z);BlockState st=level.getBlockState(pos);
+                if(st.is(Blocks.PRISMARINE_BRICKS)||st.is(Blocks.WHITE_CONCRETE)||st.is(Blocks.COPPER_BLOCK)){
+                    BlockState skin=y==base+4?frame:hull;
+                    if(y>=base+2&&y<=base+3&&((x==0&&z>=2&&z<=6)||(z==0&&x>=3&&x<=6)||(x==10&&z>=1&&z<=2)))skin=glass;
+                    if(y==base+3&&((z==8&&(x==3||x==6))||(x==10&&(z==2||z==5))))skin=light;
+                    set(level,o,x,y,z,skin);
+                }
+            }
+            if(x==1&&z==0){set(level,o,x,base+5,z,frame);continue;}
+            set(level,o,x,base+5,z,Blocks.AIR.defaultBlockState());
+            for(int row=0;row<3;row++)if(EuropaStationRoofBlock.cell(x,z,row))
+                set(level,o,x,base+5+row,z,EuropaDecor.STATION_ROOF.get().defaultBlockState().setValue(EuropaStationRoofBlock.FORM,EuropaStationRoofBlock.form(x,z,row)));
+        }
+        for(int y=base+1;y<=base+3;y++){
+            set(level,o,0,y,0,EuropaDecor.STATION_CORNER.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
+            set(level,o,0,y,8,EuropaDecor.STATION_CORNER.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.WEST));
+            set(level,o,10,y,0,EuropaDecor.STATION_CORNER.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.EAST));
+            set(level,o,10,y,8,EuropaDecor.STATION_CORNER.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH));
+        }
+        for(int x=1;x<=3;x++){set(level,o,x,base+1,1,frame);set(level,o,x,base+3,1,Blocks.AIR.defaultBlockState());}
+        for(int z=2;z<=3;z++)set(level,o,1,base+1,z,frame);
+        set(level,o,1,base+2,1,EuropaDecor.SAMPLE_CAPSULE.get().defaultBlockState());
+        set(level,o,2,base+2,1,EuropaDecor.SAMPLE_CAPSULE.get().defaultBlockState());
+        set(level,o,3,base+2,1,EuropaDecor.CRYO_CONSOLE.get().defaultBlockState());
+        set(level,o,1,base+2,3,EuropaDecor.CRYO_CONSOLE.get().defaultBlockState());
+        set(level,o,2,base+1,6,EuropaDecor.CRYO_CRATE.get().defaultBlockState());
+        set(level,o,1,base+1,6,EuropaDecor.CRYO_CRATE.get().defaultBlockState());
+        set(level,o,1,base+1,5,EuropaDecor.CRYO_CRATE.get().defaultBlockState());
+        for(int x=3;x<=6;x++)set(level,o,x,base+4,0,light);
+        for(int z=3;z<=5;z++)set(level,o,0,base+4,z,light);
+        set(level,o,1,base+15,0,EuropaDecor.SAMPLE_CAPSULE.get().defaultBlockState());
+        set(level,o,0,base+14,0,EuropaDecor.SLOPE.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.WEST));
+        set(level,o,3,base+14,0,EuropaDecor.SLOPE.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.EAST));
+        // Station-specific panels preserve ManualDoorBlock collision, fluid and toggle logic.
+        for(int x=4;x<=5;x++)for(int y=1;y<=3;y++)
+            set(level,o,x,base+y,8,level.getBlockState(new BlockPos(o.getX()+x,base+y,o.getZ()+8)).setValue(ManualDoorBlock.STATION_PANEL,1+(y-1)*2+(x-4)));
+        for(int z=3;z<=4;z++)for(int y=1;y<=3;y++)
+            set(level,o,10,base+y,z,level.getBlockState(new BlockPos(o.getX()+10,base+y,o.getZ()+z)).setValue(ManualDoorBlock.STATION_PANEL,7+(y-1)*2+(4-z)));
+        // Integrate lighting with the walls rather than suspending a vanilla cube.
+        set(level,o,4,base+4,4,Blocks.AIR.defaultBlockState());
+        set(level,o,3,base+4,8,light);set(level,o,6,base+4,8,light);
+        // Distinct research mast with cylindrical fairing and a seated radome.
+        for(int y=base+6;y<=base+13;y++)set(level,o,1,y,0,EuropaDecor.STATION_MAST.get().defaultBlockState());
+        set(level,o,0,base+14,0,Blocks.AIR.defaultBlockState());
+        set(level,o,3,base+14,0,Blocks.AIR.defaultBlockState());
+        set(level,o,2,base+14,0,Blocks.AIR.defaultBlockState());
+        set(level,o,1,base+15,0,EuropaDecor.STATION_RADOME.get().defaultBlockState());
+        // Extra illuminated samples and an identification station; leave the central aisle free.
+        set(level,o,1,base+2,3,EuropaDecor.SAMPLE_CAPSULE.get().defaultBlockState());
+        set(level,o,3,base+3,1,Blocks.AIR.defaultBlockState());
+        set(level,o,5,base+1,1,frame);
+        for(int x=4;x<=5;x++)set(level,o,x,base,8,Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
+        if(apronHeights!=null)for(int x=4;x<=5;x++)for(int band=0;band<3;band++){
+            int floorY=Math.max(apronHeights[x][band]-1,base-band-1);
+            int out=band<2?Math.max(apronHeights[x][band+1]-1,base-band-2):apronHeights[x][3]-1;
+            BlockState surface=level.getBlockState(new BlockPos(o.getX()+x,floorY,o.getZ()+9+band));
+            if(floorY==out+1&&(surface.is(Blocks.PACKED_ICE)||surface.is(Blocks.BLUE_ICE)||surface.is(Blocks.SNOW_BLOCK)))
+                set(level,o,x,floorY,9+band,Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
+        }
     }
 
     private static void set(WorldGenLevel level, BlockPos o, int x, int y, int z, BlockState s) {

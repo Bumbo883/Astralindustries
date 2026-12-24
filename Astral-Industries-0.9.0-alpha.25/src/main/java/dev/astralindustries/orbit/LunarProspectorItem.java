@@ -43,6 +43,18 @@ public final class LunarProspectorItem extends Item {
     @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level instanceof ServerLevel serverLevel) {
+            if (dev.astralindustries.rocket.FlightSite.at(level) == dev.astralindustries.rocket.FlightSite.TITAN) {
+                if(hand!=InteractionHand.MAIN_HAND||player.getCooldowns().isOnCooldown(stack))return InteractionResult.PASS;
+                player.getCooldowns().addCooldown(stack,USE_COOLDOWN_TICKS);
+                dev.astralindustries.industrial.TitanJourney.guide(serverLevel,player);
+                return InteractionResult.SUCCESS;
+            }
+            if (dev.astralindustries.rocket.FlightSite.at(level) == dev.astralindustries.rocket.FlightSite.EUROPA) {
+                if(hand!=InteractionHand.MAIN_HAND||player.getCooldowns().isOnCooldown(stack))return InteractionResult.PASS;
+                player.getCooldowns().addCooldown(stack,USE_COOLDOWN_TICKS);
+                dev.astralindustries.europa.EuropaJourney.guide(serverLevel,player);
+                return InteractionResult.SUCCESS;
+            }
             if (dev.astralindustries.rocket.FlightSite.at(level) == dev.astralindustries.rocket.FlightSite.MARS) {
                 if (hand != InteractionHand.MAIN_HAND || player.getCooldowns().isOnCooldown(stack)) return InteractionResult.PASS;
                 player.getCooldowns().addCooldown(stack, USE_COOLDOWN_TICKS);

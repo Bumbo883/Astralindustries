@@ -119,6 +119,8 @@ public final class MachineEntity extends BlockEntity {
     private final MachineFluidTanks fluidTanks;
     private int burn;
     private int progress;
+    private int titanEvidence;
+    int titanEvidence(){return titanEvidence;}
     private int transferCursor;
     private Identifier activeRecipe;
     private Set<BlockPos> habitatAir = Set.of();
@@ -392,6 +394,7 @@ public final class MachineEntity extends BlockEntity {
                     tx.commit();
                 }
             }
+            if(titan)titanEvidence|=1;
             progress = 0;
         } else {
             progress++;
@@ -505,6 +508,7 @@ public final class MachineEntity extends BlockEntity {
                         || fluidTanks.produce(output, produced, tx) != produced) return false;
                 tx.commit();
             }
+            if(FLUID_METHANE_FUEL.equals(id)&&level!=null&&FlightSite.at(level)==FlightSite.TITAN)titanEvidence|=2;
             for (int slot : additives) inventory.removeItem(slot, 1);
             progress = 0;
         } else {
@@ -615,6 +619,7 @@ public final class MachineEntity extends BlockEntity {
         out.putInt("energy", stored());
         out.putInt("burn", burn);
         out.putInt("progress", progress);
+        if(titanEvidence!=0)out.putInt("titan_industrial_evidence",titanEvidence);
         out.putInt("transfer_cursor", transferCursor);
         if (kind == Kind.DARK_ENERGY_RECEIVER) out.putBoolean("dark_energy_work_units", true);
         out.storeNullable(recipeSaveKey(), Identifier.CODEC, activeRecipe);
@@ -628,6 +633,7 @@ public final class MachineEntity extends BlockEntity {
         super.loadAdditional(in);
         energy.set(Math.clamp(in.getIntOr("energy", 0), 0, kind.capacity()));
         burn = Math.clamp(in.getIntOr("burn", 0), 0, IndustrialConfig.GENERATOR_FUEL_TICKS.get());
+        titanEvidence=in.getIntOr("titan_industrial_evidence",0)&3;
         int savedProgress = in.getIntOr("progress", 0);
         if (kind == Kind.DARK_ENERGY_RECEIVER && !in.getBooleanOr("dark_energy_work_units", false)) {
             // Old receivers stored progress in a 400-tick cycle.

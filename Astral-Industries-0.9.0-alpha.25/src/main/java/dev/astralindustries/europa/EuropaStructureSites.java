@@ -57,7 +57,24 @@ public final class EuropaStructureSites {
     }
 
     public static int mineOffset(long seed, int cellX, int cellZ) { return pick(seed, cellX, cellZ, 0x4D494E45); }
-    public static int stationOffset(long seed, int cellX, int cellZ) { return pick(seed, cellX, cellZ, 0x53544154); }
+    public static int legacyStationOffset(long seed,int cellX,int cellZ){return pick(seed,cellX,cellZ,0x53544154);}
+    public static int stationOffset(long seed,int cellX,int cellZ){
+        int[] mx=new int[9],mz=new int[9];int n=0;
+        for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){
+            int off=mineOffset(seed,cellX+a,cellZ+b);
+            if(off>=0){mx[n]=(cellX+a)*MACRO+off/MACRO;mz[n]=(cellZ+b)*MACRO+off%MACRO;n++;}
+        }
+        int old=legacyStationOffset(seed,cellX,cellZ),best=-1,quality=-1;
+        for(int i=-1;i<64;i++){
+            int idx=i<0?old:(hash(seed,cellX,cellZ,0x53544154)+i*37)&63;
+            if(idx<0)continue;int cx=cellX*MACRO+idx/MACRO,cz=cellZ*MACRO+idx%MACRO;
+            if(EuropaFissureFeature.isAnchorChunk(seed,cx,cz)||EuropaFissureFeature.nearestSiteDistance(seed,cx,cz)<MIN_SITE)continue;
+            int d=64;for(int k=0;k<n;k++)d=Math.min(d,Math.max(Math.abs(cx-mx[k]),Math.abs(cz-mz[k])));
+            if(d>=5)return idx;
+            if(d>=3&&d>quality){best=idx;quality=d;}
+        }
+        return best;
+    }
 
     public static boolean isMineChunk(long seed, int chunkX, int chunkZ) {
         int c = chunkX >> 3, d = chunkZ >> 3; int off = mineOffset(seed, c, d);
@@ -145,7 +162,7 @@ public final class EuropaStructureSites {
         int cellX0 = (from.getX() >> 4) >> 3, cellZ0 = (from.getZ() >> 4) >> 3;
         for (int cellX = cellX0 - 2; cellX <= cellX0 + 2; cellX++)
             for (int cellZ = cellZ0 - 2; cellZ <= cellZ0 + 2; cellZ++) {
-                int sOff = stationOffset(level.getSeed(), cellX, cellZ);
+                for(int sOff : new int[]{stationOffset(level.getSeed(),cellX,cellZ),legacyStationOffset(level.getSeed(),cellX,cellZ)}) {
                 if (sOff >= 0) {
                     int cx = cellX * MACRO + sOff / MACRO, cz = cellZ * MACRO + sOff % MACRO;
                     BlockPos c = new BlockPos(cx << 4, 0, cz << 4);
@@ -155,6 +172,7 @@ public final class EuropaStructureSites {
                                 BlockPos d = be.getBlockPos();
                                 if (best == null || from.distSqr(d) < from.distSqr(best)) { best = d; name = "Estação Criogênica"; }
                             }
+                }
                 }
                 for (int ox = 0; ox < MACRO; ox++)
                     for (int oz = 0; oz < MACRO; oz++) {

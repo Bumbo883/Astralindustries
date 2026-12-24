@@ -38,6 +38,10 @@ public final class AstralIndustries {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(dev.astralindustries.moon.MoonBunkerCommands::register);
         OrbitalProgress.register(bus);
         dev.astralindustries.orbit.SurveySiteFeature.register(bus);
+        dev.astralindustries.industrial.TitanDecor.register(bus);
+        dev.astralindustries.industrial.TitanLandscape.register(bus);
+        dev.astralindustries.europa.EuropaDecor.register(bus);
+        dev.astralindustries.europa.EuropaLandscape.register(bus);
         dev.astralindustries.europa.EuropaFissureFeature.register(bus);
         dev.astralindustries.europa.EuropaMineFeature.register(bus);
         dev.astralindustries.europa.EuropaStationFeature.register(bus);
@@ -73,3 +77,4 @@ public final class AstralIndustries {
                 dev.astralindustries.client.ClientSkyConfig.SPEC);
     }
 }
+

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astral_industries:block/europa_capsule_round_wall"
+    },
+    "facing=east": {
+      "model": "astral_industries:block/europa_capsule_round_wall",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astral_industries:block/europa_capsule_round_wall",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astral_industries:block/europa_capsule_round_wall",
+      "y": 270
+    }
+  }
+}

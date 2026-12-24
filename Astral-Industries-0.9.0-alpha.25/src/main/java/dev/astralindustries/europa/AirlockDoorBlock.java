@@ -19,15 +19,17 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class AirlockDoorBlock extends Block {
     public static final BooleanProperty OPEN = BooleanProperty.create("open");
     public static final BooleanProperty LOCKED = BooleanProperty.create("locked");
+    // Rendering-only half. The original OPEN/LOCKED, collision and rules stay unchanged.
+    public static final BooleanProperty UPPER = BooleanProperty.create("upper");
 
     public AirlockDoorBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(OPEN, false).setValue(LOCKED, false));
+        registerDefaultState(stateDefinition.any().setValue(OPEN, false).setValue(LOCKED, false).setValue(UPPER, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(OPEN, LOCKED);
+        builder.add(OPEN, LOCKED, UPPER);
     }
 
     @Override
@@ -55,8 +57,9 @@ public final class AirlockDoorBlock extends Block {
         for (int dy = 0; dy <= 1; dy++) {
             BlockPos p = base.above(dy);
             BlockState s = level.getBlockState(p);
-            if (s.getBlock() instanceof AirlockDoorBlock) level.setBlock(p, s.setValue(OPEN, opening), 3);
+            if (s.getBlock() instanceof AirlockDoorBlock) level.setBlock(p, s.setValue(OPEN, opening).setValue(UPPER, dy == 1), 3);
         }
         return InteractionResult.SUCCESS;
     }
 }
+
