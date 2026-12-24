@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "astral_industries:block/martian_weathered_basalt",
+    "particle": "astral_industries:block/martian_weathered_basalt"
+  }
+}

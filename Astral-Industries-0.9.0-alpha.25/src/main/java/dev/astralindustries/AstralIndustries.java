@@ -26,7 +26,11 @@ public final class AstralIndustries {
         dev.astralindustries.industrial.OilRefiningRecipe.register(bus);
         MoonSurvival.register(bus);
         dev.astralindustries.moon.LunarCraterFeature.register(bus);
+        dev.astralindustries.moon.LunarDecor.register(bus);
+        dev.astralindustries.moon.LunarLandscape.register(bus);
         dev.astralindustries.mars.MarsReliefFeature.register(bus);
+        dev.astralindustries.mars.MarsDecor.register(bus);
+        dev.astralindustries.mars.MarsLandscape.register(bus);
         dev.astralindustries.worldgen.IcyMoonReliefFeature.register(bus);
         LunarOutpostStructure.register(bus);
         dev.astralindustries.mars.MarsSiteStructure.register(bus);

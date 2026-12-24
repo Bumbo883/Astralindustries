@@ -63,7 +63,7 @@ public enum PlanetSpecies {
         if (this == REGOLITH_CRAWLER && FlightSite.at(level.getLevel()) == habitat) {
             var state = level.getBlockState(pos.below());
             boolean terrain = level.canSeeSky(pos)
-                    && (state.is(Machines.MOONSTONE.get()) || state.is(Blocks.SNOW_BLOCK));
+                    && (dev.astralindustries.moon.LunarDecor.naturalGround(state) || state.is(Blocks.SNOW_BLOCK));
             // Concentrated near structures/sites/anchors; sparse elsewhere (group size is in the
             // biome spawner: 2-3 — weight alone would not raise counts for the only creature entry).
             return terrain && (nearStructureOrSite(level, pos) || random.nextFloat() < 0.20F);
@@ -129,9 +129,9 @@ public enum PlanetSpecies {
         var state = level.getBlockState(pos.below());
         boolean surface = level.canSeeSky(pos);
         return switch (this) {
-            case PRISMATIC_GRAZER -> surface && (state.is(Blocks.BLACKSTONE) || state.is(dev.astralindustries.proxima.ProximaDecor.REGOLITH.get()) || state.is(dev.astralindustries.proxima.ProximaDecor.EXOROCK.get())); case BASALT_GRAZER -> surface && (state.is(Blocks.RED_SAND) || state.is(Blocks.RED_TERRACOTTA));
-            case DUNE_BURROWER -> surface && state.is(Blocks.RED_SAND);
-            case CRIMSON_STALKER -> (state.is(Blocks.RED_TERRACOTTA) || state.is(Blocks.BASALT))
+            case PRISMATIC_GRAZER -> surface && (state.is(Blocks.BLACKSTONE) || state.is(dev.astralindustries.proxima.ProximaDecor.REGOLITH.get()) || state.is(dev.astralindustries.proxima.ProximaDecor.EXOROCK.get())); case BASALT_GRAZER -> surface && dev.astralindustries.mars.MarsDecor.grazerGround(state);
+            case DUNE_BURROWER -> surface && dev.astralindustries.mars.MarsDecor.duneGround(state);
+            case CRIMSON_STALKER -> dev.astralindustries.mars.MarsDecor.stalkerGround(state)
                     && (!surface || level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
                             pos.getX() + 6, pos.getZ()) > pos.getY() + 5);
             case ICEBREAKER -> state.is(Blocks.PACKED_ICE) || state.is(Machines.EUROPA_ICE.get());
@@ -139,7 +139,7 @@ public enum PlanetSpecies {
                     || state.is(Blocks.RED_TERRACOTTA));
             case ICE_WARDEN -> surface && (state.is(Blocks.PACKED_ICE) || state.is(Blocks.BLUE_ICE) || state.is(Blocks.SNOW_BLOCK))
                     && nearRelay(level.getLevel().getSeed(), pos);
-            case REGOLITH_CRAWLER -> surface && (state.is(Machines.MOONSTONE.get()) || state.is(Blocks.SNOW_BLOCK));
+            case REGOLITH_CRAWLER -> surface && (dev.astralindustries.moon.LunarDecor.naturalGround(state) || state.is(Blocks.SNOW_BLOCK));
             case LUNAR_SENTINEL, VAULT_CUSTODIAN, VOID_GUARDIAN -> false;
             case CRYOLUME -> level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)
                     && dev.astralindustries.europa.EuropaLabFeature.siteWithin(level.getLevel().getSeed(), pos, 48) != null;

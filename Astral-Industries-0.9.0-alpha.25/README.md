@@ -1,4 +1,9 @@
-# Astral Industries 0.9.0-alpha.31 - The Proxima Expedition
+# Astral Industries 0.9.0-alpha.32 - First Frontiers
+
+## First Frontiers — Lua e Marte
+- Lua: crateras e materiais próprios, posto, cúpula geodésica, bunker, nave acidentada e mineração remodelados; jornada de seis objetivos.
+- Marte: cânions, terreno, estação, colônia, observatório, escavação e abrigo de prospecção remodelados; jornada de cinco objetivos.
+- Gravidade lunar e marciana sincronizada; decorativos coletáveis ocultos no JEI. Estruturas novas geradas em chunks novos, registros antigos preservados. Consulte o [changelog](../CHANGELOG.md).
 
 ## Expedição de Próxima b
 - O T6 leva à superfície com floresta cristalina, cavernas luminosas, recursos exóticos, anomalias gravitacionais e fauna própria.
@@ -266,3 +271,4 @@ Consulte o [roadmap](ROADMAP.md) para a fauna planetária e os marcos da versão
 - **Tritão.** O Vigia de Gelo patrulha áreas pouco iluminadas próximas aos sinais de prospecção e abandona a perseguição quando o jogador sai de seu território.
 
 Os ovos ficam na aba criativa do mod e permitem conferir as espécies em qualquer dimensão. A fauna também pode surgir em áreas já visitadas quando o habitat atende às condições.
+

@@ -1,0 +1,66 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/lunar_dish.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "all": "astral_industries:block/lunar_hull_plate",
+    "dark": "astral_industries:block/lunar_bulkhead",
+    "cyan": "astral_industries:block/lunar_amber_lamp",
+    "particle": "astral_industries:block/lunar_hull_plate"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        135,
+        0
+      ],
+      "translation": [
+        0,
+        -3,
+        0
+      ],
+      "scale": [
+        0.12,
+        0.12,
+        0.12
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.14,
+        0.14,
+        0.14
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.14,
+        0.14,
+        0.14
+      ]
+    },
+    "thirdperson_righthand": {
+      "scale": [
+        0.15,
+        0.15,
+        0.15
+      ]
+    },
+    "firstperson_righthand": {
+      "scale": [
+        0.14,
+        0.14,
+        0.14
+      ]
+    }
+  }
+}

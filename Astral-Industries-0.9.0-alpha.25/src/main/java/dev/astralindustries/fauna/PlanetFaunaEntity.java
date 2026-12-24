@@ -310,7 +310,7 @@ public final class PlanetFaunaEntity extends PathfinderMob {
             getNavigation().stop();
             if (species == PlanetSpecies.DUNE_BURROWER && level() instanceof ServerLevel server) {
                 var sand = server.getBlockState(blockPosition().below());
-                if (sand.is(net.minecraft.world.level.block.Blocks.RED_SAND)) {
+                if (dev.astralindustries.mars.MarsDecor.duneGround(sand)) {
                     server.sendParticles(new net.minecraft.core.particles.BlockParticleOption(
                             net.minecraft.core.particles.ParticleTypes.BLOCK, sand), getX(), getY() + 0.1, getZ(),
                             3, 0.38, 0.10, 0.38, 0.03);

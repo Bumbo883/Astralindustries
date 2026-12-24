@@ -25,6 +25,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class MoonSurvival {
     public static final Identifier MOON_DIMENSION = Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "moon");
+    private static final Identifier MARTIAN_GRAVITY = Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "martian_gravity");
+    private static final Identifier LUNAR_GRAVITY = Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "lunar_gravity");
     public static final int BASE_OXYGEN_TICKS = 12_000;
     public static final int MAX_OXYGEN_TICKS = 24_000;
     public static final int CANISTER_OXYGEN_TICKS = 6_000;
@@ -163,6 +165,8 @@ public final class MoonSurvival {
 
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        syncLunarGravity(player,isMoon(player.level()));
+        syncMartianGravity(player,FlightSite.at(player.level())==FlightSite.MARS);
         if (requiresOxygen(player.level())) {
             FlightSite site = FlightSite.at(player.level());
             if (sheltered(player)) {
@@ -181,8 +185,8 @@ public final class MoonSurvival {
                 applyEuropaDeepPressure(player);
                 applyVentEffects(player);
             }
-            if (site == FlightSite.MOON || site == FlightSite.EUROPA || site == FlightSite.TITAN || site == FlightSite.TRITON || site == FlightSite.PROXIMA_B) applyLowGravity(player);
-            else if (site == FlightSite.MARS) applyGravityAssist(player, 0.03, 0.043);
+            if (site == FlightSite.EUROPA || site == FlightSite.TITAN || site == FlightSite.TRITON || site == FlightSite.PROXIMA_B) applyLowGravity(player);
+
         } else if (player.hasData(OXYGEN) && oxygen(player) < MAX_OXYGEN_TICKS) {
             player.setData(OXYGEN, Math.min(oxygenCapacity(player), oxygen(player) + 20));
         }
@@ -241,8 +245,12 @@ public final class MoonSurvival {
 
     public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        syncLunarGravity(player,isMoon(player.level()));
+        syncMartianGravity(player,FlightSite.at(player.level())==FlightSite.MARS);
         player.removeData(HABITAT_MARK);
         player.removeData(SHELTER_MARK);
+        if (isMoon(player.level())) LunarJourney.announce(player);
+        if (FlightSite.at(player.level())==FlightSite.MARS) dev.astralindustries.mars.MarsJourney.announce(player);
         // Interdimensional pilots are seated in the arrival vehicle immediately after this event.
         if (!requiresOxygen(player.level()) || hasFullPressureSuit(player)) return;
         player.sendOverlayMessage(Component.translatable(requiresReinforcedPressure(FlightSite.at(player.level()))
@@ -302,6 +310,23 @@ public final class MoonSurvival {
         player.sendOverlayMessage(reserve);
     }
 
+    /** Gravity attribute is synchronized to the real client; the old server-side delta assist did not change local-player jumps. */
+    static void syncLunarGravity(Player player, boolean moon) {
+        var gravity=player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY);
+        if(gravity==null)return;
+        if(moon){
+            if(!gravity.hasModifier(LUNAR_GRAVITY))gravity.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(LUNAR_GRAVITY,-5.0/6.0,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        }else if(gravity.hasModifier(LUNAR_GRAVITY))gravity.removeModifier(LUNAR_GRAVITY);
+    }
+
+    static void syncMartianGravity(Player player, boolean mars) {
+        var gravity=player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY);
+        if(gravity==null)return;
+        if(mars){
+            if(!gravity.hasModifier(MARTIAN_GRAVITY))gravity.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(MARTIAN_GRAVITY,-0.62,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        }else if(gravity.hasModifier(MARTIAN_GRAVITY))gravity.removeModifier(MARTIAN_GRAVITY);
+    }
+
     static void applyLowGravity(Player player) {
         applyGravityAssist(player, 0.05, 0.064);
     }
@@ -326,3 +351,4 @@ public final class MoonSurvival {
 
     private MoonSurvival() {}
 }
+

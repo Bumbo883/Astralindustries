@@ -1,0 +1,15 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/martian_reflector_panel_52.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "metal": "astral_industries:block/martian_reflector_face",
+    "rim": "astral_industries:block/martian_copper_rib",
+    "dark": "astral_industries:block/martian_bulkhead",
+    "particle": "astral_industries:block/martian_hull_plate"
+  },
+  "ambientocclusion": false
+}

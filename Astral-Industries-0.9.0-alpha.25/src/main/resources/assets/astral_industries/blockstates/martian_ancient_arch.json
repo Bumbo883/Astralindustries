@@ -1,0 +1,4234 @@
+{
+  "variants": {
+    "facing=north,form=0": {
+      "model": "astral_industries:block/martian_ancient_arch_0"
+    },
+    "facing=east,form=0": {
+      "model": "astral_industries:block/martian_ancient_arch_0",
+      "y": 90
+    },
+    "facing=south,form=0": {
+      "model": "astral_industries:block/martian_ancient_arch_0",
+      "y": 180
+    },
+    "facing=west,form=0": {
+      "model": "astral_industries:block/martian_ancient_arch_0",
+      "y": 270
+    },
+    "facing=north,form=1": {
+      "model": "astral_industries:block/martian_ancient_arch_1"
+    },
+    "facing=east,form=1": {
+      "model": "astral_industries:block/martian_ancient_arch_1",
+      "y": 90
+    },
+    "facing=south,form=1": {
+      "model": "astral_industries:block/martian_ancient_arch_1",
+      "y": 180
+    },
+    "facing=west,form=1": {
+      "model": "astral_industries:block/martian_ancient_arch_1",
+      "y": 270
+    },
+    "facing=north,form=2": {
+      "model": "astral_industries:block/martian_ancient_arch_2"
+    },
+    "facing=east,form=2": {
+      "model": "astral_industries:block/martian_ancient_arch_2",
+      "y": 90
+    },
+    "facing=south,form=2": {
+      "model": "astral_industries:block/martian_ancient_arch_2",
+      "y": 180
+    },
+    "facing=west,form=2": {
+      "model": "astral_industries:block/martian_ancient_arch_2",
+      "y": 270
+    },
+    "facing=north,form=3": {
+      "model": "astral_industries:block/martian_ancient_arch_3"
+    },
+    "facing=east,form=3": {
+      "model": "astral_industries:block/martian_ancient_arch_3",
+      "y": 90
+    },
+    "facing=south,form=3": {
+      "model": "astral_industries:block/martian_ancient_arch_3",
+      "y": 180
+    },
+    "facing=west,form=3": {
+      "model": "astral_industries:block/martian_ancient_arch_3",
+      "y": 270
+    },
+    "facing=north,form=4": {
+      "model": "astral_industries:block/martian_ancient_arch_4"
+    },
+    "facing=east,form=4": {
+      "model": "astral_industries:block/martian_ancient_arch_4",
+      "y": 90
+    },
+    "facing=south,form=4": {
+      "model": "astral_industries:block/martian_ancient_arch_4",
+      "y": 180
+    },
+    "facing=west,form=4": {
+      "model": "astral_industries:block/martian_ancient_arch_4",
+      "y": 270
+    },
+    "facing=north,form=5": {
+      "model": "astral_industries:block/martian_ancient_arch_5"
+    },
+    "facing=east,form=5": {
+      "model": "astral_industries:block/martian_ancient_arch_5",
+      "y": 90
+    },
+    "facing=south,form=5": {
+      "model": "astral_industries:block/martian_ancient_arch_5",
+      "y": 180
+    },
+    "facing=west,form=5": {
+      "model": "astral_industries:block/martian_ancient_arch_5",
+      "y": 270
+    },
+    "facing=north,form=6": {
+      "model": "astral_industries:block/martian_ancient_arch_6"
+    },
+    "facing=east,form=6": {
+      "model": "astral_industries:block/martian_ancient_arch_6",
+      "y": 90
+    },
+    "facing=south,form=6": {
+      "model": "astral_industries:block/martian_ancient_arch_6",
+      "y": 180
+    },
+    "facing=west,form=6": {
+      "model": "astral_industries:block/martian_ancient_arch_6",
+      "y": 270
+    },
+    "facing=north,form=7": {
+      "model": "astral_industries:block/martian_ancient_arch_7"
+    },
+    "facing=east,form=7": {
+      "model": "astral_industries:block/martian_ancient_arch_7",
+      "y": 90
+    },
+    "facing=south,form=7": {
+      "model": "astral_industries:block/martian_ancient_arch_7",
+      "y": 180
+    },
+    "facing=west,form=7": {
+      "model": "astral_industries:block/martian_ancient_arch_7",
+      "y": 270
+    },
+    "facing=north,form=8": {
+      "model": "astral_industries:block/martian_ancient_arch_8"
+    },
+    "facing=east,form=8": {
+      "model": "astral_industries:block/martian_ancient_arch_8",
+      "y": 90
+    },
+    "facing=south,form=8": {
+      "model": "astral_industries:block/martian_ancient_arch_8",
+      "y": 180
+    },
+    "facing=west,form=8": {
+      "model": "astral_industries:block/martian_ancient_arch_8",
+      "y": 270
+    },
+    "facing=north,form=9": {
+      "model": "astral_industries:block/martian_ancient_arch_9"
+    },
+    "facing=east,form=9": {
+      "model": "astral_industries:block/martian_ancient_arch_9",
+      "y": 90
+    },
+    "facing=south,form=9": {
+      "model": "astral_industries:block/martian_ancient_arch_9",
+      "y": 180
+    },
+    "facing=west,form=9": {
+      "model": "astral_industries:block/martian_ancient_arch_9",
+      "y": 270
+    },
+    "facing=north,form=10": {
+      "model": "astral_industries:block/martian_ancient_arch_10"
+    },
+    "facing=east,form=10": {
+      "model": "astral_industries:block/martian_ancient_arch_10",
+      "y": 90
+    },
+    "facing=south,form=10": {
+      "model": "astral_industries:block/martian_ancient_arch_10",
+      "y": 180
+    },
+    "facing=west,form=10": {
+      "model": "astral_industries:block/martian_ancient_arch_10",
+      "y": 270
+    },
+    "facing=north,form=11": {
+      "model": "astral_industries:block/martian_ancient_arch_11"
+    },
+    "facing=east,form=11": {
+      "model": "astral_industries:block/martian_ancient_arch_11",
+      "y": 90
+    },
+    "facing=south,form=11": {
+      "model": "astral_industries:block/martian_ancient_arch_11",
+      "y": 180
+    },
+    "facing=west,form=11": {
+      "model": "astral_industries:block/martian_ancient_arch_11",
+      "y": 270
+    },
+    "facing=north,form=12": {
+      "model": "astral_industries:block/martian_ancient_arch_12"
+    },
+    "facing=east,form=12": {
+      "model": "astral_industries:block/martian_ancient_arch_12",
+      "y": 90
+    },
+    "facing=south,form=12": {
+      "model": "astral_industries:block/martian_ancient_arch_12",
+      "y": 180
+    },
+    "facing=west,form=12": {
+      "model": "astral_industries:block/martian_ancient_arch_12",
+      "y": 270
+    },
+    "facing=north,form=13": {
+      "model": "astral_industries:block/martian_ancient_arch_13"
+    },
+    "facing=east,form=13": {
+      "model": "astral_industries:block/martian_ancient_arch_13",
+      "y": 90
+    },
+    "facing=south,form=13": {
+      "model": "astral_industries:block/martian_ancient_arch_13",
+      "y": 180
+    },
+    "facing=west,form=13": {
+      "model": "astral_industries:block/martian_ancient_arch_13",
+      "y": 270
+    },
+    "facing=north,form=14": {
+      "model": "astral_industries:block/martian_ancient_arch_14"
+    },
+    "facing=east,form=14": {
+      "model": "astral_industries:block/martian_ancient_arch_14",
+      "y": 90
+    },
+    "facing=south,form=14": {
+      "model": "astral_industries:block/martian_ancient_arch_14",
+      "y": 180
+    },
+    "facing=west,form=14": {
+      "model": "astral_industries:block/martian_ancient_arch_14",
+      "y": 270
+    },
+    "facing=north,form=15": {
+      "model": "astral_industries:block/martian_ancient_arch_15"
+    },
+    "facing=east,form=15": {
+      "model": "astral_industries:block/martian_ancient_arch_15",
+      "y": 90
+    },
+    "facing=south,form=15": {
+      "model": "astral_industries:block/martian_ancient_arch_15",
+      "y": 180
+    },
+    "facing=west,form=15": {
+      "model": "astral_industries:block/martian_ancient_arch_15",
+      "y": 270
+    },
+    "facing=north,form=16": {
+      "model": "astral_industries:block/martian_ancient_arch_16"
+    },
+    "facing=east,form=16": {
+      "model": "astral_industries:block/martian_ancient_arch_16",
+      "y": 90
+    },
+    "facing=south,form=16": {
+      "model": "astral_industries:block/martian_ancient_arch_16",
+      "y": 180
+    },
+    "facing=west,form=16": {
+      "model": "astral_industries:block/martian_ancient_arch_16",
+      "y": 270
+    },
+    "facing=north,form=17": {
+      "model": "astral_industries:block/martian_ancient_arch_17"
+    },
+    "facing=east,form=17": {
+      "model": "astral_industries:block/martian_ancient_arch_17",
+      "y": 90
+    },
+    "facing=south,form=17": {
+      "model": "astral_industries:block/martian_ancient_arch_17",
+      "y": 180
+    },
+    "facing=west,form=17": {
+      "model": "astral_industries:block/martian_ancient_arch_17",
+      "y": 270
+    },
+    "facing=north,form=18": {
+      "model": "astral_industries:block/martian_ancient_arch_18"
+    },
+    "facing=east,form=18": {
+      "model": "astral_industries:block/martian_ancient_arch_18",
+      "y": 90
+    },
+    "facing=south,form=18": {
+      "model": "astral_industries:block/martian_ancient_arch_18",
+      "y": 180
+    },
+    "facing=west,form=18": {
+      "model": "astral_industries:block/martian_ancient_arch_18",
+      "y": 270
+    },
+    "facing=north,form=19": {
+      "model": "astral_industries:block/martian_ancient_arch_19"
+    },
+    "facing=east,form=19": {
+      "model": "astral_industries:block/martian_ancient_arch_19",
+      "y": 90
+    },
+    "facing=south,form=19": {
+      "model": "astral_industries:block/martian_ancient_arch_19",
+      "y": 180
+    },
+    "facing=west,form=19": {
+      "model": "astral_industries:block/martian_ancient_arch_19",
+      "y": 270
+    },
+    "facing=north,form=20": {
+      "model": "astral_industries:block/martian_ancient_arch_20"
+    },
+    "facing=east,form=20": {
+      "model": "astral_industries:block/martian_ancient_arch_20",
+      "y": 90
+    },
+    "facing=south,form=20": {
+      "model": "astral_industries:block/martian_ancient_arch_20",
+      "y": 180
+    },
+    "facing=west,form=20": {
+      "model": "astral_industries:block/martian_ancient_arch_20",
+      "y": 270
+    },
+    "facing=north,form=21": {
+      "model": "astral_industries:block/martian_ancient_arch_21"
+    },
+    "facing=east,form=21": {
+      "model": "astral_industries:block/martian_ancient_arch_21",
+      "y": 90
+    },
+    "facing=south,form=21": {
+      "model": "astral_industries:block/martian_ancient_arch_21",
+      "y": 180
+    },
+    "facing=west,form=21": {
+      "model": "astral_industries:block/martian_ancient_arch_21",
+      "y": 270
+    },
+    "facing=north,form=22": {
+      "model": "astral_industries:block/martian_ancient_arch_22"
+    },
+    "facing=east,form=22": {
+      "model": "astral_industries:block/martian_ancient_arch_22",
+      "y": 90
+    },
+    "facing=south,form=22": {
+      "model": "astral_industries:block/martian_ancient_arch_22",
+      "y": 180
+    },
+    "facing=west,form=22": {
+      "model": "astral_industries:block/martian_ancient_arch_22",
+      "y": 270
+    },
+    "facing=north,form=23": {
+      "model": "astral_industries:block/martian_ancient_arch_23"
+    },
+    "facing=east,form=23": {
+      "model": "astral_industries:block/martian_ancient_arch_23",
+      "y": 90
+    },
+    "facing=south,form=23": {
+      "model": "astral_industries:block/martian_ancient_arch_23",
+      "y": 180
+    },
+    "facing=west,form=23": {
+      "model": "astral_industries:block/martian_ancient_arch_23",
+      "y": 270
+    },
+    "facing=north,form=24": {
+      "model": "astral_industries:block/martian_ancient_arch_24"
+    },
+    "facing=east,form=24": {
+      "model": "astral_industries:block/martian_ancient_arch_24",
+      "y": 90
+    },
+    "facing=south,form=24": {
+      "model": "astral_industries:block/martian_ancient_arch_24",
+      "y": 180
+    },
+    "facing=west,form=24": {
+      "model": "astral_industries:block/martian_ancient_arch_24",
+      "y": 270
+    },
+    "facing=north,form=25": {
+      "model": "astral_industries:block/martian_ancient_arch_25"
+    },
+    "facing=east,form=25": {
+      "model": "astral_industries:block/martian_ancient_arch_25",
+      "y": 90
+    },
+    "facing=south,form=25": {
+      "model": "astral_industries:block/martian_ancient_arch_25",
+      "y": 180
+    },
+    "facing=west,form=25": {
+      "model": "astral_industries:block/martian_ancient_arch_25",
+      "y": 270
+    },
+    "facing=north,form=26": {
+      "model": "astral_industries:block/martian_ancient_arch_26"
+    },
+    "facing=east,form=26": {
+      "model": "astral_industries:block/martian_ancient_arch_26",
+      "y": 90
+    },
+    "facing=south,form=26": {
+      "model": "astral_industries:block/martian_ancient_arch_26",
+      "y": 180
+    },
+    "facing=west,form=26": {
+      "model": "astral_industries:block/martian_ancient_arch_26",
+      "y": 270
+    },
+    "facing=north,form=27": {
+      "model": "astral_industries:block/martian_ancient_arch_27"
+    },
+    "facing=east,form=27": {
+      "model": "astral_industries:block/martian_ancient_arch_27",
+      "y": 90
+    },
+    "facing=south,form=27": {
+      "model": "astral_industries:block/martian_ancient_arch_27",
+      "y": 180
+    },
+    "facing=west,form=27": {
+      "model": "astral_industries:block/martian_ancient_arch_27",
+      "y": 270
+    },
+    "facing=north,form=28": {
+      "model": "astral_industries:block/martian_ancient_arch_28"
+    },
+    "facing=east,form=28": {
+      "model": "astral_industries:block/martian_ancient_arch_28",
+      "y": 90
+    },
+    "facing=south,form=28": {
+      "model": "astral_industries:block/martian_ancient_arch_28",
+      "y": 180
+    },
+    "facing=west,form=28": {
+      "model": "astral_industries:block/martian_ancient_arch_28",
+      "y": 270
+    },
+    "facing=north,form=29": {
+      "model": "astral_industries:block/martian_ancient_arch_29"
+    },
+    "facing=east,form=29": {
+      "model": "astral_industries:block/martian_ancient_arch_29",
+      "y": 90
+    },
+    "facing=south,form=29": {
+      "model": "astral_industries:block/martian_ancient_arch_29",
+      "y": 180
+    },
+    "facing=west,form=29": {
+      "model": "astral_industries:block/martian_ancient_arch_29",
+      "y": 270
+    },
+    "facing=north,form=30": {
+      "model": "astral_industries:block/martian_ancient_arch_30"
+    },
+    "facing=east,form=30": {
+      "model": "astral_industries:block/martian_ancient_arch_30",
+      "y": 90
+    },
+    "facing=south,form=30": {
+      "model": "astral_industries:block/martian_ancient_arch_30",
+      "y": 180
+    },
+    "facing=west,form=30": {
+      "model": "astral_industries:block/martian_ancient_arch_30",
+      "y": 270
+    },
+    "facing=north,form=31": {
+      "model": "astral_industries:block/martian_ancient_arch_31"
+    },
+    "facing=east,form=31": {
+      "model": "astral_industries:block/martian_ancient_arch_31",
+      "y": 90
+    },
+    "facing=south,form=31": {
+      "model": "astral_industries:block/martian_ancient_arch_31",
+      "y": 180
+    },
+    "facing=west,form=31": {
+      "model": "astral_industries:block/martian_ancient_arch_31",
+      "y": 270
+    },
+    "facing=north,form=32": {
+      "model": "astral_industries:block/martian_ancient_arch_32"
+    },
+    "facing=east,form=32": {
+      "model": "astral_industries:block/martian_ancient_arch_32",
+      "y": 90
+    },
+    "facing=south,form=32": {
+      "model": "astral_industries:block/martian_ancient_arch_32",
+      "y": 180
+    },
+    "facing=west,form=32": {
+      "model": "astral_industries:block/martian_ancient_arch_32",
+      "y": 270
+    },
+    "facing=north,form=33": {
+      "model": "astral_industries:block/martian_ancient_arch_33"
+    },
+    "facing=east,form=33": {
+      "model": "astral_industries:block/martian_ancient_arch_33",
+      "y": 90
+    },
+    "facing=south,form=33": {
+      "model": "astral_industries:block/martian_ancient_arch_33",
+      "y": 180
+    },
+    "facing=west,form=33": {
+      "model": "astral_industries:block/martian_ancient_arch_33",
+      "y": 270
+    },
+    "facing=north,form=34": {
+      "model": "astral_industries:block/martian_ancient_arch_34"
+    },
+    "facing=east,form=34": {
+      "model": "astral_industries:block/martian_ancient_arch_34",
+      "y": 90
+    },
+    "facing=south,form=34": {
+      "model": "astral_industries:block/martian_ancient_arch_34",
+      "y": 180
+    },
+    "facing=west,form=34": {
+      "model": "astral_industries:block/martian_ancient_arch_34",
+      "y": 270
+    },
+    "facing=north,form=35": {
+      "model": "astral_industries:block/martian_ancient_arch_35"
+    },
+    "facing=east,form=35": {
+      "model": "astral_industries:block/martian_ancient_arch_35",
+      "y": 90
+    },
+    "facing=south,form=35": {
+      "model": "astral_industries:block/martian_ancient_arch_35",
+      "y": 180
+    },
+    "facing=west,form=35": {
+      "model": "astral_industries:block/martian_ancient_arch_35",
+      "y": 270
+    },
+    "facing=north,form=36": {
+      "model": "astral_industries:block/martian_ancient_arch_36"
+    },
+    "facing=east,form=36": {
+      "model": "astral_industries:block/martian_ancient_arch_36",
+      "y": 90
+    },
+    "facing=south,form=36": {
+      "model": "astral_industries:block/martian_ancient_arch_36",
+      "y": 180
+    },
+    "facing=west,form=36": {
+      "model": "astral_industries:block/martian_ancient_arch_36",
+      "y": 270
+    },
+    "facing=north,form=37": {
+      "model": "astral_industries:block/martian_ancient_arch_37"
+    },
+    "facing=east,form=37": {
+      "model": "astral_industries:block/martian_ancient_arch_37",
+      "y": 90
+    },
+    "facing=south,form=37": {
+      "model": "astral_industries:block/martian_ancient_arch_37",
+      "y": 180
+    },
+    "facing=west,form=37": {
+      "model": "astral_industries:block/martian_ancient_arch_37",
+      "y": 270
+    },
+    "facing=north,form=38": {
+      "model": "astral_industries:block/martian_ancient_arch_38"
+    },
+    "facing=east,form=38": {
+      "model": "astral_industries:block/martian_ancient_arch_38",
+      "y": 90
+    },
+    "facing=south,form=38": {
+      "model": "astral_industries:block/martian_ancient_arch_38",
+      "y": 180
+    },
+    "facing=west,form=38": {
+      "model": "astral_industries:block/martian_ancient_arch_38",
+      "y": 270
+    },
+    "facing=north,form=39": {
+      "model": "astral_industries:block/martian_ancient_arch_39"
+    },
+    "facing=east,form=39": {
+      "model": "astral_industries:block/martian_ancient_arch_39",
+      "y": 90
+    },
+    "facing=south,form=39": {
+      "model": "astral_industries:block/martian_ancient_arch_39",
+      "y": 180
+    },
+    "facing=west,form=39": {
+      "model": "astral_industries:block/martian_ancient_arch_39",
+      "y": 270
+    },
+    "facing=north,form=40": {
+      "model": "astral_industries:block/martian_ancient_arch_40"
+    },
+    "facing=east,form=40": {
+      "model": "astral_industries:block/martian_ancient_arch_40",
+      "y": 90
+    },
+    "facing=south,form=40": {
+      "model": "astral_industries:block/martian_ancient_arch_40",
+      "y": 180
+    },
+    "facing=west,form=40": {
+      "model": "astral_industries:block/martian_ancient_arch_40",
+      "y": 270
+    },
+    "facing=north,form=41": {
+      "model": "astral_industries:block/martian_ancient_arch_41"
+    },
+    "facing=east,form=41": {
+      "model": "astral_industries:block/martian_ancient_arch_41",
+      "y": 90
+    },
+    "facing=south,form=41": {
+      "model": "astral_industries:block/martian_ancient_arch_41",
+      "y": 180
+    },
+    "facing=west,form=41": {
+      "model": "astral_industries:block/martian_ancient_arch_41",
+      "y": 270
+    },
+    "facing=north,form=42": {
+      "model": "astral_industries:block/martian_ancient_arch_42"
+    },
+    "facing=east,form=42": {
+      "model": "astral_industries:block/martian_ancient_arch_42",
+      "y": 90
+    },
+    "facing=south,form=42": {
+      "model": "astral_industries:block/martian_ancient_arch_42",
+      "y": 180
+    },
+    "facing=west,form=42": {
+      "model": "astral_industries:block/martian_ancient_arch_42",
+      "y": 270
+    },
+    "facing=north,form=43": {
+      "model": "astral_industries:block/martian_ancient_arch_43"
+    },
+    "facing=east,form=43": {
+      "model": "astral_industries:block/martian_ancient_arch_43",
+      "y": 90
+    },
+    "facing=south,form=43": {
+      "model": "astral_industries:block/martian_ancient_arch_43",
+      "y": 180
+    },
+    "facing=west,form=43": {
+      "model": "astral_industries:block/martian_ancient_arch_43",
+      "y": 270
+    },
+    "facing=north,form=44": {
+      "model": "astral_industries:block/martian_ancient_arch_44"
+    },
+    "facing=east,form=44": {
+      "model": "astral_industries:block/martian_ancient_arch_44",
+      "y": 90
+    },
+    "facing=south,form=44": {
+      "model": "astral_industries:block/martian_ancient_arch_44",
+      "y": 180
+    },
+    "facing=west,form=44": {
+      "model": "astral_industries:block/martian_ancient_arch_44",
+      "y": 270
+    },
+    "facing=north,form=45": {
+      "model": "astral_industries:block/martian_ancient_arch_45"
+    },
+    "facing=east,form=45": {
+      "model": "astral_industries:block/martian_ancient_arch_45",
+      "y": 90
+    },
+    "facing=south,form=45": {
+      "model": "astral_industries:block/martian_ancient_arch_45",
+      "y": 180
+    },
+    "facing=west,form=45": {
+      "model": "astral_industries:block/martian_ancient_arch_45",
+      "y": 270
+    },
+    "facing=north,form=46": {
+      "model": "astral_industries:block/martian_ancient_arch_46"
+    },
+    "facing=east,form=46": {
+      "model": "astral_industries:block/martian_ancient_arch_46",
+      "y": 90
+    },
+    "facing=south,form=46": {
+      "model": "astral_industries:block/martian_ancient_arch_46",
+      "y": 180
+    },
+    "facing=west,form=46": {
+      "model": "astral_industries:block/martian_ancient_arch_46",
+      "y": 270
+    },
+    "facing=north,form=47": {
+      "model": "astral_industries:block/martian_ancient_arch_47"
+    },
+    "facing=east,form=47": {
+      "model": "astral_industries:block/martian_ancient_arch_47",
+      "y": 90
+    },
+    "facing=south,form=47": {
+      "model": "astral_industries:block/martian_ancient_arch_47",
+      "y": 180
+    },
+    "facing=west,form=47": {
+      "model": "astral_industries:block/martian_ancient_arch_47",
+      "y": 270
+    },
+    "facing=north,form=48": {
+      "model": "astral_industries:block/martian_ancient_arch_48"
+    },
+    "facing=east,form=48": {
+      "model": "astral_industries:block/martian_ancient_arch_48",
+      "y": 90
+    },
+    "facing=south,form=48": {
+      "model": "astral_industries:block/martian_ancient_arch_48",
+      "y": 180
+    },
+    "facing=west,form=48": {
+      "model": "astral_industries:block/martian_ancient_arch_48",
+      "y": 270
+    },
+    "facing=north,form=49": {
+      "model": "astral_industries:block/martian_ancient_arch_49"
+    },
+    "facing=east,form=49": {
+      "model": "astral_industries:block/martian_ancient_arch_49",
+      "y": 90
+    },
+    "facing=south,form=49": {
+      "model": "astral_industries:block/martian_ancient_arch_49",
+      "y": 180
+    },
+    "facing=west,form=49": {
+      "model": "astral_industries:block/martian_ancient_arch_49",
+      "y": 270
+    },
+    "facing=north,form=50": {
+      "model": "astral_industries:block/martian_ancient_arch_50"
+    },
+    "facing=east,form=50": {
+      "model": "astral_industries:block/martian_ancient_arch_50",
+      "y": 90
+    },
+    "facing=south,form=50": {
+      "model": "astral_industries:block/martian_ancient_arch_50",
+      "y": 180
+    },
+    "facing=west,form=50": {
+      "model": "astral_industries:block/martian_ancient_arch_50",
+      "y": 270
+    },
+    "facing=north,form=51": {
+      "model": "astral_industries:block/martian_ancient_arch_51"
+    },
+    "facing=east,form=51": {
+      "model": "astral_industries:block/martian_ancient_arch_51",
+      "y": 90
+    },
+    "facing=south,form=51": {
+      "model": "astral_industries:block/martian_ancient_arch_51",
+      "y": 180
+    },
+    "facing=west,form=51": {
+      "model": "astral_industries:block/martian_ancient_arch_51",
+      "y": 270
+    },
+    "facing=north,form=52": {
+      "model": "astral_industries:block/martian_ancient_arch_52"
+    },
+    "facing=east,form=52": {
+      "model": "astral_industries:block/martian_ancient_arch_52",
+      "y": 90
+    },
+    "facing=south,form=52": {
+      "model": "astral_industries:block/martian_ancient_arch_52",
+      "y": 180
+    },
+    "facing=west,form=52": {
+      "model": "astral_industries:block/martian_ancient_arch_52",
+      "y": 270
+    },
+    "facing=north,form=53": {
+      "model": "astral_industries:block/martian_ancient_arch_53"
+    },
+    "facing=east,form=53": {
+      "model": "astral_industries:block/martian_ancient_arch_53",
+      "y": 90
+    },
+    "facing=south,form=53": {
+      "model": "astral_industries:block/martian_ancient_arch_53",
+      "y": 180
+    },
+    "facing=west,form=53": {
+      "model": "astral_industries:block/martian_ancient_arch_53",
+      "y": 270
+    },
+    "facing=north,form=54": {
+      "model": "astral_industries:block/martian_ancient_arch_54"
+    },
+    "facing=east,form=54": {
+      "model": "astral_industries:block/martian_ancient_arch_54",
+      "y": 90
+    },
+    "facing=south,form=54": {
+      "model": "astral_industries:block/martian_ancient_arch_54",
+      "y": 180
+    },
+    "facing=west,form=54": {
+      "model": "astral_industries:block/martian_ancient_arch_54",
+      "y": 270
+    },
+    "facing=north,form=55": {
+      "model": "astral_industries:block/martian_ancient_arch_55"
+    },
+    "facing=east,form=55": {
+      "model": "astral_industries:block/martian_ancient_arch_55",
+      "y": 90
+    },
+    "facing=south,form=55": {
+      "model": "astral_industries:block/martian_ancient_arch_55",
+      "y": 180
+    },
+    "facing=west,form=55": {
+      "model": "astral_industries:block/martian_ancient_arch_55",
+      "y": 270
+    },
+    "facing=north,form=56": {
+      "model": "astral_industries:block/martian_ancient_arch_56"
+    },
+    "facing=east,form=56": {
+      "model": "astral_industries:block/martian_ancient_arch_56",
+      "y": 90
+    },
+    "facing=south,form=56": {
+      "model": "astral_industries:block/martian_ancient_arch_56",
+      "y": 180
+    },
+    "facing=west,form=56": {
+      "model": "astral_industries:block/martian_ancient_arch_56",
+      "y": 270
+    },
+    "facing=north,form=57": {
+      "model": "astral_industries:block/martian_ancient_arch_57"
+    },
+    "facing=east,form=57": {
+      "model": "astral_industries:block/martian_ancient_arch_57",
+      "y": 90
+    },
+    "facing=south,form=57": {
+      "model": "astral_industries:block/martian_ancient_arch_57",
+      "y": 180
+    },
+    "facing=west,form=57": {
+      "model": "astral_industries:block/martian_ancient_arch_57",
+      "y": 270
+    },
+    "facing=north,form=58": {
+      "model": "astral_industries:block/martian_ancient_arch_58"
+    },
+    "facing=east,form=58": {
+      "model": "astral_industries:block/martian_ancient_arch_58",
+      "y": 90
+    },
+    "facing=south,form=58": {
+      "model": "astral_industries:block/martian_ancient_arch_58",
+      "y": 180
+    },
+    "facing=west,form=58": {
+      "model": "astral_industries:block/martian_ancient_arch_58",
+      "y": 270
+    },
+    "facing=north,form=59": {
+      "model": "astral_industries:block/martian_ancient_arch_59"
+    },
+    "facing=east,form=59": {
+      "model": "astral_industries:block/martian_ancient_arch_59",
+      "y": 90
+    },
+    "facing=south,form=59": {
+      "model": "astral_industries:block/martian_ancient_arch_59",
+      "y": 180
+    },
+    "facing=west,form=59": {
+      "model": "astral_industries:block/martian_ancient_arch_59",
+      "y": 270
+    },
+    "facing=north,form=60": {
+      "model": "astral_industries:block/martian_ancient_arch_60"
+    },
+    "facing=east,form=60": {
+      "model": "astral_industries:block/martian_ancient_arch_60",
+      "y": 90
+    },
+    "facing=south,form=60": {
+      "model": "astral_industries:block/martian_ancient_arch_60",
+      "y": 180
+    },
+    "facing=west,form=60": {
+      "model": "astral_industries:block/martian_ancient_arch_60",
+      "y": 270
+    },
+    "facing=north,form=61": {
+      "model": "astral_industries:block/martian_ancient_arch_61"
+    },
+    "facing=east,form=61": {
+      "model": "astral_industries:block/martian_ancient_arch_61",
+      "y": 90
+    },
+    "facing=south,form=61": {
+      "model": "astral_industries:block/martian_ancient_arch_61",
+      "y": 180
+    },
+    "facing=west,form=61": {
+      "model": "astral_industries:block/martian_ancient_arch_61",
+      "y": 270
+    },
+    "facing=north,form=62": {
+      "model": "astral_industries:block/martian_ancient_arch_62"
+    },
+    "facing=east,form=62": {
+      "model": "astral_industries:block/martian_ancient_arch_62",
+      "y": 90
+    },
+    "facing=south,form=62": {
+      "model": "astral_industries:block/martian_ancient_arch_62",
+      "y": 180
+    },
+    "facing=west,form=62": {
+      "model": "astral_industries:block/martian_ancient_arch_62",
+      "y": 270
+    },
+    "facing=north,form=63": {
+      "model": "astral_industries:block/martian_ancient_arch_63"
+    },
+    "facing=east,form=63": {
+      "model": "astral_industries:block/martian_ancient_arch_63",
+      "y": 90
+    },
+    "facing=south,form=63": {
+      "model": "astral_industries:block/martian_ancient_arch_63",
+      "y": 180
+    },
+    "facing=west,form=63": {
+      "model": "astral_industries:block/martian_ancient_arch_63",
+      "y": 270
+    },
+    "facing=north,form=64": {
+      "model": "astral_industries:block/martian_ancient_arch_64"
+    },
+    "facing=east,form=64": {
+      "model": "astral_industries:block/martian_ancient_arch_64",
+      "y": 90
+    },
+    "facing=south,form=64": {
+      "model": "astral_industries:block/martian_ancient_arch_64",
+      "y": 180
+    },
+    "facing=west,form=64": {
+      "model": "astral_industries:block/martian_ancient_arch_64",
+      "y": 270
+    },
+    "facing=north,form=65": {
+      "model": "astral_industries:block/martian_ancient_arch_65"
+    },
+    "facing=east,form=65": {
+      "model": "astral_industries:block/martian_ancient_arch_65",
+      "y": 90
+    },
+    "facing=south,form=65": {
+      "model": "astral_industries:block/martian_ancient_arch_65",
+      "y": 180
+    },
+    "facing=west,form=65": {
+      "model": "astral_industries:block/martian_ancient_arch_65",
+      "y": 270
+    },
+    "facing=north,form=66": {
+      "model": "astral_industries:block/martian_ancient_arch_66"
+    },
+    "facing=east,form=66": {
+      "model": "astral_industries:block/martian_ancient_arch_66",
+      "y": 90
+    },
+    "facing=south,form=66": {
+      "model": "astral_industries:block/martian_ancient_arch_66",
+      "y": 180
+    },
+    "facing=west,form=66": {
+      "model": "astral_industries:block/martian_ancient_arch_66",
+      "y": 270
+    },
+    "facing=north,form=67": {
+      "model": "astral_industries:block/martian_ancient_arch_67"
+    },
+    "facing=east,form=67": {
+      "model": "astral_industries:block/martian_ancient_arch_67",
+      "y": 90
+    },
+    "facing=south,form=67": {
+      "model": "astral_industries:block/martian_ancient_arch_67",
+      "y": 180
+    },
+    "facing=west,form=67": {
+      "model": "astral_industries:block/martian_ancient_arch_67",
+      "y": 270
+    },
+    "facing=north,form=68": {
+      "model": "astral_industries:block/martian_ancient_arch_68"
+    },
+    "facing=east,form=68": {
+      "model": "astral_industries:block/martian_ancient_arch_68",
+      "y": 90
+    },
+    "facing=south,form=68": {
+      "model": "astral_industries:block/martian_ancient_arch_68",
+      "y": 180
+    },
+    "facing=west,form=68": {
+      "model": "astral_industries:block/martian_ancient_arch_68",
+      "y": 270
+    },
+    "facing=north,form=69": {
+      "model": "astral_industries:block/martian_ancient_arch_69"
+    },
+    "facing=east,form=69": {
+      "model": "astral_industries:block/martian_ancient_arch_69",
+      "y": 90
+    },
+    "facing=south,form=69": {
+      "model": "astral_industries:block/martian_ancient_arch_69",
+      "y": 180
+    },
+    "facing=west,form=69": {
+      "model": "astral_industries:block/martian_ancient_arch_69",
+      "y": 270
+    },
+    "facing=north,form=70": {
+      "model": "astral_industries:block/martian_ancient_arch_70"
+    },
+    "facing=east,form=70": {
+      "model": "astral_industries:block/martian_ancient_arch_70",
+      "y": 90
+    },
+    "facing=south,form=70": {
+      "model": "astral_industries:block/martian_ancient_arch_70",
+      "y": 180
+    },
+    "facing=west,form=70": {
+      "model": "astral_industries:block/martian_ancient_arch_70",
+      "y": 270
+    },
+    "facing=north,form=71": {
+      "model": "astral_industries:block/martian_ancient_arch_71"
+    },
+    "facing=east,form=71": {
+      "model": "astral_industries:block/martian_ancient_arch_71",
+      "y": 90
+    },
+    "facing=south,form=71": {
+      "model": "astral_industries:block/martian_ancient_arch_71",
+      "y": 180
+    },
+    "facing=west,form=71": {
+      "model": "astral_industries:block/martian_ancient_arch_71",
+      "y": 270
+    },
+    "facing=north,form=72": {
+      "model": "astral_industries:block/martian_ancient_arch_72"
+    },
+    "facing=east,form=72": {
+      "model": "astral_industries:block/martian_ancient_arch_72",
+      "y": 90
+    },
+    "facing=south,form=72": {
+      "model": "astral_industries:block/martian_ancient_arch_72",
+      "y": 180
+    },
+    "facing=west,form=72": {
+      "model": "astral_industries:block/martian_ancient_arch_72",
+      "y": 270
+    },
+    "facing=north,form=73": {
+      "model": "astral_industries:block/martian_ancient_arch_73"
+    },
+    "facing=east,form=73": {
+      "model": "astral_industries:block/martian_ancient_arch_73",
+      "y": 90
+    },
+    "facing=south,form=73": {
+      "model": "astral_industries:block/martian_ancient_arch_73",
+      "y": 180
+    },
+    "facing=west,form=73": {
+      "model": "astral_industries:block/martian_ancient_arch_73",
+      "y": 270
+    },
+    "facing=north,form=74": {
+      "model": "astral_industries:block/martian_ancient_arch_74"
+    },
+    "facing=east,form=74": {
+      "model": "astral_industries:block/martian_ancient_arch_74",
+      "y": 90
+    },
+    "facing=south,form=74": {
+      "model": "astral_industries:block/martian_ancient_arch_74",
+      "y": 180
+    },
+    "facing=west,form=74": {
+      "model": "astral_industries:block/martian_ancient_arch_74",
+      "y": 270
+    },
+    "facing=north,form=75": {
+      "model": "astral_industries:block/martian_ancient_arch_75"
+    },
+    "facing=east,form=75": {
+      "model": "astral_industries:block/martian_ancient_arch_75",
+      "y": 90
+    },
+    "facing=south,form=75": {
+      "model": "astral_industries:block/martian_ancient_arch_75",
+      "y": 180
+    },
+    "facing=west,form=75": {
+      "model": "astral_industries:block/martian_ancient_arch_75",
+      "y": 270
+    },
+    "facing=north,form=76": {
+      "model": "astral_industries:block/martian_ancient_arch_76"
+    },
+    "facing=east,form=76": {
+      "model": "astral_industries:block/martian_ancient_arch_76",
+      "y": 90
+    },
+    "facing=south,form=76": {
+      "model": "astral_industries:block/martian_ancient_arch_76",
+      "y": 180
+    },
+    "facing=west,form=76": {
+      "model": "astral_industries:block/martian_ancient_arch_76",
+      "y": 270
+    },
+    "facing=north,form=77": {
+      "model": "astral_industries:block/martian_ancient_arch_77"
+    },
+    "facing=east,form=77": {
+      "model": "astral_industries:block/martian_ancient_arch_77",
+      "y": 90
+    },
+    "facing=south,form=77": {
+      "model": "astral_industries:block/martian_ancient_arch_77",
+      "y": 180
+    },
+    "facing=west,form=77": {
+      "model": "astral_industries:block/martian_ancient_arch_77",
+      "y": 270
+    },
+    "facing=north,form=78": {
+      "model": "astral_industries:block/martian_ancient_arch_78"
+    },
+    "facing=east,form=78": {
+      "model": "astral_industries:block/martian_ancient_arch_78",
+      "y": 90
+    },
+    "facing=south,form=78": {
+      "model": "astral_industries:block/martian_ancient_arch_78",
+      "y": 180
+    },
+    "facing=west,form=78": {
+      "model": "astral_industries:block/martian_ancient_arch_78",
+      "y": 270
+    },
+    "facing=north,form=79": {
+      "model": "astral_industries:block/martian_ancient_arch_79"
+    },
+    "facing=east,form=79": {
+      "model": "astral_industries:block/martian_ancient_arch_79",
+      "y": 90
+    },
+    "facing=south,form=79": {
+      "model": "astral_industries:block/martian_ancient_arch_79",
+      "y": 180
+    },
+    "facing=west,form=79": {
+      "model": "astral_industries:block/martian_ancient_arch_79",
+      "y": 270
+    },
+    "facing=north,form=80": {
+      "model": "astral_industries:block/martian_ancient_arch_80"
+    },
+    "facing=east,form=80": {
+      "model": "astral_industries:block/martian_ancient_arch_80",
+      "y": 90
+    },
+    "facing=south,form=80": {
+      "model": "astral_industries:block/martian_ancient_arch_80",
+      "y": 180
+    },
+    "facing=west,form=80": {
+      "model": "astral_industries:block/martian_ancient_arch_80",
+      "y": 270
+    },
+    "facing=north,form=81": {
+      "model": "astral_industries:block/martian_ancient_arch_81"
+    },
+    "facing=east,form=81": {
+      "model": "astral_industries:block/martian_ancient_arch_81",
+      "y": 90
+    },
+    "facing=south,form=81": {
+      "model": "astral_industries:block/martian_ancient_arch_81",
+      "y": 180
+    },
+    "facing=west,form=81": {
+      "model": "astral_industries:block/martian_ancient_arch_81",
+      "y": 270
+    },
+    "facing=north,form=82": {
+      "model": "astral_industries:block/martian_ancient_arch_82"
+    },
+    "facing=east,form=82": {
+      "model": "astral_industries:block/martian_ancient_arch_82",
+      "y": 90
+    },
+    "facing=south,form=82": {
+      "model": "astral_industries:block/martian_ancient_arch_82",
+      "y": 180
+    },
+    "facing=west,form=82": {
+      "model": "astral_industries:block/martian_ancient_arch_82",
+      "y": 270
+    },
+    "facing=north,form=83": {
+      "model": "astral_industries:block/martian_ancient_arch_83"
+    },
+    "facing=east,form=83": {
+      "model": "astral_industries:block/martian_ancient_arch_83",
+      "y": 90
+    },
+    "facing=south,form=83": {
+      "model": "astral_industries:block/martian_ancient_arch_83",
+      "y": 180
+    },
+    "facing=west,form=83": {
+      "model": "astral_industries:block/martian_ancient_arch_83",
+      "y": 270
+    },
+    "facing=north,form=84": {
+      "model": "astral_industries:block/martian_ancient_arch_84"
+    },
+    "facing=east,form=84": {
+      "model": "astral_industries:block/martian_ancient_arch_84",
+      "y": 90
+    },
+    "facing=south,form=84": {
+      "model": "astral_industries:block/martian_ancient_arch_84",
+      "y": 180
+    },
+    "facing=west,form=84": {
+      "model": "astral_industries:block/martian_ancient_arch_84",
+      "y": 270
+    },
+    "facing=north,form=85": {
+      "model": "astral_industries:block/martian_ancient_arch_85"
+    },
+    "facing=east,form=85": {
+      "model": "astral_industries:block/martian_ancient_arch_85",
+      "y": 90
+    },
+    "facing=south,form=85": {
+      "model": "astral_industries:block/martian_ancient_arch_85",
+      "y": 180
+    },
+    "facing=west,form=85": {
+      "model": "astral_industries:block/martian_ancient_arch_85",
+      "y": 270
+    },
+    "facing=north,form=86": {
+      "model": "astral_industries:block/martian_ancient_arch_86"
+    },
+    "facing=east,form=86": {
+      "model": "astral_industries:block/martian_ancient_arch_86",
+      "y": 90
+    },
+    "facing=south,form=86": {
+      "model": "astral_industries:block/martian_ancient_arch_86",
+      "y": 180
+    },
+    "facing=west,form=86": {
+      "model": "astral_industries:block/martian_ancient_arch_86",
+      "y": 270
+    },
+    "facing=north,form=87": {
+      "model": "astral_industries:block/martian_ancient_arch_87"
+    },
+    "facing=east,form=87": {
+      "model": "astral_industries:block/martian_ancient_arch_87",
+      "y": 90
+    },
+    "facing=south,form=87": {
+      "model": "astral_industries:block/martian_ancient_arch_87",
+      "y": 180
+    },
+    "facing=west,form=87": {
+      "model": "astral_industries:block/martian_ancient_arch_87",
+      "y": 270
+    },
+    "facing=north,form=88": {
+      "model": "astral_industries:block/martian_ancient_arch_88"
+    },
+    "facing=east,form=88": {
+      "model": "astral_industries:block/martian_ancient_arch_88",
+      "y": 90
+    },
+    "facing=south,form=88": {
+      "model": "astral_industries:block/martian_ancient_arch_88",
+      "y": 180
+    },
+    "facing=west,form=88": {
+      "model": "astral_industries:block/martian_ancient_arch_88",
+      "y": 270
+    },
+    "facing=north,form=89": {
+      "model": "astral_industries:block/martian_ancient_arch_89"
+    },
+    "facing=east,form=89": {
+      "model": "astral_industries:block/martian_ancient_arch_89",
+      "y": 90
+    },
+    "facing=south,form=89": {
+      "model": "astral_industries:block/martian_ancient_arch_89",
+      "y": 180
+    },
+    "facing=west,form=89": {
+      "model": "astral_industries:block/martian_ancient_arch_89",
+      "y": 270
+    },
+    "facing=north,form=90": {
+      "model": "astral_industries:block/martian_ancient_arch_90"
+    },
+    "facing=east,form=90": {
+      "model": "astral_industries:block/martian_ancient_arch_90",
+      "y": 90
+    },
+    "facing=south,form=90": {
+      "model": "astral_industries:block/martian_ancient_arch_90",
+      "y": 180
+    },
+    "facing=west,form=90": {
+      "model": "astral_industries:block/martian_ancient_arch_90",
+      "y": 270
+    },
+    "facing=north,form=91": {
+      "model": "astral_industries:block/martian_ancient_arch_91"
+    },
+    "facing=east,form=91": {
+      "model": "astral_industries:block/martian_ancient_arch_91",
+      "y": 90
+    },
+    "facing=south,form=91": {
+      "model": "astral_industries:block/martian_ancient_arch_91",
+      "y": 180
+    },
+    "facing=west,form=91": {
+      "model": "astral_industries:block/martian_ancient_arch_91",
+      "y": 270
+    },
+    "facing=north,form=92": {
+      "model": "astral_industries:block/martian_ancient_arch_92"
+    },
+    "facing=east,form=92": {
+      "model": "astral_industries:block/martian_ancient_arch_92",
+      "y": 90
+    },
+    "facing=south,form=92": {
+      "model": "astral_industries:block/martian_ancient_arch_92",
+      "y": 180
+    },
+    "facing=west,form=92": {
+      "model": "astral_industries:block/martian_ancient_arch_92",
+      "y": 270
+    },
+    "facing=north,form=93": {
+      "model": "astral_industries:block/martian_ancient_arch_93"
+    },
+    "facing=east,form=93": {
+      "model": "astral_industries:block/martian_ancient_arch_93",
+      "y": 90
+    },
+    "facing=south,form=93": {
+      "model": "astral_industries:block/martian_ancient_arch_93",
+      "y": 180
+    },
+    "facing=west,form=93": {
+      "model": "astral_industries:block/martian_ancient_arch_93",
+      "y": 270
+    },
+    "facing=north,form=94": {
+      "model": "astral_industries:block/martian_ancient_arch_94"
+    },
+    "facing=east,form=94": {
+      "model": "astral_industries:block/martian_ancient_arch_94",
+      "y": 90
+    },
+    "facing=south,form=94": {
+      "model": "astral_industries:block/martian_ancient_arch_94",
+      "y": 180
+    },
+    "facing=west,form=94": {
+      "model": "astral_industries:block/martian_ancient_arch_94",
+      "y": 270
+    },
+    "facing=north,form=95": {
+      "model": "astral_industries:block/martian_ancient_arch_95"
+    },
+    "facing=east,form=95": {
+      "model": "astral_industries:block/martian_ancient_arch_95",
+      "y": 90
+    },
+    "facing=south,form=95": {
+      "model": "astral_industries:block/martian_ancient_arch_95",
+      "y": 180
+    },
+    "facing=west,form=95": {
+      "model": "astral_industries:block/martian_ancient_arch_95",
+      "y": 270
+    },
+    "facing=north,form=96": {
+      "model": "astral_industries:block/martian_ancient_arch_96"
+    },
+    "facing=east,form=96": {
+      "model": "astral_industries:block/martian_ancient_arch_96",
+      "y": 90
+    },
+    "facing=south,form=96": {
+      "model": "astral_industries:block/martian_ancient_arch_96",
+      "y": 180
+    },
+    "facing=west,form=96": {
+      "model": "astral_industries:block/martian_ancient_arch_96",
+      "y": 270
+    },
+    "facing=north,form=97": {
+      "model": "astral_industries:block/martian_ancient_arch_97"
+    },
+    "facing=east,form=97": {
+      "model": "astral_industries:block/martian_ancient_arch_97",
+      "y": 90
+    },
+    "facing=south,form=97": {
+      "model": "astral_industries:block/martian_ancient_arch_97",
+      "y": 180
+    },
+    "facing=west,form=97": {
+      "model": "astral_industries:block/martian_ancient_arch_97",
+      "y": 270
+    },
+    "facing=north,form=98": {
+      "model": "astral_industries:block/martian_ancient_arch_98"
+    },
+    "facing=east,form=98": {
+      "model": "astral_industries:block/martian_ancient_arch_98",
+      "y": 90
+    },
+    "facing=south,form=98": {
+      "model": "astral_industries:block/martian_ancient_arch_98",
+      "y": 180
+    },
+    "facing=west,form=98": {
+      "model": "astral_industries:block/martian_ancient_arch_98",
+      "y": 270
+    },
+    "facing=north,form=99": {
+      "model": "astral_industries:block/martian_ancient_arch_99"
+    },
+    "facing=east,form=99": {
+      "model": "astral_industries:block/martian_ancient_arch_99",
+      "y": 90
+    },
+    "facing=south,form=99": {
+      "model": "astral_industries:block/martian_ancient_arch_99",
+      "y": 180
+    },
+    "facing=west,form=99": {
+      "model": "astral_industries:block/martian_ancient_arch_99",
+      "y": 270
+    },
+    "facing=north,form=100": {
+      "model": "astral_industries:block/martian_ancient_arch_100"
+    },
+    "facing=east,form=100": {
+      "model": "astral_industries:block/martian_ancient_arch_100",
+      "y": 90
+    },
+    "facing=south,form=100": {
+      "model": "astral_industries:block/martian_ancient_arch_100",
+      "y": 180
+    },
+    "facing=west,form=100": {
+      "model": "astral_industries:block/martian_ancient_arch_100",
+      "y": 270
+    },
+    "facing=north,form=101": {
+      "model": "astral_industries:block/martian_ancient_arch_101"
+    },
+    "facing=east,form=101": {
+      "model": "astral_industries:block/martian_ancient_arch_101",
+      "y": 90
+    },
+    "facing=south,form=101": {
+      "model": "astral_industries:block/martian_ancient_arch_101",
+      "y": 180
+    },
+    "facing=west,form=101": {
+      "model": "astral_industries:block/martian_ancient_arch_101",
+      "y": 270
+    },
+    "facing=north,form=102": {
+      "model": "astral_industries:block/martian_ancient_arch_102"
+    },
+    "facing=east,form=102": {
+      "model": "astral_industries:block/martian_ancient_arch_102",
+      "y": 90
+    },
+    "facing=south,form=102": {
+      "model": "astral_industries:block/martian_ancient_arch_102",
+      "y": 180
+    },
+    "facing=west,form=102": {
+      "model": "astral_industries:block/martian_ancient_arch_102",
+      "y": 270
+    },
+    "facing=north,form=103": {
+      "model": "astral_industries:block/martian_ancient_arch_103"
+    },
+    "facing=east,form=103": {
+      "model": "astral_industries:block/martian_ancient_arch_103",
+      "y": 90
+    },
+    "facing=south,form=103": {
+      "model": "astral_industries:block/martian_ancient_arch_103",
+      "y": 180
+    },
+    "facing=west,form=103": {
+      "model": "astral_industries:block/martian_ancient_arch_103",
+      "y": 270
+    },
+    "facing=north,form=104": {
+      "model": "astral_industries:block/martian_ancient_arch_104"
+    },
+    "facing=east,form=104": {
+      "model": "astral_industries:block/martian_ancient_arch_104",
+      "y": 90
+    },
+    "facing=south,form=104": {
+      "model": "astral_industries:block/martian_ancient_arch_104",
+      "y": 180
+    },
+    "facing=west,form=104": {
+      "model": "astral_industries:block/martian_ancient_arch_104",
+      "y": 270
+    },
+    "facing=north,form=105": {
+      "model": "astral_industries:block/martian_ancient_arch_105"
+    },
+    "facing=east,form=105": {
+      "model": "astral_industries:block/martian_ancient_arch_105",
+      "y": 90
+    },
+    "facing=south,form=105": {
+      "model": "astral_industries:block/martian_ancient_arch_105",
+      "y": 180
+    },
+    "facing=west,form=105": {
+      "model": "astral_industries:block/martian_ancient_arch_105",
+      "y": 270
+    },
+    "facing=north,form=106": {
+      "model": "astral_industries:block/martian_ancient_arch_106"
+    },
+    "facing=east,form=106": {
+      "model": "astral_industries:block/martian_ancient_arch_106",
+      "y": 90
+    },
+    "facing=south,form=106": {
+      "model": "astral_industries:block/martian_ancient_arch_106",
+      "y": 180
+    },
+    "facing=west,form=106": {
+      "model": "astral_industries:block/martian_ancient_arch_106",
+      "y": 270
+    },
+    "facing=north,form=107": {
+      "model": "astral_industries:block/martian_ancient_arch_107"
+    },
+    "facing=east,form=107": {
+      "model": "astral_industries:block/martian_ancient_arch_107",
+      "y": 90
+    },
+    "facing=south,form=107": {
+      "model": "astral_industries:block/martian_ancient_arch_107",
+      "y": 180
+    },
+    "facing=west,form=107": {
+      "model": "astral_industries:block/martian_ancient_arch_107",
+      "y": 270
+    },
+    "facing=north,form=108": {
+      "model": "astral_industries:block/martian_ancient_arch_108"
+    },
+    "facing=east,form=108": {
+      "model": "astral_industries:block/martian_ancient_arch_108",
+      "y": 90
+    },
+    "facing=south,form=108": {
+      "model": "astral_industries:block/martian_ancient_arch_108",
+      "y": 180
+    },
+    "facing=west,form=108": {
+      "model": "astral_industries:block/martian_ancient_arch_108",
+      "y": 270
+    },
+    "facing=north,form=109": {
+      "model": "astral_industries:block/martian_ancient_arch_109"
+    },
+    "facing=east,form=109": {
+      "model": "astral_industries:block/martian_ancient_arch_109",
+      "y": 90
+    },
+    "facing=south,form=109": {
+      "model": "astral_industries:block/martian_ancient_arch_109",
+      "y": 180
+    },
+    "facing=west,form=109": {
+      "model": "astral_industries:block/martian_ancient_arch_109",
+      "y": 270
+    },
+    "facing=north,form=110": {
+      "model": "astral_industries:block/martian_ancient_arch_110"
+    },
+    "facing=east,form=110": {
+      "model": "astral_industries:block/martian_ancient_arch_110",
+      "y": 90
+    },
+    "facing=south,form=110": {
+      "model": "astral_industries:block/martian_ancient_arch_110",
+      "y": 180
+    },
+    "facing=west,form=110": {
+      "model": "astral_industries:block/martian_ancient_arch_110",
+      "y": 270
+    },
+    "facing=north,form=111": {
+      "model": "astral_industries:block/martian_ancient_arch_111"
+    },
+    "facing=east,form=111": {
+      "model": "astral_industries:block/martian_ancient_arch_111",
+      "y": 90
+    },
+    "facing=south,form=111": {
+      "model": "astral_industries:block/martian_ancient_arch_111",
+      "y": 180
+    },
+    "facing=west,form=111": {
+      "model": "astral_industries:block/martian_ancient_arch_111",
+      "y": 270
+    },
+    "facing=north,form=112": {
+      "model": "astral_industries:block/martian_ancient_arch_112"
+    },
+    "facing=east,form=112": {
+      "model": "astral_industries:block/martian_ancient_arch_112",
+      "y": 90
+    },
+    "facing=south,form=112": {
+      "model": "astral_industries:block/martian_ancient_arch_112",
+      "y": 180
+    },
+    "facing=west,form=112": {
+      "model": "astral_industries:block/martian_ancient_arch_112",
+      "y": 270
+    },
+    "facing=north,form=113": {
+      "model": "astral_industries:block/martian_ancient_arch_113"
+    },
+    "facing=east,form=113": {
+      "model": "astral_industries:block/martian_ancient_arch_113",
+      "y": 90
+    },
+    "facing=south,form=113": {
+      "model": "astral_industries:block/martian_ancient_arch_113",
+      "y": 180
+    },
+    "facing=west,form=113": {
+      "model": "astral_industries:block/martian_ancient_arch_113",
+      "y": 270
+    },
+    "facing=north,form=114": {
+      "model": "astral_industries:block/martian_ancient_arch_114"
+    },
+    "facing=east,form=114": {
+      "model": "astral_industries:block/martian_ancient_arch_114",
+      "y": 90
+    },
+    "facing=south,form=114": {
+      "model": "astral_industries:block/martian_ancient_arch_114",
+      "y": 180
+    },
+    "facing=west,form=114": {
+      "model": "astral_industries:block/martian_ancient_arch_114",
+      "y": 270
+    },
+    "facing=north,form=115": {
+      "model": "astral_industries:block/martian_ancient_arch_115"
+    },
+    "facing=east,form=115": {
+      "model": "astral_industries:block/martian_ancient_arch_115",
+      "y": 90
+    },
+    "facing=south,form=115": {
+      "model": "astral_industries:block/martian_ancient_arch_115",
+      "y": 180
+    },
+    "facing=west,form=115": {
+      "model": "astral_industries:block/martian_ancient_arch_115",
+      "y": 270
+    },
+    "facing=north,form=116": {
+      "model": "astral_industries:block/martian_ancient_arch_116"
+    },
+    "facing=east,form=116": {
+      "model": "astral_industries:block/martian_ancient_arch_116",
+      "y": 90
+    },
+    "facing=south,form=116": {
+      "model": "astral_industries:block/martian_ancient_arch_116",
+      "y": 180
+    },
+    "facing=west,form=116": {
+      "model": "astral_industries:block/martian_ancient_arch_116",
+      "y": 270
+    },
+    "facing=north,form=117": {
+      "model": "astral_industries:block/martian_ancient_arch_117"
+    },
+    "facing=east,form=117": {
+      "model": "astral_industries:block/martian_ancient_arch_117",
+      "y": 90
+    },
+    "facing=south,form=117": {
+      "model": "astral_industries:block/martian_ancient_arch_117",
+      "y": 180
+    },
+    "facing=west,form=117": {
+      "model": "astral_industries:block/martian_ancient_arch_117",
+      "y": 270
+    },
+    "facing=north,form=118": {
+      "model": "astral_industries:block/martian_ancient_arch_118"
+    },
+    "facing=east,form=118": {
+      "model": "astral_industries:block/martian_ancient_arch_118",
+      "y": 90
+    },
+    "facing=south,form=118": {
+      "model": "astral_industries:block/martian_ancient_arch_118",
+      "y": 180
+    },
+    "facing=west,form=118": {
+      "model": "astral_industries:block/martian_ancient_arch_118",
+      "y": 270
+    },
+    "facing=north,form=119": {
+      "model": "astral_industries:block/martian_ancient_arch_119"
+    },
+    "facing=east,form=119": {
+      "model": "astral_industries:block/martian_ancient_arch_119",
+      "y": 90
+    },
+    "facing=south,form=119": {
+      "model": "astral_industries:block/martian_ancient_arch_119",
+      "y": 180
+    },
+    "facing=west,form=119": {
+      "model": "astral_industries:block/martian_ancient_arch_119",
+      "y": 270
+    },
+    "facing=north,form=120": {
+      "model": "astral_industries:block/martian_ancient_arch_120"
+    },
+    "facing=east,form=120": {
+      "model": "astral_industries:block/martian_ancient_arch_120",
+      "y": 90
+    },
+    "facing=south,form=120": {
+      "model": "astral_industries:block/martian_ancient_arch_120",
+      "y": 180
+    },
+    "facing=west,form=120": {
+      "model": "astral_industries:block/martian_ancient_arch_120",
+      "y": 270
+    },
+    "facing=north,form=121": {
+      "model": "astral_industries:block/martian_ancient_arch_121"
+    },
+    "facing=east,form=121": {
+      "model": "astral_industries:block/martian_ancient_arch_121",
+      "y": 90
+    },
+    "facing=south,form=121": {
+      "model": "astral_industries:block/martian_ancient_arch_121",
+      "y": 180
+    },
+    "facing=west,form=121": {
+      "model": "astral_industries:block/martian_ancient_arch_121",
+      "y": 270
+    },
+    "facing=north,form=122": {
+      "model": "astral_industries:block/martian_ancient_arch_122"
+    },
+    "facing=east,form=122": {
+      "model": "astral_industries:block/martian_ancient_arch_122",
+      "y": 90
+    },
+    "facing=south,form=122": {
+      "model": "astral_industries:block/martian_ancient_arch_122",
+      "y": 180
+    },
+    "facing=west,form=122": {
+      "model": "astral_industries:block/martian_ancient_arch_122",
+      "y": 270
+    },
+    "facing=north,form=123": {
+      "model": "astral_industries:block/martian_ancient_arch_123"
+    },
+    "facing=east,form=123": {
+      "model": "astral_industries:block/martian_ancient_arch_123",
+      "y": 90
+    },
+    "facing=south,form=123": {
+      "model": "astral_industries:block/martian_ancient_arch_123",
+      "y": 180
+    },
+    "facing=west,form=123": {
+      "model": "astral_industries:block/martian_ancient_arch_123",
+      "y": 270
+    },
+    "facing=north,form=124": {
+      "model": "astral_industries:block/martian_ancient_arch_124"
+    },
+    "facing=east,form=124": {
+      "model": "astral_industries:block/martian_ancient_arch_124",
+      "y": 90
+    },
+    "facing=south,form=124": {
+      "model": "astral_industries:block/martian_ancient_arch_124",
+      "y": 180
+    },
+    "facing=west,form=124": {
+      "model": "astral_industries:block/martian_ancient_arch_124",
+      "y": 270
+    },
+    "facing=north,form=125": {
+      "model": "astral_industries:block/martian_ancient_arch_125"
+    },
+    "facing=east,form=125": {
+      "model": "astral_industries:block/martian_ancient_arch_125",
+      "y": 90
+    },
+    "facing=south,form=125": {
+      "model": "astral_industries:block/martian_ancient_arch_125",
+      "y": 180
+    },
+    "facing=west,form=125": {
+      "model": "astral_industries:block/martian_ancient_arch_125",
+      "y": 270
+    },
+    "facing=north,form=126": {
+      "model": "astral_industries:block/martian_ancient_arch_126"
+    },
+    "facing=east,form=126": {
+      "model": "astral_industries:block/martian_ancient_arch_126",
+      "y": 90
+    },
+    "facing=south,form=126": {
+      "model": "astral_industries:block/martian_ancient_arch_126",
+      "y": 180
+    },
+    "facing=west,form=126": {
+      "model": "astral_industries:block/martian_ancient_arch_126",
+      "y": 270
+    },
+    "facing=north,form=127": {
+      "model": "astral_industries:block/martian_ancient_arch_127"
+    },
+    "facing=east,form=127": {
+      "model": "astral_industries:block/martian_ancient_arch_127",
+      "y": 90
+    },
+    "facing=south,form=127": {
+      "model": "astral_industries:block/martian_ancient_arch_127",
+      "y": 180
+    },
+    "facing=west,form=127": {
+      "model": "astral_industries:block/martian_ancient_arch_127",
+      "y": 270
+    },
+    "facing=north,form=128": {
+      "model": "astral_industries:block/martian_ancient_arch_128"
+    },
+    "facing=east,form=128": {
+      "model": "astral_industries:block/martian_ancient_arch_128",
+      "y": 90
+    },
+    "facing=south,form=128": {
+      "model": "astral_industries:block/martian_ancient_arch_128",
+      "y": 180
+    },
+    "facing=west,form=128": {
+      "model": "astral_industries:block/martian_ancient_arch_128",
+      "y": 270
+    },
+    "facing=north,form=129": {
+      "model": "astral_industries:block/martian_ancient_arch_129"
+    },
+    "facing=east,form=129": {
+      "model": "astral_industries:block/martian_ancient_arch_129",
+      "y": 90
+    },
+    "facing=south,form=129": {
+      "model": "astral_industries:block/martian_ancient_arch_129",
+      "y": 180
+    },
+    "facing=west,form=129": {
+      "model": "astral_industries:block/martian_ancient_arch_129",
+      "y": 270
+    },
+    "facing=north,form=130": {
+      "model": "astral_industries:block/martian_ancient_arch_130"
+    },
+    "facing=east,form=130": {
+      "model": "astral_industries:block/martian_ancient_arch_130",
+      "y": 90
+    },
+    "facing=south,form=130": {
+      "model": "astral_industries:block/martian_ancient_arch_130",
+      "y": 180
+    },
+    "facing=west,form=130": {
+      "model": "astral_industries:block/martian_ancient_arch_130",
+      "y": 270
+    },
+    "facing=north,form=131": {
+      "model": "astral_industries:block/martian_ancient_arch_131"
+    },
+    "facing=east,form=131": {
+      "model": "astral_industries:block/martian_ancient_arch_131",
+      "y": 90
+    },
+    "facing=south,form=131": {
+      "model": "astral_industries:block/martian_ancient_arch_131",
+      "y": 180
+    },
+    "facing=west,form=131": {
+      "model": "astral_industries:block/martian_ancient_arch_131",
+      "y": 270
+    },
+    "facing=north,form=132": {
+      "model": "astral_industries:block/martian_ancient_arch_132"
+    },
+    "facing=east,form=132": {
+      "model": "astral_industries:block/martian_ancient_arch_132",
+      "y": 90
+    },
+    "facing=south,form=132": {
+      "model": "astral_industries:block/martian_ancient_arch_132",
+      "y": 180
+    },
+    "facing=west,form=132": {
+      "model": "astral_industries:block/martian_ancient_arch_132",
+      "y": 270
+    },
+    "facing=north,form=133": {
+      "model": "astral_industries:block/martian_ancient_arch_133"
+    },
+    "facing=east,form=133": {
+      "model": "astral_industries:block/martian_ancient_arch_133",
+      "y": 90
+    },
+    "facing=south,form=133": {
+      "model": "astral_industries:block/martian_ancient_arch_133",
+      "y": 180
+    },
+    "facing=west,form=133": {
+      "model": "astral_industries:block/martian_ancient_arch_133",
+      "y": 270
+    },
+    "facing=north,form=134": {
+      "model": "astral_industries:block/martian_ancient_arch_134"
+    },
+    "facing=east,form=134": {
+      "model": "astral_industries:block/martian_ancient_arch_134",
+      "y": 90
+    },
+    "facing=south,form=134": {
+      "model": "astral_industries:block/martian_ancient_arch_134",
+      "y": 180
+    },
+    "facing=west,form=134": {
+      "model": "astral_industries:block/martian_ancient_arch_134",
+      "y": 270
+    },
+    "facing=north,form=135": {
+      "model": "astral_industries:block/martian_ancient_arch_135"
+    },
+    "facing=east,form=135": {
+      "model": "astral_industries:block/martian_ancient_arch_135",
+      "y": 90
+    },
+    "facing=south,form=135": {
+      "model": "astral_industries:block/martian_ancient_arch_135",
+      "y": 180
+    },
+    "facing=west,form=135": {
+      "model": "astral_industries:block/martian_ancient_arch_135",
+      "y": 270
+    },
+    "facing=north,form=136": {
+      "model": "astral_industries:block/martian_ancient_arch_136"
+    },
+    "facing=east,form=136": {
+      "model": "astral_industries:block/martian_ancient_arch_136",
+      "y": 90
+    },
+    "facing=south,form=136": {
+      "model": "astral_industries:block/martian_ancient_arch_136",
+      "y": 180
+    },
+    "facing=west,form=136": {
+      "model": "astral_industries:block/martian_ancient_arch_136",
+      "y": 270
+    },
+    "facing=north,form=137": {
+      "model": "astral_industries:block/martian_ancient_arch_137"
+    },
+    "facing=east,form=137": {
+      "model": "astral_industries:block/martian_ancient_arch_137",
+      "y": 90
+    },
+    "facing=south,form=137": {
+      "model": "astral_industries:block/martian_ancient_arch_137",
+      "y": 180
+    },
+    "facing=west,form=137": {
+      "model": "astral_industries:block/martian_ancient_arch_137",
+      "y": 270
+    },
+    "facing=north,form=138": {
+      "model": "astral_industries:block/martian_ancient_arch_138"
+    },
+    "facing=east,form=138": {
+      "model": "astral_industries:block/martian_ancient_arch_138",
+      "y": 90
+    },
+    "facing=south,form=138": {
+      "model": "astral_industries:block/martian_ancient_arch_138",
+      "y": 180
+    },
+    "facing=west,form=138": {
+      "model": "astral_industries:block/martian_ancient_arch_138",
+      "y": 270
+    },
+    "facing=north,form=139": {
+      "model": "astral_industries:block/martian_ancient_arch_139"
+    },
+    "facing=east,form=139": {
+      "model": "astral_industries:block/martian_ancient_arch_139",
+      "y": 90
+    },
+    "facing=south,form=139": {
+      "model": "astral_industries:block/martian_ancient_arch_139",
+      "y": 180
+    },
+    "facing=west,form=139": {
+      "model": "astral_industries:block/martian_ancient_arch_139",
+      "y": 270
+    },
+    "facing=north,form=140": {
+      "model": "astral_industries:block/martian_ancient_arch_140"
+    },
+    "facing=east,form=140": {
+      "model": "astral_industries:block/martian_ancient_arch_140",
+      "y": 90
+    },
+    "facing=south,form=140": {
+      "model": "astral_industries:block/martian_ancient_arch_140",
+      "y": 180
+    },
+    "facing=west,form=140": {
+      "model": "astral_industries:block/martian_ancient_arch_140",
+      "y": 270
+    },
+    "facing=north,form=141": {
+      "model": "astral_industries:block/martian_ancient_arch_141"
+    },
+    "facing=east,form=141": {
+      "model": "astral_industries:block/martian_ancient_arch_141",
+      "y": 90
+    },
+    "facing=south,form=141": {
+      "model": "astral_industries:block/martian_ancient_arch_141",
+      "y": 180
+    },
+    "facing=west,form=141": {
+      "model": "astral_industries:block/martian_ancient_arch_141",
+      "y": 270
+    },
+    "facing=north,form=142": {
+      "model": "astral_industries:block/martian_ancient_arch_142"
+    },
+    "facing=east,form=142": {
+      "model": "astral_industries:block/martian_ancient_arch_142",
+      "y": 90
+    },
+    "facing=south,form=142": {
+      "model": "astral_industries:block/martian_ancient_arch_142",
+      "y": 180
+    },
+    "facing=west,form=142": {
+      "model": "astral_industries:block/martian_ancient_arch_142",
+      "y": 270
+    },
+    "facing=north,form=143": {
+      "model": "astral_industries:block/martian_ancient_arch_143"
+    },
+    "facing=east,form=143": {
+      "model": "astral_industries:block/martian_ancient_arch_143",
+      "y": 90
+    },
+    "facing=south,form=143": {
+      "model": "astral_industries:block/martian_ancient_arch_143",
+      "y": 180
+    },
+    "facing=west,form=143": {
+      "model": "astral_industries:block/martian_ancient_arch_143",
+      "y": 270
+    },
+    "facing=north,form=144": {
+      "model": "astral_industries:block/martian_ancient_arch_144"
+    },
+    "facing=east,form=144": {
+      "model": "astral_industries:block/martian_ancient_arch_144",
+      "y": 90
+    },
+    "facing=south,form=144": {
+      "model": "astral_industries:block/martian_ancient_arch_144",
+      "y": 180
+    },
+    "facing=west,form=144": {
+      "model": "astral_industries:block/martian_ancient_arch_144",
+      "y": 270
+    },
+    "facing=north,form=145": {
+      "model": "astral_industries:block/martian_ancient_arch_145"
+    },
+    "facing=east,form=145": {
+      "model": "astral_industries:block/martian_ancient_arch_145",
+      "y": 90
+    },
+    "facing=south,form=145": {
+      "model": "astral_industries:block/martian_ancient_arch_145",
+      "y": 180
+    },
+    "facing=west,form=145": {
+      "model": "astral_industries:block/martian_ancient_arch_145",
+      "y": 270
+    },
+    "facing=north,form=146": {
+      "model": "astral_industries:block/martian_ancient_arch_146"
+    },
+    "facing=east,form=146": {
+      "model": "astral_industries:block/martian_ancient_arch_146",
+      "y": 90
+    },
+    "facing=south,form=146": {
+      "model": "astral_industries:block/martian_ancient_arch_146",
+      "y": 180
+    },
+    "facing=west,form=146": {
+      "model": "astral_industries:block/martian_ancient_arch_146",
+      "y": 270
+    },
+    "facing=north,form=147": {
+      "model": "astral_industries:block/martian_ancient_arch_147"
+    },
+    "facing=east,form=147": {
+      "model": "astral_industries:block/martian_ancient_arch_147",
+      "y": 90
+    },
+    "facing=south,form=147": {
+      "model": "astral_industries:block/martian_ancient_arch_147",
+      "y": 180
+    },
+    "facing=west,form=147": {
+      "model": "astral_industries:block/martian_ancient_arch_147",
+      "y": 270
+    },
+    "facing=north,form=148": {
+      "model": "astral_industries:block/martian_ancient_arch_148"
+    },
+    "facing=east,form=148": {
+      "model": "astral_industries:block/martian_ancient_arch_148",
+      "y": 90
+    },
+    "facing=south,form=148": {
+      "model": "astral_industries:block/martian_ancient_arch_148",
+      "y": 180
+    },
+    "facing=west,form=148": {
+      "model": "astral_industries:block/martian_ancient_arch_148",
+      "y": 270
+    },
+    "facing=north,form=149": {
+      "model": "astral_industries:block/martian_ancient_arch_149"
+    },
+    "facing=east,form=149": {
+      "model": "astral_industries:block/martian_ancient_arch_149",
+      "y": 90
+    },
+    "facing=south,form=149": {
+      "model": "astral_industries:block/martian_ancient_arch_149",
+      "y": 180
+    },
+    "facing=west,form=149": {
+      "model": "astral_industries:block/martian_ancient_arch_149",
+      "y": 270
+    },
+    "facing=north,form=150": {
+      "model": "astral_industries:block/martian_ancient_arch_150"
+    },
+    "facing=east,form=150": {
+      "model": "astral_industries:block/martian_ancient_arch_150",
+      "y": 90
+    },
+    "facing=south,form=150": {
+      "model": "astral_industries:block/martian_ancient_arch_150",
+      "y": 180
+    },
+    "facing=west,form=150": {
+      "model": "astral_industries:block/martian_ancient_arch_150",
+      "y": 270
+    },
+    "facing=north,form=151": {
+      "model": "astral_industries:block/martian_ancient_arch_151"
+    },
+    "facing=east,form=151": {
+      "model": "astral_industries:block/martian_ancient_arch_151",
+      "y": 90
+    },
+    "facing=south,form=151": {
+      "model": "astral_industries:block/martian_ancient_arch_151",
+      "y": 180
+    },
+    "facing=west,form=151": {
+      "model": "astral_industries:block/martian_ancient_arch_151",
+      "y": 270
+    },
+    "facing=north,form=152": {
+      "model": "astral_industries:block/martian_ancient_arch_152"
+    },
+    "facing=east,form=152": {
+      "model": "astral_industries:block/martian_ancient_arch_152",
+      "y": 90
+    },
+    "facing=south,form=152": {
+      "model": "astral_industries:block/martian_ancient_arch_152",
+      "y": 180
+    },
+    "facing=west,form=152": {
+      "model": "astral_industries:block/martian_ancient_arch_152",
+      "y": 270
+    },
+    "facing=north,form=153": {
+      "model": "astral_industries:block/martian_ancient_arch_153"
+    },
+    "facing=east,form=153": {
+      "model": "astral_industries:block/martian_ancient_arch_153",
+      "y": 90
+    },
+    "facing=south,form=153": {
+      "model": "astral_industries:block/martian_ancient_arch_153",
+      "y": 180
+    },
+    "facing=west,form=153": {
+      "model": "astral_industries:block/martian_ancient_arch_153",
+      "y": 270
+    },
+    "facing=north,form=154": {
+      "model": "astral_industries:block/martian_ancient_arch_154"
+    },
+    "facing=east,form=154": {
+      "model": "astral_industries:block/martian_ancient_arch_154",
+      "y": 90
+    },
+    "facing=south,form=154": {
+      "model": "astral_industries:block/martian_ancient_arch_154",
+      "y": 180
+    },
+    "facing=west,form=154": {
+      "model": "astral_industries:block/martian_ancient_arch_154",
+      "y": 270
+    },
+    "facing=north,form=155": {
+      "model": "astral_industries:block/martian_ancient_arch_155"
+    },
+    "facing=east,form=155": {
+      "model": "astral_industries:block/martian_ancient_arch_155",
+      "y": 90
+    },
+    "facing=south,form=155": {
+      "model": "astral_industries:block/martian_ancient_arch_155",
+      "y": 180
+    },
+    "facing=west,form=155": {
+      "model": "astral_industries:block/martian_ancient_arch_155",
+      "y": 270
+    },
+    "facing=north,form=156": {
+      "model": "astral_industries:block/martian_ancient_arch_156"
+    },
+    "facing=east,form=156": {
+      "model": "astral_industries:block/martian_ancient_arch_156",
+      "y": 90
+    },
+    "facing=south,form=156": {
+      "model": "astral_industries:block/martian_ancient_arch_156",
+      "y": 180
+    },
+    "facing=west,form=156": {
+      "model": "astral_industries:block/martian_ancient_arch_156",
+      "y": 270
+    },
+    "facing=north,form=157": {
+      "model": "astral_industries:block/martian_ancient_arch_157"
+    },
+    "facing=east,form=157": {
+      "model": "astral_industries:block/martian_ancient_arch_157",
+      "y": 90
+    },
+    "facing=south,form=157": {
+      "model": "astral_industries:block/martian_ancient_arch_157",
+      "y": 180
+    },
+    "facing=west,form=157": {
+      "model": "astral_industries:block/martian_ancient_arch_157",
+      "y": 270
+    },
+    "facing=north,form=158": {
+      "model": "astral_industries:block/martian_ancient_arch_158"
+    },
+    "facing=east,form=158": {
+      "model": "astral_industries:block/martian_ancient_arch_158",
+      "y": 90
+    },
+    "facing=south,form=158": {
+      "model": "astral_industries:block/martian_ancient_arch_158",
+      "y": 180
+    },
+    "facing=west,form=158": {
+      "model": "astral_industries:block/martian_ancient_arch_158",
+      "y": 270
+    },
+    "facing=north,form=159": {
+      "model": "astral_industries:block/martian_ancient_arch_159"
+    },
+    "facing=east,form=159": {
+      "model": "astral_industries:block/martian_ancient_arch_159",
+      "y": 90
+    },
+    "facing=south,form=159": {
+      "model": "astral_industries:block/martian_ancient_arch_159",
+      "y": 180
+    },
+    "facing=west,form=159": {
+      "model": "astral_industries:block/martian_ancient_arch_159",
+      "y": 270
+    },
+    "facing=north,form=160": {
+      "model": "astral_industries:block/martian_ancient_arch_160"
+    },
+    "facing=east,form=160": {
+      "model": "astral_industries:block/martian_ancient_arch_160",
+      "y": 90
+    },
+    "facing=south,form=160": {
+      "model": "astral_industries:block/martian_ancient_arch_160",
+      "y": 180
+    },
+    "facing=west,form=160": {
+      "model": "astral_industries:block/martian_ancient_arch_160",
+      "y": 270
+    },
+    "facing=north,form=161": {
+      "model": "astral_industries:block/martian_ancient_arch_161"
+    },
+    "facing=east,form=161": {
+      "model": "astral_industries:block/martian_ancient_arch_161",
+      "y": 90
+    },
+    "facing=south,form=161": {
+      "model": "astral_industries:block/martian_ancient_arch_161",
+      "y": 180
+    },
+    "facing=west,form=161": {
+      "model": "astral_industries:block/martian_ancient_arch_161",
+      "y": 270
+    },
+    "facing=north,form=162": {
+      "model": "astral_industries:block/martian_ancient_arch_162"
+    },
+    "facing=east,form=162": {
+      "model": "astral_industries:block/martian_ancient_arch_162",
+      "y": 90
+    },
+    "facing=south,form=162": {
+      "model": "astral_industries:block/martian_ancient_arch_162",
+      "y": 180
+    },
+    "facing=west,form=162": {
+      "model": "astral_industries:block/martian_ancient_arch_162",
+      "y": 270
+    },
+    "facing=north,form=163": {
+      "model": "astral_industries:block/martian_ancient_arch_163"
+    },
+    "facing=east,form=163": {
+      "model": "astral_industries:block/martian_ancient_arch_163",
+      "y": 90
+    },
+    "facing=south,form=163": {
+      "model": "astral_industries:block/martian_ancient_arch_163",
+      "y": 180
+    },
+    "facing=west,form=163": {
+      "model": "astral_industries:block/martian_ancient_arch_163",
+      "y": 270
+    },
+    "facing=north,form=164": {
+      "model": "astral_industries:block/martian_ancient_arch_164"
+    },
+    "facing=east,form=164": {
+      "model": "astral_industries:block/martian_ancient_arch_164",
+      "y": 90
+    },
+    "facing=south,form=164": {
+      "model": "astral_industries:block/martian_ancient_arch_164",
+      "y": 180
+    },
+    "facing=west,form=164": {
+      "model": "astral_industries:block/martian_ancient_arch_164",
+      "y": 270
+    },
+    "facing=north,form=165": {
+      "model": "astral_industries:block/martian_ancient_arch_165"
+    },
+    "facing=east,form=165": {
+      "model": "astral_industries:block/martian_ancient_arch_165",
+      "y": 90
+    },
+    "facing=south,form=165": {
+      "model": "astral_industries:block/martian_ancient_arch_165",
+      "y": 180
+    },
+    "facing=west,form=165": {
+      "model": "astral_industries:block/martian_ancient_arch_165",
+      "y": 270
+    },
+    "facing=north,form=166": {
+      "model": "astral_industries:block/martian_ancient_arch_166"
+    },
+    "facing=east,form=166": {
+      "model": "astral_industries:block/martian_ancient_arch_166",
+      "y": 90
+    },
+    "facing=south,form=166": {
+      "model": "astral_industries:block/martian_ancient_arch_166",
+      "y": 180
+    },
+    "facing=west,form=166": {
+      "model": "astral_industries:block/martian_ancient_arch_166",
+      "y": 270
+    },
+    "facing=north,form=167": {
+      "model": "astral_industries:block/martian_ancient_arch_167"
+    },
+    "facing=east,form=167": {
+      "model": "astral_industries:block/martian_ancient_arch_167",
+      "y": 90
+    },
+    "facing=south,form=167": {
+      "model": "astral_industries:block/martian_ancient_arch_167",
+      "y": 180
+    },
+    "facing=west,form=167": {
+      "model": "astral_industries:block/martian_ancient_arch_167",
+      "y": 270
+    },
+    "facing=north,form=168": {
+      "model": "astral_industries:block/martian_ancient_arch_168"
+    },
+    "facing=east,form=168": {
+      "model": "astral_industries:block/martian_ancient_arch_168",
+      "y": 90
+    },
+    "facing=south,form=168": {
+      "model": "astral_industries:block/martian_ancient_arch_168",
+      "y": 180
+    },
+    "facing=west,form=168": {
+      "model": "astral_industries:block/martian_ancient_arch_168",
+      "y": 270
+    },
+    "facing=north,form=169": {
+      "model": "astral_industries:block/martian_ancient_arch_169"
+    },
+    "facing=east,form=169": {
+      "model": "astral_industries:block/martian_ancient_arch_169",
+      "y": 90
+    },
+    "facing=south,form=169": {
+      "model": "astral_industries:block/martian_ancient_arch_169",
+      "y": 180
+    },
+    "facing=west,form=169": {
+      "model": "astral_industries:block/martian_ancient_arch_169",
+      "y": 270
+    },
+    "facing=north,form=170": {
+      "model": "astral_industries:block/martian_ancient_arch_170"
+    },
+    "facing=east,form=170": {
+      "model": "astral_industries:block/martian_ancient_arch_170",
+      "y": 90
+    },
+    "facing=south,form=170": {
+      "model": "astral_industries:block/martian_ancient_arch_170",
+      "y": 180
+    },
+    "facing=west,form=170": {
+      "model": "astral_industries:block/martian_ancient_arch_170",
+      "y": 270
+    },
+    "facing=north,form=171": {
+      "model": "astral_industries:block/martian_ancient_arch_171"
+    },
+    "facing=east,form=171": {
+      "model": "astral_industries:block/martian_ancient_arch_171",
+      "y": 90
+    },
+    "facing=south,form=171": {
+      "model": "astral_industries:block/martian_ancient_arch_171",
+      "y": 180
+    },
+    "facing=west,form=171": {
+      "model": "astral_industries:block/martian_ancient_arch_171",
+      "y": 270
+    },
+    "facing=north,form=172": {
+      "model": "astral_industries:block/martian_ancient_arch_172"
+    },
+    "facing=east,form=172": {
+      "model": "astral_industries:block/martian_ancient_arch_172",
+      "y": 90
+    },
+    "facing=south,form=172": {
+      "model": "astral_industries:block/martian_ancient_arch_172",
+      "y": 180
+    },
+    "facing=west,form=172": {
+      "model": "astral_industries:block/martian_ancient_arch_172",
+      "y": 270
+    },
+    "facing=north,form=173": {
+      "model": "astral_industries:block/martian_ancient_arch_173"
+    },
+    "facing=east,form=173": {
+      "model": "astral_industries:block/martian_ancient_arch_173",
+      "y": 90
+    },
+    "facing=south,form=173": {
+      "model": "astral_industries:block/martian_ancient_arch_173",
+      "y": 180
+    },
+    "facing=west,form=173": {
+      "model": "astral_industries:block/martian_ancient_arch_173",
+      "y": 270
+    },
+    "facing=north,form=174": {
+      "model": "astral_industries:block/martian_ancient_arch_174"
+    },
+    "facing=east,form=174": {
+      "model": "astral_industries:block/martian_ancient_arch_174",
+      "y": 90
+    },
+    "facing=south,form=174": {
+      "model": "astral_industries:block/martian_ancient_arch_174",
+      "y": 180
+    },
+    "facing=west,form=174": {
+      "model": "astral_industries:block/martian_ancient_arch_174",
+      "y": 270
+    },
+    "facing=north,form=175": {
+      "model": "astral_industries:block/martian_ancient_arch_175"
+    },
+    "facing=east,form=175": {
+      "model": "astral_industries:block/martian_ancient_arch_175",
+      "y": 90
+    },
+    "facing=south,form=175": {
+      "model": "astral_industries:block/martian_ancient_arch_175",
+      "y": 180
+    },
+    "facing=west,form=175": {
+      "model": "astral_industries:block/martian_ancient_arch_175",
+      "y": 270
+    },
+    "facing=north,form=176": {
+      "model": "astral_industries:block/martian_ancient_arch_176"
+    },
+    "facing=east,form=176": {
+      "model": "astral_industries:block/martian_ancient_arch_176",
+      "y": 90
+    },
+    "facing=south,form=176": {
+      "model": "astral_industries:block/martian_ancient_arch_176",
+      "y": 180
+    },
+    "facing=west,form=176": {
+      "model": "astral_industries:block/martian_ancient_arch_176",
+      "y": 270
+    },
+    "facing=north,form=177": {
+      "model": "astral_industries:block/martian_ancient_arch_177"
+    },
+    "facing=east,form=177": {
+      "model": "astral_industries:block/martian_ancient_arch_177",
+      "y": 90
+    },
+    "facing=south,form=177": {
+      "model": "astral_industries:block/martian_ancient_arch_177",
+      "y": 180
+    },
+    "facing=west,form=177": {
+      "model": "astral_industries:block/martian_ancient_arch_177",
+      "y": 270
+    },
+    "facing=north,form=178": {
+      "model": "astral_industries:block/martian_ancient_arch_178"
+    },
+    "facing=east,form=178": {
+      "model": "astral_industries:block/martian_ancient_arch_178",
+      "y": 90
+    },
+    "facing=south,form=178": {
+      "model": "astral_industries:block/martian_ancient_arch_178",
+      "y": 180
+    },
+    "facing=west,form=178": {
+      "model": "astral_industries:block/martian_ancient_arch_178",
+      "y": 270
+    },
+    "facing=north,form=179": {
+      "model": "astral_industries:block/martian_ancient_arch_179"
+    },
+    "facing=east,form=179": {
+      "model": "astral_industries:block/martian_ancient_arch_179",
+      "y": 90
+    },
+    "facing=south,form=179": {
+      "model": "astral_industries:block/martian_ancient_arch_179",
+      "y": 180
+    },
+    "facing=west,form=179": {
+      "model": "astral_industries:block/martian_ancient_arch_179",
+      "y": 270
+    },
+    "facing=north,form=180": {
+      "model": "astral_industries:block/martian_ancient_arch_180"
+    },
+    "facing=east,form=180": {
+      "model": "astral_industries:block/martian_ancient_arch_180",
+      "y": 90
+    },
+    "facing=south,form=180": {
+      "model": "astral_industries:block/martian_ancient_arch_180",
+      "y": 180
+    },
+    "facing=west,form=180": {
+      "model": "astral_industries:block/martian_ancient_arch_180",
+      "y": 270
+    },
+    "facing=north,form=181": {
+      "model": "astral_industries:block/martian_ancient_arch_181"
+    },
+    "facing=east,form=181": {
+      "model": "astral_industries:block/martian_ancient_arch_181",
+      "y": 90
+    },
+    "facing=south,form=181": {
+      "model": "astral_industries:block/martian_ancient_arch_181",
+      "y": 180
+    },
+    "facing=west,form=181": {
+      "model": "astral_industries:block/martian_ancient_arch_181",
+      "y": 270
+    },
+    "facing=north,form=182": {
+      "model": "astral_industries:block/martian_ancient_arch_182"
+    },
+    "facing=east,form=182": {
+      "model": "astral_industries:block/martian_ancient_arch_182",
+      "y": 90
+    },
+    "facing=south,form=182": {
+      "model": "astral_industries:block/martian_ancient_arch_182",
+      "y": 180
+    },
+    "facing=west,form=182": {
+      "model": "astral_industries:block/martian_ancient_arch_182",
+      "y": 270
+    },
+    "facing=north,form=183": {
+      "model": "astral_industries:block/martian_ancient_arch_183"
+    },
+    "facing=east,form=183": {
+      "model": "astral_industries:block/martian_ancient_arch_183",
+      "y": 90
+    },
+    "facing=south,form=183": {
+      "model": "astral_industries:block/martian_ancient_arch_183",
+      "y": 180
+    },
+    "facing=west,form=183": {
+      "model": "astral_industries:block/martian_ancient_arch_183",
+      "y": 270
+    },
+    "facing=north,form=184": {
+      "model": "astral_industries:block/martian_ancient_arch_184"
+    },
+    "facing=east,form=184": {
+      "model": "astral_industries:block/martian_ancient_arch_184",
+      "y": 90
+    },
+    "facing=south,form=184": {
+      "model": "astral_industries:block/martian_ancient_arch_184",
+      "y": 180
+    },
+    "facing=west,form=184": {
+      "model": "astral_industries:block/martian_ancient_arch_184",
+      "y": 270
+    },
+    "facing=north,form=185": {
+      "model": "astral_industries:block/martian_ancient_arch_185"
+    },
+    "facing=east,form=185": {
+      "model": "astral_industries:block/martian_ancient_arch_185",
+      "y": 90
+    },
+    "facing=south,form=185": {
+      "model": "astral_industries:block/martian_ancient_arch_185",
+      "y": 180
+    },
+    "facing=west,form=185": {
+      "model": "astral_industries:block/martian_ancient_arch_185",
+      "y": 270
+    },
+    "facing=north,form=186": {
+      "model": "astral_industries:block/martian_ancient_arch_186"
+    },
+    "facing=east,form=186": {
+      "model": "astral_industries:block/martian_ancient_arch_186",
+      "y": 90
+    },
+    "facing=south,form=186": {
+      "model": "astral_industries:block/martian_ancient_arch_186",
+      "y": 180
+    },
+    "facing=west,form=186": {
+      "model": "astral_industries:block/martian_ancient_arch_186",
+      "y": 270
+    },
+    "facing=north,form=187": {
+      "model": "astral_industries:block/martian_ancient_arch_187"
+    },
+    "facing=east,form=187": {
+      "model": "astral_industries:block/martian_ancient_arch_187",
+      "y": 90
+    },
+    "facing=south,form=187": {
+      "model": "astral_industries:block/martian_ancient_arch_187",
+      "y": 180
+    },
+    "facing=west,form=187": {
+      "model": "astral_industries:block/martian_ancient_arch_187",
+      "y": 270
+    },
+    "facing=north,form=188": {
+      "model": "astral_industries:block/martian_ancient_arch_188"
+    },
+    "facing=east,form=188": {
+      "model": "astral_industries:block/martian_ancient_arch_188",
+      "y": 90
+    },
+    "facing=south,form=188": {
+      "model": "astral_industries:block/martian_ancient_arch_188",
+      "y": 180
+    },
+    "facing=west,form=188": {
+      "model": "astral_industries:block/martian_ancient_arch_188",
+      "y": 270
+    },
+    "facing=north,form=189": {
+      "model": "astral_industries:block/martian_ancient_arch_189"
+    },
+    "facing=east,form=189": {
+      "model": "astral_industries:block/martian_ancient_arch_189",
+      "y": 90
+    },
+    "facing=south,form=189": {
+      "model": "astral_industries:block/martian_ancient_arch_189",
+      "y": 180
+    },
+    "facing=west,form=189": {
+      "model": "astral_industries:block/martian_ancient_arch_189",
+      "y": 270
+    },
+    "facing=north,form=190": {
+      "model": "astral_industries:block/martian_ancient_arch_190"
+    },
+    "facing=east,form=190": {
+      "model": "astral_industries:block/martian_ancient_arch_190",
+      "y": 90
+    },
+    "facing=south,form=190": {
+      "model": "astral_industries:block/martian_ancient_arch_190",
+      "y": 180
+    },
+    "facing=west,form=190": {
+      "model": "astral_industries:block/martian_ancient_arch_190",
+      "y": 270
+    },
+    "facing=north,form=191": {
+      "model": "astral_industries:block/martian_ancient_arch_191"
+    },
+    "facing=east,form=191": {
+      "model": "astral_industries:block/martian_ancient_arch_191",
+      "y": 90
+    },
+    "facing=south,form=191": {
+      "model": "astral_industries:block/martian_ancient_arch_191",
+      "y": 180
+    },
+    "facing=west,form=191": {
+      "model": "astral_industries:block/martian_ancient_arch_191",
+      "y": 270
+    },
+    "facing=north,form=192": {
+      "model": "astral_industries:block/martian_ancient_arch_192"
+    },
+    "facing=east,form=192": {
+      "model": "astral_industries:block/martian_ancient_arch_192",
+      "y": 90
+    },
+    "facing=south,form=192": {
+      "model": "astral_industries:block/martian_ancient_arch_192",
+      "y": 180
+    },
+    "facing=west,form=192": {
+      "model": "astral_industries:block/martian_ancient_arch_192",
+      "y": 270
+    },
+    "facing=north,form=193": {
+      "model": "astral_industries:block/martian_ancient_arch_193"
+    },
+    "facing=east,form=193": {
+      "model": "astral_industries:block/martian_ancient_arch_193",
+      "y": 90
+    },
+    "facing=south,form=193": {
+      "model": "astral_industries:block/martian_ancient_arch_193",
+      "y": 180
+    },
+    "facing=west,form=193": {
+      "model": "astral_industries:block/martian_ancient_arch_193",
+      "y": 270
+    },
+    "facing=north,form=194": {
+      "model": "astral_industries:block/martian_ancient_arch_194"
+    },
+    "facing=east,form=194": {
+      "model": "astral_industries:block/martian_ancient_arch_194",
+      "y": 90
+    },
+    "facing=south,form=194": {
+      "model": "astral_industries:block/martian_ancient_arch_194",
+      "y": 180
+    },
+    "facing=west,form=194": {
+      "model": "astral_industries:block/martian_ancient_arch_194",
+      "y": 270
+    },
+    "facing=north,form=195": {
+      "model": "astral_industries:block/martian_ancient_arch_195"
+    },
+    "facing=east,form=195": {
+      "model": "astral_industries:block/martian_ancient_arch_195",
+      "y": 90
+    },
+    "facing=south,form=195": {
+      "model": "astral_industries:block/martian_ancient_arch_195",
+      "y": 180
+    },
+    "facing=west,form=195": {
+      "model": "astral_industries:block/martian_ancient_arch_195",
+      "y": 270
+    },
+    "facing=north,form=196": {
+      "model": "astral_industries:block/martian_ancient_arch_196"
+    },
+    "facing=east,form=196": {
+      "model": "astral_industries:block/martian_ancient_arch_196",
+      "y": 90
+    },
+    "facing=south,form=196": {
+      "model": "astral_industries:block/martian_ancient_arch_196",
+      "y": 180
+    },
+    "facing=west,form=196": {
+      "model": "astral_industries:block/martian_ancient_arch_196",
+      "y": 270
+    },
+    "facing=north,form=197": {
+      "model": "astral_industries:block/martian_ancient_arch_197"
+    },
+    "facing=east,form=197": {
+      "model": "astral_industries:block/martian_ancient_arch_197",
+      "y": 90
+    },
+    "facing=south,form=197": {
+      "model": "astral_industries:block/martian_ancient_arch_197",
+      "y": 180
+    },
+    "facing=west,form=197": {
+      "model": "astral_industries:block/martian_ancient_arch_197",
+      "y": 270
+    },
+    "facing=north,form=198": {
+      "model": "astral_industries:block/martian_ancient_arch_198"
+    },
+    "facing=east,form=198": {
+      "model": "astral_industries:block/martian_ancient_arch_198",
+      "y": 90
+    },
+    "facing=south,form=198": {
+      "model": "astral_industries:block/martian_ancient_arch_198",
+      "y": 180
+    },
+    "facing=west,form=198": {
+      "model": "astral_industries:block/martian_ancient_arch_198",
+      "y": 270
+    },
+    "facing=north,form=199": {
+      "model": "astral_industries:block/martian_ancient_arch_199"
+    },
+    "facing=east,form=199": {
+      "model": "astral_industries:block/martian_ancient_arch_199",
+      "y": 90
+    },
+    "facing=south,form=199": {
+      "model": "astral_industries:block/martian_ancient_arch_199",
+      "y": 180
+    },
+    "facing=west,form=199": {
+      "model": "astral_industries:block/martian_ancient_arch_199",
+      "y": 270
+    },
+    "facing=north,form=200": {
+      "model": "astral_industries:block/martian_ancient_arch_200"
+    },
+    "facing=east,form=200": {
+      "model": "astral_industries:block/martian_ancient_arch_200",
+      "y": 90
+    },
+    "facing=south,form=200": {
+      "model": "astral_industries:block/martian_ancient_arch_200",
+      "y": 180
+    },
+    "facing=west,form=200": {
+      "model": "astral_industries:block/martian_ancient_arch_200",
+      "y": 270
+    },
+    "facing=north,form=201": {
+      "model": "astral_industries:block/martian_ancient_arch_201"
+    },
+    "facing=east,form=201": {
+      "model": "astral_industries:block/martian_ancient_arch_201",
+      "y": 90
+    },
+    "facing=south,form=201": {
+      "model": "astral_industries:block/martian_ancient_arch_201",
+      "y": 180
+    },
+    "facing=west,form=201": {
+      "model": "astral_industries:block/martian_ancient_arch_201",
+      "y": 270
+    },
+    "facing=north,form=202": {
+      "model": "astral_industries:block/martian_ancient_arch_202"
+    },
+    "facing=east,form=202": {
+      "model": "astral_industries:block/martian_ancient_arch_202",
+      "y": 90
+    },
+    "facing=south,form=202": {
+      "model": "astral_industries:block/martian_ancient_arch_202",
+      "y": 180
+    },
+    "facing=west,form=202": {
+      "model": "astral_industries:block/martian_ancient_arch_202",
+      "y": 270
+    },
+    "facing=north,form=203": {
+      "model": "astral_industries:block/martian_ancient_arch_203"
+    },
+    "facing=east,form=203": {
+      "model": "astral_industries:block/martian_ancient_arch_203",
+      "y": 90
+    },
+    "facing=south,form=203": {
+      "model": "astral_industries:block/martian_ancient_arch_203",
+      "y": 180
+    },
+    "facing=west,form=203": {
+      "model": "astral_industries:block/martian_ancient_arch_203",
+      "y": 270
+    },
+    "facing=north,form=204": {
+      "model": "astral_industries:block/martian_ancient_arch_204"
+    },
+    "facing=east,form=204": {
+      "model": "astral_industries:block/martian_ancient_arch_204",
+      "y": 90
+    },
+    "facing=south,form=204": {
+      "model": "astral_industries:block/martian_ancient_arch_204",
+      "y": 180
+    },
+    "facing=west,form=204": {
+      "model": "astral_industries:block/martian_ancient_arch_204",
+      "y": 270
+    },
+    "facing=north,form=205": {
+      "model": "astral_industries:block/martian_ancient_arch_205"
+    },
+    "facing=east,form=205": {
+      "model": "astral_industries:block/martian_ancient_arch_205",
+      "y": 90
+    },
+    "facing=south,form=205": {
+      "model": "astral_industries:block/martian_ancient_arch_205",
+      "y": 180
+    },
+    "facing=west,form=205": {
+      "model": "astral_industries:block/martian_ancient_arch_205",
+      "y": 270
+    },
+    "facing=north,form=206": {
+      "model": "astral_industries:block/martian_ancient_arch_206"
+    },
+    "facing=east,form=206": {
+      "model": "astral_industries:block/martian_ancient_arch_206",
+      "y": 90
+    },
+    "facing=south,form=206": {
+      "model": "astral_industries:block/martian_ancient_arch_206",
+      "y": 180
+    },
+    "facing=west,form=206": {
+      "model": "astral_industries:block/martian_ancient_arch_206",
+      "y": 270
+    },
+    "facing=north,form=207": {
+      "model": "astral_industries:block/martian_ancient_arch_207"
+    },
+    "facing=east,form=207": {
+      "model": "astral_industries:block/martian_ancient_arch_207",
+      "y": 90
+    },
+    "facing=south,form=207": {
+      "model": "astral_industries:block/martian_ancient_arch_207",
+      "y": 180
+    },
+    "facing=west,form=207": {
+      "model": "astral_industries:block/martian_ancient_arch_207",
+      "y": 270
+    },
+    "facing=north,form=208": {
+      "model": "astral_industries:block/martian_ancient_arch_208"
+    },
+    "facing=east,form=208": {
+      "model": "astral_industries:block/martian_ancient_arch_208",
+      "y": 90
+    },
+    "facing=south,form=208": {
+      "model": "astral_industries:block/martian_ancient_arch_208",
+      "y": 180
+    },
+    "facing=west,form=208": {
+      "model": "astral_industries:block/martian_ancient_arch_208",
+      "y": 270
+    },
+    "facing=north,form=209": {
+      "model": "astral_industries:block/martian_ancient_arch_209"
+    },
+    "facing=east,form=209": {
+      "model": "astral_industries:block/martian_ancient_arch_209",
+      "y": 90
+    },
+    "facing=south,form=209": {
+      "model": "astral_industries:block/martian_ancient_arch_209",
+      "y": 180
+    },
+    "facing=west,form=209": {
+      "model": "astral_industries:block/martian_ancient_arch_209",
+      "y": 270
+    },
+    "facing=north,form=210": {
+      "model": "astral_industries:block/martian_ancient_arch_210"
+    },
+    "facing=east,form=210": {
+      "model": "astral_industries:block/martian_ancient_arch_210",
+      "y": 90
+    },
+    "facing=south,form=210": {
+      "model": "astral_industries:block/martian_ancient_arch_210",
+      "y": 180
+    },
+    "facing=west,form=210": {
+      "model": "astral_industries:block/martian_ancient_arch_210",
+      "y": 270
+    },
+    "facing=north,form=211": {
+      "model": "astral_industries:block/martian_ancient_arch_211"
+    },
+    "facing=east,form=211": {
+      "model": "astral_industries:block/martian_ancient_arch_211",
+      "y": 90
+    },
+    "facing=south,form=211": {
+      "model": "astral_industries:block/martian_ancient_arch_211",
+      "y": 180
+    },
+    "facing=west,form=211": {
+      "model": "astral_industries:block/martian_ancient_arch_211",
+      "y": 270
+    },
+    "facing=north,form=212": {
+      "model": "astral_industries:block/martian_ancient_arch_212"
+    },
+    "facing=east,form=212": {
+      "model": "astral_industries:block/martian_ancient_arch_212",
+      "y": 90
+    },
+    "facing=south,form=212": {
+      "model": "astral_industries:block/martian_ancient_arch_212",
+      "y": 180
+    },
+    "facing=west,form=212": {
+      "model": "astral_industries:block/martian_ancient_arch_212",
+      "y": 270
+    },
+    "facing=north,form=213": {
+      "model": "astral_industries:block/martian_ancient_arch_213"
+    },
+    "facing=east,form=213": {
+      "model": "astral_industries:block/martian_ancient_arch_213",
+      "y": 90
+    },
+    "facing=south,form=213": {
+      "model": "astral_industries:block/martian_ancient_arch_213",
+      "y": 180
+    },
+    "facing=west,form=213": {
+      "model": "astral_industries:block/martian_ancient_arch_213",
+      "y": 270
+    },
+    "facing=north,form=214": {
+      "model": "astral_industries:block/martian_ancient_arch_214"
+    },
+    "facing=east,form=214": {
+      "model": "astral_industries:block/martian_ancient_arch_214",
+      "y": 90
+    },
+    "facing=south,form=214": {
+      "model": "astral_industries:block/martian_ancient_arch_214",
+      "y": 180
+    },
+    "facing=west,form=214": {
+      "model": "astral_industries:block/martian_ancient_arch_214",
+      "y": 270
+    },
+    "facing=north,form=215": {
+      "model": "astral_industries:block/martian_ancient_arch_215"
+    },
+    "facing=east,form=215": {
+      "model": "astral_industries:block/martian_ancient_arch_215",
+      "y": 90
+    },
+    "facing=south,form=215": {
+      "model": "astral_industries:block/martian_ancient_arch_215",
+      "y": 180
+    },
+    "facing=west,form=215": {
+      "model": "astral_industries:block/martian_ancient_arch_215",
+      "y": 270
+    },
+    "facing=north,form=216": {
+      "model": "astral_industries:block/martian_ancient_arch_216"
+    },
+    "facing=east,form=216": {
+      "model": "astral_industries:block/martian_ancient_arch_216",
+      "y": 90
+    },
+    "facing=south,form=216": {
+      "model": "astral_industries:block/martian_ancient_arch_216",
+      "y": 180
+    },
+    "facing=west,form=216": {
+      "model": "astral_industries:block/martian_ancient_arch_216",
+      "y": 270
+    },
+    "facing=north,form=217": {
+      "model": "astral_industries:block/martian_ancient_arch_217"
+    },
+    "facing=east,form=217": {
+      "model": "astral_industries:block/martian_ancient_arch_217",
+      "y": 90
+    },
+    "facing=south,form=217": {
+      "model": "astral_industries:block/martian_ancient_arch_217",
+      "y": 180
+    },
+    "facing=west,form=217": {
+      "model": "astral_industries:block/martian_ancient_arch_217",
+      "y": 270
+    },
+    "facing=north,form=218": {
+      "model": "astral_industries:block/martian_ancient_arch_218"
+    },
+    "facing=east,form=218": {
+      "model": "astral_industries:block/martian_ancient_arch_218",
+      "y": 90
+    },
+    "facing=south,form=218": {
+      "model": "astral_industries:block/martian_ancient_arch_218",
+      "y": 180
+    },
+    "facing=west,form=218": {
+      "model": "astral_industries:block/martian_ancient_arch_218",
+      "y": 270
+    },
+    "facing=north,form=219": {
+      "model": "astral_industries:block/martian_ancient_arch_219"
+    },
+    "facing=east,form=219": {
+      "model": "astral_industries:block/martian_ancient_arch_219",
+      "y": 90
+    },
+    "facing=south,form=219": {
+      "model": "astral_industries:block/martian_ancient_arch_219",
+      "y": 180
+    },
+    "facing=west,form=219": {
+      "model": "astral_industries:block/martian_ancient_arch_219",
+      "y": 270
+    },
+    "facing=north,form=220": {
+      "model": "astral_industries:block/martian_ancient_arch_220"
+    },
+    "facing=east,form=220": {
+      "model": "astral_industries:block/martian_ancient_arch_220",
+      "y": 90
+    },
+    "facing=south,form=220": {
+      "model": "astral_industries:block/martian_ancient_arch_220",
+      "y": 180
+    },
+    "facing=west,form=220": {
+      "model": "astral_industries:block/martian_ancient_arch_220",
+      "y": 270
+    },
+    "facing=north,form=221": {
+      "model": "astral_industries:block/martian_ancient_arch_221"
+    },
+    "facing=east,form=221": {
+      "model": "astral_industries:block/martian_ancient_arch_221",
+      "y": 90
+    },
+    "facing=south,form=221": {
+      "model": "astral_industries:block/martian_ancient_arch_221",
+      "y": 180
+    },
+    "facing=west,form=221": {
+      "model": "astral_industries:block/martian_ancient_arch_221",
+      "y": 270
+    },
+    "facing=north,form=222": {
+      "model": "astral_industries:block/martian_ancient_arch_222"
+    },
+    "facing=east,form=222": {
+      "model": "astral_industries:block/martian_ancient_arch_222",
+      "y": 90
+    },
+    "facing=south,form=222": {
+      "model": "astral_industries:block/martian_ancient_arch_222",
+      "y": 180
+    },
+    "facing=west,form=222": {
+      "model": "astral_industries:block/martian_ancient_arch_222",
+      "y": 270
+    },
+    "facing=north,form=223": {
+      "model": "astral_industries:block/martian_ancient_arch_223"
+    },
+    "facing=east,form=223": {
+      "model": "astral_industries:block/martian_ancient_arch_223",
+      "y": 90
+    },
+    "facing=south,form=223": {
+      "model": "astral_industries:block/martian_ancient_arch_223",
+      "y": 180
+    },
+    "facing=west,form=223": {
+      "model": "astral_industries:block/martian_ancient_arch_223",
+      "y": 270
+    },
+    "facing=north,form=224": {
+      "model": "astral_industries:block/martian_ancient_arch_224"
+    },
+    "facing=east,form=224": {
+      "model": "astral_industries:block/martian_ancient_arch_224",
+      "y": 90
+    },
+    "facing=south,form=224": {
+      "model": "astral_industries:block/martian_ancient_arch_224",
+      "y": 180
+    },
+    "facing=west,form=224": {
+      "model": "astral_industries:block/martian_ancient_arch_224",
+      "y": 270
+    },
+    "facing=north,form=225": {
+      "model": "astral_industries:block/martian_ancient_arch_225"
+    },
+    "facing=east,form=225": {
+      "model": "astral_industries:block/martian_ancient_arch_225",
+      "y": 90
+    },
+    "facing=south,form=225": {
+      "model": "astral_industries:block/martian_ancient_arch_225",
+      "y": 180
+    },
+    "facing=west,form=225": {
+      "model": "astral_industries:block/martian_ancient_arch_225",
+      "y": 270
+    },
+    "facing=north,form=226": {
+      "model": "astral_industries:block/martian_ancient_arch_226"
+    },
+    "facing=east,form=226": {
+      "model": "astral_industries:block/martian_ancient_arch_226",
+      "y": 90
+    },
+    "facing=south,form=226": {
+      "model": "astral_industries:block/martian_ancient_arch_226",
+      "y": 180
+    },
+    "facing=west,form=226": {
+      "model": "astral_industries:block/martian_ancient_arch_226",
+      "y": 270
+    },
+    "facing=north,form=227": {
+      "model": "astral_industries:block/martian_ancient_arch_227"
+    },
+    "facing=east,form=227": {
+      "model": "astral_industries:block/martian_ancient_arch_227",
+      "y": 90
+    },
+    "facing=south,form=227": {
+      "model": "astral_industries:block/martian_ancient_arch_227",
+      "y": 180
+    },
+    "facing=west,form=227": {
+      "model": "astral_industries:block/martian_ancient_arch_227",
+      "y": 270
+    },
+    "facing=north,form=228": {
+      "model": "astral_industries:block/martian_ancient_arch_228"
+    },
+    "facing=east,form=228": {
+      "model": "astral_industries:block/martian_ancient_arch_228",
+      "y": 90
+    },
+    "facing=south,form=228": {
+      "model": "astral_industries:block/martian_ancient_arch_228",
+      "y": 180
+    },
+    "facing=west,form=228": {
+      "model": "astral_industries:block/martian_ancient_arch_228",
+      "y": 270
+    },
+    "facing=north,form=229": {
+      "model": "astral_industries:block/martian_ancient_arch_229"
+    },
+    "facing=east,form=229": {
+      "model": "astral_industries:block/martian_ancient_arch_229",
+      "y": 90
+    },
+    "facing=south,form=229": {
+      "model": "astral_industries:block/martian_ancient_arch_229",
+      "y": 180
+    },
+    "facing=west,form=229": {
+      "model": "astral_industries:block/martian_ancient_arch_229",
+      "y": 270
+    },
+    "facing=north,form=230": {
+      "model": "astral_industries:block/martian_ancient_arch_230"
+    },
+    "facing=east,form=230": {
+      "model": "astral_industries:block/martian_ancient_arch_230",
+      "y": 90
+    },
+    "facing=south,form=230": {
+      "model": "astral_industries:block/martian_ancient_arch_230",
+      "y": 180
+    },
+    "facing=west,form=230": {
+      "model": "astral_industries:block/martian_ancient_arch_230",
+      "y": 270
+    },
+    "facing=north,form=231": {
+      "model": "astral_industries:block/martian_ancient_arch_231"
+    },
+    "facing=east,form=231": {
+      "model": "astral_industries:block/martian_ancient_arch_231",
+      "y": 90
+    },
+    "facing=south,form=231": {
+      "model": "astral_industries:block/martian_ancient_arch_231",
+      "y": 180
+    },
+    "facing=west,form=231": {
+      "model": "astral_industries:block/martian_ancient_arch_231",
+      "y": 270
+    },
+    "facing=north,form=232": {
+      "model": "astral_industries:block/martian_ancient_arch_232"
+    },
+    "facing=east,form=232": {
+      "model": "astral_industries:block/martian_ancient_arch_232",
+      "y": 90
+    },
+    "facing=south,form=232": {
+      "model": "astral_industries:block/martian_ancient_arch_232",
+      "y": 180
+    },
+    "facing=west,form=232": {
+      "model": "astral_industries:block/martian_ancient_arch_232",
+      "y": 270
+    },
+    "facing=north,form=233": {
+      "model": "astral_industries:block/martian_ancient_arch_233"
+    },
+    "facing=east,form=233": {
+      "model": "astral_industries:block/martian_ancient_arch_233",
+      "y": 90
+    },
+    "facing=south,form=233": {
+      "model": "astral_industries:block/martian_ancient_arch_233",
+      "y": 180
+    },
+    "facing=west,form=233": {
+      "model": "astral_industries:block/martian_ancient_arch_233",
+      "y": 270
+    },
+    "facing=north,form=234": {
+      "model": "astral_industries:block/martian_ancient_arch_234"
+    },
+    "facing=east,form=234": {
+      "model": "astral_industries:block/martian_ancient_arch_234",
+      "y": 90
+    },
+    "facing=south,form=234": {
+      "model": "astral_industries:block/martian_ancient_arch_234",
+      "y": 180
+    },
+    "facing=west,form=234": {
+      "model": "astral_industries:block/martian_ancient_arch_234",
+      "y": 270
+    },
+    "facing=north,form=235": {
+      "model": "astral_industries:block/martian_ancient_arch_235"
+    },
+    "facing=east,form=235": {
+      "model": "astral_industries:block/martian_ancient_arch_235",
+      "y": 90
+    },
+    "facing=south,form=235": {
+      "model": "astral_industries:block/martian_ancient_arch_235",
+      "y": 180
+    },
+    "facing=west,form=235": {
+      "model": "astral_industries:block/martian_ancient_arch_235",
+      "y": 270
+    },
+    "facing=north,form=236": {
+      "model": "astral_industries:block/martian_ancient_arch_236"
+    },
+    "facing=east,form=236": {
+      "model": "astral_industries:block/martian_ancient_arch_236",
+      "y": 90
+    },
+    "facing=south,form=236": {
+      "model": "astral_industries:block/martian_ancient_arch_236",
+      "y": 180
+    },
+    "facing=west,form=236": {
+      "model": "astral_industries:block/martian_ancient_arch_236",
+      "y": 270
+    },
+    "facing=north,form=237": {
+      "model": "astral_industries:block/martian_ancient_arch_237"
+    },
+    "facing=east,form=237": {
+      "model": "astral_industries:block/martian_ancient_arch_237",
+      "y": 90
+    },
+    "facing=south,form=237": {
+      "model": "astral_industries:block/martian_ancient_arch_237",
+      "y": 180
+    },
+    "facing=west,form=237": {
+      "model": "astral_industries:block/martian_ancient_arch_237",
+      "y": 270
+    },
+    "facing=north,form=238": {
+      "model": "astral_industries:block/martian_ancient_arch_238"
+    },
+    "facing=east,form=238": {
+      "model": "astral_industries:block/martian_ancient_arch_238",
+      "y": 90
+    },
+    "facing=south,form=238": {
+      "model": "astral_industries:block/martian_ancient_arch_238",
+      "y": 180
+    },
+    "facing=west,form=238": {
+      "model": "astral_industries:block/martian_ancient_arch_238",
+      "y": 270
+    },
+    "facing=north,form=239": {
+      "model": "astral_industries:block/martian_ancient_arch_239"
+    },
+    "facing=east,form=239": {
+      "model": "astral_industries:block/martian_ancient_arch_239",
+      "y": 90
+    },
+    "facing=south,form=239": {
+      "model": "astral_industries:block/martian_ancient_arch_239",
+      "y": 180
+    },
+    "facing=west,form=239": {
+      "model": "astral_industries:block/martian_ancient_arch_239",
+      "y": 270
+    },
+    "facing=north,form=240": {
+      "model": "astral_industries:block/martian_ancient_arch_240"
+    },
+    "facing=east,form=240": {
+      "model": "astral_industries:block/martian_ancient_arch_240",
+      "y": 90
+    },
+    "facing=south,form=240": {
+      "model": "astral_industries:block/martian_ancient_arch_240",
+      "y": 180
+    },
+    "facing=west,form=240": {
+      "model": "astral_industries:block/martian_ancient_arch_240",
+      "y": 270
+    },
+    "facing=north,form=241": {
+      "model": "astral_industries:block/martian_ancient_arch_241"
+    },
+    "facing=east,form=241": {
+      "model": "astral_industries:block/martian_ancient_arch_241",
+      "y": 90
+    },
+    "facing=south,form=241": {
+      "model": "astral_industries:block/martian_ancient_arch_241",
+      "y": 180
+    },
+    "facing=west,form=241": {
+      "model": "astral_industries:block/martian_ancient_arch_241",
+      "y": 270
+    },
+    "facing=north,form=242": {
+      "model": "astral_industries:block/martian_ancient_arch_242"
+    },
+    "facing=east,form=242": {
+      "model": "astral_industries:block/martian_ancient_arch_242",
+      "y": 90
+    },
+    "facing=south,form=242": {
+      "model": "astral_industries:block/martian_ancient_arch_242",
+      "y": 180
+    },
+    "facing=west,form=242": {
+      "model": "astral_industries:block/martian_ancient_arch_242",
+      "y": 270
+    },
+    "facing=north,form=243": {
+      "model": "astral_industries:block/martian_ancient_arch_243"
+    },
+    "facing=east,form=243": {
+      "model": "astral_industries:block/martian_ancient_arch_243",
+      "y": 90
+    },
+    "facing=south,form=243": {
+      "model": "astral_industries:block/martian_ancient_arch_243",
+      "y": 180
+    },
+    "facing=west,form=243": {
+      "model": "astral_industries:block/martian_ancient_arch_243",
+      "y": 270
+    },
+    "facing=north,form=244": {
+      "model": "astral_industries:block/martian_ancient_arch_244"
+    },
+    "facing=east,form=244": {
+      "model": "astral_industries:block/martian_ancient_arch_244",
+      "y": 90
+    },
+    "facing=south,form=244": {
+      "model": "astral_industries:block/martian_ancient_arch_244",
+      "y": 180
+    },
+    "facing=west,form=244": {
+      "model": "astral_industries:block/martian_ancient_arch_244",
+      "y": 270
+    },
+    "facing=north,form=245": {
+      "model": "astral_industries:block/martian_ancient_arch_245"
+    },
+    "facing=east,form=245": {
+      "model": "astral_industries:block/martian_ancient_arch_245",
+      "y": 90
+    },
+    "facing=south,form=245": {
+      "model": "astral_industries:block/martian_ancient_arch_245",
+      "y": 180
+    },
+    "facing=west,form=245": {
+      "model": "astral_industries:block/martian_ancient_arch_245",
+      "y": 270
+    },
+    "facing=north,form=246": {
+      "model": "astral_industries:block/martian_ancient_arch_246"
+    },
+    "facing=east,form=246": {
+      "model": "astral_industries:block/martian_ancient_arch_246",
+      "y": 90
+    },
+    "facing=south,form=246": {
+      "model": "astral_industries:block/martian_ancient_arch_246",
+      "y": 180
+    },
+    "facing=west,form=246": {
+      "model": "astral_industries:block/martian_ancient_arch_246",
+      "y": 270
+    },
+    "facing=north,form=247": {
+      "model": "astral_industries:block/martian_ancient_arch_247"
+    },
+    "facing=east,form=247": {
+      "model": "astral_industries:block/martian_ancient_arch_247",
+      "y": 90
+    },
+    "facing=south,form=247": {
+      "model": "astral_industries:block/martian_ancient_arch_247",
+      "y": 180
+    },
+    "facing=west,form=247": {
+      "model": "astral_industries:block/martian_ancient_arch_247",
+      "y": 270
+    },
+    "facing=north,form=248": {
+      "model": "astral_industries:block/martian_ancient_arch_248"
+    },
+    "facing=east,form=248": {
+      "model": "astral_industries:block/martian_ancient_arch_248",
+      "y": 90
+    },
+    "facing=south,form=248": {
+      "model": "astral_industries:block/martian_ancient_arch_248",
+      "y": 180
+    },
+    "facing=west,form=248": {
+      "model": "astral_industries:block/martian_ancient_arch_248",
+      "y": 270
+    },
+    "facing=north,form=249": {
+      "model": "astral_industries:block/martian_ancient_arch_249"
+    },
+    "facing=east,form=249": {
+      "model": "astral_industries:block/martian_ancient_arch_249",
+      "y": 90
+    },
+    "facing=south,form=249": {
+      "model": "astral_industries:block/martian_ancient_arch_249",
+      "y": 180
+    },
+    "facing=west,form=249": {
+      "model": "astral_industries:block/martian_ancient_arch_249",
+      "y": 270
+    },
+    "facing=north,form=250": {
+      "model": "astral_industries:block/martian_ancient_arch_250"
+    },
+    "facing=east,form=250": {
+      "model": "astral_industries:block/martian_ancient_arch_250",
+      "y": 90
+    },
+    "facing=south,form=250": {
+      "model": "astral_industries:block/martian_ancient_arch_250",
+      "y": 180
+    },
+    "facing=west,form=250": {
+      "model": "astral_industries:block/martian_ancient_arch_250",
+      "y": 270
+    },
+    "facing=north,form=251": {
+      "model": "astral_industries:block/martian_ancient_arch_251"
+    },
+    "facing=east,form=251": {
+      "model": "astral_industries:block/martian_ancient_arch_251",
+      "y": 90
+    },
+    "facing=south,form=251": {
+      "model": "astral_industries:block/martian_ancient_arch_251",
+      "y": 180
+    },
+    "facing=west,form=251": {
+      "model": "astral_industries:block/martian_ancient_arch_251",
+      "y": 270
+    },
+    "facing=north,form=252": {
+      "model": "astral_industries:block/martian_ancient_arch_252"
+    },
+    "facing=east,form=252": {
+      "model": "astral_industries:block/martian_ancient_arch_252",
+      "y": 90
+    },
+    "facing=south,form=252": {
+      "model": "astral_industries:block/martian_ancient_arch_252",
+      "y": 180
+    },
+    "facing=west,form=252": {
+      "model": "astral_industries:block/martian_ancient_arch_252",
+      "y": 270
+    },
+    "facing=north,form=253": {
+      "model": "astral_industries:block/martian_ancient_arch_253"
+    },
+    "facing=east,form=253": {
+      "model": "astral_industries:block/martian_ancient_arch_253",
+      "y": 90
+    },
+    "facing=south,form=253": {
+      "model": "astral_industries:block/martian_ancient_arch_253",
+      "y": 180
+    },
+    "facing=west,form=253": {
+      "model": "astral_industries:block/martian_ancient_arch_253",
+      "y": 270
+    },
+    "facing=north,form=254": {
+      "model": "astral_industries:block/martian_ancient_arch_254"
+    },
+    "facing=east,form=254": {
+      "model": "astral_industries:block/martian_ancient_arch_254",
+      "y": 90
+    },
+    "facing=south,form=254": {
+      "model": "astral_industries:block/martian_ancient_arch_254",
+      "y": 180
+    },
+    "facing=west,form=254": {
+      "model": "astral_industries:block/martian_ancient_arch_254",
+      "y": 270
+    },
+    "facing=north,form=255": {
+      "model": "astral_industries:block/martian_ancient_arch_255"
+    },
+    "facing=east,form=255": {
+      "model": "astral_industries:block/martian_ancient_arch_255",
+      "y": 90
+    },
+    "facing=south,form=255": {
+      "model": "astral_industries:block/martian_ancient_arch_255",
+      "y": 180
+    },
+    "facing=west,form=255": {
+      "model": "astral_industries:block/martian_ancient_arch_255",
+      "y": 270
+    },
+    "facing=north,form=256": {
+      "model": "astral_industries:block/martian_ancient_arch_256"
+    },
+    "facing=east,form=256": {
+      "model": "astral_industries:block/martian_ancient_arch_256",
+      "y": 90
+    },
+    "facing=south,form=256": {
+      "model": "astral_industries:block/martian_ancient_arch_256",
+      "y": 180
+    },
+    "facing=west,form=256": {
+      "model": "astral_industries:block/martian_ancient_arch_256",
+      "y": 270
+    },
+    "facing=north,form=257": {
+      "model": "astral_industries:block/martian_ancient_arch_257"
+    },
+    "facing=east,form=257": {
+      "model": "astral_industries:block/martian_ancient_arch_257",
+      "y": 90
+    },
+    "facing=south,form=257": {
+      "model": "astral_industries:block/martian_ancient_arch_257",
+      "y": 180
+    },
+    "facing=west,form=257": {
+      "model": "astral_industries:block/martian_ancient_arch_257",
+      "y": 270
+    },
+    "facing=north,form=258": {
+      "model": "astral_industries:block/martian_ancient_arch_258"
+    },
+    "facing=east,form=258": {
+      "model": "astral_industries:block/martian_ancient_arch_258",
+      "y": 90
+    },
+    "facing=south,form=258": {
+      "model": "astral_industries:block/martian_ancient_arch_258",
+      "y": 180
+    },
+    "facing=west,form=258": {
+      "model": "astral_industries:block/martian_ancient_arch_258",
+      "y": 270
+    },
+    "facing=north,form=259": {
+      "model": "astral_industries:block/martian_ancient_arch_259"
+    },
+    "facing=east,form=259": {
+      "model": "astral_industries:block/martian_ancient_arch_259",
+      "y": 90
+    },
+    "facing=south,form=259": {
+      "model": "astral_industries:block/martian_ancient_arch_259",
+      "y": 180
+    },
+    "facing=west,form=259": {
+      "model": "astral_industries:block/martian_ancient_arch_259",
+      "y": 270
+    },
+    "facing=north,form=260": {
+      "model": "astral_industries:block/martian_ancient_arch_260"
+    },
+    "facing=east,form=260": {
+      "model": "astral_industries:block/martian_ancient_arch_260",
+      "y": 90
+    },
+    "facing=south,form=260": {
+      "model": "astral_industries:block/martian_ancient_arch_260",
+      "y": 180
+    },
+    "facing=west,form=260": {
+      "model": "astral_industries:block/martian_ancient_arch_260",
+      "y": 270
+    },
+    "facing=north,form=261": {
+      "model": "astral_industries:block/martian_ancient_arch_261"
+    },
+    "facing=east,form=261": {
+      "model": "astral_industries:block/martian_ancient_arch_261",
+      "y": 90
+    },
+    "facing=south,form=261": {
+      "model": "astral_industries:block/martian_ancient_arch_261",
+      "y": 180
+    },
+    "facing=west,form=261": {
+      "model": "astral_industries:block/martian_ancient_arch_261",
+      "y": 270
+    },
+    "facing=north,form=262": {
+      "model": "astral_industries:block/martian_ancient_arch_262"
+    },
+    "facing=east,form=262": {
+      "model": "astral_industries:block/martian_ancient_arch_262",
+      "y": 90
+    },
+    "facing=south,form=262": {
+      "model": "astral_industries:block/martian_ancient_arch_262",
+      "y": 180
+    },
+    "facing=west,form=262": {
+      "model": "astral_industries:block/martian_ancient_arch_262",
+      "y": 270
+    },
+    "facing=north,form=263": {
+      "model": "astral_industries:block/martian_ancient_arch_263"
+    },
+    "facing=east,form=263": {
+      "model": "astral_industries:block/martian_ancient_arch_263",
+      "y": 90
+    },
+    "facing=south,form=263": {
+      "model": "astral_industries:block/martian_ancient_arch_263",
+      "y": 180
+    },
+    "facing=west,form=263": {
+      "model": "astral_industries:block/martian_ancient_arch_263",
+      "y": 270
+    },
+    "facing=north,form=264": {
+      "model": "astral_industries:block/martian_ancient_arch_264"
+    },
+    "facing=east,form=264": {
+      "model": "astral_industries:block/martian_ancient_arch_264",
+      "y": 90
+    },
+    "facing=south,form=264": {
+      "model": "astral_industries:block/martian_ancient_arch_264",
+      "y": 180
+    },
+    "facing=west,form=264": {
+      "model": "astral_industries:block/martian_ancient_arch_264",
+      "y": 270
+    },
+    "facing=north,form=265": {
+      "model": "astral_industries:block/martian_ancient_arch_265"
+    },
+    "facing=east,form=265": {
+      "model": "astral_industries:block/martian_ancient_arch_265",
+      "y": 90
+    },
+    "facing=south,form=265": {
+      "model": "astral_industries:block/martian_ancient_arch_265",
+      "y": 180
+    },
+    "facing=west,form=265": {
+      "model": "astral_industries:block/martian_ancient_arch_265",
+      "y": 270
+    },
+    "facing=north,form=266": {
+      "model": "astral_industries:block/martian_ancient_arch_266"
+    },
+    "facing=east,form=266": {
+      "model": "astral_industries:block/martian_ancient_arch_266",
+      "y": 90
+    },
+    "facing=south,form=266": {
+      "model": "astral_industries:block/martian_ancient_arch_266",
+      "y": 180
+    },
+    "facing=west,form=266": {
+      "model": "astral_industries:block/martian_ancient_arch_266",
+      "y": 270
+    },
+    "facing=north,form=267": {
+      "model": "astral_industries:block/martian_ancient_arch_267"
+    },
+    "facing=east,form=267": {
+      "model": "astral_industries:block/martian_ancient_arch_267",
+      "y": 90
+    },
+    "facing=south,form=267": {
+      "model": "astral_industries:block/martian_ancient_arch_267",
+      "y": 180
+    },
+    "facing=west,form=267": {
+      "model": "astral_industries:block/martian_ancient_arch_267",
+      "y": 270
+    },
+    "facing=north,form=268": {
+      "model": "astral_industries:block/martian_ancient_arch_268"
+    },
+    "facing=east,form=268": {
+      "model": "astral_industries:block/martian_ancient_arch_268",
+      "y": 90
+    },
+    "facing=south,form=268": {
+      "model": "astral_industries:block/martian_ancient_arch_268",
+      "y": 180
+    },
+    "facing=west,form=268": {
+      "model": "astral_industries:block/martian_ancient_arch_268",
+      "y": 270
+    },
+    "facing=north,form=269": {
+      "model": "astral_industries:block/martian_ancient_arch_269"
+    },
+    "facing=east,form=269": {
+      "model": "astral_industries:block/martian_ancient_arch_269",
+      "y": 90
+    },
+    "facing=south,form=269": {
+      "model": "astral_industries:block/martian_ancient_arch_269",
+      "y": 180
+    },
+    "facing=west,form=269": {
+      "model": "astral_industries:block/martian_ancient_arch_269",
+      "y": 270
+    },
+    "facing=north,form=270": {
+      "model": "astral_industries:block/martian_ancient_arch_270"
+    },
+    "facing=east,form=270": {
+      "model": "astral_industries:block/martian_ancient_arch_270",
+      "y": 90
+    },
+    "facing=south,form=270": {
+      "model": "astral_industries:block/martian_ancient_arch_270",
+      "y": 180
+    },
+    "facing=west,form=270": {
+      "model": "astral_industries:block/martian_ancient_arch_270",
+      "y": 270
+    },
+    "facing=north,form=271": {
+      "model": "astral_industries:block/martian_ancient_arch_271"
+    },
+    "facing=east,form=271": {
+      "model": "astral_industries:block/martian_ancient_arch_271",
+      "y": 90
+    },
+    "facing=south,form=271": {
+      "model": "astral_industries:block/martian_ancient_arch_271",
+      "y": 180
+    },
+    "facing=west,form=271": {
+      "model": "astral_industries:block/martian_ancient_arch_271",
+      "y": 270
+    },
+    "facing=north,form=272": {
+      "model": "astral_industries:block/martian_ancient_arch_272"
+    },
+    "facing=east,form=272": {
+      "model": "astral_industries:block/martian_ancient_arch_272",
+      "y": 90
+    },
+    "facing=south,form=272": {
+      "model": "astral_industries:block/martian_ancient_arch_272",
+      "y": 180
+    },
+    "facing=west,form=272": {
+      "model": "astral_industries:block/martian_ancient_arch_272",
+      "y": 270
+    },
+    "facing=north,form=273": {
+      "model": "astral_industries:block/martian_ancient_arch_273"
+    },
+    "facing=east,form=273": {
+      "model": "astral_industries:block/martian_ancient_arch_273",
+      "y": 90
+    },
+    "facing=south,form=273": {
+      "model": "astral_industries:block/martian_ancient_arch_273",
+      "y": 180
+    },
+    "facing=west,form=273": {
+      "model": "astral_industries:block/martian_ancient_arch_273",
+      "y": 270
+    },
+    "facing=north,form=274": {
+      "model": "astral_industries:block/martian_ancient_arch_274"
+    },
+    "facing=east,form=274": {
+      "model": "astral_industries:block/martian_ancient_arch_274",
+      "y": 90
+    },
+    "facing=south,form=274": {
+      "model": "astral_industries:block/martian_ancient_arch_274",
+      "y": 180
+    },
+    "facing=west,form=274": {
+      "model": "astral_industries:block/martian_ancient_arch_274",
+      "y": 270
+    },
+    "facing=north,form=275": {
+      "model": "astral_industries:block/martian_ancient_arch_275"
+    },
+    "facing=east,form=275": {
+      "model": "astral_industries:block/martian_ancient_arch_275",
+      "y": 90
+    },
+    "facing=south,form=275": {
+      "model": "astral_industries:block/martian_ancient_arch_275",
+      "y": 180
+    },
+    "facing=west,form=275": {
+      "model": "astral_industries:block/martian_ancient_arch_275",
+      "y": 270
+    },
+    "facing=north,form=276": {
+      "model": "astral_industries:block/martian_ancient_arch_276"
+    },
+    "facing=east,form=276": {
+      "model": "astral_industries:block/martian_ancient_arch_276",
+      "y": 90
+    },
+    "facing=south,form=276": {
+      "model": "astral_industries:block/martian_ancient_arch_276",
+      "y": 180
+    },
+    "facing=west,form=276": {
+      "model": "astral_industries:block/martian_ancient_arch_276",
+      "y": 270
+    },
+    "facing=north,form=277": {
+      "model": "astral_industries:block/martian_ancient_arch_277"
+    },
+    "facing=east,form=277": {
+      "model": "astral_industries:block/martian_ancient_arch_277",
+      "y": 90
+    },
+    "facing=south,form=277": {
+      "model": "astral_industries:block/martian_ancient_arch_277",
+      "y": 180
+    },
+    "facing=west,form=277": {
+      "model": "astral_industries:block/martian_ancient_arch_277",
+      "y": 270
+    },
+    "facing=north,form=278": {
+      "model": "astral_industries:block/martian_ancient_arch_278"
+    },
+    "facing=east,form=278": {
+      "model": "astral_industries:block/martian_ancient_arch_278",
+      "y": 90
+    },
+    "facing=south,form=278": {
+      "model": "astral_industries:block/martian_ancient_arch_278",
+      "y": 180
+    },
+    "facing=west,form=278": {
+      "model": "astral_industries:block/martian_ancient_arch_278",
+      "y": 270
+    },
+    "facing=north,form=279": {
+      "model": "astral_industries:block/martian_ancient_arch_279"
+    },
+    "facing=east,form=279": {
+      "model": "astral_industries:block/martian_ancient_arch_279",
+      "y": 90
+    },
+    "facing=south,form=279": {
+      "model": "astral_industries:block/martian_ancient_arch_279",
+      "y": 180
+    },
+    "facing=west,form=279": {
+      "model": "astral_industries:block/martian_ancient_arch_279",
+      "y": 270
+    },
+    "facing=north,form=280": {
+      "model": "astral_industries:block/martian_ancient_arch_280"
+    },
+    "facing=east,form=280": {
+      "model": "astral_industries:block/martian_ancient_arch_280",
+      "y": 90
+    },
+    "facing=south,form=280": {
+      "model": "astral_industries:block/martian_ancient_arch_280",
+      "y": 180
+    },
+    "facing=west,form=280": {
+      "model": "astral_industries:block/martian_ancient_arch_280",
+      "y": 270
+    },
+    "facing=north,form=281": {
+      "model": "astral_industries:block/martian_ancient_arch_item"
+    },
+    "facing=east,form=281": {
+      "model": "astral_industries:block/martian_ancient_arch_item",
+      "y": 90
+    },
+    "facing=south,form=281": {
+      "model": "astral_industries:block/martian_ancient_arch_item",
+      "y": 180
+    },
+    "facing=west,form=281": {
+      "model": "astral_industries:block/martian_ancient_arch_item",
+      "y": 270
+    }
+  }
+}

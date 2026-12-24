@@ -103,6 +103,15 @@ public final class MarsExpeditionGameTest {
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
         for (int i = 0; i < 4; i++) OrbitalProgress.completeMars(player, i);
         helper.assertValueEqual(OrbitalProgress.marsBitmask(player), 0b1111, "All four Mars expedition bits must persist");
+        helper.assertValueEqual(MarsJourney.next(0), MarsJourney.SURVEY, "Survey is first");
+        helper.assertValueEqual(MarsJourney.next(0b1111), MarsJourney.SURVEY, "Original bits survive and only survey remains");
+        helper.assertTrue(!MarsJourney.completed(0b1111), "Four bits are not the entire new journey");
+        OrbitalProgress.completeMars(player, MarsJourney.SURVEY);
+        OrbitalProgress.completeMars(player, MarsJourney.SURVEY);
+        helper.assertValueEqual(OrbitalProgress.marsBitmask(player), MarsJourney.ALL, "Survey is idempotent");
+        helper.assertTrue(MarsJourney.completed(OrbitalProgress.marsBitmask(player)), "Five objectives complete the journey");
+        helper.assertValueEqual(MarsJourney.next(MarsJourney.ALL), -1, "No next destination after completion");
+        helper.assertValueEqual(MarsJourney.next(1<<MarsJourney.SURVEY),0,"Research follows survey");
 
         verifyConsoleBinding(helper, MarsExpeditions.Site.RESEARCH);
         helper.succeed();
@@ -279,3 +288,4 @@ public final class MarsExpeditionGameTest {
         return false;
     }
 }
+

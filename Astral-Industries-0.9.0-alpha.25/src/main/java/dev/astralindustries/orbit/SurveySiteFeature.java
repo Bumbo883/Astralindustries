@@ -85,7 +85,8 @@ public final class SurveySiteFeature extends Feature<NoneFeatureConfiguration> {
                 buildLunarShelter(level, base, foundation);
             }
         } else {
-            buildRelay(level, base, foundation, shell);
+            if (target == SurveyTarget.MARS) buildMarsShelter(level, base, foundation, shell);
+            else buildRelay(level, base, foundation, shell);
             if (target == SurveyTarget.MARS && structuresEnabled(level)) {
                 BlockPos chestPos = base.offset(3, 0, 0);
                 setBlock(level, chestPos, Blocks.CHEST.defaultBlockState()
@@ -285,6 +286,61 @@ public final class SurveySiteFeature extends Feature<NoneFeatureConfiguration> {
         }
     }
 
+    /** Small open prospecting pavilion, retaining the original beacon, vein and loot location. */
+    private void buildMarsShelter(WorldGenLevel level, BlockPos base, Block foundation, Block shell) {
+        buildRelay(level, base, foundation, shell);
+        var d = dev.astralindustries.mars.MarsDecor.HULL.get().defaultBlockState();
+        var frame = dev.astralindustries.mars.MarsDecor.FRAME.get().defaultBlockState();
+        var copper = dev.astralindustries.mars.MarsDecor.COPPER.get().defaultBlockState();
+        var face = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
+        // Preserve the 7x7 clipped platform footprint and original underlying ore.
+        for (int x=-3;x<=3;x++) for (int z=-3;z<=3;z++) {
+            if (Math.abs(x)==3&&Math.abs(z)==3) continue;
+            setBlock(level,base.offset(x,-1,z),Math.abs(x)==3||Math.abs(z)==3?frame:d);
+            for (int y=0;y<=2;y++) {
+                var q=base.offset(x,y,z);var current=level.getBlockState(q);
+                if(current.is(foundation)||current.is(Blocks.RED_SAND)||current.is(Blocks.ORANGE_TERRACOTTA))
+                    setBlock(level,q,Blocks.AIR.defaultBlockState());
+            }
+        }
+        // Four angled pillars, with two low rear wings. The south approach remains open.
+        for(int x:new int[]{-2,2})for(int z:new int[]{-2,2}){
+            var outward=x<0?net.minecraft.core.Direction.WEST:net.minecraft.core.Direction.EAST;
+            setBlock(level,base.offset(x,0,z),frame);
+            setBlock(level,base.offset(x,1,z),d);
+            setBlock(level,base.offset(x,2,z),dev.astralindustries.mars.MarsDecor.SLOPE.get().defaultBlockState().setValue(face,outward));
+        }
+        for(int x=-1;x<=1;x++){
+            setBlock(level,base.offset(x,0,-2),frame);
+            setBlock(level,base.offset(x,1,-2),dev.astralindustries.mars.MarsDecor.GLASS.get().defaultBlockState());
+            setBlock(level,base.offset(x,2,-2),copper);
+        }
+        for(int x=-2;x<=2;x++)for(int z=-3;z<=2;z++){
+            if(x==0&&z==0)continue; // retain the central beacon shaft
+            var roof=(Math.abs(x)==2||z==-3||z==2)?dev.astralindustries.mars.MarsDecor.SLOPE.get().defaultBlockState().setValue(face,
+                z==-3?net.minecraft.core.Direction.NORTH:z==2?net.minecraft.core.Direction.SOUTH:(x<0?net.minecraft.core.Direction.WEST:net.minecraft.core.Direction.EAST)):d;
+            setBlock(level,base.offset(x,3,z),roof);
+        }
+        setBlock(level,base.offset(-1,2,-1),dev.astralindustries.mars.MarsDecor.CEILING.get().defaultBlockState());
+        setBlock(level,base.offset(1,2,-1),dev.astralindustries.mars.MarsDecor.CEILING.get().defaultBlockState());
+        setBlock(level,base.offset(-1,0,-1),dev.astralindustries.mars.MarsDecor.SAMPLE.get().defaultBlockState().setValue(face,net.minecraft.core.Direction.NORTH));
+        setBlock(level,base.offset(1,0,-1),dev.astralindustries.mars.MarsDecor.LOCKER.get().defaultBlockState().setValue(face,net.minecraft.core.Direction.NORTH));
+        // Continuous side glazing and a supported copper belt, while preserving both open approaches.
+        for(int x:new int[]{-2,2}){
+            var outward=x<0?net.minecraft.core.Direction.WEST:net.minecraft.core.Direction.EAST;
+            for(int z=-1;z<=0;z++){
+                setBlock(level,base.offset(x,0,z),frame);
+                setBlock(level,base.offset(x,1,z),dev.astralindustries.mars.MarsDecor.GLASS.get().defaultBlockState());
+                setBlock(level,base.offset(x,2,z),copper);
+            }
+            for(int z:new int[]{-2,2})setBlock(level,base.offset(x,2,z),d);
+            setBlock(level,base.offset(x,0,1),frame);
+            setBlock(level,base.offset(x,2,1),copper);
+        }
+        // Original central lightning rod/beacon and copper survey marker stay intact.
+        setBlock(level,base.offset(-2,1,1),dev.astralindustries.mars.MarsDecor.LAMP.get().defaultBlockState().setValue(face,net.minecraft.core.Direction.WEST));
+        setBlock(level,base.offset(2,1,1),dev.astralindustries.mars.MarsDecor.LAMP.get().defaultBlockState().setValue(face,net.minecraft.core.Direction.EAST));
+    }
     private void buildRelay(WorldGenLevel level, BlockPos base, Block foundation, Block shell) {
         for (int x = -3; x <= 3; x++) {
             for (int z = -3; z <= 3; z++) {
@@ -312,3 +368,5 @@ public final class SurveySiteFeature extends Feature<NoneFeatureConfiguration> {
         setBlock(level, base.offset(1, 0, 1), Blocks.CHISELED_COPPER.defaultBlockState());
     }
 }
+
+

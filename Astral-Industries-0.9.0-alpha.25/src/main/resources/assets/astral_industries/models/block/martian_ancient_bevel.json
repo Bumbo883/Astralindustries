@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/martian_ancient_bevel.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "all": "astral_industries:block/martian_ancient_stone",
+    "dark": "astral_industries:block/martian_ancient_edge",
+    "cyan": "astral_industries:block/martian_ancient_rune",
+    "particle": "astral_industries:block/martian_ancient_stone"
+  }
+}

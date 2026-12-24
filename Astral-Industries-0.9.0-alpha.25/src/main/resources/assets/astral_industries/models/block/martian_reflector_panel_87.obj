@@ -1,0 +1,10 @@
+mtllib martian_reflector.mtl
+o reflector_87
+vt 0 0
+vt 1 0
+vt 1 1
+usemtl rim
+v 0.000000 0.669699 0.035344
+v 0.067801 0.750682 0.000000
+v 0.000000 0.705654 0.000000
+f 1/1 2/2 3/3

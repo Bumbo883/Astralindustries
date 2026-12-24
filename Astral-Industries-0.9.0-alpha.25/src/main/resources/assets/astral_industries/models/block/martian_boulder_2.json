@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/martian_boulder_2.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "all": "astral_industries:block/martian_weathered_basalt",
+    "particle": "astral_industries:block/martian_weathered_basalt"
+  }
+}

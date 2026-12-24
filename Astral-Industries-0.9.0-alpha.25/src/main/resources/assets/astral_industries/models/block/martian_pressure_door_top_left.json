@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left",
+  "textures": {
+    "bottom": "astral_industries:block/martian_pressure_door_bottom",
+    "top": "astral_industries:block/martian_pressure_door_top"
+  }
+}

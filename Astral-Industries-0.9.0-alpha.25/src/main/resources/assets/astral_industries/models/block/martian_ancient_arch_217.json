@@ -1,0 +1,15 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/martian_ancient_arch_217.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "stone": "astral_industries:block/martian_ancient_arch_face",
+    "edge": "astral_industries:block/martian_ancient_edge",
+    "glyph": "astral_industries:block/martian_ancient_arch_inlay",
+    "particle": "astral_industries:block/martian_ancient_stone"
+  }
+}

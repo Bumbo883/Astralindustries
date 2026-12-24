@@ -52,3 +52,7 @@ O JEI permanece opcional. As receitas novas são receitas vanilla de bancada, sa
 - Uma dupla exige um coletor e um estabilizador compatíveis. Proposta solar de seis setores com cinco duplas cada, a 64 FE/t por dupla. Para o anel de acreção, cinco órbitas com dez duplas cada e rendimento inicial equivalente a uma célula a cada 50 minutos por dupla. Produzir a primeira célula com uma dupla após comissionar o controlador, instalar contenção e fornecer os insumos. Validar vazão dos receptores e custo das células no balanceamento.
 - Planejar seis baterias, com marcos de 8 MFE, 64 MFE, 512 MFE e 3,2 GFE nos níveis III a VI. Armazenamento, sincronização e leitura da carga precisam suportar 3.200.000.000 FE.
 - Mostrar o buraco negro com seu disco de acreção como astro distante nos céus das estações orbitais, exclusivo do espaço e sem rota de voo.
+
+## Alpha 32 — First Frontiers
+Lua e Marte revitalizados e conectados por jornadas próprias. Próxima etapa: Europa, depois Titã e Tritão, preservando as mecânicas e os visuais aprovados de Próxima b.
+Antes de Eventide: revisão da fauna de Lua, Marte, Europa e Titã (Próxima b e Tritão preservados); auditoria visual global de itens, blocos, máquinas e céu de todos os mundos, incluindo o Overworld; revisão das cinemáticas, animações de decolagem/pouso, contagem regressiva e HUD de oxigênio. Eventide e A.R.I.S. seguem no roadmap.

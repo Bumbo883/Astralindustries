@@ -1,0 +1,1954 @@
+{
+  "variants": {
+    "facing=north,form=0": {
+      "model": "astral_industries:block/lunar_bunker_portal_0"
+    },
+    "facing=east,form=0": {
+      "model": "astral_industries:block/lunar_bunker_portal_0",
+      "y": 90
+    },
+    "facing=south,form=0": {
+      "model": "astral_industries:block/lunar_bunker_portal_0",
+      "y": 180
+    },
+    "facing=west,form=0": {
+      "model": "astral_industries:block/lunar_bunker_portal_0",
+      "y": 270
+    },
+    "facing=north,form=1": {
+      "model": "astral_industries:block/lunar_bunker_portal_1"
+    },
+    "facing=east,form=1": {
+      "model": "astral_industries:block/lunar_bunker_portal_1",
+      "y": 90
+    },
+    "facing=south,form=1": {
+      "model": "astral_industries:block/lunar_bunker_portal_1",
+      "y": 180
+    },
+    "facing=west,form=1": {
+      "model": "astral_industries:block/lunar_bunker_portal_1",
+      "y": 270
+    },
+    "facing=north,form=2": {
+      "model": "astral_industries:block/lunar_bunker_portal_2"
+    },
+    "facing=east,form=2": {
+      "model": "astral_industries:block/lunar_bunker_portal_2",
+      "y": 90
+    },
+    "facing=south,form=2": {
+      "model": "astral_industries:block/lunar_bunker_portal_2",
+      "y": 180
+    },
+    "facing=west,form=2": {
+      "model": "astral_industries:block/lunar_bunker_portal_2",
+      "y": 270
+    },
+    "facing=north,form=3": {
+      "model": "astral_industries:block/lunar_bunker_portal_3"
+    },
+    "facing=east,form=3": {
+      "model": "astral_industries:block/lunar_bunker_portal_3",
+      "y": 90
+    },
+    "facing=south,form=3": {
+      "model": "astral_industries:block/lunar_bunker_portal_3",
+      "y": 180
+    },
+    "facing=west,form=3": {
+      "model": "astral_industries:block/lunar_bunker_portal_3",
+      "y": 270
+    },
+    "facing=north,form=4": {
+      "model": "astral_industries:block/lunar_bunker_portal_4"
+    },
+    "facing=east,form=4": {
+      "model": "astral_industries:block/lunar_bunker_portal_4",
+      "y": 90
+    },
+    "facing=south,form=4": {
+      "model": "astral_industries:block/lunar_bunker_portal_4",
+      "y": 180
+    },
+    "facing=west,form=4": {
+      "model": "astral_industries:block/lunar_bunker_portal_4",
+      "y": 270
+    },
+    "facing=north,form=5": {
+      "model": "astral_industries:block/lunar_bunker_portal_5"
+    },
+    "facing=east,form=5": {
+      "model": "astral_industries:block/lunar_bunker_portal_5",
+      "y": 90
+    },
+    "facing=south,form=5": {
+      "model": "astral_industries:block/lunar_bunker_portal_5",
+      "y": 180
+    },
+    "facing=west,form=5": {
+      "model": "astral_industries:block/lunar_bunker_portal_5",
+      "y": 270
+    },
+    "facing=north,form=6": {
+      "model": "astral_industries:block/lunar_bunker_portal_6"
+    },
+    "facing=east,form=6": {
+      "model": "astral_industries:block/lunar_bunker_portal_6",
+      "y": 90
+    },
+    "facing=south,form=6": {
+      "model": "astral_industries:block/lunar_bunker_portal_6",
+      "y": 180
+    },
+    "facing=west,form=6": {
+      "model": "astral_industries:block/lunar_bunker_portal_6",
+      "y": 270
+    },
+    "facing=north,form=7": {
+      "model": "astral_industries:block/lunar_bunker_portal_7"
+    },
+    "facing=east,form=7": {
+      "model": "astral_industries:block/lunar_bunker_portal_7",
+      "y": 90
+    },
+    "facing=south,form=7": {
+      "model": "astral_industries:block/lunar_bunker_portal_7",
+      "y": 180
+    },
+    "facing=west,form=7": {
+      "model": "astral_industries:block/lunar_bunker_portal_7",
+      "y": 270
+    },
+    "facing=north,form=8": {
+      "model": "astral_industries:block/lunar_bunker_portal_8"
+    },
+    "facing=east,form=8": {
+      "model": "astral_industries:block/lunar_bunker_portal_8",
+      "y": 90
+    },
+    "facing=south,form=8": {
+      "model": "astral_industries:block/lunar_bunker_portal_8",
+      "y": 180
+    },
+    "facing=west,form=8": {
+      "model": "astral_industries:block/lunar_bunker_portal_8",
+      "y": 270
+    },
+    "facing=north,form=9": {
+      "model": "astral_industries:block/lunar_bunker_portal_9"
+    },
+    "facing=east,form=9": {
+      "model": "astral_industries:block/lunar_bunker_portal_9",
+      "y": 90
+    },
+    "facing=south,form=9": {
+      "model": "astral_industries:block/lunar_bunker_portal_9",
+      "y": 180
+    },
+    "facing=west,form=9": {
+      "model": "astral_industries:block/lunar_bunker_portal_9",
+      "y": 270
+    },
+    "facing=north,form=10": {
+      "model": "astral_industries:block/lunar_bunker_portal_10"
+    },
+    "facing=east,form=10": {
+      "model": "astral_industries:block/lunar_bunker_portal_10",
+      "y": 90
+    },
+    "facing=south,form=10": {
+      "model": "astral_industries:block/lunar_bunker_portal_10",
+      "y": 180
+    },
+    "facing=west,form=10": {
+      "model": "astral_industries:block/lunar_bunker_portal_10",
+      "y": 270
+    },
+    "facing=north,form=11": {
+      "model": "astral_industries:block/lunar_bunker_portal_11"
+    },
+    "facing=east,form=11": {
+      "model": "astral_industries:block/lunar_bunker_portal_11",
+      "y": 90
+    },
+    "facing=south,form=11": {
+      "model": "astral_industries:block/lunar_bunker_portal_11",
+      "y": 180
+    },
+    "facing=west,form=11": {
+      "model": "astral_industries:block/lunar_bunker_portal_11",
+      "y": 270
+    },
+    "facing=north,form=12": {
+      "model": "astral_industries:block/lunar_bunker_portal_12"
+    },
+    "facing=east,form=12": {
+      "model": "astral_industries:block/lunar_bunker_portal_12",
+      "y": 90
+    },
+    "facing=south,form=12": {
+      "model": "astral_industries:block/lunar_bunker_portal_12",
+      "y": 180
+    },
+    "facing=west,form=12": {
+      "model": "astral_industries:block/lunar_bunker_portal_12",
+      "y": 270
+    },
+    "facing=north,form=13": {
+      "model": "astral_industries:block/lunar_bunker_portal_13"
+    },
+    "facing=east,form=13": {
+      "model": "astral_industries:block/lunar_bunker_portal_13",
+      "y": 90
+    },
+    "facing=south,form=13": {
+      "model": "astral_industries:block/lunar_bunker_portal_13",
+      "y": 180
+    },
+    "facing=west,form=13": {
+      "model": "astral_industries:block/lunar_bunker_portal_13",
+      "y": 270
+    },
+    "facing=north,form=14": {
+      "model": "astral_industries:block/lunar_bunker_portal_14"
+    },
+    "facing=east,form=14": {
+      "model": "astral_industries:block/lunar_bunker_portal_14",
+      "y": 90
+    },
+    "facing=south,form=14": {
+      "model": "astral_industries:block/lunar_bunker_portal_14",
+      "y": 180
+    },
+    "facing=west,form=14": {
+      "model": "astral_industries:block/lunar_bunker_portal_14",
+      "y": 270
+    },
+    "facing=north,form=15": {
+      "model": "astral_industries:block/lunar_bunker_portal_15"
+    },
+    "facing=east,form=15": {
+      "model": "astral_industries:block/lunar_bunker_portal_15",
+      "y": 90
+    },
+    "facing=south,form=15": {
+      "model": "astral_industries:block/lunar_bunker_portal_15",
+      "y": 180
+    },
+    "facing=west,form=15": {
+      "model": "astral_industries:block/lunar_bunker_portal_15",
+      "y": 270
+    },
+    "facing=north,form=16": {
+      "model": "astral_industries:block/lunar_bunker_portal_16"
+    },
+    "facing=east,form=16": {
+      "model": "astral_industries:block/lunar_bunker_portal_16",
+      "y": 90
+    },
+    "facing=south,form=16": {
+      "model": "astral_industries:block/lunar_bunker_portal_16",
+      "y": 180
+    },
+    "facing=west,form=16": {
+      "model": "astral_industries:block/lunar_bunker_portal_16",
+      "y": 270
+    },
+    "facing=north,form=17": {
+      "model": "astral_industries:block/lunar_bunker_portal_17"
+    },
+    "facing=east,form=17": {
+      "model": "astral_industries:block/lunar_bunker_portal_17",
+      "y": 90
+    },
+    "facing=south,form=17": {
+      "model": "astral_industries:block/lunar_bunker_portal_17",
+      "y": 180
+    },
+    "facing=west,form=17": {
+      "model": "astral_industries:block/lunar_bunker_portal_17",
+      "y": 270
+    },
+    "facing=north,form=18": {
+      "model": "astral_industries:block/lunar_bunker_portal_18"
+    },
+    "facing=east,form=18": {
+      "model": "astral_industries:block/lunar_bunker_portal_18",
+      "y": 90
+    },
+    "facing=south,form=18": {
+      "model": "astral_industries:block/lunar_bunker_portal_18",
+      "y": 180
+    },
+    "facing=west,form=18": {
+      "model": "astral_industries:block/lunar_bunker_portal_18",
+      "y": 270
+    },
+    "facing=north,form=19": {
+      "model": "astral_industries:block/lunar_bunker_portal_19"
+    },
+    "facing=east,form=19": {
+      "model": "astral_industries:block/lunar_bunker_portal_19",
+      "y": 90
+    },
+    "facing=south,form=19": {
+      "model": "astral_industries:block/lunar_bunker_portal_19",
+      "y": 180
+    },
+    "facing=west,form=19": {
+      "model": "astral_industries:block/lunar_bunker_portal_19",
+      "y": 270
+    },
+    "facing=north,form=20": {
+      "model": "astral_industries:block/lunar_bunker_portal_20"
+    },
+    "facing=east,form=20": {
+      "model": "astral_industries:block/lunar_bunker_portal_20",
+      "y": 90
+    },
+    "facing=south,form=20": {
+      "model": "astral_industries:block/lunar_bunker_portal_20",
+      "y": 180
+    },
+    "facing=west,form=20": {
+      "model": "astral_industries:block/lunar_bunker_portal_20",
+      "y": 270
+    },
+    "facing=north,form=21": {
+      "model": "astral_industries:block/lunar_bunker_portal_21"
+    },
+    "facing=east,form=21": {
+      "model": "astral_industries:block/lunar_bunker_portal_21",
+      "y": 90
+    },
+    "facing=south,form=21": {
+      "model": "astral_industries:block/lunar_bunker_portal_21",
+      "y": 180
+    },
+    "facing=west,form=21": {
+      "model": "astral_industries:block/lunar_bunker_portal_21",
+      "y": 270
+    },
+    "facing=north,form=22": {
+      "model": "astral_industries:block/lunar_bunker_portal_22"
+    },
+    "facing=east,form=22": {
+      "model": "astral_industries:block/lunar_bunker_portal_22",
+      "y": 90
+    },
+    "facing=south,form=22": {
+      "model": "astral_industries:block/lunar_bunker_portal_22",
+      "y": 180
+    },
+    "facing=west,form=22": {
+      "model": "astral_industries:block/lunar_bunker_portal_22",
+      "y": 270
+    },
+    "facing=north,form=23": {
+      "model": "astral_industries:block/lunar_bunker_portal_23"
+    },
+    "facing=east,form=23": {
+      "model": "astral_industries:block/lunar_bunker_portal_23",
+      "y": 90
+    },
+    "facing=south,form=23": {
+      "model": "astral_industries:block/lunar_bunker_portal_23",
+      "y": 180
+    },
+    "facing=west,form=23": {
+      "model": "astral_industries:block/lunar_bunker_portal_23",
+      "y": 270
+    },
+    "facing=north,form=24": {
+      "model": "astral_industries:block/lunar_bunker_portal_24"
+    },
+    "facing=east,form=24": {
+      "model": "astral_industries:block/lunar_bunker_portal_24",
+      "y": 90
+    },
+    "facing=south,form=24": {
+      "model": "astral_industries:block/lunar_bunker_portal_24",
+      "y": 180
+    },
+    "facing=west,form=24": {
+      "model": "astral_industries:block/lunar_bunker_portal_24",
+      "y": 270
+    },
+    "facing=north,form=25": {
+      "model": "astral_industries:block/lunar_bunker_portal_25"
+    },
+    "facing=east,form=25": {
+      "model": "astral_industries:block/lunar_bunker_portal_25",
+      "y": 90
+    },
+    "facing=south,form=25": {
+      "model": "astral_industries:block/lunar_bunker_portal_25",
+      "y": 180
+    },
+    "facing=west,form=25": {
+      "model": "astral_industries:block/lunar_bunker_portal_25",
+      "y": 270
+    },
+    "facing=north,form=26": {
+      "model": "astral_industries:block/lunar_bunker_portal_26"
+    },
+    "facing=east,form=26": {
+      "model": "astral_industries:block/lunar_bunker_portal_26",
+      "y": 90
+    },
+    "facing=south,form=26": {
+      "model": "astral_industries:block/lunar_bunker_portal_26",
+      "y": 180
+    },
+    "facing=west,form=26": {
+      "model": "astral_industries:block/lunar_bunker_portal_26",
+      "y": 270
+    },
+    "facing=north,form=27": {
+      "model": "astral_industries:block/lunar_bunker_portal_27"
+    },
+    "facing=east,form=27": {
+      "model": "astral_industries:block/lunar_bunker_portal_27",
+      "y": 90
+    },
+    "facing=south,form=27": {
+      "model": "astral_industries:block/lunar_bunker_portal_27",
+      "y": 180
+    },
+    "facing=west,form=27": {
+      "model": "astral_industries:block/lunar_bunker_portal_27",
+      "y": 270
+    },
+    "facing=north,form=28": {
+      "model": "astral_industries:block/lunar_bunker_portal_28"
+    },
+    "facing=east,form=28": {
+      "model": "astral_industries:block/lunar_bunker_portal_28",
+      "y": 90
+    },
+    "facing=south,form=28": {
+      "model": "astral_industries:block/lunar_bunker_portal_28",
+      "y": 180
+    },
+    "facing=west,form=28": {
+      "model": "astral_industries:block/lunar_bunker_portal_28",
+      "y": 270
+    },
+    "facing=north,form=29": {
+      "model": "astral_industries:block/lunar_bunker_portal_29"
+    },
+    "facing=east,form=29": {
+      "model": "astral_industries:block/lunar_bunker_portal_29",
+      "y": 90
+    },
+    "facing=south,form=29": {
+      "model": "astral_industries:block/lunar_bunker_portal_29",
+      "y": 180
+    },
+    "facing=west,form=29": {
+      "model": "astral_industries:block/lunar_bunker_portal_29",
+      "y": 270
+    },
+    "facing=north,form=30": {
+      "model": "astral_industries:block/lunar_bunker_portal_30"
+    },
+    "facing=east,form=30": {
+      "model": "astral_industries:block/lunar_bunker_portal_30",
+      "y": 90
+    },
+    "facing=south,form=30": {
+      "model": "astral_industries:block/lunar_bunker_portal_30",
+      "y": 180
+    },
+    "facing=west,form=30": {
+      "model": "astral_industries:block/lunar_bunker_portal_30",
+      "y": 270
+    },
+    "facing=north,form=31": {
+      "model": "astral_industries:block/lunar_bunker_portal_31"
+    },
+    "facing=east,form=31": {
+      "model": "astral_industries:block/lunar_bunker_portal_31",
+      "y": 90
+    },
+    "facing=south,form=31": {
+      "model": "astral_industries:block/lunar_bunker_portal_31",
+      "y": 180
+    },
+    "facing=west,form=31": {
+      "model": "astral_industries:block/lunar_bunker_portal_31",
+      "y": 270
+    },
+    "facing=north,form=32": {
+      "model": "astral_industries:block/lunar_bunker_portal_32"
+    },
+    "facing=east,form=32": {
+      "model": "astral_industries:block/lunar_bunker_portal_32",
+      "y": 90
+    },
+    "facing=south,form=32": {
+      "model": "astral_industries:block/lunar_bunker_portal_32",
+      "y": 180
+    },
+    "facing=west,form=32": {
+      "model": "astral_industries:block/lunar_bunker_portal_32",
+      "y": 270
+    },
+    "facing=north,form=33": {
+      "model": "astral_industries:block/lunar_bunker_portal_33"
+    },
+    "facing=east,form=33": {
+      "model": "astral_industries:block/lunar_bunker_portal_33",
+      "y": 90
+    },
+    "facing=south,form=33": {
+      "model": "astral_industries:block/lunar_bunker_portal_33",
+      "y": 180
+    },
+    "facing=west,form=33": {
+      "model": "astral_industries:block/lunar_bunker_portal_33",
+      "y": 270
+    },
+    "facing=north,form=34": {
+      "model": "astral_industries:block/lunar_bunker_portal_34"
+    },
+    "facing=east,form=34": {
+      "model": "astral_industries:block/lunar_bunker_portal_34",
+      "y": 90
+    },
+    "facing=south,form=34": {
+      "model": "astral_industries:block/lunar_bunker_portal_34",
+      "y": 180
+    },
+    "facing=west,form=34": {
+      "model": "astral_industries:block/lunar_bunker_portal_34",
+      "y": 270
+    },
+    "facing=north,form=35": {
+      "model": "astral_industries:block/lunar_bunker_portal_35"
+    },
+    "facing=east,form=35": {
+      "model": "astral_industries:block/lunar_bunker_portal_35",
+      "y": 90
+    },
+    "facing=south,form=35": {
+      "model": "astral_industries:block/lunar_bunker_portal_35",
+      "y": 180
+    },
+    "facing=west,form=35": {
+      "model": "astral_industries:block/lunar_bunker_portal_35",
+      "y": 270
+    },
+    "facing=north,form=36": {
+      "model": "astral_industries:block/lunar_bunker_portal_36"
+    },
+    "facing=east,form=36": {
+      "model": "astral_industries:block/lunar_bunker_portal_36",
+      "y": 90
+    },
+    "facing=south,form=36": {
+      "model": "astral_industries:block/lunar_bunker_portal_36",
+      "y": 180
+    },
+    "facing=west,form=36": {
+      "model": "astral_industries:block/lunar_bunker_portal_36",
+      "y": 270
+    },
+    "facing=north,form=37": {
+      "model": "astral_industries:block/lunar_bunker_portal_37"
+    },
+    "facing=east,form=37": {
+      "model": "astral_industries:block/lunar_bunker_portal_37",
+      "y": 90
+    },
+    "facing=south,form=37": {
+      "model": "astral_industries:block/lunar_bunker_portal_37",
+      "y": 180
+    },
+    "facing=west,form=37": {
+      "model": "astral_industries:block/lunar_bunker_portal_37",
+      "y": 270
+    },
+    "facing=north,form=38": {
+      "model": "astral_industries:block/lunar_bunker_portal_38"
+    },
+    "facing=east,form=38": {
+      "model": "astral_industries:block/lunar_bunker_portal_38",
+      "y": 90
+    },
+    "facing=south,form=38": {
+      "model": "astral_industries:block/lunar_bunker_portal_38",
+      "y": 180
+    },
+    "facing=west,form=38": {
+      "model": "astral_industries:block/lunar_bunker_portal_38",
+      "y": 270
+    },
+    "facing=north,form=39": {
+      "model": "astral_industries:block/lunar_bunker_portal_39"
+    },
+    "facing=east,form=39": {
+      "model": "astral_industries:block/lunar_bunker_portal_39",
+      "y": 90
+    },
+    "facing=south,form=39": {
+      "model": "astral_industries:block/lunar_bunker_portal_39",
+      "y": 180
+    },
+    "facing=west,form=39": {
+      "model": "astral_industries:block/lunar_bunker_portal_39",
+      "y": 270
+    },
+    "facing=north,form=40": {
+      "model": "astral_industries:block/lunar_bunker_portal_40"
+    },
+    "facing=east,form=40": {
+      "model": "astral_industries:block/lunar_bunker_portal_40",
+      "y": 90
+    },
+    "facing=south,form=40": {
+      "model": "astral_industries:block/lunar_bunker_portal_40",
+      "y": 180
+    },
+    "facing=west,form=40": {
+      "model": "astral_industries:block/lunar_bunker_portal_40",
+      "y": 270
+    },
+    "facing=north,form=41": {
+      "model": "astral_industries:block/lunar_bunker_portal_41"
+    },
+    "facing=east,form=41": {
+      "model": "astral_industries:block/lunar_bunker_portal_41",
+      "y": 90
+    },
+    "facing=south,form=41": {
+      "model": "astral_industries:block/lunar_bunker_portal_41",
+      "y": 180
+    },
+    "facing=west,form=41": {
+      "model": "astral_industries:block/lunar_bunker_portal_41",
+      "y": 270
+    },
+    "facing=north,form=42": {
+      "model": "astral_industries:block/lunar_bunker_portal_42"
+    },
+    "facing=east,form=42": {
+      "model": "astral_industries:block/lunar_bunker_portal_42",
+      "y": 90
+    },
+    "facing=south,form=42": {
+      "model": "astral_industries:block/lunar_bunker_portal_42",
+      "y": 180
+    },
+    "facing=west,form=42": {
+      "model": "astral_industries:block/lunar_bunker_portal_42",
+      "y": 270
+    },
+    "facing=north,form=43": {
+      "model": "astral_industries:block/lunar_bunker_portal_43"
+    },
+    "facing=east,form=43": {
+      "model": "astral_industries:block/lunar_bunker_portal_43",
+      "y": 90
+    },
+    "facing=south,form=43": {
+      "model": "astral_industries:block/lunar_bunker_portal_43",
+      "y": 180
+    },
+    "facing=west,form=43": {
+      "model": "astral_industries:block/lunar_bunker_portal_43",
+      "y": 270
+    },
+    "facing=north,form=44": {
+      "model": "astral_industries:block/lunar_bunker_portal_44"
+    },
+    "facing=east,form=44": {
+      "model": "astral_industries:block/lunar_bunker_portal_44",
+      "y": 90
+    },
+    "facing=south,form=44": {
+      "model": "astral_industries:block/lunar_bunker_portal_44",
+      "y": 180
+    },
+    "facing=west,form=44": {
+      "model": "astral_industries:block/lunar_bunker_portal_44",
+      "y": 270
+    },
+    "facing=north,form=45": {
+      "model": "astral_industries:block/lunar_bunker_portal_45"
+    },
+    "facing=east,form=45": {
+      "model": "astral_industries:block/lunar_bunker_portal_45",
+      "y": 90
+    },
+    "facing=south,form=45": {
+      "model": "astral_industries:block/lunar_bunker_portal_45",
+      "y": 180
+    },
+    "facing=west,form=45": {
+      "model": "astral_industries:block/lunar_bunker_portal_45",
+      "y": 270
+    },
+    "facing=north,form=46": {
+      "model": "astral_industries:block/lunar_bunker_portal_46"
+    },
+    "facing=east,form=46": {
+      "model": "astral_industries:block/lunar_bunker_portal_46",
+      "y": 90
+    },
+    "facing=south,form=46": {
+      "model": "astral_industries:block/lunar_bunker_portal_46",
+      "y": 180
+    },
+    "facing=west,form=46": {
+      "model": "astral_industries:block/lunar_bunker_portal_46",
+      "y": 270
+    },
+    "facing=north,form=47": {
+      "model": "astral_industries:block/lunar_bunker_portal_47"
+    },
+    "facing=east,form=47": {
+      "model": "astral_industries:block/lunar_bunker_portal_47",
+      "y": 90
+    },
+    "facing=south,form=47": {
+      "model": "astral_industries:block/lunar_bunker_portal_47",
+      "y": 180
+    },
+    "facing=west,form=47": {
+      "model": "astral_industries:block/lunar_bunker_portal_47",
+      "y": 270
+    },
+    "facing=north,form=48": {
+      "model": "astral_industries:block/lunar_bunker_portal_48"
+    },
+    "facing=east,form=48": {
+      "model": "astral_industries:block/lunar_bunker_portal_48",
+      "y": 90
+    },
+    "facing=south,form=48": {
+      "model": "astral_industries:block/lunar_bunker_portal_48",
+      "y": 180
+    },
+    "facing=west,form=48": {
+      "model": "astral_industries:block/lunar_bunker_portal_48",
+      "y": 270
+    },
+    "facing=north,form=49": {
+      "model": "astral_industries:block/lunar_bunker_portal_49"
+    },
+    "facing=east,form=49": {
+      "model": "astral_industries:block/lunar_bunker_portal_49",
+      "y": 90
+    },
+    "facing=south,form=49": {
+      "model": "astral_industries:block/lunar_bunker_portal_49",
+      "y": 180
+    },
+    "facing=west,form=49": {
+      "model": "astral_industries:block/lunar_bunker_portal_49",
+      "y": 270
+    },
+    "facing=north,form=50": {
+      "model": "astral_industries:block/lunar_bunker_portal_50"
+    },
+    "facing=east,form=50": {
+      "model": "astral_industries:block/lunar_bunker_portal_50",
+      "y": 90
+    },
+    "facing=south,form=50": {
+      "model": "astral_industries:block/lunar_bunker_portal_50",
+      "y": 180
+    },
+    "facing=west,form=50": {
+      "model": "astral_industries:block/lunar_bunker_portal_50",
+      "y": 270
+    },
+    "facing=north,form=51": {
+      "model": "astral_industries:block/lunar_bunker_portal_51"
+    },
+    "facing=east,form=51": {
+      "model": "astral_industries:block/lunar_bunker_portal_51",
+      "y": 90
+    },
+    "facing=south,form=51": {
+      "model": "astral_industries:block/lunar_bunker_portal_51",
+      "y": 180
+    },
+    "facing=west,form=51": {
+      "model": "astral_industries:block/lunar_bunker_portal_51",
+      "y": 270
+    },
+    "facing=north,form=52": {
+      "model": "astral_industries:block/lunar_bunker_portal_52"
+    },
+    "facing=east,form=52": {
+      "model": "astral_industries:block/lunar_bunker_portal_52",
+      "y": 90
+    },
+    "facing=south,form=52": {
+      "model": "astral_industries:block/lunar_bunker_portal_52",
+      "y": 180
+    },
+    "facing=west,form=52": {
+      "model": "astral_industries:block/lunar_bunker_portal_52",
+      "y": 270
+    },
+    "facing=north,form=53": {
+      "model": "astral_industries:block/lunar_bunker_portal_53"
+    },
+    "facing=east,form=53": {
+      "model": "astral_industries:block/lunar_bunker_portal_53",
+      "y": 90
+    },
+    "facing=south,form=53": {
+      "model": "astral_industries:block/lunar_bunker_portal_53",
+      "y": 180
+    },
+    "facing=west,form=53": {
+      "model": "astral_industries:block/lunar_bunker_portal_53",
+      "y": 270
+    },
+    "facing=north,form=54": {
+      "model": "astral_industries:block/lunar_bunker_portal_54"
+    },
+    "facing=east,form=54": {
+      "model": "astral_industries:block/lunar_bunker_portal_54",
+      "y": 90
+    },
+    "facing=south,form=54": {
+      "model": "astral_industries:block/lunar_bunker_portal_54",
+      "y": 180
+    },
+    "facing=west,form=54": {
+      "model": "astral_industries:block/lunar_bunker_portal_54",
+      "y": 270
+    },
+    "facing=north,form=55": {
+      "model": "astral_industries:block/lunar_bunker_portal_55"
+    },
+    "facing=east,form=55": {
+      "model": "astral_industries:block/lunar_bunker_portal_55",
+      "y": 90
+    },
+    "facing=south,form=55": {
+      "model": "astral_industries:block/lunar_bunker_portal_55",
+      "y": 180
+    },
+    "facing=west,form=55": {
+      "model": "astral_industries:block/lunar_bunker_portal_55",
+      "y": 270
+    },
+    "facing=north,form=56": {
+      "model": "astral_industries:block/lunar_bunker_portal_56"
+    },
+    "facing=east,form=56": {
+      "model": "astral_industries:block/lunar_bunker_portal_56",
+      "y": 90
+    },
+    "facing=south,form=56": {
+      "model": "astral_industries:block/lunar_bunker_portal_56",
+      "y": 180
+    },
+    "facing=west,form=56": {
+      "model": "astral_industries:block/lunar_bunker_portal_56",
+      "y": 270
+    },
+    "facing=north,form=57": {
+      "model": "astral_industries:block/lunar_bunker_portal_57"
+    },
+    "facing=east,form=57": {
+      "model": "astral_industries:block/lunar_bunker_portal_57",
+      "y": 90
+    },
+    "facing=south,form=57": {
+      "model": "astral_industries:block/lunar_bunker_portal_57",
+      "y": 180
+    },
+    "facing=west,form=57": {
+      "model": "astral_industries:block/lunar_bunker_portal_57",
+      "y": 270
+    },
+    "facing=north,form=58": {
+      "model": "astral_industries:block/lunar_bunker_portal_58"
+    },
+    "facing=east,form=58": {
+      "model": "astral_industries:block/lunar_bunker_portal_58",
+      "y": 90
+    },
+    "facing=south,form=58": {
+      "model": "astral_industries:block/lunar_bunker_portal_58",
+      "y": 180
+    },
+    "facing=west,form=58": {
+      "model": "astral_industries:block/lunar_bunker_portal_58",
+      "y": 270
+    },
+    "facing=north,form=59": {
+      "model": "astral_industries:block/lunar_bunker_portal_59"
+    },
+    "facing=east,form=59": {
+      "model": "astral_industries:block/lunar_bunker_portal_59",
+      "y": 90
+    },
+    "facing=south,form=59": {
+      "model": "astral_industries:block/lunar_bunker_portal_59",
+      "y": 180
+    },
+    "facing=west,form=59": {
+      "model": "astral_industries:block/lunar_bunker_portal_59",
+      "y": 270
+    },
+    "facing=north,form=60": {
+      "model": "astral_industries:block/lunar_bunker_portal_60"
+    },
+    "facing=east,form=60": {
+      "model": "astral_industries:block/lunar_bunker_portal_60",
+      "y": 90
+    },
+    "facing=south,form=60": {
+      "model": "astral_industries:block/lunar_bunker_portal_60",
+      "y": 180
+    },
+    "facing=west,form=60": {
+      "model": "astral_industries:block/lunar_bunker_portal_60",
+      "y": 270
+    },
+    "facing=north,form=61": {
+      "model": "astral_industries:block/lunar_bunker_portal_61"
+    },
+    "facing=east,form=61": {
+      "model": "astral_industries:block/lunar_bunker_portal_61",
+      "y": 90
+    },
+    "facing=south,form=61": {
+      "model": "astral_industries:block/lunar_bunker_portal_61",
+      "y": 180
+    },
+    "facing=west,form=61": {
+      "model": "astral_industries:block/lunar_bunker_portal_61",
+      "y": 270
+    },
+    "facing=north,form=62": {
+      "model": "astral_industries:block/lunar_bunker_portal_62"
+    },
+    "facing=east,form=62": {
+      "model": "astral_industries:block/lunar_bunker_portal_62",
+      "y": 90
+    },
+    "facing=south,form=62": {
+      "model": "astral_industries:block/lunar_bunker_portal_62",
+      "y": 180
+    },
+    "facing=west,form=62": {
+      "model": "astral_industries:block/lunar_bunker_portal_62",
+      "y": 270
+    },
+    "facing=north,form=63": {
+      "model": "astral_industries:block/lunar_bunker_portal_63"
+    },
+    "facing=east,form=63": {
+      "model": "astral_industries:block/lunar_bunker_portal_63",
+      "y": 90
+    },
+    "facing=south,form=63": {
+      "model": "astral_industries:block/lunar_bunker_portal_63",
+      "y": 180
+    },
+    "facing=west,form=63": {
+      "model": "astral_industries:block/lunar_bunker_portal_63",
+      "y": 270
+    },
+    "facing=north,form=64": {
+      "model": "astral_industries:block/lunar_bunker_portal_64"
+    },
+    "facing=east,form=64": {
+      "model": "astral_industries:block/lunar_bunker_portal_64",
+      "y": 90
+    },
+    "facing=south,form=64": {
+      "model": "astral_industries:block/lunar_bunker_portal_64",
+      "y": 180
+    },
+    "facing=west,form=64": {
+      "model": "astral_industries:block/lunar_bunker_portal_64",
+      "y": 270
+    },
+    "facing=north,form=65": {
+      "model": "astral_industries:block/lunar_bunker_portal_65"
+    },
+    "facing=east,form=65": {
+      "model": "astral_industries:block/lunar_bunker_portal_65",
+      "y": 90
+    },
+    "facing=south,form=65": {
+      "model": "astral_industries:block/lunar_bunker_portal_65",
+      "y": 180
+    },
+    "facing=west,form=65": {
+      "model": "astral_industries:block/lunar_bunker_portal_65",
+      "y": 270
+    },
+    "facing=north,form=66": {
+      "model": "astral_industries:block/lunar_bunker_portal_66"
+    },
+    "facing=east,form=66": {
+      "model": "astral_industries:block/lunar_bunker_portal_66",
+      "y": 90
+    },
+    "facing=south,form=66": {
+      "model": "astral_industries:block/lunar_bunker_portal_66",
+      "y": 180
+    },
+    "facing=west,form=66": {
+      "model": "astral_industries:block/lunar_bunker_portal_66",
+      "y": 270
+    },
+    "facing=north,form=67": {
+      "model": "astral_industries:block/lunar_bunker_portal_67"
+    },
+    "facing=east,form=67": {
+      "model": "astral_industries:block/lunar_bunker_portal_67",
+      "y": 90
+    },
+    "facing=south,form=67": {
+      "model": "astral_industries:block/lunar_bunker_portal_67",
+      "y": 180
+    },
+    "facing=west,form=67": {
+      "model": "astral_industries:block/lunar_bunker_portal_67",
+      "y": 270
+    },
+    "facing=north,form=68": {
+      "model": "astral_industries:block/lunar_bunker_portal_68"
+    },
+    "facing=east,form=68": {
+      "model": "astral_industries:block/lunar_bunker_portal_68",
+      "y": 90
+    },
+    "facing=south,form=68": {
+      "model": "astral_industries:block/lunar_bunker_portal_68",
+      "y": 180
+    },
+    "facing=west,form=68": {
+      "model": "astral_industries:block/lunar_bunker_portal_68",
+      "y": 270
+    },
+    "facing=north,form=69": {
+      "model": "astral_industries:block/lunar_bunker_portal_69"
+    },
+    "facing=east,form=69": {
+      "model": "astral_industries:block/lunar_bunker_portal_69",
+      "y": 90
+    },
+    "facing=south,form=69": {
+      "model": "astral_industries:block/lunar_bunker_portal_69",
+      "y": 180
+    },
+    "facing=west,form=69": {
+      "model": "astral_industries:block/lunar_bunker_portal_69",
+      "y": 270
+    },
+    "facing=north,form=70": {
+      "model": "astral_industries:block/lunar_bunker_portal_70"
+    },
+    "facing=east,form=70": {
+      "model": "astral_industries:block/lunar_bunker_portal_70",
+      "y": 90
+    },
+    "facing=south,form=70": {
+      "model": "astral_industries:block/lunar_bunker_portal_70",
+      "y": 180
+    },
+    "facing=west,form=70": {
+      "model": "astral_industries:block/lunar_bunker_portal_70",
+      "y": 270
+    },
+    "facing=north,form=71": {
+      "model": "astral_industries:block/lunar_bunker_portal_71"
+    },
+    "facing=east,form=71": {
+      "model": "astral_industries:block/lunar_bunker_portal_71",
+      "y": 90
+    },
+    "facing=south,form=71": {
+      "model": "astral_industries:block/lunar_bunker_portal_71",
+      "y": 180
+    },
+    "facing=west,form=71": {
+      "model": "astral_industries:block/lunar_bunker_portal_71",
+      "y": 270
+    },
+    "facing=north,form=72": {
+      "model": "astral_industries:block/lunar_bunker_portal_72"
+    },
+    "facing=east,form=72": {
+      "model": "astral_industries:block/lunar_bunker_portal_72",
+      "y": 90
+    },
+    "facing=south,form=72": {
+      "model": "astral_industries:block/lunar_bunker_portal_72",
+      "y": 180
+    },
+    "facing=west,form=72": {
+      "model": "astral_industries:block/lunar_bunker_portal_72",
+      "y": 270
+    },
+    "facing=north,form=73": {
+      "model": "astral_industries:block/lunar_bunker_portal_73"
+    },
+    "facing=east,form=73": {
+      "model": "astral_industries:block/lunar_bunker_portal_73",
+      "y": 90
+    },
+    "facing=south,form=73": {
+      "model": "astral_industries:block/lunar_bunker_portal_73",
+      "y": 180
+    },
+    "facing=west,form=73": {
+      "model": "astral_industries:block/lunar_bunker_portal_73",
+      "y": 270
+    },
+    "facing=north,form=74": {
+      "model": "astral_industries:block/lunar_bunker_portal_74"
+    },
+    "facing=east,form=74": {
+      "model": "astral_industries:block/lunar_bunker_portal_74",
+      "y": 90
+    },
+    "facing=south,form=74": {
+      "model": "astral_industries:block/lunar_bunker_portal_74",
+      "y": 180
+    },
+    "facing=west,form=74": {
+      "model": "astral_industries:block/lunar_bunker_portal_74",
+      "y": 270
+    },
+    "facing=north,form=75": {
+      "model": "astral_industries:block/lunar_bunker_portal_75"
+    },
+    "facing=east,form=75": {
+      "model": "astral_industries:block/lunar_bunker_portal_75",
+      "y": 90
+    },
+    "facing=south,form=75": {
+      "model": "astral_industries:block/lunar_bunker_portal_75",
+      "y": 180
+    },
+    "facing=west,form=75": {
+      "model": "astral_industries:block/lunar_bunker_portal_75",
+      "y": 270
+    },
+    "facing=north,form=76": {
+      "model": "astral_industries:block/lunar_bunker_portal_76"
+    },
+    "facing=east,form=76": {
+      "model": "astral_industries:block/lunar_bunker_portal_76",
+      "y": 90
+    },
+    "facing=south,form=76": {
+      "model": "astral_industries:block/lunar_bunker_portal_76",
+      "y": 180
+    },
+    "facing=west,form=76": {
+      "model": "astral_industries:block/lunar_bunker_portal_76",
+      "y": 270
+    },
+    "facing=north,form=77": {
+      "model": "astral_industries:block/lunar_bunker_portal_77"
+    },
+    "facing=east,form=77": {
+      "model": "astral_industries:block/lunar_bunker_portal_77",
+      "y": 90
+    },
+    "facing=south,form=77": {
+      "model": "astral_industries:block/lunar_bunker_portal_77",
+      "y": 180
+    },
+    "facing=west,form=77": {
+      "model": "astral_industries:block/lunar_bunker_portal_77",
+      "y": 270
+    },
+    "facing=north,form=78": {
+      "model": "astral_industries:block/lunar_bunker_portal_78"
+    },
+    "facing=east,form=78": {
+      "model": "astral_industries:block/lunar_bunker_portal_78",
+      "y": 90
+    },
+    "facing=south,form=78": {
+      "model": "astral_industries:block/lunar_bunker_portal_78",
+      "y": 180
+    },
+    "facing=west,form=78": {
+      "model": "astral_industries:block/lunar_bunker_portal_78",
+      "y": 270
+    },
+    "facing=north,form=79": {
+      "model": "astral_industries:block/lunar_bunker_portal_79"
+    },
+    "facing=east,form=79": {
+      "model": "astral_industries:block/lunar_bunker_portal_79",
+      "y": 90
+    },
+    "facing=south,form=79": {
+      "model": "astral_industries:block/lunar_bunker_portal_79",
+      "y": 180
+    },
+    "facing=west,form=79": {
+      "model": "astral_industries:block/lunar_bunker_portal_79",
+      "y": 270
+    },
+    "facing=north,form=80": {
+      "model": "astral_industries:block/lunar_bunker_portal_80"
+    },
+    "facing=east,form=80": {
+      "model": "astral_industries:block/lunar_bunker_portal_80",
+      "y": 90
+    },
+    "facing=south,form=80": {
+      "model": "astral_industries:block/lunar_bunker_portal_80",
+      "y": 180
+    },
+    "facing=west,form=80": {
+      "model": "astral_industries:block/lunar_bunker_portal_80",
+      "y": 270
+    },
+    "facing=north,form=81": {
+      "model": "astral_industries:block/lunar_bunker_portal_81"
+    },
+    "facing=east,form=81": {
+      "model": "astral_industries:block/lunar_bunker_portal_81",
+      "y": 90
+    },
+    "facing=south,form=81": {
+      "model": "astral_industries:block/lunar_bunker_portal_81",
+      "y": 180
+    },
+    "facing=west,form=81": {
+      "model": "astral_industries:block/lunar_bunker_portal_81",
+      "y": 270
+    },
+    "facing=north,form=82": {
+      "model": "astral_industries:block/lunar_bunker_portal_82"
+    },
+    "facing=east,form=82": {
+      "model": "astral_industries:block/lunar_bunker_portal_82",
+      "y": 90
+    },
+    "facing=south,form=82": {
+      "model": "astral_industries:block/lunar_bunker_portal_82",
+      "y": 180
+    },
+    "facing=west,form=82": {
+      "model": "astral_industries:block/lunar_bunker_portal_82",
+      "y": 270
+    },
+    "facing=north,form=83": {
+      "model": "astral_industries:block/lunar_bunker_portal_83"
+    },
+    "facing=east,form=83": {
+      "model": "astral_industries:block/lunar_bunker_portal_83",
+      "y": 90
+    },
+    "facing=south,form=83": {
+      "model": "astral_industries:block/lunar_bunker_portal_83",
+      "y": 180
+    },
+    "facing=west,form=83": {
+      "model": "astral_industries:block/lunar_bunker_portal_83",
+      "y": 270
+    },
+    "facing=north,form=84": {
+      "model": "astral_industries:block/lunar_bunker_portal_84"
+    },
+    "facing=east,form=84": {
+      "model": "astral_industries:block/lunar_bunker_portal_84",
+      "y": 90
+    },
+    "facing=south,form=84": {
+      "model": "astral_industries:block/lunar_bunker_portal_84",
+      "y": 180
+    },
+    "facing=west,form=84": {
+      "model": "astral_industries:block/lunar_bunker_portal_84",
+      "y": 270
+    },
+    "facing=north,form=85": {
+      "model": "astral_industries:block/lunar_bunker_portal_85"
+    },
+    "facing=east,form=85": {
+      "model": "astral_industries:block/lunar_bunker_portal_85",
+      "y": 90
+    },
+    "facing=south,form=85": {
+      "model": "astral_industries:block/lunar_bunker_portal_85",
+      "y": 180
+    },
+    "facing=west,form=85": {
+      "model": "astral_industries:block/lunar_bunker_portal_85",
+      "y": 270
+    },
+    "facing=north,form=86": {
+      "model": "astral_industries:block/lunar_bunker_portal_86"
+    },
+    "facing=east,form=86": {
+      "model": "astral_industries:block/lunar_bunker_portal_86",
+      "y": 90
+    },
+    "facing=south,form=86": {
+      "model": "astral_industries:block/lunar_bunker_portal_86",
+      "y": 180
+    },
+    "facing=west,form=86": {
+      "model": "astral_industries:block/lunar_bunker_portal_86",
+      "y": 270
+    },
+    "facing=north,form=87": {
+      "model": "astral_industries:block/lunar_bunker_portal_87"
+    },
+    "facing=east,form=87": {
+      "model": "astral_industries:block/lunar_bunker_portal_87",
+      "y": 90
+    },
+    "facing=south,form=87": {
+      "model": "astral_industries:block/lunar_bunker_portal_87",
+      "y": 180
+    },
+    "facing=west,form=87": {
+      "model": "astral_industries:block/lunar_bunker_portal_87",
+      "y": 270
+    },
+    "facing=north,form=88": {
+      "model": "astral_industries:block/lunar_bunker_portal_88"
+    },
+    "facing=east,form=88": {
+      "model": "astral_industries:block/lunar_bunker_portal_88",
+      "y": 90
+    },
+    "facing=south,form=88": {
+      "model": "astral_industries:block/lunar_bunker_portal_88",
+      "y": 180
+    },
+    "facing=west,form=88": {
+      "model": "astral_industries:block/lunar_bunker_portal_88",
+      "y": 270
+    },
+    "facing=north,form=89": {
+      "model": "astral_industries:block/lunar_bunker_portal_89"
+    },
+    "facing=east,form=89": {
+      "model": "astral_industries:block/lunar_bunker_portal_89",
+      "y": 90
+    },
+    "facing=south,form=89": {
+      "model": "astral_industries:block/lunar_bunker_portal_89",
+      "y": 180
+    },
+    "facing=west,form=89": {
+      "model": "astral_industries:block/lunar_bunker_portal_89",
+      "y": 270
+    },
+    "facing=north,form=90": {
+      "model": "astral_industries:block/lunar_bunker_portal_90"
+    },
+    "facing=east,form=90": {
+      "model": "astral_industries:block/lunar_bunker_portal_90",
+      "y": 90
+    },
+    "facing=south,form=90": {
+      "model": "astral_industries:block/lunar_bunker_portal_90",
+      "y": 180
+    },
+    "facing=west,form=90": {
+      "model": "astral_industries:block/lunar_bunker_portal_90",
+      "y": 270
+    },
+    "facing=north,form=91": {
+      "model": "astral_industries:block/lunar_bunker_portal_91"
+    },
+    "facing=east,form=91": {
+      "model": "astral_industries:block/lunar_bunker_portal_91",
+      "y": 90
+    },
+    "facing=south,form=91": {
+      "model": "astral_industries:block/lunar_bunker_portal_91",
+      "y": 180
+    },
+    "facing=west,form=91": {
+      "model": "astral_industries:block/lunar_bunker_portal_91",
+      "y": 270
+    },
+    "facing=north,form=92": {
+      "model": "astral_industries:block/lunar_bunker_portal_92"
+    },
+    "facing=east,form=92": {
+      "model": "astral_industries:block/lunar_bunker_portal_92",
+      "y": 90
+    },
+    "facing=south,form=92": {
+      "model": "astral_industries:block/lunar_bunker_portal_92",
+      "y": 180
+    },
+    "facing=west,form=92": {
+      "model": "astral_industries:block/lunar_bunker_portal_92",
+      "y": 270
+    },
+    "facing=north,form=93": {
+      "model": "astral_industries:block/lunar_bunker_portal_93"
+    },
+    "facing=east,form=93": {
+      "model": "astral_industries:block/lunar_bunker_portal_93",
+      "y": 90
+    },
+    "facing=south,form=93": {
+      "model": "astral_industries:block/lunar_bunker_portal_93",
+      "y": 180
+    },
+    "facing=west,form=93": {
+      "model": "astral_industries:block/lunar_bunker_portal_93",
+      "y": 270
+    },
+    "facing=north,form=94": {
+      "model": "astral_industries:block/lunar_bunker_portal_94"
+    },
+    "facing=east,form=94": {
+      "model": "astral_industries:block/lunar_bunker_portal_94",
+      "y": 90
+    },
+    "facing=south,form=94": {
+      "model": "astral_industries:block/lunar_bunker_portal_94",
+      "y": 180
+    },
+    "facing=west,form=94": {
+      "model": "astral_industries:block/lunar_bunker_portal_94",
+      "y": 270
+    },
+    "facing=north,form=95": {
+      "model": "astral_industries:block/lunar_bunker_portal_95"
+    },
+    "facing=east,form=95": {
+      "model": "astral_industries:block/lunar_bunker_portal_95",
+      "y": 90
+    },
+    "facing=south,form=95": {
+      "model": "astral_industries:block/lunar_bunker_portal_95",
+      "y": 180
+    },
+    "facing=west,form=95": {
+      "model": "astral_industries:block/lunar_bunker_portal_95",
+      "y": 270
+    },
+    "facing=north,form=96": {
+      "model": "astral_industries:block/lunar_bunker_portal_96"
+    },
+    "facing=east,form=96": {
+      "model": "astral_industries:block/lunar_bunker_portal_96",
+      "y": 90
+    },
+    "facing=south,form=96": {
+      "model": "astral_industries:block/lunar_bunker_portal_96",
+      "y": 180
+    },
+    "facing=west,form=96": {
+      "model": "astral_industries:block/lunar_bunker_portal_96",
+      "y": 270
+    },
+    "facing=north,form=97": {
+      "model": "astral_industries:block/lunar_bunker_portal_97"
+    },
+    "facing=east,form=97": {
+      "model": "astral_industries:block/lunar_bunker_portal_97",
+      "y": 90
+    },
+    "facing=south,form=97": {
+      "model": "astral_industries:block/lunar_bunker_portal_97",
+      "y": 180
+    },
+    "facing=west,form=97": {
+      "model": "astral_industries:block/lunar_bunker_portal_97",
+      "y": 270
+    },
+    "facing=north,form=98": {
+      "model": "astral_industries:block/lunar_bunker_portal_98"
+    },
+    "facing=east,form=98": {
+      "model": "astral_industries:block/lunar_bunker_portal_98",
+      "y": 90
+    },
+    "facing=south,form=98": {
+      "model": "astral_industries:block/lunar_bunker_portal_98",
+      "y": 180
+    },
+    "facing=west,form=98": {
+      "model": "astral_industries:block/lunar_bunker_portal_98",
+      "y": 270
+    },
+    "facing=north,form=99": {
+      "model": "astral_industries:block/lunar_bunker_portal_99"
+    },
+    "facing=east,form=99": {
+      "model": "astral_industries:block/lunar_bunker_portal_99",
+      "y": 90
+    },
+    "facing=south,form=99": {
+      "model": "astral_industries:block/lunar_bunker_portal_99",
+      "y": 180
+    },
+    "facing=west,form=99": {
+      "model": "astral_industries:block/lunar_bunker_portal_99",
+      "y": 270
+    },
+    "facing=north,form=100": {
+      "model": "astral_industries:block/lunar_bunker_portal_100"
+    },
+    "facing=east,form=100": {
+      "model": "astral_industries:block/lunar_bunker_portal_100",
+      "y": 90
+    },
+    "facing=south,form=100": {
+      "model": "astral_industries:block/lunar_bunker_portal_100",
+      "y": 180
+    },
+    "facing=west,form=100": {
+      "model": "astral_industries:block/lunar_bunker_portal_100",
+      "y": 270
+    },
+    "facing=north,form=101": {
+      "model": "astral_industries:block/lunar_bunker_portal_101"
+    },
+    "facing=east,form=101": {
+      "model": "astral_industries:block/lunar_bunker_portal_101",
+      "y": 90
+    },
+    "facing=south,form=101": {
+      "model": "astral_industries:block/lunar_bunker_portal_101",
+      "y": 180
+    },
+    "facing=west,form=101": {
+      "model": "astral_industries:block/lunar_bunker_portal_101",
+      "y": 270
+    },
+    "facing=north,form=102": {
+      "model": "astral_industries:block/lunar_bunker_portal_102"
+    },
+    "facing=east,form=102": {
+      "model": "astral_industries:block/lunar_bunker_portal_102",
+      "y": 90
+    },
+    "facing=south,form=102": {
+      "model": "astral_industries:block/lunar_bunker_portal_102",
+      "y": 180
+    },
+    "facing=west,form=102": {
+      "model": "astral_industries:block/lunar_bunker_portal_102",
+      "y": 270
+    },
+    "facing=north,form=103": {
+      "model": "astral_industries:block/lunar_bunker_portal_103"
+    },
+    "facing=east,form=103": {
+      "model": "astral_industries:block/lunar_bunker_portal_103",
+      "y": 90
+    },
+    "facing=south,form=103": {
+      "model": "astral_industries:block/lunar_bunker_portal_103",
+      "y": 180
+    },
+    "facing=west,form=103": {
+      "model": "astral_industries:block/lunar_bunker_portal_103",
+      "y": 270
+    },
+    "facing=north,form=104": {
+      "model": "astral_industries:block/lunar_bunker_portal_104"
+    },
+    "facing=east,form=104": {
+      "model": "astral_industries:block/lunar_bunker_portal_104",
+      "y": 90
+    },
+    "facing=south,form=104": {
+      "model": "astral_industries:block/lunar_bunker_portal_104",
+      "y": 180
+    },
+    "facing=west,form=104": {
+      "model": "astral_industries:block/lunar_bunker_portal_104",
+      "y": 270
+    },
+    "facing=north,form=105": {
+      "model": "astral_industries:block/lunar_bunker_portal_105"
+    },
+    "facing=east,form=105": {
+      "model": "astral_industries:block/lunar_bunker_portal_105",
+      "y": 90
+    },
+    "facing=south,form=105": {
+      "model": "astral_industries:block/lunar_bunker_portal_105",
+      "y": 180
+    },
+    "facing=west,form=105": {
+      "model": "astral_industries:block/lunar_bunker_portal_105",
+      "y": 270
+    },
+    "facing=north,form=106": {
+      "model": "astral_industries:block/lunar_bunker_portal_106"
+    },
+    "facing=east,form=106": {
+      "model": "astral_industries:block/lunar_bunker_portal_106",
+      "y": 90
+    },
+    "facing=south,form=106": {
+      "model": "astral_industries:block/lunar_bunker_portal_106",
+      "y": 180
+    },
+    "facing=west,form=106": {
+      "model": "astral_industries:block/lunar_bunker_portal_106",
+      "y": 270
+    },
+    "facing=north,form=107": {
+      "model": "astral_industries:block/lunar_bunker_portal_107"
+    },
+    "facing=east,form=107": {
+      "model": "astral_industries:block/lunar_bunker_portal_107",
+      "y": 90
+    },
+    "facing=south,form=107": {
+      "model": "astral_industries:block/lunar_bunker_portal_107",
+      "y": 180
+    },
+    "facing=west,form=107": {
+      "model": "astral_industries:block/lunar_bunker_portal_107",
+      "y": 270
+    },
+    "facing=north,form=108": {
+      "model": "astral_industries:block/lunar_bunker_portal_108"
+    },
+    "facing=east,form=108": {
+      "model": "astral_industries:block/lunar_bunker_portal_108",
+      "y": 90
+    },
+    "facing=south,form=108": {
+      "model": "astral_industries:block/lunar_bunker_portal_108",
+      "y": 180
+    },
+    "facing=west,form=108": {
+      "model": "astral_industries:block/lunar_bunker_portal_108",
+      "y": 270
+    },
+    "facing=north,form=109": {
+      "model": "astral_industries:block/lunar_bunker_portal_109"
+    },
+    "facing=east,form=109": {
+      "model": "astral_industries:block/lunar_bunker_portal_109",
+      "y": 90
+    },
+    "facing=south,form=109": {
+      "model": "astral_industries:block/lunar_bunker_portal_109",
+      "y": 180
+    },
+    "facing=west,form=109": {
+      "model": "astral_industries:block/lunar_bunker_portal_109",
+      "y": 270
+    },
+    "facing=north,form=110": {
+      "model": "astral_industries:block/lunar_bunker_portal_110"
+    },
+    "facing=east,form=110": {
+      "model": "astral_industries:block/lunar_bunker_portal_110",
+      "y": 90
+    },
+    "facing=south,form=110": {
+      "model": "astral_industries:block/lunar_bunker_portal_110",
+      "y": 180
+    },
+    "facing=west,form=110": {
+      "model": "astral_industries:block/lunar_bunker_portal_110",
+      "y": 270
+    },
+    "facing=north,form=111": {
+      "model": "astral_industries:block/lunar_bunker_portal_111"
+    },
+    "facing=east,form=111": {
+      "model": "astral_industries:block/lunar_bunker_portal_111",
+      "y": 90
+    },
+    "facing=south,form=111": {
+      "model": "astral_industries:block/lunar_bunker_portal_111",
+      "y": 180
+    },
+    "facing=west,form=111": {
+      "model": "astral_industries:block/lunar_bunker_portal_111",
+      "y": 270
+    },
+    "facing=north,form=112": {
+      "model": "astral_industries:block/lunar_bunker_portal_112"
+    },
+    "facing=east,form=112": {
+      "model": "astral_industries:block/lunar_bunker_portal_112",
+      "y": 90
+    },
+    "facing=south,form=112": {
+      "model": "astral_industries:block/lunar_bunker_portal_112",
+      "y": 180
+    },
+    "facing=west,form=112": {
+      "model": "astral_industries:block/lunar_bunker_portal_112",
+      "y": 270
+    },
+    "facing=north,form=113": {
+      "model": "astral_industries:block/lunar_bunker_portal_113"
+    },
+    "facing=east,form=113": {
+      "model": "astral_industries:block/lunar_bunker_portal_113",
+      "y": 90
+    },
+    "facing=south,form=113": {
+      "model": "astral_industries:block/lunar_bunker_portal_113",
+      "y": 180
+    },
+    "facing=west,form=113": {
+      "model": "astral_industries:block/lunar_bunker_portal_113",
+      "y": 270
+    },
+    "facing=north,form=114": {
+      "model": "astral_industries:block/lunar_bunker_portal_114"
+    },
+    "facing=east,form=114": {
+      "model": "astral_industries:block/lunar_bunker_portal_114",
+      "y": 90
+    },
+    "facing=south,form=114": {
+      "model": "astral_industries:block/lunar_bunker_portal_114",
+      "y": 180
+    },
+    "facing=west,form=114": {
+      "model": "astral_industries:block/lunar_bunker_portal_114",
+      "y": 270
+    },
+    "facing=north,form=115": {
+      "model": "astral_industries:block/lunar_bunker_portal_115"
+    },
+    "facing=east,form=115": {
+      "model": "astral_industries:block/lunar_bunker_portal_115",
+      "y": 90
+    },
+    "facing=south,form=115": {
+      "model": "astral_industries:block/lunar_bunker_portal_115",
+      "y": 180
+    },
+    "facing=west,form=115": {
+      "model": "astral_industries:block/lunar_bunker_portal_115",
+      "y": 270
+    },
+    "facing=north,form=116": {
+      "model": "astral_industries:block/lunar_bunker_portal_116"
+    },
+    "facing=east,form=116": {
+      "model": "astral_industries:block/lunar_bunker_portal_116",
+      "y": 90
+    },
+    "facing=south,form=116": {
+      "model": "astral_industries:block/lunar_bunker_portal_116",
+      "y": 180
+    },
+    "facing=west,form=116": {
+      "model": "astral_industries:block/lunar_bunker_portal_116",
+      "y": 270
+    },
+    "facing=north,form=117": {
+      "model": "astral_industries:block/lunar_bunker_portal_117"
+    },
+    "facing=east,form=117": {
+      "model": "astral_industries:block/lunar_bunker_portal_117",
+      "y": 90
+    },
+    "facing=south,form=117": {
+      "model": "astral_industries:block/lunar_bunker_portal_117",
+      "y": 180
+    },
+    "facing=west,form=117": {
+      "model": "astral_industries:block/lunar_bunker_portal_117",
+      "y": 270
+    },
+    "facing=north,form=118": {
+      "model": "astral_industries:block/lunar_bunker_portal_118"
+    },
+    "facing=east,form=118": {
+      "model": "astral_industries:block/lunar_bunker_portal_118",
+      "y": 90
+    },
+    "facing=south,form=118": {
+      "model": "astral_industries:block/lunar_bunker_portal_118",
+      "y": 180
+    },
+    "facing=west,form=118": {
+      "model": "astral_industries:block/lunar_bunker_portal_118",
+      "y": 270
+    },
+    "facing=north,form=119": {
+      "model": "astral_industries:block/lunar_bunker_portal_119"
+    },
+    "facing=east,form=119": {
+      "model": "astral_industries:block/lunar_bunker_portal_119",
+      "y": 90
+    },
+    "facing=south,form=119": {
+      "model": "astral_industries:block/lunar_bunker_portal_119",
+      "y": 180
+    },
+    "facing=west,form=119": {
+      "model": "astral_industries:block/lunar_bunker_portal_119",
+      "y": 270
+    },
+    "facing=north,form=120": {
+      "model": "astral_industries:block/lunar_bunker_portal_120"
+    },
+    "facing=east,form=120": {
+      "model": "astral_industries:block/lunar_bunker_portal_120",
+      "y": 90
+    },
+    "facing=south,form=120": {
+      "model": "astral_industries:block/lunar_bunker_portal_120",
+      "y": 180
+    },
+    "facing=west,form=120": {
+      "model": "astral_industries:block/lunar_bunker_portal_120",
+      "y": 270
+    },
+    "facing=north,form=121": {
+      "model": "astral_industries:block/lunar_bunker_portal_121"
+    },
+    "facing=east,form=121": {
+      "model": "astral_industries:block/lunar_bunker_portal_121",
+      "y": 90
+    },
+    "facing=south,form=121": {
+      "model": "astral_industries:block/lunar_bunker_portal_121",
+      "y": 180
+    },
+    "facing=west,form=121": {
+      "model": "astral_industries:block/lunar_bunker_portal_121",
+      "y": 270
+    },
+    "facing=north,form=122": {
+      "model": "astral_industries:block/lunar_bunker_portal_122"
+    },
+    "facing=east,form=122": {
+      "model": "astral_industries:block/lunar_bunker_portal_122",
+      "y": 90
+    },
+    "facing=south,form=122": {
+      "model": "astral_industries:block/lunar_bunker_portal_122",
+      "y": 180
+    },
+    "facing=west,form=122": {
+      "model": "astral_industries:block/lunar_bunker_portal_122",
+      "y": 270
+    },
+    "facing=north,form=123": {
+      "model": "astral_industries:block/lunar_bunker_portal_123"
+    },
+    "facing=east,form=123": {
+      "model": "astral_industries:block/lunar_bunker_portal_123",
+      "y": 90
+    },
+    "facing=south,form=123": {
+      "model": "astral_industries:block/lunar_bunker_portal_123",
+      "y": 180
+    },
+    "facing=west,form=123": {
+      "model": "astral_industries:block/lunar_bunker_portal_123",
+      "y": 270
+    },
+    "facing=north,form=124": {
+      "model": "astral_industries:block/lunar_bunker_portal_124"
+    },
+    "facing=east,form=124": {
+      "model": "astral_industries:block/lunar_bunker_portal_124",
+      "y": 90
+    },
+    "facing=south,form=124": {
+      "model": "astral_industries:block/lunar_bunker_portal_124",
+      "y": 180
+    },
+    "facing=west,form=124": {
+      "model": "astral_industries:block/lunar_bunker_portal_124",
+      "y": 270
+    },
+    "facing=north,form=125": {
+      "model": "astral_industries:block/lunar_bunker_portal_125"
+    },
+    "facing=east,form=125": {
+      "model": "astral_industries:block/lunar_bunker_portal_125",
+      "y": 90
+    },
+    "facing=south,form=125": {
+      "model": "astral_industries:block/lunar_bunker_portal_125",
+      "y": 180
+    },
+    "facing=west,form=125": {
+      "model": "astral_industries:block/lunar_bunker_portal_125",
+      "y": 270
+    },
+    "facing=north,form=126": {
+      "model": "astral_industries:block/lunar_bunker_portal_126"
+    },
+    "facing=east,form=126": {
+      "model": "astral_industries:block/lunar_bunker_portal_126",
+      "y": 90
+    },
+    "facing=south,form=126": {
+      "model": "astral_industries:block/lunar_bunker_portal_126",
+      "y": 180
+    },
+    "facing=west,form=126": {
+      "model": "astral_industries:block/lunar_bunker_portal_126",
+      "y": 270
+    },
+    "facing=north,form=127": {
+      "model": "astral_industries:block/lunar_bunker_portal_127"
+    },
+    "facing=east,form=127": {
+      "model": "astral_industries:block/lunar_bunker_portal_127",
+      "y": 90
+    },
+    "facing=south,form=127": {
+      "model": "astral_industries:block/lunar_bunker_portal_127",
+      "y": 180
+    },
+    "facing=west,form=127": {
+      "model": "astral_industries:block/lunar_bunker_portal_127",
+      "y": 270
+    },
+    "facing=north,form=128": {
+      "model": "astral_industries:block/lunar_bunker_portal_128"
+    },
+    "facing=east,form=128": {
+      "model": "astral_industries:block/lunar_bunker_portal_128",
+      "y": 90
+    },
+    "facing=south,form=128": {
+      "model": "astral_industries:block/lunar_bunker_portal_128",
+      "y": 180
+    },
+    "facing=west,form=128": {
+      "model": "astral_industries:block/lunar_bunker_portal_128",
+      "y": 270
+    },
+    "facing=north,form=129": {
+      "model": "astral_industries:block/lunar_hull_corner"
+    },
+    "facing=east,form=129": {
+      "model": "astral_industries:block/lunar_hull_corner",
+      "y": 90
+    },
+    "facing=south,form=129": {
+      "model": "astral_industries:block/lunar_hull_corner",
+      "y": 180
+    },
+    "facing=west,form=129": {
+      "model": "astral_industries:block/lunar_hull_corner",
+      "y": 270
+    }
+  }
+}

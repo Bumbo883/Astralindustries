@@ -32,7 +32,9 @@ public final class LunarObjectiveEvents {
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof ServerPlayer player)) return;
         if (!MoonSurvival.isMoon(event.getLevel())) return; // objectives are Moon-only, even for placed templates
-        if (!event.getLevel().getBlockState(event.getPos()).is(Blocks.CHEST)) return;
+        var state=event.getLevel().getBlockState(event.getPos());
+        var id=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        if (!state.is(Blocks.CHEST) && !id.equals(Identifier.fromNamespaceAndPath("lootr","chest"))) return;
         if (event.getLevel() instanceof ServerLevel server) onChestOpened(server, player, event.getPos());
     }
 
@@ -53,6 +55,7 @@ public final class LunarObjectiveEvents {
             String key = "screen.astral_industries.planetary_objective_t" + (objective.ordinal() + 1);
             player.sendSystemMessage(Component.translatable("message.astral_industries.lunar_objective_done",
                     Component.translatable(key)));
+            if (player.level() instanceof ServerLevel level && MoonSurvival.isMoon(level)) LunarJourney.announce(player);
             return true;
         }
         return false;

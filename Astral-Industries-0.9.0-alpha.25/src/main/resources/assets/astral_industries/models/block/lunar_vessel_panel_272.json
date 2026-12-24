@@ -1,0 +1,17 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "model": "astral_industries:models/block/lunar_vessel_panel_272.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "metal": "astral_industries:block/lunar_dome_rib",
+    "dark": "astral_industries:block/lunar_bulkhead",
+    "glass": "astral_industries:block/lunar_dome_glass",
+    "amber": "astral_industries:block/lunar_amber_lamp",
+    "scorch": "astral_industries:block/lunar_basalt",
+    "particle": "astral_industries:block/lunar_hull_plate"
+  }
+}

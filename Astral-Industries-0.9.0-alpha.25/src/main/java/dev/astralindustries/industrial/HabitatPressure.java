@@ -61,12 +61,12 @@ final class HabitatPressure {
     }
 
     private static boolean isAirtight(ServerLevel level, BlockPos pos, BlockState state) {
-        if (state.is(Blocks.IRON_DOOR) && !state.getValue(DoorBlock.OPEN)) {
+        if ((state.is(Blocks.IRON_DOOR) || state.is(dev.astralindustries.mars.MarsDecor.DOOR.get())) && !state.getValue(DoorBlock.OPEN)) {
             boolean bottom = state.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER;
             BlockPos otherPos = bottom ? pos.above() : pos.below();
             if (!level.hasChunkAt(otherPos)) return false;
             BlockState other = level.getBlockState(otherPos);
-            return other.is(Blocks.IRON_DOOR) && !other.getValue(DoorBlock.OPEN)
+            return other.is(state.getBlock()) && !other.getValue(DoorBlock.OPEN)
                     && other.getValue(DoorBlock.HALF) != state.getValue(DoorBlock.HALF)
                     && other.getValue(DoorBlock.FACING) == state.getValue(DoorBlock.FACING)
                     && other.getValue(DoorBlock.HINGE) == state.getValue(DoorBlock.HINGE);
@@ -76,3 +76,4 @@ final class HabitatPressure {
 
     private HabitatPressure() {}
 }
+

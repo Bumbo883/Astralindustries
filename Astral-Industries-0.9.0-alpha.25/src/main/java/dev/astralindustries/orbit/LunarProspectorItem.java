@@ -58,6 +58,10 @@ public final class LunarProspectorItem extends Item {
             }
             // T2 reveal does not depend on satellite/outpost progress (the general ore scan below stays gated).
             revealSiteVein(serverLevel, player);
+            if (hand == InteractionHand.MAIN_HAND && !player.getCooldowns().isOnCooldown(stack)) {
+                dev.astralindustries.moon.LunarJourney.guide(serverLevel, player);
+                player.getCooldowns().addCooldown(stack, USE_COOLDOWN_TICKS);
+            }
             boolean hasSatellite = OrbitalProgress.hasSatellite(player);
             if (!hasSatellite && !OrbitalProgress.hasOutpostSurvey(player)) {
                 player.sendOverlayMessage(Component.translatable("message.astral_industries.prospector_ore_locked"));

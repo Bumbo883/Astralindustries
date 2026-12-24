@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/lunar_drill_assembly_111.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "metal": "astral_industries:block/lunar_dome_rib",
+    "dark": "astral_industries:block/lunar_bulkhead",
+    "amber": "astral_industries:block/lunar_amber_lamp",
+    "particle": "astral_industries:block/lunar_hull_plate"
+  }
+}

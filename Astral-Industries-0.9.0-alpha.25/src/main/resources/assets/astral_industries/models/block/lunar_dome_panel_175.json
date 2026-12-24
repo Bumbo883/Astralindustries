@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "model": "astral_industries:models/block/lunar_dome_panel_175.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "metal": "astral_industries:block/lunar_dome_rib",
+    "glass": "astral_industries:block/lunar_dome_glass",
+    "particle": "astral_industries:block/lunar_dome_glass"
+  }
+}

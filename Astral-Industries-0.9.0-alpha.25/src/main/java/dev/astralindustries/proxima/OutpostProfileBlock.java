@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Single-block decorative profiles; native shape deliberately remains bounded to its block. */
 public final class OutpostProfileBlock extends Block {
-    public enum Profile { CORNER, SLOPE, ANTENNA, LAMP, DISPLAY, BENCH, PORTAL }
+    public enum Profile { CORNER, SLOPE, ANTENNA, LAMP, DISPLAY, BENCH, PORTAL, LOCKER, SAMPLE, SEAT }
     public static final EnumProperty<Direction> FACING=BlockStateProperties.HORIZONTAL_FACING;
     private final Profile profile;
     private final VoxelShape[] shapes=new VoxelShape[4];
@@ -28,6 +28,9 @@ public final class OutpostProfileBlock extends Block {
             else if(profile==Profile.LAMP)shape=rotated(2,5,10,14,11,16,d);
             else if(profile==Profile.DISPLAY)shape=rotated(0,0,10,16,16,16,d);
             else if(profile==Profile.PORTAL)shape=Block.box(0,0,0,16,16,16);
+            else if(profile==Profile.LOCKER)shape=rotated(1,0,3,15,16,16,d);
+            else if(profile==Profile.SAMPLE)shape=Shapes.or(rotated(2,0,4,14,7,14,d),rotated(1,7,3,15,16,15,d));
+            else if(profile==Profile.SEAT)shape=Shapes.or(rotated(3,0,3,13,7,13,d),rotated(2,7,3,14,10,13,d),rotated(2,10,11,14,16,14,d));
             else if(profile==Profile.BENCH)shape=Shapes.or(rotated(0,0,5,16,13,16,d),rotated(0,13,1,16,16,16,d));
             else for(int i=0;i<8;i++){
                 double z0=i*2,z1=z0+2;

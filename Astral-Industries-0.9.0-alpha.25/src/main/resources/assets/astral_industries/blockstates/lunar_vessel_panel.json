@@ -1,0 +1,5989 @@
+{
+  "variants": {
+    "facing=north,form=0": {
+      "model": "astral_industries:block/lunar_vessel_panel_0"
+    },
+    "facing=east,form=0": {
+      "model": "astral_industries:block/lunar_vessel_panel_0",
+      "y": 90
+    },
+    "facing=south,form=0": {
+      "model": "astral_industries:block/lunar_vessel_panel_0",
+      "y": 180
+    },
+    "facing=west,form=0": {
+      "model": "astral_industries:block/lunar_vessel_panel_0",
+      "y": 270
+    },
+    "facing=north,form=1": {
+      "model": "astral_industries:block/lunar_vessel_panel_1"
+    },
+    "facing=east,form=1": {
+      "model": "astral_industries:block/lunar_vessel_panel_1",
+      "y": 90
+    },
+    "facing=south,form=1": {
+      "model": "astral_industries:block/lunar_vessel_panel_1",
+      "y": 180
+    },
+    "facing=west,form=1": {
+      "model": "astral_industries:block/lunar_vessel_panel_1",
+      "y": 270
+    },
+    "facing=north,form=2": {
+      "model": "astral_industries:block/lunar_vessel_panel_2"
+    },
+    "facing=east,form=2": {
+      "model": "astral_industries:block/lunar_vessel_panel_2",
+      "y": 90
+    },
+    "facing=south,form=2": {
+      "model": "astral_industries:block/lunar_vessel_panel_2",
+      "y": 180
+    },
+    "facing=west,form=2": {
+      "model": "astral_industries:block/lunar_vessel_panel_2",
+      "y": 270
+    },
+    "facing=north,form=3": {
+      "model": "astral_industries:block/lunar_vessel_panel_3"
+    },
+    "facing=east,form=3": {
+      "model": "astral_industries:block/lunar_vessel_panel_3",
+      "y": 90
+    },
+    "facing=south,form=3": {
+      "model": "astral_industries:block/lunar_vessel_panel_3",
+      "y": 180
+    },
+    "facing=west,form=3": {
+      "model": "astral_industries:block/lunar_vessel_panel_3",
+      "y": 270
+    },
+    "facing=north,form=4": {
+      "model": "astral_industries:block/lunar_vessel_panel_4"
+    },
+    "facing=east,form=4": {
+      "model": "astral_industries:block/lunar_vessel_panel_4",
+      "y": 90
+    },
+    "facing=south,form=4": {
+      "model": "astral_industries:block/lunar_vessel_panel_4",
+      "y": 180
+    },
+    "facing=west,form=4": {
+      "model": "astral_industries:block/lunar_vessel_panel_4",
+      "y": 270
+    },
+    "facing=north,form=5": {
+      "model": "astral_industries:block/lunar_vessel_panel_5"
+    },
+    "facing=east,form=5": {
+      "model": "astral_industries:block/lunar_vessel_panel_5",
+      "y": 90
+    },
+    "facing=south,form=5": {
+      "model": "astral_industries:block/lunar_vessel_panel_5",
+      "y": 180
+    },
+    "facing=west,form=5": {
+      "model": "astral_industries:block/lunar_vessel_panel_5",
+      "y": 270
+    },
+    "facing=north,form=6": {
+      "model": "astral_industries:block/lunar_vessel_panel_6"
+    },
+    "facing=east,form=6": {
+      "model": "astral_industries:block/lunar_vessel_panel_6",
+      "y": 90
+    },
+    "facing=south,form=6": {
+      "model": "astral_industries:block/lunar_vessel_panel_6",
+      "y": 180
+    },
+    "facing=west,form=6": {
+      "model": "astral_industries:block/lunar_vessel_panel_6",
+      "y": 270
+    },
+    "facing=north,form=7": {
+      "model": "astral_industries:block/lunar_vessel_panel_7"
+    },
+    "facing=east,form=7": {
+      "model": "astral_industries:block/lunar_vessel_panel_7",
+      "y": 90
+    },
+    "facing=south,form=7": {
+      "model": "astral_industries:block/lunar_vessel_panel_7",
+      "y": 180
+    },
+    "facing=west,form=7": {
+      "model": "astral_industries:block/lunar_vessel_panel_7",
+      "y": 270
+    },
+    "facing=north,form=8": {
+      "model": "astral_industries:block/lunar_vessel_panel_8"
+    },
+    "facing=east,form=8": {
+      "model": "astral_industries:block/lunar_vessel_panel_8",
+      "y": 90
+    },
+    "facing=south,form=8": {
+      "model": "astral_industries:block/lunar_vessel_panel_8",
+      "y": 180
+    },
+    "facing=west,form=8": {
+      "model": "astral_industries:block/lunar_vessel_panel_8",
+      "y": 270
+    },
+    "facing=north,form=9": {
+      "model": "astral_industries:block/lunar_vessel_panel_9"
+    },
+    "facing=east,form=9": {
+      "model": "astral_industries:block/lunar_vessel_panel_9",
+      "y": 90
+    },
+    "facing=south,form=9": {
+      "model": "astral_industries:block/lunar_vessel_panel_9",
+      "y": 180
+    },
+    "facing=west,form=9": {
+      "model": "astral_industries:block/lunar_vessel_panel_9",
+      "y": 270
+    },
+    "facing=north,form=10": {
+      "model": "astral_industries:block/lunar_vessel_panel_10"
+    },
+    "facing=east,form=10": {
+      "model": "astral_industries:block/lunar_vessel_panel_10",
+      "y": 90
+    },
+    "facing=south,form=10": {
+      "model": "astral_industries:block/lunar_vessel_panel_10",
+      "y": 180
+    },
+    "facing=west,form=10": {
+      "model": "astral_industries:block/lunar_vessel_panel_10",
+      "y": 270
+    },
+    "facing=north,form=11": {
+      "model": "astral_industries:block/lunar_vessel_panel_11"
+    },
+    "facing=east,form=11": {
+      "model": "astral_industries:block/lunar_vessel_panel_11",
+      "y": 90
+    },
+    "facing=south,form=11": {
+      "model": "astral_industries:block/lunar_vessel_panel_11",
+      "y": 180
+    },
+    "facing=west,form=11": {
+      "model": "astral_industries:block/lunar_vessel_panel_11",
+      "y": 270
+    },
+    "facing=north,form=12": {
+      "model": "astral_industries:block/lunar_vessel_panel_12"
+    },
+    "facing=east,form=12": {
+      "model": "astral_industries:block/lunar_vessel_panel_12",
+      "y": 90
+    },
+    "facing=south,form=12": {
+      "model": "astral_industries:block/lunar_vessel_panel_12",
+      "y": 180
+    },
+    "facing=west,form=12": {
+      "model": "astral_industries:block/lunar_vessel_panel_12",
+      "y": 270
+    },
+    "facing=north,form=13": {
+      "model": "astral_industries:block/lunar_vessel_panel_13"
+    },
+    "facing=east,form=13": {
+      "model": "astral_industries:block/lunar_vessel_panel_13",
+      "y": 90
+    },
+    "facing=south,form=13": {
+      "model": "astral_industries:block/lunar_vessel_panel_13",
+      "y": 180
+    },
+    "facing=west,form=13": {
+      "model": "astral_industries:block/lunar_vessel_panel_13",
+      "y": 270
+    },
+    "facing=north,form=14": {
+      "model": "astral_industries:block/lunar_vessel_panel_14"
+    },
+    "facing=east,form=14": {
+      "model": "astral_industries:block/lunar_vessel_panel_14",
+      "y": 90
+    },
+    "facing=south,form=14": {
+      "model": "astral_industries:block/lunar_vessel_panel_14",
+      "y": 180
+    },
+    "facing=west,form=14": {
+      "model": "astral_industries:block/lunar_vessel_panel_14",
+      "y": 270
+    },
+    "facing=north,form=15": {
+      "model": "astral_industries:block/lunar_vessel_panel_15"
+    },
+    "facing=east,form=15": {
+      "model": "astral_industries:block/lunar_vessel_panel_15",
+      "y": 90
+    },
+    "facing=south,form=15": {
+      "model": "astral_industries:block/lunar_vessel_panel_15",
+      "y": 180
+    },
+    "facing=west,form=15": {
+      "model": "astral_industries:block/lunar_vessel_panel_15",
+      "y": 270
+    },
+    "facing=north,form=16": {
+      "model": "astral_industries:block/lunar_vessel_panel_16"
+    },
+    "facing=east,form=16": {
+      "model": "astral_industries:block/lunar_vessel_panel_16",
+      "y": 90
+    },
+    "facing=south,form=16": {
+      "model": "astral_industries:block/lunar_vessel_panel_16",
+      "y": 180
+    },
+    "facing=west,form=16": {
+      "model": "astral_industries:block/lunar_vessel_panel_16",
+      "y": 270
+    },
+    "facing=north,form=17": {
+      "model": "astral_industries:block/lunar_vessel_panel_17"
+    },
+    "facing=east,form=17": {
+      "model": "astral_industries:block/lunar_vessel_panel_17",
+      "y": 90
+    },
+    "facing=south,form=17": {
+      "model": "astral_industries:block/lunar_vessel_panel_17",
+      "y": 180
+    },
+    "facing=west,form=17": {
+      "model": "astral_industries:block/lunar_vessel_panel_17",
+      "y": 270
+    },
+    "facing=north,form=18": {
+      "model": "astral_industries:block/lunar_vessel_panel_18"
+    },
+    "facing=east,form=18": {
+      "model": "astral_industries:block/lunar_vessel_panel_18",
+      "y": 90
+    },
+    "facing=south,form=18": {
+      "model": "astral_industries:block/lunar_vessel_panel_18",
+      "y": 180
+    },
+    "facing=west,form=18": {
+      "model": "astral_industries:block/lunar_vessel_panel_18",
+      "y": 270
+    },
+    "facing=north,form=19": {
+      "model": "astral_industries:block/lunar_vessel_panel_19"
+    },
+    "facing=east,form=19": {
+      "model": "astral_industries:block/lunar_vessel_panel_19",
+      "y": 90
+    },
+    "facing=south,form=19": {
+      "model": "astral_industries:block/lunar_vessel_panel_19",
+      "y": 180
+    },
+    "facing=west,form=19": {
+      "model": "astral_industries:block/lunar_vessel_panel_19",
+      "y": 270
+    },
+    "facing=north,form=20": {
+      "model": "astral_industries:block/lunar_vessel_panel_20"
+    },
+    "facing=east,form=20": {
+      "model": "astral_industries:block/lunar_vessel_panel_20",
+      "y": 90
+    },
+    "facing=south,form=20": {
+      "model": "astral_industries:block/lunar_vessel_panel_20",
+      "y": 180
+    },
+    "facing=west,form=20": {
+      "model": "astral_industries:block/lunar_vessel_panel_20",
+      "y": 270
+    },
+    "facing=north,form=21": {
+      "model": "astral_industries:block/lunar_vessel_panel_21"
+    },
+    "facing=east,form=21": {
+      "model": "astral_industries:block/lunar_vessel_panel_21",
+      "y": 90
+    },
+    "facing=south,form=21": {
+      "model": "astral_industries:block/lunar_vessel_panel_21",
+      "y": 180
+    },
+    "facing=west,form=21": {
+      "model": "astral_industries:block/lunar_vessel_panel_21",
+      "y": 270
+    },
+    "facing=north,form=22": {
+      "model": "astral_industries:block/lunar_vessel_panel_22"
+    },
+    "facing=east,form=22": {
+      "model": "astral_industries:block/lunar_vessel_panel_22",
+      "y": 90
+    },
+    "facing=south,form=22": {
+      "model": "astral_industries:block/lunar_vessel_panel_22",
+      "y": 180
+    },
+    "facing=west,form=22": {
+      "model": "astral_industries:block/lunar_vessel_panel_22",
+      "y": 270
+    },
+    "facing=north,form=23": {
+      "model": "astral_industries:block/lunar_vessel_panel_23"
+    },
+    "facing=east,form=23": {
+      "model": "astral_industries:block/lunar_vessel_panel_23",
+      "y": 90
+    },
+    "facing=south,form=23": {
+      "model": "astral_industries:block/lunar_vessel_panel_23",
+      "y": 180
+    },
+    "facing=west,form=23": {
+      "model": "astral_industries:block/lunar_vessel_panel_23",
+      "y": 270
+    },
+    "facing=north,form=24": {
+      "model": "astral_industries:block/lunar_vessel_panel_24"
+    },
+    "facing=east,form=24": {
+      "model": "astral_industries:block/lunar_vessel_panel_24",
+      "y": 90
+    },
+    "facing=south,form=24": {
+      "model": "astral_industries:block/lunar_vessel_panel_24",
+      "y": 180
+    },
+    "facing=west,form=24": {
+      "model": "astral_industries:block/lunar_vessel_panel_24",
+      "y": 270
+    },
+    "facing=north,form=25": {
+      "model": "astral_industries:block/lunar_vessel_panel_25"
+    },
+    "facing=east,form=25": {
+      "model": "astral_industries:block/lunar_vessel_panel_25",
+      "y": 90
+    },
+    "facing=south,form=25": {
+      "model": "astral_industries:block/lunar_vessel_panel_25",
+      "y": 180
+    },
+    "facing=west,form=25": {
+      "model": "astral_industries:block/lunar_vessel_panel_25",
+      "y": 270
+    },
+    "facing=north,form=26": {
+      "model": "astral_industries:block/lunar_vessel_panel_26"
+    },
+    "facing=east,form=26": {
+      "model": "astral_industries:block/lunar_vessel_panel_26",
+      "y": 90
+    },
+    "facing=south,form=26": {
+      "model": "astral_industries:block/lunar_vessel_panel_26",
+      "y": 180
+    },
+    "facing=west,form=26": {
+      "model": "astral_industries:block/lunar_vessel_panel_26",
+      "y": 270
+    },
+    "facing=north,form=27": {
+      "model": "astral_industries:block/lunar_vessel_panel_27"
+    },
+    "facing=east,form=27": {
+      "model": "astral_industries:block/lunar_vessel_panel_27",
+      "y": 90
+    },
+    "facing=south,form=27": {
+      "model": "astral_industries:block/lunar_vessel_panel_27",
+      "y": 180
+    },
+    "facing=west,form=27": {
+      "model": "astral_industries:block/lunar_vessel_panel_27",
+      "y": 270
+    },
+    "facing=north,form=28": {
+      "model": "astral_industries:block/lunar_vessel_panel_28"
+    },
+    "facing=east,form=28": {
+      "model": "astral_industries:block/lunar_vessel_panel_28",
+      "y": 90
+    },
+    "facing=south,form=28": {
+      "model": "astral_industries:block/lunar_vessel_panel_28",
+      "y": 180
+    },
+    "facing=west,form=28": {
+      "model": "astral_industries:block/lunar_vessel_panel_28",
+      "y": 270
+    },
+    "facing=north,form=29": {
+      "model": "astral_industries:block/lunar_vessel_panel_29"
+    },
+    "facing=east,form=29": {
+      "model": "astral_industries:block/lunar_vessel_panel_29",
+      "y": 90
+    },
+    "facing=south,form=29": {
+      "model": "astral_industries:block/lunar_vessel_panel_29",
+      "y": 180
+    },
+    "facing=west,form=29": {
+      "model": "astral_industries:block/lunar_vessel_panel_29",
+      "y": 270
+    },
+    "facing=north,form=30": {
+      "model": "astral_industries:block/lunar_vessel_panel_30"
+    },
+    "facing=east,form=30": {
+      "model": "astral_industries:block/lunar_vessel_panel_30",
+      "y": 90
+    },
+    "facing=south,form=30": {
+      "model": "astral_industries:block/lunar_vessel_panel_30",
+      "y": 180
+    },
+    "facing=west,form=30": {
+      "model": "astral_industries:block/lunar_vessel_panel_30",
+      "y": 270
+    },
+    "facing=north,form=31": {
+      "model": "astral_industries:block/lunar_vessel_panel_31"
+    },
+    "facing=east,form=31": {
+      "model": "astral_industries:block/lunar_vessel_panel_31",
+      "y": 90
+    },
+    "facing=south,form=31": {
+      "model": "astral_industries:block/lunar_vessel_panel_31",
+      "y": 180
+    },
+    "facing=west,form=31": {
+      "model": "astral_industries:block/lunar_vessel_panel_31",
+      "y": 270
+    },
+    "facing=north,form=32": {
+      "model": "astral_industries:block/lunar_vessel_panel_32"
+    },
+    "facing=east,form=32": {
+      "model": "astral_industries:block/lunar_vessel_panel_32",
+      "y": 90
+    },
+    "facing=south,form=32": {
+      "model": "astral_industries:block/lunar_vessel_panel_32",
+      "y": 180
+    },
+    "facing=west,form=32": {
+      "model": "astral_industries:block/lunar_vessel_panel_32",
+      "y": 270
+    },
+    "facing=north,form=33": {
+      "model": "astral_industries:block/lunar_vessel_panel_33"
+    },
+    "facing=east,form=33": {
+      "model": "astral_industries:block/lunar_vessel_panel_33",
+      "y": 90
+    },
+    "facing=south,form=33": {
+      "model": "astral_industries:block/lunar_vessel_panel_33",
+      "y": 180
+    },
+    "facing=west,form=33": {
+      "model": "astral_industries:block/lunar_vessel_panel_33",
+      "y": 270
+    },
+    "facing=north,form=34": {
+      "model": "astral_industries:block/lunar_vessel_panel_34"
+    },
+    "facing=east,form=34": {
+      "model": "astral_industries:block/lunar_vessel_panel_34",
+      "y": 90
+    },
+    "facing=south,form=34": {
+      "model": "astral_industries:block/lunar_vessel_panel_34",
+      "y": 180
+    },
+    "facing=west,form=34": {
+      "model": "astral_industries:block/lunar_vessel_panel_34",
+      "y": 270
+    },
+    "facing=north,form=35": {
+      "model": "astral_industries:block/lunar_vessel_panel_35"
+    },
+    "facing=east,form=35": {
+      "model": "astral_industries:block/lunar_vessel_panel_35",
+      "y": 90
+    },
+    "facing=south,form=35": {
+      "model": "astral_industries:block/lunar_vessel_panel_35",
+      "y": 180
+    },
+    "facing=west,form=35": {
+      "model": "astral_industries:block/lunar_vessel_panel_35",
+      "y": 270
+    },
+    "facing=north,form=36": {
+      "model": "astral_industries:block/lunar_vessel_panel_36"
+    },
+    "facing=east,form=36": {
+      "model": "astral_industries:block/lunar_vessel_panel_36",
+      "y": 90
+    },
+    "facing=south,form=36": {
+      "model": "astral_industries:block/lunar_vessel_panel_36",
+      "y": 180
+    },
+    "facing=west,form=36": {
+      "model": "astral_industries:block/lunar_vessel_panel_36",
+      "y": 270
+    },
+    "facing=north,form=37": {
+      "model": "astral_industries:block/lunar_vessel_panel_37"
+    },
+    "facing=east,form=37": {
+      "model": "astral_industries:block/lunar_vessel_panel_37",
+      "y": 90
+    },
+    "facing=south,form=37": {
+      "model": "astral_industries:block/lunar_vessel_panel_37",
+      "y": 180
+    },
+    "facing=west,form=37": {
+      "model": "astral_industries:block/lunar_vessel_panel_37",
+      "y": 270
+    },
+    "facing=north,form=38": {
+      "model": "astral_industries:block/lunar_vessel_panel_38"
+    },
+    "facing=east,form=38": {
+      "model": "astral_industries:block/lunar_vessel_panel_38",
+      "y": 90
+    },
+    "facing=south,form=38": {
+      "model": "astral_industries:block/lunar_vessel_panel_38",
+      "y": 180
+    },
+    "facing=west,form=38": {
+      "model": "astral_industries:block/lunar_vessel_panel_38",
+      "y": 270
+    },
+    "facing=north,form=39": {
+      "model": "astral_industries:block/lunar_vessel_panel_39"
+    },
+    "facing=east,form=39": {
+      "model": "astral_industries:block/lunar_vessel_panel_39",
+      "y": 90
+    },
+    "facing=south,form=39": {
+      "model": "astral_industries:block/lunar_vessel_panel_39",
+      "y": 180
+    },
+    "facing=west,form=39": {
+      "model": "astral_industries:block/lunar_vessel_panel_39",
+      "y": 270
+    },
+    "facing=north,form=40": {
+      "model": "astral_industries:block/lunar_vessel_panel_40"
+    },
+    "facing=east,form=40": {
+      "model": "astral_industries:block/lunar_vessel_panel_40",
+      "y": 90
+    },
+    "facing=south,form=40": {
+      "model": "astral_industries:block/lunar_vessel_panel_40",
+      "y": 180
+    },
+    "facing=west,form=40": {
+      "model": "astral_industries:block/lunar_vessel_panel_40",
+      "y": 270
+    },
+    "facing=north,form=41": {
+      "model": "astral_industries:block/lunar_vessel_panel_41"
+    },
+    "facing=east,form=41": {
+      "model": "astral_industries:block/lunar_vessel_panel_41",
+      "y": 90
+    },
+    "facing=south,form=41": {
+      "model": "astral_industries:block/lunar_vessel_panel_41",
+      "y": 180
+    },
+    "facing=west,form=41": {
+      "model": "astral_industries:block/lunar_vessel_panel_41",
+      "y": 270
+    },
+    "facing=north,form=42": {
+      "model": "astral_industries:block/lunar_vessel_panel_42"
+    },
+    "facing=east,form=42": {
+      "model": "astral_industries:block/lunar_vessel_panel_42",
+      "y": 90
+    },
+    "facing=south,form=42": {
+      "model": "astral_industries:block/lunar_vessel_panel_42",
+      "y": 180
+    },
+    "facing=west,form=42": {
+      "model": "astral_industries:block/lunar_vessel_panel_42",
+      "y": 270
+    },
+    "facing=north,form=43": {
+      "model": "astral_industries:block/lunar_vessel_panel_43"
+    },
+    "facing=east,form=43": {
+      "model": "astral_industries:block/lunar_vessel_panel_43",
+      "y": 90
+    },
+    "facing=south,form=43": {
+      "model": "astral_industries:block/lunar_vessel_panel_43",
+      "y": 180
+    },
+    "facing=west,form=43": {
+      "model": "astral_industries:block/lunar_vessel_panel_43",
+      "y": 270
+    },
+    "facing=north,form=44": {
+      "model": "astral_industries:block/lunar_vessel_panel_44"
+    },
+    "facing=east,form=44": {
+      "model": "astral_industries:block/lunar_vessel_panel_44",
+      "y": 90
+    },
+    "facing=south,form=44": {
+      "model": "astral_industries:block/lunar_vessel_panel_44",
+      "y": 180
+    },
+    "facing=west,form=44": {
+      "model": "astral_industries:block/lunar_vessel_panel_44",
+      "y": 270
+    },
+    "facing=north,form=45": {
+      "model": "astral_industries:block/lunar_vessel_panel_45"
+    },
+    "facing=east,form=45": {
+      "model": "astral_industries:block/lunar_vessel_panel_45",
+      "y": 90
+    },
+    "facing=south,form=45": {
+      "model": "astral_industries:block/lunar_vessel_panel_45",
+      "y": 180
+    },
+    "facing=west,form=45": {
+      "model": "astral_industries:block/lunar_vessel_panel_45",
+      "y": 270
+    },
+    "facing=north,form=46": {
+      "model": "astral_industries:block/lunar_vessel_panel_46"
+    },
+    "facing=east,form=46": {
+      "model": "astral_industries:block/lunar_vessel_panel_46",
+      "y": 90
+    },
+    "facing=south,form=46": {
+      "model": "astral_industries:block/lunar_vessel_panel_46",
+      "y": 180
+    },
+    "facing=west,form=46": {
+      "model": "astral_industries:block/lunar_vessel_panel_46",
+      "y": 270
+    },
+    "facing=north,form=47": {
+      "model": "astral_industries:block/lunar_vessel_panel_47"
+    },
+    "facing=east,form=47": {
+      "model": "astral_industries:block/lunar_vessel_panel_47",
+      "y": 90
+    },
+    "facing=south,form=47": {
+      "model": "astral_industries:block/lunar_vessel_panel_47",
+      "y": 180
+    },
+    "facing=west,form=47": {
+      "model": "astral_industries:block/lunar_vessel_panel_47",
+      "y": 270
+    },
+    "facing=north,form=48": {
+      "model": "astral_industries:block/lunar_vessel_panel_48"
+    },
+    "facing=east,form=48": {
+      "model": "astral_industries:block/lunar_vessel_panel_48",
+      "y": 90
+    },
+    "facing=south,form=48": {
+      "model": "astral_industries:block/lunar_vessel_panel_48",
+      "y": 180
+    },
+    "facing=west,form=48": {
+      "model": "astral_industries:block/lunar_vessel_panel_48",
+      "y": 270
+    },
+    "facing=north,form=49": {
+      "model": "astral_industries:block/lunar_vessel_panel_49"
+    },
+    "facing=east,form=49": {
+      "model": "astral_industries:block/lunar_vessel_panel_49",
+      "y": 90
+    },
+    "facing=south,form=49": {
+      "model": "astral_industries:block/lunar_vessel_panel_49",
+      "y": 180
+    },
+    "facing=west,form=49": {
+      "model": "astral_industries:block/lunar_vessel_panel_49",
+      "y": 270
+    },
+    "facing=north,form=50": {
+      "model": "astral_industries:block/lunar_vessel_panel_50"
+    },
+    "facing=east,form=50": {
+      "model": "astral_industries:block/lunar_vessel_panel_50",
+      "y": 90
+    },
+    "facing=south,form=50": {
+      "model": "astral_industries:block/lunar_vessel_panel_50",
+      "y": 180
+    },
+    "facing=west,form=50": {
+      "model": "astral_industries:block/lunar_vessel_panel_50",
+      "y": 270
+    },
+    "facing=north,form=51": {
+      "model": "astral_industries:block/lunar_vessel_panel_51"
+    },
+    "facing=east,form=51": {
+      "model": "astral_industries:block/lunar_vessel_panel_51",
+      "y": 90
+    },
+    "facing=south,form=51": {
+      "model": "astral_industries:block/lunar_vessel_panel_51",
+      "y": 180
+    },
+    "facing=west,form=51": {
+      "model": "astral_industries:block/lunar_vessel_panel_51",
+      "y": 270
+    },
+    "facing=north,form=52": {
+      "model": "astral_industries:block/lunar_vessel_panel_52"
+    },
+    "facing=east,form=52": {
+      "model": "astral_industries:block/lunar_vessel_panel_52",
+      "y": 90
+    },
+    "facing=south,form=52": {
+      "model": "astral_industries:block/lunar_vessel_panel_52",
+      "y": 180
+    },
+    "facing=west,form=52": {
+      "model": "astral_industries:block/lunar_vessel_panel_52",
+      "y": 270
+    },
+    "facing=north,form=53": {
+      "model": "astral_industries:block/lunar_vessel_panel_53"
+    },
+    "facing=east,form=53": {
+      "model": "astral_industries:block/lunar_vessel_panel_53",
+      "y": 90
+    },
+    "facing=south,form=53": {
+      "model": "astral_industries:block/lunar_vessel_panel_53",
+      "y": 180
+    },
+    "facing=west,form=53": {
+      "model": "astral_industries:block/lunar_vessel_panel_53",
+      "y": 270
+    },
+    "facing=north,form=54": {
+      "model": "astral_industries:block/lunar_vessel_panel_54"
+    },
+    "facing=east,form=54": {
+      "model": "astral_industries:block/lunar_vessel_panel_54",
+      "y": 90
+    },
+    "facing=south,form=54": {
+      "model": "astral_industries:block/lunar_vessel_panel_54",
+      "y": 180
+    },
+    "facing=west,form=54": {
+      "model": "astral_industries:block/lunar_vessel_panel_54",
+      "y": 270
+    },
+    "facing=north,form=55": {
+      "model": "astral_industries:block/lunar_vessel_panel_55"
+    },
+    "facing=east,form=55": {
+      "model": "astral_industries:block/lunar_vessel_panel_55",
+      "y": 90
+    },
+    "facing=south,form=55": {
+      "model": "astral_industries:block/lunar_vessel_panel_55",
+      "y": 180
+    },
+    "facing=west,form=55": {
+      "model": "astral_industries:block/lunar_vessel_panel_55",
+      "y": 270
+    },
+    "facing=north,form=56": {
+      "model": "astral_industries:block/lunar_vessel_panel_56"
+    },
+    "facing=east,form=56": {
+      "model": "astral_industries:block/lunar_vessel_panel_56",
+      "y": 90
+    },
+    "facing=south,form=56": {
+      "model": "astral_industries:block/lunar_vessel_panel_56",
+      "y": 180
+    },
+    "facing=west,form=56": {
+      "model": "astral_industries:block/lunar_vessel_panel_56",
+      "y": 270
+    },
+    "facing=north,form=57": {
+      "model": "astral_industries:block/lunar_vessel_panel_57"
+    },
+    "facing=east,form=57": {
+      "model": "astral_industries:block/lunar_vessel_panel_57",
+      "y": 90
+    },
+    "facing=south,form=57": {
+      "model": "astral_industries:block/lunar_vessel_panel_57",
+      "y": 180
+    },
+    "facing=west,form=57": {
+      "model": "astral_industries:block/lunar_vessel_panel_57",
+      "y": 270
+    },
+    "facing=north,form=58": {
+      "model": "astral_industries:block/lunar_vessel_panel_58"
+    },
+    "facing=east,form=58": {
+      "model": "astral_industries:block/lunar_vessel_panel_58",
+      "y": 90
+    },
+    "facing=south,form=58": {
+      "model": "astral_industries:block/lunar_vessel_panel_58",
+      "y": 180
+    },
+    "facing=west,form=58": {
+      "model": "astral_industries:block/lunar_vessel_panel_58",
+      "y": 270
+    },
+    "facing=north,form=59": {
+      "model": "astral_industries:block/lunar_vessel_panel_59"
+    },
+    "facing=east,form=59": {
+      "model": "astral_industries:block/lunar_vessel_panel_59",
+      "y": 90
+    },
+    "facing=south,form=59": {
+      "model": "astral_industries:block/lunar_vessel_panel_59",
+      "y": 180
+    },
+    "facing=west,form=59": {
+      "model": "astral_industries:block/lunar_vessel_panel_59",
+      "y": 270
+    },
+    "facing=north,form=60": {
+      "model": "astral_industries:block/lunar_vessel_panel_60"
+    },
+    "facing=east,form=60": {
+      "model": "astral_industries:block/lunar_vessel_panel_60",
+      "y": 90
+    },
+    "facing=south,form=60": {
+      "model": "astral_industries:block/lunar_vessel_panel_60",
+      "y": 180
+    },
+    "facing=west,form=60": {
+      "model": "astral_industries:block/lunar_vessel_panel_60",
+      "y": 270
+    },
+    "facing=north,form=61": {
+      "model": "astral_industries:block/lunar_vessel_panel_61"
+    },
+    "facing=east,form=61": {
+      "model": "astral_industries:block/lunar_vessel_panel_61",
+      "y": 90
+    },
+    "facing=south,form=61": {
+      "model": "astral_industries:block/lunar_vessel_panel_61",
+      "y": 180
+    },
+    "facing=west,form=61": {
+      "model": "astral_industries:block/lunar_vessel_panel_61",
+      "y": 270
+    },
+    "facing=north,form=62": {
+      "model": "astral_industries:block/lunar_vessel_panel_62"
+    },
+    "facing=east,form=62": {
+      "model": "astral_industries:block/lunar_vessel_panel_62",
+      "y": 90
+    },
+    "facing=south,form=62": {
+      "model": "astral_industries:block/lunar_vessel_panel_62",
+      "y": 180
+    },
+    "facing=west,form=62": {
+      "model": "astral_industries:block/lunar_vessel_panel_62",
+      "y": 270
+    },
+    "facing=north,form=63": {
+      "model": "astral_industries:block/lunar_vessel_panel_63"
+    },
+    "facing=east,form=63": {
+      "model": "astral_industries:block/lunar_vessel_panel_63",
+      "y": 90
+    },
+    "facing=south,form=63": {
+      "model": "astral_industries:block/lunar_vessel_panel_63",
+      "y": 180
+    },
+    "facing=west,form=63": {
+      "model": "astral_industries:block/lunar_vessel_panel_63",
+      "y": 270
+    },
+    "facing=north,form=64": {
+      "model": "astral_industries:block/lunar_vessel_panel_64"
+    },
+    "facing=east,form=64": {
+      "model": "astral_industries:block/lunar_vessel_panel_64",
+      "y": 90
+    },
+    "facing=south,form=64": {
+      "model": "astral_industries:block/lunar_vessel_panel_64",
+      "y": 180
+    },
+    "facing=west,form=64": {
+      "model": "astral_industries:block/lunar_vessel_panel_64",
+      "y": 270
+    },
+    "facing=north,form=65": {
+      "model": "astral_industries:block/lunar_vessel_panel_65"
+    },
+    "facing=east,form=65": {
+      "model": "astral_industries:block/lunar_vessel_panel_65",
+      "y": 90
+    },
+    "facing=south,form=65": {
+      "model": "astral_industries:block/lunar_vessel_panel_65",
+      "y": 180
+    },
+    "facing=west,form=65": {
+      "model": "astral_industries:block/lunar_vessel_panel_65",
+      "y": 270
+    },
+    "facing=north,form=66": {
+      "model": "astral_industries:block/lunar_vessel_panel_66"
+    },
+    "facing=east,form=66": {
+      "model": "astral_industries:block/lunar_vessel_panel_66",
+      "y": 90
+    },
+    "facing=south,form=66": {
+      "model": "astral_industries:block/lunar_vessel_panel_66",
+      "y": 180
+    },
+    "facing=west,form=66": {
+      "model": "astral_industries:block/lunar_vessel_panel_66",
+      "y": 270
+    },
+    "facing=north,form=67": {
+      "model": "astral_industries:block/lunar_vessel_panel_67"
+    },
+    "facing=east,form=67": {
+      "model": "astral_industries:block/lunar_vessel_panel_67",
+      "y": 90
+    },
+    "facing=south,form=67": {
+      "model": "astral_industries:block/lunar_vessel_panel_67",
+      "y": 180
+    },
+    "facing=west,form=67": {
+      "model": "astral_industries:block/lunar_vessel_panel_67",
+      "y": 270
+    },
+    "facing=north,form=68": {
+      "model": "astral_industries:block/lunar_vessel_panel_68"
+    },
+    "facing=east,form=68": {
+      "model": "astral_industries:block/lunar_vessel_panel_68",
+      "y": 90
+    },
+    "facing=south,form=68": {
+      "model": "astral_industries:block/lunar_vessel_panel_68",
+      "y": 180
+    },
+    "facing=west,form=68": {
+      "model": "astral_industries:block/lunar_vessel_panel_68",
+      "y": 270
+    },
+    "facing=north,form=69": {
+      "model": "astral_industries:block/lunar_vessel_panel_69"
+    },
+    "facing=east,form=69": {
+      "model": "astral_industries:block/lunar_vessel_panel_69",
+      "y": 90
+    },
+    "facing=south,form=69": {
+      "model": "astral_industries:block/lunar_vessel_panel_69",
+      "y": 180
+    },
+    "facing=west,form=69": {
+      "model": "astral_industries:block/lunar_vessel_panel_69",
+      "y": 270
+    },
+    "facing=north,form=70": {
+      "model": "astral_industries:block/lunar_vessel_panel_70"
+    },
+    "facing=east,form=70": {
+      "model": "astral_industries:block/lunar_vessel_panel_70",
+      "y": 90
+    },
+    "facing=south,form=70": {
+      "model": "astral_industries:block/lunar_vessel_panel_70",
+      "y": 180
+    },
+    "facing=west,form=70": {
+      "model": "astral_industries:block/lunar_vessel_panel_70",
+      "y": 270
+    },
+    "facing=north,form=71": {
+      "model": "astral_industries:block/lunar_vessel_panel_71"
+    },
+    "facing=east,form=71": {
+      "model": "astral_industries:block/lunar_vessel_panel_71",
+      "y": 90
+    },
+    "facing=south,form=71": {
+      "model": "astral_industries:block/lunar_vessel_panel_71",
+      "y": 180
+    },
+    "facing=west,form=71": {
+      "model": "astral_industries:block/lunar_vessel_panel_71",
+      "y": 270
+    },
+    "facing=north,form=72": {
+      "model": "astral_industries:block/lunar_vessel_panel_72"
+    },
+    "facing=east,form=72": {
+      "model": "astral_industries:block/lunar_vessel_panel_72",
+      "y": 90
+    },
+    "facing=south,form=72": {
+      "model": "astral_industries:block/lunar_vessel_panel_72",
+      "y": 180
+    },
+    "facing=west,form=72": {
+      "model": "astral_industries:block/lunar_vessel_panel_72",
+      "y": 270
+    },
+    "facing=north,form=73": {
+      "model": "astral_industries:block/lunar_vessel_panel_73"
+    },
+    "facing=east,form=73": {
+      "model": "astral_industries:block/lunar_vessel_panel_73",
+      "y": 90
+    },
+    "facing=south,form=73": {
+      "model": "astral_industries:block/lunar_vessel_panel_73",
+      "y": 180
+    },
+    "facing=west,form=73": {
+      "model": "astral_industries:block/lunar_vessel_panel_73",
+      "y": 270
+    },
+    "facing=north,form=74": {
+      "model": "astral_industries:block/lunar_vessel_panel_74"
+    },
+    "facing=east,form=74": {
+      "model": "astral_industries:block/lunar_vessel_panel_74",
+      "y": 90
+    },
+    "facing=south,form=74": {
+      "model": "astral_industries:block/lunar_vessel_panel_74",
+      "y": 180
+    },
+    "facing=west,form=74": {
+      "model": "astral_industries:block/lunar_vessel_panel_74",
+      "y": 270
+    },
+    "facing=north,form=75": {
+      "model": "astral_industries:block/lunar_vessel_panel_75"
+    },
+    "facing=east,form=75": {
+      "model": "astral_industries:block/lunar_vessel_panel_75",
+      "y": 90
+    },
+    "facing=south,form=75": {
+      "model": "astral_industries:block/lunar_vessel_panel_75",
+      "y": 180
+    },
+    "facing=west,form=75": {
+      "model": "astral_industries:block/lunar_vessel_panel_75",
+      "y": 270
+    },
+    "facing=north,form=76": {
+      "model": "astral_industries:block/lunar_vessel_panel_76"
+    },
+    "facing=east,form=76": {
+      "model": "astral_industries:block/lunar_vessel_panel_76",
+      "y": 90
+    },
+    "facing=south,form=76": {
+      "model": "astral_industries:block/lunar_vessel_panel_76",
+      "y": 180
+    },
+    "facing=west,form=76": {
+      "model": "astral_industries:block/lunar_vessel_panel_76",
+      "y": 270
+    },
+    "facing=north,form=77": {
+      "model": "astral_industries:block/lunar_vessel_panel_77"
+    },
+    "facing=east,form=77": {
+      "model": "astral_industries:block/lunar_vessel_panel_77",
+      "y": 90
+    },
+    "facing=south,form=77": {
+      "model": "astral_industries:block/lunar_vessel_panel_77",
+      "y": 180
+    },
+    "facing=west,form=77": {
+      "model": "astral_industries:block/lunar_vessel_panel_77",
+      "y": 270
+    },
+    "facing=north,form=78": {
+      "model": "astral_industries:block/lunar_vessel_panel_78"
+    },
+    "facing=east,form=78": {
+      "model": "astral_industries:block/lunar_vessel_panel_78",
+      "y": 90
+    },
+    "facing=south,form=78": {
+      "model": "astral_industries:block/lunar_vessel_panel_78",
+      "y": 180
+    },
+    "facing=west,form=78": {
+      "model": "astral_industries:block/lunar_vessel_panel_78",
+      "y": 270
+    },
+    "facing=north,form=79": {
+      "model": "astral_industries:block/lunar_vessel_panel_79"
+    },
+    "facing=east,form=79": {
+      "model": "astral_industries:block/lunar_vessel_panel_79",
+      "y": 90
+    },
+    "facing=south,form=79": {
+      "model": "astral_industries:block/lunar_vessel_panel_79",
+      "y": 180
+    },
+    "facing=west,form=79": {
+      "model": "astral_industries:block/lunar_vessel_panel_79",
+      "y": 270
+    },
+    "facing=north,form=80": {
+      "model": "astral_industries:block/lunar_vessel_panel_80"
+    },
+    "facing=east,form=80": {
+      "model": "astral_industries:block/lunar_vessel_panel_80",
+      "y": 90
+    },
+    "facing=south,form=80": {
+      "model": "astral_industries:block/lunar_vessel_panel_80",
+      "y": 180
+    },
+    "facing=west,form=80": {
+      "model": "astral_industries:block/lunar_vessel_panel_80",
+      "y": 270
+    },
+    "facing=north,form=81": {
+      "model": "astral_industries:block/lunar_vessel_panel_81"
+    },
+    "facing=east,form=81": {
+      "model": "astral_industries:block/lunar_vessel_panel_81",
+      "y": 90
+    },
+    "facing=south,form=81": {
+      "model": "astral_industries:block/lunar_vessel_panel_81",
+      "y": 180
+    },
+    "facing=west,form=81": {
+      "model": "astral_industries:block/lunar_vessel_panel_81",
+      "y": 270
+    },
+    "facing=north,form=82": {
+      "model": "astral_industries:block/lunar_vessel_panel_82"
+    },
+    "facing=east,form=82": {
+      "model": "astral_industries:block/lunar_vessel_panel_82",
+      "y": 90
+    },
+    "facing=south,form=82": {
+      "model": "astral_industries:block/lunar_vessel_panel_82",
+      "y": 180
+    },
+    "facing=west,form=82": {
+      "model": "astral_industries:block/lunar_vessel_panel_82",
+      "y": 270
+    },
+    "facing=north,form=83": {
+      "model": "astral_industries:block/lunar_vessel_panel_83"
+    },
+    "facing=east,form=83": {
+      "model": "astral_industries:block/lunar_vessel_panel_83",
+      "y": 90
+    },
+    "facing=south,form=83": {
+      "model": "astral_industries:block/lunar_vessel_panel_83",
+      "y": 180
+    },
+    "facing=west,form=83": {
+      "model": "astral_industries:block/lunar_vessel_panel_83",
+      "y": 270
+    },
+    "facing=north,form=84": {
+      "model": "astral_industries:block/lunar_vessel_panel_84"
+    },
+    "facing=east,form=84": {
+      "model": "astral_industries:block/lunar_vessel_panel_84",
+      "y": 90
+    },
+    "facing=south,form=84": {
+      "model": "astral_industries:block/lunar_vessel_panel_84",
+      "y": 180
+    },
+    "facing=west,form=84": {
+      "model": "astral_industries:block/lunar_vessel_panel_84",
+      "y": 270
+    },
+    "facing=north,form=85": {
+      "model": "astral_industries:block/lunar_vessel_panel_85"
+    },
+    "facing=east,form=85": {
+      "model": "astral_industries:block/lunar_vessel_panel_85",
+      "y": 90
+    },
+    "facing=south,form=85": {
+      "model": "astral_industries:block/lunar_vessel_panel_85",
+      "y": 180
+    },
+    "facing=west,form=85": {
+      "model": "astral_industries:block/lunar_vessel_panel_85",
+      "y": 270
+    },
+    "facing=north,form=86": {
+      "model": "astral_industries:block/lunar_vessel_panel_86"
+    },
+    "facing=east,form=86": {
+      "model": "astral_industries:block/lunar_vessel_panel_86",
+      "y": 90
+    },
+    "facing=south,form=86": {
+      "model": "astral_industries:block/lunar_vessel_panel_86",
+      "y": 180
+    },
+    "facing=west,form=86": {
+      "model": "astral_industries:block/lunar_vessel_panel_86",
+      "y": 270
+    },
+    "facing=north,form=87": {
+      "model": "astral_industries:block/lunar_vessel_panel_87"
+    },
+    "facing=east,form=87": {
+      "model": "astral_industries:block/lunar_vessel_panel_87",
+      "y": 90
+    },
+    "facing=south,form=87": {
+      "model": "astral_industries:block/lunar_vessel_panel_87",
+      "y": 180
+    },
+    "facing=west,form=87": {
+      "model": "astral_industries:block/lunar_vessel_panel_87",
+      "y": 270
+    },
+    "facing=north,form=88": {
+      "model": "astral_industries:block/lunar_vessel_panel_88"
+    },
+    "facing=east,form=88": {
+      "model": "astral_industries:block/lunar_vessel_panel_88",
+      "y": 90
+    },
+    "facing=south,form=88": {
+      "model": "astral_industries:block/lunar_vessel_panel_88",
+      "y": 180
+    },
+    "facing=west,form=88": {
+      "model": "astral_industries:block/lunar_vessel_panel_88",
+      "y": 270
+    },
+    "facing=north,form=89": {
+      "model": "astral_industries:block/lunar_vessel_panel_89"
+    },
+    "facing=east,form=89": {
+      "model": "astral_industries:block/lunar_vessel_panel_89",
+      "y": 90
+    },
+    "facing=south,form=89": {
+      "model": "astral_industries:block/lunar_vessel_panel_89",
+      "y": 180
+    },
+    "facing=west,form=89": {
+      "model": "astral_industries:block/lunar_vessel_panel_89",
+      "y": 270
+    },
+    "facing=north,form=90": {
+      "model": "astral_industries:block/lunar_vessel_panel_90"
+    },
+    "facing=east,form=90": {
+      "model": "astral_industries:block/lunar_vessel_panel_90",
+      "y": 90
+    },
+    "facing=south,form=90": {
+      "model": "astral_industries:block/lunar_vessel_panel_90",
+      "y": 180
+    },
+    "facing=west,form=90": {
+      "model": "astral_industries:block/lunar_vessel_panel_90",
+      "y": 270
+    },
+    "facing=north,form=91": {
+      "model": "astral_industries:block/lunar_vessel_panel_91"
+    },
+    "facing=east,form=91": {
+      "model": "astral_industries:block/lunar_vessel_panel_91",
+      "y": 90
+    },
+    "facing=south,form=91": {
+      "model": "astral_industries:block/lunar_vessel_panel_91",
+      "y": 180
+    },
+    "facing=west,form=91": {
+      "model": "astral_industries:block/lunar_vessel_panel_91",
+      "y": 270
+    },
+    "facing=north,form=92": {
+      "model": "astral_industries:block/lunar_vessel_panel_92"
+    },
+    "facing=east,form=92": {
+      "model": "astral_industries:block/lunar_vessel_panel_92",
+      "y": 90
+    },
+    "facing=south,form=92": {
+      "model": "astral_industries:block/lunar_vessel_panel_92",
+      "y": 180
+    },
+    "facing=west,form=92": {
+      "model": "astral_industries:block/lunar_vessel_panel_92",
+      "y": 270
+    },
+    "facing=north,form=93": {
+      "model": "astral_industries:block/lunar_vessel_panel_93"
+    },
+    "facing=east,form=93": {
+      "model": "astral_industries:block/lunar_vessel_panel_93",
+      "y": 90
+    },
+    "facing=south,form=93": {
+      "model": "astral_industries:block/lunar_vessel_panel_93",
+      "y": 180
+    },
+    "facing=west,form=93": {
+      "model": "astral_industries:block/lunar_vessel_panel_93",
+      "y": 270
+    },
+    "facing=north,form=94": {
+      "model": "astral_industries:block/lunar_vessel_panel_94"
+    },
+    "facing=east,form=94": {
+      "model": "astral_industries:block/lunar_vessel_panel_94",
+      "y": 90
+    },
+    "facing=south,form=94": {
+      "model": "astral_industries:block/lunar_vessel_panel_94",
+      "y": 180
+    },
+    "facing=west,form=94": {
+      "model": "astral_industries:block/lunar_vessel_panel_94",
+      "y": 270
+    },
+    "facing=north,form=95": {
+      "model": "astral_industries:block/lunar_vessel_panel_95"
+    },
+    "facing=east,form=95": {
+      "model": "astral_industries:block/lunar_vessel_panel_95",
+      "y": 90
+    },
+    "facing=south,form=95": {
+      "model": "astral_industries:block/lunar_vessel_panel_95",
+      "y": 180
+    },
+    "facing=west,form=95": {
+      "model": "astral_industries:block/lunar_vessel_panel_95",
+      "y": 270
+    },
+    "facing=north,form=96": {
+      "model": "astral_industries:block/lunar_vessel_panel_96"
+    },
+    "facing=east,form=96": {
+      "model": "astral_industries:block/lunar_vessel_panel_96",
+      "y": 90
+    },
+    "facing=south,form=96": {
+      "model": "astral_industries:block/lunar_vessel_panel_96",
+      "y": 180
+    },
+    "facing=west,form=96": {
+      "model": "astral_industries:block/lunar_vessel_panel_96",
+      "y": 270
+    },
+    "facing=north,form=97": {
+      "model": "astral_industries:block/lunar_vessel_panel_97"
+    },
+    "facing=east,form=97": {
+      "model": "astral_industries:block/lunar_vessel_panel_97",
+      "y": 90
+    },
+    "facing=south,form=97": {
+      "model": "astral_industries:block/lunar_vessel_panel_97",
+      "y": 180
+    },
+    "facing=west,form=97": {
+      "model": "astral_industries:block/lunar_vessel_panel_97",
+      "y": 270
+    },
+    "facing=north,form=98": {
+      "model": "astral_industries:block/lunar_vessel_panel_98"
+    },
+    "facing=east,form=98": {
+      "model": "astral_industries:block/lunar_vessel_panel_98",
+      "y": 90
+    },
+    "facing=south,form=98": {
+      "model": "astral_industries:block/lunar_vessel_panel_98",
+      "y": 180
+    },
+    "facing=west,form=98": {
+      "model": "astral_industries:block/lunar_vessel_panel_98",
+      "y": 270
+    },
+    "facing=north,form=99": {
+      "model": "astral_industries:block/lunar_vessel_panel_99"
+    },
+    "facing=east,form=99": {
+      "model": "astral_industries:block/lunar_vessel_panel_99",
+      "y": 90
+    },
+    "facing=south,form=99": {
+      "model": "astral_industries:block/lunar_vessel_panel_99",
+      "y": 180
+    },
+    "facing=west,form=99": {
+      "model": "astral_industries:block/lunar_vessel_panel_99",
+      "y": 270
+    },
+    "facing=north,form=100": {
+      "model": "astral_industries:block/lunar_vessel_panel_100"
+    },
+    "facing=east,form=100": {
+      "model": "astral_industries:block/lunar_vessel_panel_100",
+      "y": 90
+    },
+    "facing=south,form=100": {
+      "model": "astral_industries:block/lunar_vessel_panel_100",
+      "y": 180
+    },
+    "facing=west,form=100": {
+      "model": "astral_industries:block/lunar_vessel_panel_100",
+      "y": 270
+    },
+    "facing=north,form=101": {
+      "model": "astral_industries:block/lunar_vessel_panel_101"
+    },
+    "facing=east,form=101": {
+      "model": "astral_industries:block/lunar_vessel_panel_101",
+      "y": 90
+    },
+    "facing=south,form=101": {
+      "model": "astral_industries:block/lunar_vessel_panel_101",
+      "y": 180
+    },
+    "facing=west,form=101": {
+      "model": "astral_industries:block/lunar_vessel_panel_101",
+      "y": 270
+    },
+    "facing=north,form=102": {
+      "model": "astral_industries:block/lunar_vessel_panel_102"
+    },
+    "facing=east,form=102": {
+      "model": "astral_industries:block/lunar_vessel_panel_102",
+      "y": 90
+    },
+    "facing=south,form=102": {
+      "model": "astral_industries:block/lunar_vessel_panel_102",
+      "y": 180
+    },
+    "facing=west,form=102": {
+      "model": "astral_industries:block/lunar_vessel_panel_102",
+      "y": 270
+    },
+    "facing=north,form=103": {
+      "model": "astral_industries:block/lunar_vessel_panel_103"
+    },
+    "facing=east,form=103": {
+      "model": "astral_industries:block/lunar_vessel_panel_103",
+      "y": 90
+    },
+    "facing=south,form=103": {
+      "model": "astral_industries:block/lunar_vessel_panel_103",
+      "y": 180
+    },
+    "facing=west,form=103": {
+      "model": "astral_industries:block/lunar_vessel_panel_103",
+      "y": 270
+    },
+    "facing=north,form=104": {
+      "model": "astral_industries:block/lunar_vessel_panel_104"
+    },
+    "facing=east,form=104": {
+      "model": "astral_industries:block/lunar_vessel_panel_104",
+      "y": 90
+    },
+    "facing=south,form=104": {
+      "model": "astral_industries:block/lunar_vessel_panel_104",
+      "y": 180
+    },
+    "facing=west,form=104": {
+      "model": "astral_industries:block/lunar_vessel_panel_104",
+      "y": 270
+    },
+    "facing=north,form=105": {
+      "model": "astral_industries:block/lunar_vessel_panel_105"
+    },
+    "facing=east,form=105": {
+      "model": "astral_industries:block/lunar_vessel_panel_105",
+      "y": 90
+    },
+    "facing=south,form=105": {
+      "model": "astral_industries:block/lunar_vessel_panel_105",
+      "y": 180
+    },
+    "facing=west,form=105": {
+      "model": "astral_industries:block/lunar_vessel_panel_105",
+      "y": 270
+    },
+    "facing=north,form=106": {
+      "model": "astral_industries:block/lunar_vessel_panel_106"
+    },
+    "facing=east,form=106": {
+      "model": "astral_industries:block/lunar_vessel_panel_106",
+      "y": 90
+    },
+    "facing=south,form=106": {
+      "model": "astral_industries:block/lunar_vessel_panel_106",
+      "y": 180
+    },
+    "facing=west,form=106": {
+      "model": "astral_industries:block/lunar_vessel_panel_106",
+      "y": 270
+    },
+    "facing=north,form=107": {
+      "model": "astral_industries:block/lunar_vessel_panel_107"
+    },
+    "facing=east,form=107": {
+      "model": "astral_industries:block/lunar_vessel_panel_107",
+      "y": 90
+    },
+    "facing=south,form=107": {
+      "model": "astral_industries:block/lunar_vessel_panel_107",
+      "y": 180
+    },
+    "facing=west,form=107": {
+      "model": "astral_industries:block/lunar_vessel_panel_107",
+      "y": 270
+    },
+    "facing=north,form=108": {
+      "model": "astral_industries:block/lunar_vessel_panel_108"
+    },
+    "facing=east,form=108": {
+      "model": "astral_industries:block/lunar_vessel_panel_108",
+      "y": 90
+    },
+    "facing=south,form=108": {
+      "model": "astral_industries:block/lunar_vessel_panel_108",
+      "y": 180
+    },
+    "facing=west,form=108": {
+      "model": "astral_industries:block/lunar_vessel_panel_108",
+      "y": 270
+    },
+    "facing=north,form=109": {
+      "model": "astral_industries:block/lunar_vessel_panel_109"
+    },
+    "facing=east,form=109": {
+      "model": "astral_industries:block/lunar_vessel_panel_109",
+      "y": 90
+    },
+    "facing=south,form=109": {
+      "model": "astral_industries:block/lunar_vessel_panel_109",
+      "y": 180
+    },
+    "facing=west,form=109": {
+      "model": "astral_industries:block/lunar_vessel_panel_109",
+      "y": 270
+    },
+    "facing=north,form=110": {
+      "model": "astral_industries:block/lunar_vessel_panel_110"
+    },
+    "facing=east,form=110": {
+      "model": "astral_industries:block/lunar_vessel_panel_110",
+      "y": 90
+    },
+    "facing=south,form=110": {
+      "model": "astral_industries:block/lunar_vessel_panel_110",
+      "y": 180
+    },
+    "facing=west,form=110": {
+      "model": "astral_industries:block/lunar_vessel_panel_110",
+      "y": 270
+    },
+    "facing=north,form=111": {
+      "model": "astral_industries:block/lunar_vessel_panel_111"
+    },
+    "facing=east,form=111": {
+      "model": "astral_industries:block/lunar_vessel_panel_111",
+      "y": 90
+    },
+    "facing=south,form=111": {
+      "model": "astral_industries:block/lunar_vessel_panel_111",
+      "y": 180
+    },
+    "facing=west,form=111": {
+      "model": "astral_industries:block/lunar_vessel_panel_111",
+      "y": 270
+    },
+    "facing=north,form=112": {
+      "model": "astral_industries:block/lunar_vessel_panel_112"
+    },
+    "facing=east,form=112": {
+      "model": "astral_industries:block/lunar_vessel_panel_112",
+      "y": 90
+    },
+    "facing=south,form=112": {
+      "model": "astral_industries:block/lunar_vessel_panel_112",
+      "y": 180
+    },
+    "facing=west,form=112": {
+      "model": "astral_industries:block/lunar_vessel_panel_112",
+      "y": 270
+    },
+    "facing=north,form=113": {
+      "model": "astral_industries:block/lunar_vessel_panel_113"
+    },
+    "facing=east,form=113": {
+      "model": "astral_industries:block/lunar_vessel_panel_113",
+      "y": 90
+    },
+    "facing=south,form=113": {
+      "model": "astral_industries:block/lunar_vessel_panel_113",
+      "y": 180
+    },
+    "facing=west,form=113": {
+      "model": "astral_industries:block/lunar_vessel_panel_113",
+      "y": 270
+    },
+    "facing=north,form=114": {
+      "model": "astral_industries:block/lunar_vessel_panel_114"
+    },
+    "facing=east,form=114": {
+      "model": "astral_industries:block/lunar_vessel_panel_114",
+      "y": 90
+    },
+    "facing=south,form=114": {
+      "model": "astral_industries:block/lunar_vessel_panel_114",
+      "y": 180
+    },
+    "facing=west,form=114": {
+      "model": "astral_industries:block/lunar_vessel_panel_114",
+      "y": 270
+    },
+    "facing=north,form=115": {
+      "model": "astral_industries:block/lunar_vessel_panel_115"
+    },
+    "facing=east,form=115": {
+      "model": "astral_industries:block/lunar_vessel_panel_115",
+      "y": 90
+    },
+    "facing=south,form=115": {
+      "model": "astral_industries:block/lunar_vessel_panel_115",
+      "y": 180
+    },
+    "facing=west,form=115": {
+      "model": "astral_industries:block/lunar_vessel_panel_115",
+      "y": 270
+    },
+    "facing=north,form=116": {
+      "model": "astral_industries:block/lunar_vessel_panel_116"
+    },
+    "facing=east,form=116": {
+      "model": "astral_industries:block/lunar_vessel_panel_116",
+      "y": 90
+    },
+    "facing=south,form=116": {
+      "model": "astral_industries:block/lunar_vessel_panel_116",
+      "y": 180
+    },
+    "facing=west,form=116": {
+      "model": "astral_industries:block/lunar_vessel_panel_116",
+      "y": 270
+    },
+    "facing=north,form=117": {
+      "model": "astral_industries:block/lunar_vessel_panel_117"
+    },
+    "facing=east,form=117": {
+      "model": "astral_industries:block/lunar_vessel_panel_117",
+      "y": 90
+    },
+    "facing=south,form=117": {
+      "model": "astral_industries:block/lunar_vessel_panel_117",
+      "y": 180
+    },
+    "facing=west,form=117": {
+      "model": "astral_industries:block/lunar_vessel_panel_117",
+      "y": 270
+    },
+    "facing=north,form=118": {
+      "model": "astral_industries:block/lunar_vessel_panel_118"
+    },
+    "facing=east,form=118": {
+      "model": "astral_industries:block/lunar_vessel_panel_118",
+      "y": 90
+    },
+    "facing=south,form=118": {
+      "model": "astral_industries:block/lunar_vessel_panel_118",
+      "y": 180
+    },
+    "facing=west,form=118": {
+      "model": "astral_industries:block/lunar_vessel_panel_118",
+      "y": 270
+    },
+    "facing=north,form=119": {
+      "model": "astral_industries:block/lunar_vessel_panel_119"
+    },
+    "facing=east,form=119": {
+      "model": "astral_industries:block/lunar_vessel_panel_119",
+      "y": 90
+    },
+    "facing=south,form=119": {
+      "model": "astral_industries:block/lunar_vessel_panel_119",
+      "y": 180
+    },
+    "facing=west,form=119": {
+      "model": "astral_industries:block/lunar_vessel_panel_119",
+      "y": 270
+    },
+    "facing=north,form=120": {
+      "model": "astral_industries:block/lunar_vessel_panel_120"
+    },
+    "facing=east,form=120": {
+      "model": "astral_industries:block/lunar_vessel_panel_120",
+      "y": 90
+    },
+    "facing=south,form=120": {
+      "model": "astral_industries:block/lunar_vessel_panel_120",
+      "y": 180
+    },
+    "facing=west,form=120": {
+      "model": "astral_industries:block/lunar_vessel_panel_120",
+      "y": 270
+    },
+    "facing=north,form=121": {
+      "model": "astral_industries:block/lunar_vessel_panel_121"
+    },
+    "facing=east,form=121": {
+      "model": "astral_industries:block/lunar_vessel_panel_121",
+      "y": 90
+    },
+    "facing=south,form=121": {
+      "model": "astral_industries:block/lunar_vessel_panel_121",
+      "y": 180
+    },
+    "facing=west,form=121": {
+      "model": "astral_industries:block/lunar_vessel_panel_121",
+      "y": 270
+    },
+    "facing=north,form=122": {
+      "model": "astral_industries:block/lunar_vessel_panel_122"
+    },
+    "facing=east,form=122": {
+      "model": "astral_industries:block/lunar_vessel_panel_122",
+      "y": 90
+    },
+    "facing=south,form=122": {
+      "model": "astral_industries:block/lunar_vessel_panel_122",
+      "y": 180
+    },
+    "facing=west,form=122": {
+      "model": "astral_industries:block/lunar_vessel_panel_122",
+      "y": 270
+    },
+    "facing=north,form=123": {
+      "model": "astral_industries:block/lunar_vessel_panel_123"
+    },
+    "facing=east,form=123": {
+      "model": "astral_industries:block/lunar_vessel_panel_123",
+      "y": 90
+    },
+    "facing=south,form=123": {
+      "model": "astral_industries:block/lunar_vessel_panel_123",
+      "y": 180
+    },
+    "facing=west,form=123": {
+      "model": "astral_industries:block/lunar_vessel_panel_123",
+      "y": 270
+    },
+    "facing=north,form=124": {
+      "model": "astral_industries:block/lunar_vessel_panel_124"
+    },
+    "facing=east,form=124": {
+      "model": "astral_industries:block/lunar_vessel_panel_124",
+      "y": 90
+    },
+    "facing=south,form=124": {
+      "model": "astral_industries:block/lunar_vessel_panel_124",
+      "y": 180
+    },
+    "facing=west,form=124": {
+      "model": "astral_industries:block/lunar_vessel_panel_124",
+      "y": 270
+    },
+    "facing=north,form=125": {
+      "model": "astral_industries:block/lunar_vessel_panel_125"
+    },
+    "facing=east,form=125": {
+      "model": "astral_industries:block/lunar_vessel_panel_125",
+      "y": 90
+    },
+    "facing=south,form=125": {
+      "model": "astral_industries:block/lunar_vessel_panel_125",
+      "y": 180
+    },
+    "facing=west,form=125": {
+      "model": "astral_industries:block/lunar_vessel_panel_125",
+      "y": 270
+    },
+    "facing=north,form=126": {
+      "model": "astral_industries:block/lunar_vessel_panel_126"
+    },
+    "facing=east,form=126": {
+      "model": "astral_industries:block/lunar_vessel_panel_126",
+      "y": 90
+    },
+    "facing=south,form=126": {
+      "model": "astral_industries:block/lunar_vessel_panel_126",
+      "y": 180
+    },
+    "facing=west,form=126": {
+      "model": "astral_industries:block/lunar_vessel_panel_126",
+      "y": 270
+    },
+    "facing=north,form=127": {
+      "model": "astral_industries:block/lunar_vessel_panel_127"
+    },
+    "facing=east,form=127": {
+      "model": "astral_industries:block/lunar_vessel_panel_127",
+      "y": 90
+    },
+    "facing=south,form=127": {
+      "model": "astral_industries:block/lunar_vessel_panel_127",
+      "y": 180
+    },
+    "facing=west,form=127": {
+      "model": "astral_industries:block/lunar_vessel_panel_127",
+      "y": 270
+    },
+    "facing=north,form=128": {
+      "model": "astral_industries:block/lunar_vessel_panel_128"
+    },
+    "facing=east,form=128": {
+      "model": "astral_industries:block/lunar_vessel_panel_128",
+      "y": 90
+    },
+    "facing=south,form=128": {
+      "model": "astral_industries:block/lunar_vessel_panel_128",
+      "y": 180
+    },
+    "facing=west,form=128": {
+      "model": "astral_industries:block/lunar_vessel_panel_128",
+      "y": 270
+    },
+    "facing=north,form=129": {
+      "model": "astral_industries:block/lunar_vessel_panel_129"
+    },
+    "facing=east,form=129": {
+      "model": "astral_industries:block/lunar_vessel_panel_129",
+      "y": 90
+    },
+    "facing=south,form=129": {
+      "model": "astral_industries:block/lunar_vessel_panel_129",
+      "y": 180
+    },
+    "facing=west,form=129": {
+      "model": "astral_industries:block/lunar_vessel_panel_129",
+      "y": 270
+    },
+    "facing=north,form=130": {
+      "model": "astral_industries:block/lunar_vessel_panel_130"
+    },
+    "facing=east,form=130": {
+      "model": "astral_industries:block/lunar_vessel_panel_130",
+      "y": 90
+    },
+    "facing=south,form=130": {
+      "model": "astral_industries:block/lunar_vessel_panel_130",
+      "y": 180
+    },
+    "facing=west,form=130": {
+      "model": "astral_industries:block/lunar_vessel_panel_130",
+      "y": 270
+    },
+    "facing=north,form=131": {
+      "model": "astral_industries:block/lunar_vessel_panel_131"
+    },
+    "facing=east,form=131": {
+      "model": "astral_industries:block/lunar_vessel_panel_131",
+      "y": 90
+    },
+    "facing=south,form=131": {
+      "model": "astral_industries:block/lunar_vessel_panel_131",
+      "y": 180
+    },
+    "facing=west,form=131": {
+      "model": "astral_industries:block/lunar_vessel_panel_131",
+      "y": 270
+    },
+    "facing=north,form=132": {
+      "model": "astral_industries:block/lunar_vessel_panel_132"
+    },
+    "facing=east,form=132": {
+      "model": "astral_industries:block/lunar_vessel_panel_132",
+      "y": 90
+    },
+    "facing=south,form=132": {
+      "model": "astral_industries:block/lunar_vessel_panel_132",
+      "y": 180
+    },
+    "facing=west,form=132": {
+      "model": "astral_industries:block/lunar_vessel_panel_132",
+      "y": 270
+    },
+    "facing=north,form=133": {
+      "model": "astral_industries:block/lunar_vessel_panel_133"
+    },
+    "facing=east,form=133": {
+      "model": "astral_industries:block/lunar_vessel_panel_133",
+      "y": 90
+    },
+    "facing=south,form=133": {
+      "model": "astral_industries:block/lunar_vessel_panel_133",
+      "y": 180
+    },
+    "facing=west,form=133": {
+      "model": "astral_industries:block/lunar_vessel_panel_133",
+      "y": 270
+    },
+    "facing=north,form=134": {
+      "model": "astral_industries:block/lunar_vessel_panel_134"
+    },
+    "facing=east,form=134": {
+      "model": "astral_industries:block/lunar_vessel_panel_134",
+      "y": 90
+    },
+    "facing=south,form=134": {
+      "model": "astral_industries:block/lunar_vessel_panel_134",
+      "y": 180
+    },
+    "facing=west,form=134": {
+      "model": "astral_industries:block/lunar_vessel_panel_134",
+      "y": 270
+    },
+    "facing=north,form=135": {
+      "model": "astral_industries:block/lunar_vessel_panel_135"
+    },
+    "facing=east,form=135": {
+      "model": "astral_industries:block/lunar_vessel_panel_135",
+      "y": 90
+    },
+    "facing=south,form=135": {
+      "model": "astral_industries:block/lunar_vessel_panel_135",
+      "y": 180
+    },
+    "facing=west,form=135": {
+      "model": "astral_industries:block/lunar_vessel_panel_135",
+      "y": 270
+    },
+    "facing=north,form=136": {
+      "model": "astral_industries:block/lunar_vessel_panel_136"
+    },
+    "facing=east,form=136": {
+      "model": "astral_industries:block/lunar_vessel_panel_136",
+      "y": 90
+    },
+    "facing=south,form=136": {
+      "model": "astral_industries:block/lunar_vessel_panel_136",
+      "y": 180
+    },
+    "facing=west,form=136": {
+      "model": "astral_industries:block/lunar_vessel_panel_136",
+      "y": 270
+    },
+    "facing=north,form=137": {
+      "model": "astral_industries:block/lunar_vessel_panel_137"
+    },
+    "facing=east,form=137": {
+      "model": "astral_industries:block/lunar_vessel_panel_137",
+      "y": 90
+    },
+    "facing=south,form=137": {
+      "model": "astral_industries:block/lunar_vessel_panel_137",
+      "y": 180
+    },
+    "facing=west,form=137": {
+      "model": "astral_industries:block/lunar_vessel_panel_137",
+      "y": 270
+    },
+    "facing=north,form=138": {
+      "model": "astral_industries:block/lunar_vessel_panel_138"
+    },
+    "facing=east,form=138": {
+      "model": "astral_industries:block/lunar_vessel_panel_138",
+      "y": 90
+    },
+    "facing=south,form=138": {
+      "model": "astral_industries:block/lunar_vessel_panel_138",
+      "y": 180
+    },
+    "facing=west,form=138": {
+      "model": "astral_industries:block/lunar_vessel_panel_138",
+      "y": 270
+    },
+    "facing=north,form=139": {
+      "model": "astral_industries:block/lunar_vessel_panel_139"
+    },
+    "facing=east,form=139": {
+      "model": "astral_industries:block/lunar_vessel_panel_139",
+      "y": 90
+    },
+    "facing=south,form=139": {
+      "model": "astral_industries:block/lunar_vessel_panel_139",
+      "y": 180
+    },
+    "facing=west,form=139": {
+      "model": "astral_industries:block/lunar_vessel_panel_139",
+      "y": 270
+    },
+    "facing=north,form=140": {
+      "model": "astral_industries:block/lunar_vessel_panel_140"
+    },
+    "facing=east,form=140": {
+      "model": "astral_industries:block/lunar_vessel_panel_140",
+      "y": 90
+    },
+    "facing=south,form=140": {
+      "model": "astral_industries:block/lunar_vessel_panel_140",
+      "y": 180
+    },
+    "facing=west,form=140": {
+      "model": "astral_industries:block/lunar_vessel_panel_140",
+      "y": 270
+    },
+    "facing=north,form=141": {
+      "model": "astral_industries:block/lunar_vessel_panel_141"
+    },
+    "facing=east,form=141": {
+      "model": "astral_industries:block/lunar_vessel_panel_141",
+      "y": 90
+    },
+    "facing=south,form=141": {
+      "model": "astral_industries:block/lunar_vessel_panel_141",
+      "y": 180
+    },
+    "facing=west,form=141": {
+      "model": "astral_industries:block/lunar_vessel_panel_141",
+      "y": 270
+    },
+    "facing=north,form=142": {
+      "model": "astral_industries:block/lunar_vessel_panel_142"
+    },
+    "facing=east,form=142": {
+      "model": "astral_industries:block/lunar_vessel_panel_142",
+      "y": 90
+    },
+    "facing=south,form=142": {
+      "model": "astral_industries:block/lunar_vessel_panel_142",
+      "y": 180
+    },
+    "facing=west,form=142": {
+      "model": "astral_industries:block/lunar_vessel_panel_142",
+      "y": 270
+    },
+    "facing=north,form=143": {
+      "model": "astral_industries:block/lunar_vessel_panel_143"
+    },
+    "facing=east,form=143": {
+      "model": "astral_industries:block/lunar_vessel_panel_143",
+      "y": 90
+    },
+    "facing=south,form=143": {
+      "model": "astral_industries:block/lunar_vessel_panel_143",
+      "y": 180
+    },
+    "facing=west,form=143": {
+      "model": "astral_industries:block/lunar_vessel_panel_143",
+      "y": 270
+    },
+    "facing=north,form=144": {
+      "model": "astral_industries:block/lunar_vessel_panel_144"
+    },
+    "facing=east,form=144": {
+      "model": "astral_industries:block/lunar_vessel_panel_144",
+      "y": 90
+    },
+    "facing=south,form=144": {
+      "model": "astral_industries:block/lunar_vessel_panel_144",
+      "y": 180
+    },
+    "facing=west,form=144": {
+      "model": "astral_industries:block/lunar_vessel_panel_144",
+      "y": 270
+    },
+    "facing=north,form=145": {
+      "model": "astral_industries:block/lunar_vessel_panel_145"
+    },
+    "facing=east,form=145": {
+      "model": "astral_industries:block/lunar_vessel_panel_145",
+      "y": 90
+    },
+    "facing=south,form=145": {
+      "model": "astral_industries:block/lunar_vessel_panel_145",
+      "y": 180
+    },
+    "facing=west,form=145": {
+      "model": "astral_industries:block/lunar_vessel_panel_145",
+      "y": 270
+    },
+    "facing=north,form=146": {
+      "model": "astral_industries:block/lunar_vessel_panel_146"
+    },
+    "facing=east,form=146": {
+      "model": "astral_industries:block/lunar_vessel_panel_146",
+      "y": 90
+    },
+    "facing=south,form=146": {
+      "model": "astral_industries:block/lunar_vessel_panel_146",
+      "y": 180
+    },
+    "facing=west,form=146": {
+      "model": "astral_industries:block/lunar_vessel_panel_146",
+      "y": 270
+    },
+    "facing=north,form=147": {
+      "model": "astral_industries:block/lunar_vessel_panel_147"
+    },
+    "facing=east,form=147": {
+      "model": "astral_industries:block/lunar_vessel_panel_147",
+      "y": 90
+    },
+    "facing=south,form=147": {
+      "model": "astral_industries:block/lunar_vessel_panel_147",
+      "y": 180
+    },
+    "facing=west,form=147": {
+      "model": "astral_industries:block/lunar_vessel_panel_147",
+      "y": 270
+    },
+    "facing=north,form=148": {
+      "model": "astral_industries:block/lunar_vessel_panel_148"
+    },
+    "facing=east,form=148": {
+      "model": "astral_industries:block/lunar_vessel_panel_148",
+      "y": 90
+    },
+    "facing=south,form=148": {
+      "model": "astral_industries:block/lunar_vessel_panel_148",
+      "y": 180
+    },
+    "facing=west,form=148": {
+      "model": "astral_industries:block/lunar_vessel_panel_148",
+      "y": 270
+    },
+    "facing=north,form=149": {
+      "model": "astral_industries:block/lunar_vessel_panel_149"
+    },
+    "facing=east,form=149": {
+      "model": "astral_industries:block/lunar_vessel_panel_149",
+      "y": 90
+    },
+    "facing=south,form=149": {
+      "model": "astral_industries:block/lunar_vessel_panel_149",
+      "y": 180
+    },
+    "facing=west,form=149": {
+      "model": "astral_industries:block/lunar_vessel_panel_149",
+      "y": 270
+    },
+    "facing=north,form=150": {
+      "model": "astral_industries:block/lunar_vessel_panel_150"
+    },
+    "facing=east,form=150": {
+      "model": "astral_industries:block/lunar_vessel_panel_150",
+      "y": 90
+    },
+    "facing=south,form=150": {
+      "model": "astral_industries:block/lunar_vessel_panel_150",
+      "y": 180
+    },
+    "facing=west,form=150": {
+      "model": "astral_industries:block/lunar_vessel_panel_150",
+      "y": 270
+    },
+    "facing=north,form=151": {
+      "model": "astral_industries:block/lunar_vessel_panel_151"
+    },
+    "facing=east,form=151": {
+      "model": "astral_industries:block/lunar_vessel_panel_151",
+      "y": 90
+    },
+    "facing=south,form=151": {
+      "model": "astral_industries:block/lunar_vessel_panel_151",
+      "y": 180
+    },
+    "facing=west,form=151": {
+      "model": "astral_industries:block/lunar_vessel_panel_151",
+      "y": 270
+    },
+    "facing=north,form=152": {
+      "model": "astral_industries:block/lunar_vessel_panel_152"
+    },
+    "facing=east,form=152": {
+      "model": "astral_industries:block/lunar_vessel_panel_152",
+      "y": 90
+    },
+    "facing=south,form=152": {
+      "model": "astral_industries:block/lunar_vessel_panel_152",
+      "y": 180
+    },
+    "facing=west,form=152": {
+      "model": "astral_industries:block/lunar_vessel_panel_152",
+      "y": 270
+    },
+    "facing=north,form=153": {
+      "model": "astral_industries:block/lunar_vessel_panel_153"
+    },
+    "facing=east,form=153": {
+      "model": "astral_industries:block/lunar_vessel_panel_153",
+      "y": 90
+    },
+    "facing=south,form=153": {
+      "model": "astral_industries:block/lunar_vessel_panel_153",
+      "y": 180
+    },
+    "facing=west,form=153": {
+      "model": "astral_industries:block/lunar_vessel_panel_153",
+      "y": 270
+    },
+    "facing=north,form=154": {
+      "model": "astral_industries:block/lunar_vessel_panel_154"
+    },
+    "facing=east,form=154": {
+      "model": "astral_industries:block/lunar_vessel_panel_154",
+      "y": 90
+    },
+    "facing=south,form=154": {
+      "model": "astral_industries:block/lunar_vessel_panel_154",
+      "y": 180
+    },
+    "facing=west,form=154": {
+      "model": "astral_industries:block/lunar_vessel_panel_154",
+      "y": 270
+    },
+    "facing=north,form=155": {
+      "model": "astral_industries:block/lunar_vessel_panel_155"
+    },
+    "facing=east,form=155": {
+      "model": "astral_industries:block/lunar_vessel_panel_155",
+      "y": 90
+    },
+    "facing=south,form=155": {
+      "model": "astral_industries:block/lunar_vessel_panel_155",
+      "y": 180
+    },
+    "facing=west,form=155": {
+      "model": "astral_industries:block/lunar_vessel_panel_155",
+      "y": 270
+    },
+    "facing=north,form=156": {
+      "model": "astral_industries:block/lunar_vessel_panel_156"
+    },
+    "facing=east,form=156": {
+      "model": "astral_industries:block/lunar_vessel_panel_156",
+      "y": 90
+    },
+    "facing=south,form=156": {
+      "model": "astral_industries:block/lunar_vessel_panel_156",
+      "y": 180
+    },
+    "facing=west,form=156": {
+      "model": "astral_industries:block/lunar_vessel_panel_156",
+      "y": 270
+    },
+    "facing=north,form=157": {
+      "model": "astral_industries:block/lunar_vessel_panel_157"
+    },
+    "facing=east,form=157": {
+      "model": "astral_industries:block/lunar_vessel_panel_157",
+      "y": 90
+    },
+    "facing=south,form=157": {
+      "model": "astral_industries:block/lunar_vessel_panel_157",
+      "y": 180
+    },
+    "facing=west,form=157": {
+      "model": "astral_industries:block/lunar_vessel_panel_157",
+      "y": 270
+    },
+    "facing=north,form=158": {
+      "model": "astral_industries:block/lunar_vessel_panel_158"
+    },
+    "facing=east,form=158": {
+      "model": "astral_industries:block/lunar_vessel_panel_158",
+      "y": 90
+    },
+    "facing=south,form=158": {
+      "model": "astral_industries:block/lunar_vessel_panel_158",
+      "y": 180
+    },
+    "facing=west,form=158": {
+      "model": "astral_industries:block/lunar_vessel_panel_158",
+      "y": 270
+    },
+    "facing=north,form=159": {
+      "model": "astral_industries:block/lunar_vessel_panel_159"
+    },
+    "facing=east,form=159": {
+      "model": "astral_industries:block/lunar_vessel_panel_159",
+      "y": 90
+    },
+    "facing=south,form=159": {
+      "model": "astral_industries:block/lunar_vessel_panel_159",
+      "y": 180
+    },
+    "facing=west,form=159": {
+      "model": "astral_industries:block/lunar_vessel_panel_159",
+      "y": 270
+    },
+    "facing=north,form=160": {
+      "model": "astral_industries:block/lunar_vessel_panel_160"
+    },
+    "facing=east,form=160": {
+      "model": "astral_industries:block/lunar_vessel_panel_160",
+      "y": 90
+    },
+    "facing=south,form=160": {
+      "model": "astral_industries:block/lunar_vessel_panel_160",
+      "y": 180
+    },
+    "facing=west,form=160": {
+      "model": "astral_industries:block/lunar_vessel_panel_160",
+      "y": 270
+    },
+    "facing=north,form=161": {
+      "model": "astral_industries:block/lunar_vessel_panel_161"
+    },
+    "facing=east,form=161": {
+      "model": "astral_industries:block/lunar_vessel_panel_161",
+      "y": 90
+    },
+    "facing=south,form=161": {
+      "model": "astral_industries:block/lunar_vessel_panel_161",
+      "y": 180
+    },
+    "facing=west,form=161": {
+      "model": "astral_industries:block/lunar_vessel_panel_161",
+      "y": 270
+    },
+    "facing=north,form=162": {
+      "model": "astral_industries:block/lunar_vessel_panel_162"
+    },
+    "facing=east,form=162": {
+      "model": "astral_industries:block/lunar_vessel_panel_162",
+      "y": 90
+    },
+    "facing=south,form=162": {
+      "model": "astral_industries:block/lunar_vessel_panel_162",
+      "y": 180
+    },
+    "facing=west,form=162": {
+      "model": "astral_industries:block/lunar_vessel_panel_162",
+      "y": 270
+    },
+    "facing=north,form=163": {
+      "model": "astral_industries:block/lunar_vessel_panel_163"
+    },
+    "facing=east,form=163": {
+      "model": "astral_industries:block/lunar_vessel_panel_163",
+      "y": 90
+    },
+    "facing=south,form=163": {
+      "model": "astral_industries:block/lunar_vessel_panel_163",
+      "y": 180
+    },
+    "facing=west,form=163": {
+      "model": "astral_industries:block/lunar_vessel_panel_163",
+      "y": 270
+    },
+    "facing=north,form=164": {
+      "model": "astral_industries:block/lunar_vessel_panel_164"
+    },
+    "facing=east,form=164": {
+      "model": "astral_industries:block/lunar_vessel_panel_164",
+      "y": 90
+    },
+    "facing=south,form=164": {
+      "model": "astral_industries:block/lunar_vessel_panel_164",
+      "y": 180
+    },
+    "facing=west,form=164": {
+      "model": "astral_industries:block/lunar_vessel_panel_164",
+      "y": 270
+    },
+    "facing=north,form=165": {
+      "model": "astral_industries:block/lunar_vessel_panel_165"
+    },
+    "facing=east,form=165": {
+      "model": "astral_industries:block/lunar_vessel_panel_165",
+      "y": 90
+    },
+    "facing=south,form=165": {
+      "model": "astral_industries:block/lunar_vessel_panel_165",
+      "y": 180
+    },
+    "facing=west,form=165": {
+      "model": "astral_industries:block/lunar_vessel_panel_165",
+      "y": 270
+    },
+    "facing=north,form=166": {
+      "model": "astral_industries:block/lunar_vessel_panel_166"
+    },
+    "facing=east,form=166": {
+      "model": "astral_industries:block/lunar_vessel_panel_166",
+      "y": 90
+    },
+    "facing=south,form=166": {
+      "model": "astral_industries:block/lunar_vessel_panel_166",
+      "y": 180
+    },
+    "facing=west,form=166": {
+      "model": "astral_industries:block/lunar_vessel_panel_166",
+      "y": 270
+    },
+    "facing=north,form=167": {
+      "model": "astral_industries:block/lunar_vessel_panel_167"
+    },
+    "facing=east,form=167": {
+      "model": "astral_industries:block/lunar_vessel_panel_167",
+      "y": 90
+    },
+    "facing=south,form=167": {
+      "model": "astral_industries:block/lunar_vessel_panel_167",
+      "y": 180
+    },
+    "facing=west,form=167": {
+      "model": "astral_industries:block/lunar_vessel_panel_167",
+      "y": 270
+    },
+    "facing=north,form=168": {
+      "model": "astral_industries:block/lunar_vessel_panel_168"
+    },
+    "facing=east,form=168": {
+      "model": "astral_industries:block/lunar_vessel_panel_168",
+      "y": 90
+    },
+    "facing=south,form=168": {
+      "model": "astral_industries:block/lunar_vessel_panel_168",
+      "y": 180
+    },
+    "facing=west,form=168": {
+      "model": "astral_industries:block/lunar_vessel_panel_168",
+      "y": 270
+    },
+    "facing=north,form=169": {
+      "model": "astral_industries:block/lunar_vessel_panel_169"
+    },
+    "facing=east,form=169": {
+      "model": "astral_industries:block/lunar_vessel_panel_169",
+      "y": 90
+    },
+    "facing=south,form=169": {
+      "model": "astral_industries:block/lunar_vessel_panel_169",
+      "y": 180
+    },
+    "facing=west,form=169": {
+      "model": "astral_industries:block/lunar_vessel_panel_169",
+      "y": 270
+    },
+    "facing=north,form=170": {
+      "model": "astral_industries:block/lunar_vessel_panel_170"
+    },
+    "facing=east,form=170": {
+      "model": "astral_industries:block/lunar_vessel_panel_170",
+      "y": 90
+    },
+    "facing=south,form=170": {
+      "model": "astral_industries:block/lunar_vessel_panel_170",
+      "y": 180
+    },
+    "facing=west,form=170": {
+      "model": "astral_industries:block/lunar_vessel_panel_170",
+      "y": 270
+    },
+    "facing=north,form=171": {
+      "model": "astral_industries:block/lunar_vessel_panel_171"
+    },
+    "facing=east,form=171": {
+      "model": "astral_industries:block/lunar_vessel_panel_171",
+      "y": 90
+    },
+    "facing=south,form=171": {
+      "model": "astral_industries:block/lunar_vessel_panel_171",
+      "y": 180
+    },
+    "facing=west,form=171": {
+      "model": "astral_industries:block/lunar_vessel_panel_171",
+      "y": 270
+    },
+    "facing=north,form=172": {
+      "model": "astral_industries:block/lunar_vessel_panel_172"
+    },
+    "facing=east,form=172": {
+      "model": "astral_industries:block/lunar_vessel_panel_172",
+      "y": 90
+    },
+    "facing=south,form=172": {
+      "model": "astral_industries:block/lunar_vessel_panel_172",
+      "y": 180
+    },
+    "facing=west,form=172": {
+      "model": "astral_industries:block/lunar_vessel_panel_172",
+      "y": 270
+    },
+    "facing=north,form=173": {
+      "model": "astral_industries:block/lunar_vessel_panel_173"
+    },
+    "facing=east,form=173": {
+      "model": "astral_industries:block/lunar_vessel_panel_173",
+      "y": 90
+    },
+    "facing=south,form=173": {
+      "model": "astral_industries:block/lunar_vessel_panel_173",
+      "y": 180
+    },
+    "facing=west,form=173": {
+      "model": "astral_industries:block/lunar_vessel_panel_173",
+      "y": 270
+    },
+    "facing=north,form=174": {
+      "model": "astral_industries:block/lunar_vessel_panel_174"
+    },
+    "facing=east,form=174": {
+      "model": "astral_industries:block/lunar_vessel_panel_174",
+      "y": 90
+    },
+    "facing=south,form=174": {
+      "model": "astral_industries:block/lunar_vessel_panel_174",
+      "y": 180
+    },
+    "facing=west,form=174": {
+      "model": "astral_industries:block/lunar_vessel_panel_174",
+      "y": 270
+    },
+    "facing=north,form=175": {
+      "model": "astral_industries:block/lunar_vessel_panel_175"
+    },
+    "facing=east,form=175": {
+      "model": "astral_industries:block/lunar_vessel_panel_175",
+      "y": 90
+    },
+    "facing=south,form=175": {
+      "model": "astral_industries:block/lunar_vessel_panel_175",
+      "y": 180
+    },
+    "facing=west,form=175": {
+      "model": "astral_industries:block/lunar_vessel_panel_175",
+      "y": 270
+    },
+    "facing=north,form=176": {
+      "model": "astral_industries:block/lunar_vessel_panel_176"
+    },
+    "facing=east,form=176": {
+      "model": "astral_industries:block/lunar_vessel_panel_176",
+      "y": 90
+    },
+    "facing=south,form=176": {
+      "model": "astral_industries:block/lunar_vessel_panel_176",
+      "y": 180
+    },
+    "facing=west,form=176": {
+      "model": "astral_industries:block/lunar_vessel_panel_176",
+      "y": 270
+    },
+    "facing=north,form=177": {
+      "model": "astral_industries:block/lunar_vessel_panel_177"
+    },
+    "facing=east,form=177": {
+      "model": "astral_industries:block/lunar_vessel_panel_177",
+      "y": 90
+    },
+    "facing=south,form=177": {
+      "model": "astral_industries:block/lunar_vessel_panel_177",
+      "y": 180
+    },
+    "facing=west,form=177": {
+      "model": "astral_industries:block/lunar_vessel_panel_177",
+      "y": 270
+    },
+    "facing=north,form=178": {
+      "model": "astral_industries:block/lunar_vessel_panel_178"
+    },
+    "facing=east,form=178": {
+      "model": "astral_industries:block/lunar_vessel_panel_178",
+      "y": 90
+    },
+    "facing=south,form=178": {
+      "model": "astral_industries:block/lunar_vessel_panel_178",
+      "y": 180
+    },
+    "facing=west,form=178": {
+      "model": "astral_industries:block/lunar_vessel_panel_178",
+      "y": 270
+    },
+    "facing=north,form=179": {
+      "model": "astral_industries:block/lunar_vessel_panel_179"
+    },
+    "facing=east,form=179": {
+      "model": "astral_industries:block/lunar_vessel_panel_179",
+      "y": 90
+    },
+    "facing=south,form=179": {
+      "model": "astral_industries:block/lunar_vessel_panel_179",
+      "y": 180
+    },
+    "facing=west,form=179": {
+      "model": "astral_industries:block/lunar_vessel_panel_179",
+      "y": 270
+    },
+    "facing=north,form=180": {
+      "model": "astral_industries:block/lunar_vessel_panel_180"
+    },
+    "facing=east,form=180": {
+      "model": "astral_industries:block/lunar_vessel_panel_180",
+      "y": 90
+    },
+    "facing=south,form=180": {
+      "model": "astral_industries:block/lunar_vessel_panel_180",
+      "y": 180
+    },
+    "facing=west,form=180": {
+      "model": "astral_industries:block/lunar_vessel_panel_180",
+      "y": 270
+    },
+    "facing=north,form=181": {
+      "model": "astral_industries:block/lunar_vessel_panel_181"
+    },
+    "facing=east,form=181": {
+      "model": "astral_industries:block/lunar_vessel_panel_181",
+      "y": 90
+    },
+    "facing=south,form=181": {
+      "model": "astral_industries:block/lunar_vessel_panel_181",
+      "y": 180
+    },
+    "facing=west,form=181": {
+      "model": "astral_industries:block/lunar_vessel_panel_181",
+      "y": 270
+    },
+    "facing=north,form=182": {
+      "model": "astral_industries:block/lunar_vessel_panel_182"
+    },
+    "facing=east,form=182": {
+      "model": "astral_industries:block/lunar_vessel_panel_182",
+      "y": 90
+    },
+    "facing=south,form=182": {
+      "model": "astral_industries:block/lunar_vessel_panel_182",
+      "y": 180
+    },
+    "facing=west,form=182": {
+      "model": "astral_industries:block/lunar_vessel_panel_182",
+      "y": 270
+    },
+    "facing=north,form=183": {
+      "model": "astral_industries:block/lunar_vessel_panel_183"
+    },
+    "facing=east,form=183": {
+      "model": "astral_industries:block/lunar_vessel_panel_183",
+      "y": 90
+    },
+    "facing=south,form=183": {
+      "model": "astral_industries:block/lunar_vessel_panel_183",
+      "y": 180
+    },
+    "facing=west,form=183": {
+      "model": "astral_industries:block/lunar_vessel_panel_183",
+      "y": 270
+    },
+    "facing=north,form=184": {
+      "model": "astral_industries:block/lunar_vessel_panel_184"
+    },
+    "facing=east,form=184": {
+      "model": "astral_industries:block/lunar_vessel_panel_184",
+      "y": 90
+    },
+    "facing=south,form=184": {
+      "model": "astral_industries:block/lunar_vessel_panel_184",
+      "y": 180
+    },
+    "facing=west,form=184": {
+      "model": "astral_industries:block/lunar_vessel_panel_184",
+      "y": 270
+    },
+    "facing=north,form=185": {
+      "model": "astral_industries:block/lunar_vessel_panel_185"
+    },
+    "facing=east,form=185": {
+      "model": "astral_industries:block/lunar_vessel_panel_185",
+      "y": 90
+    },
+    "facing=south,form=185": {
+      "model": "astral_industries:block/lunar_vessel_panel_185",
+      "y": 180
+    },
+    "facing=west,form=185": {
+      "model": "astral_industries:block/lunar_vessel_panel_185",
+      "y": 270
+    },
+    "facing=north,form=186": {
+      "model": "astral_industries:block/lunar_vessel_panel_186"
+    },
+    "facing=east,form=186": {
+      "model": "astral_industries:block/lunar_vessel_panel_186",
+      "y": 90
+    },
+    "facing=south,form=186": {
+      "model": "astral_industries:block/lunar_vessel_panel_186",
+      "y": 180
+    },
+    "facing=west,form=186": {
+      "model": "astral_industries:block/lunar_vessel_panel_186",
+      "y": 270
+    },
+    "facing=north,form=187": {
+      "model": "astral_industries:block/lunar_vessel_panel_187"
+    },
+    "facing=east,form=187": {
+      "model": "astral_industries:block/lunar_vessel_panel_187",
+      "y": 90
+    },
+    "facing=south,form=187": {
+      "model": "astral_industries:block/lunar_vessel_panel_187",
+      "y": 180
+    },
+    "facing=west,form=187": {
+      "model": "astral_industries:block/lunar_vessel_panel_187",
+      "y": 270
+    },
+    "facing=north,form=188": {
+      "model": "astral_industries:block/lunar_vessel_panel_188"
+    },
+    "facing=east,form=188": {
+      "model": "astral_industries:block/lunar_vessel_panel_188",
+      "y": 90
+    },
+    "facing=south,form=188": {
+      "model": "astral_industries:block/lunar_vessel_panel_188",
+      "y": 180
+    },
+    "facing=west,form=188": {
+      "model": "astral_industries:block/lunar_vessel_panel_188",
+      "y": 270
+    },
+    "facing=north,form=189": {
+      "model": "astral_industries:block/lunar_vessel_panel_189"
+    },
+    "facing=east,form=189": {
+      "model": "astral_industries:block/lunar_vessel_panel_189",
+      "y": 90
+    },
+    "facing=south,form=189": {
+      "model": "astral_industries:block/lunar_vessel_panel_189",
+      "y": 180
+    },
+    "facing=west,form=189": {
+      "model": "astral_industries:block/lunar_vessel_panel_189",
+      "y": 270
+    },
+    "facing=north,form=190": {
+      "model": "astral_industries:block/lunar_vessel_panel_190"
+    },
+    "facing=east,form=190": {
+      "model": "astral_industries:block/lunar_vessel_panel_190",
+      "y": 90
+    },
+    "facing=south,form=190": {
+      "model": "astral_industries:block/lunar_vessel_panel_190",
+      "y": 180
+    },
+    "facing=west,form=190": {
+      "model": "astral_industries:block/lunar_vessel_panel_190",
+      "y": 270
+    },
+    "facing=north,form=191": {
+      "model": "astral_industries:block/lunar_vessel_panel_191"
+    },
+    "facing=east,form=191": {
+      "model": "astral_industries:block/lunar_vessel_panel_191",
+      "y": 90
+    },
+    "facing=south,form=191": {
+      "model": "astral_industries:block/lunar_vessel_panel_191",
+      "y": 180
+    },
+    "facing=west,form=191": {
+      "model": "astral_industries:block/lunar_vessel_panel_191",
+      "y": 270
+    },
+    "facing=north,form=192": {
+      "model": "astral_industries:block/lunar_vessel_panel_192"
+    },
+    "facing=east,form=192": {
+      "model": "astral_industries:block/lunar_vessel_panel_192",
+      "y": 90
+    },
+    "facing=south,form=192": {
+      "model": "astral_industries:block/lunar_vessel_panel_192",
+      "y": 180
+    },
+    "facing=west,form=192": {
+      "model": "astral_industries:block/lunar_vessel_panel_192",
+      "y": 270
+    },
+    "facing=north,form=193": {
+      "model": "astral_industries:block/lunar_vessel_panel_193"
+    },
+    "facing=east,form=193": {
+      "model": "astral_industries:block/lunar_vessel_panel_193",
+      "y": 90
+    },
+    "facing=south,form=193": {
+      "model": "astral_industries:block/lunar_vessel_panel_193",
+      "y": 180
+    },
+    "facing=west,form=193": {
+      "model": "astral_industries:block/lunar_vessel_panel_193",
+      "y": 270
+    },
+    "facing=north,form=194": {
+      "model": "astral_industries:block/lunar_vessel_panel_194"
+    },
+    "facing=east,form=194": {
+      "model": "astral_industries:block/lunar_vessel_panel_194",
+      "y": 90
+    },
+    "facing=south,form=194": {
+      "model": "astral_industries:block/lunar_vessel_panel_194",
+      "y": 180
+    },
+    "facing=west,form=194": {
+      "model": "astral_industries:block/lunar_vessel_panel_194",
+      "y": 270
+    },
+    "facing=north,form=195": {
+      "model": "astral_industries:block/lunar_vessel_panel_195"
+    },
+    "facing=east,form=195": {
+      "model": "astral_industries:block/lunar_vessel_panel_195",
+      "y": 90
+    },
+    "facing=south,form=195": {
+      "model": "astral_industries:block/lunar_vessel_panel_195",
+      "y": 180
+    },
+    "facing=west,form=195": {
+      "model": "astral_industries:block/lunar_vessel_panel_195",
+      "y": 270
+    },
+    "facing=north,form=196": {
+      "model": "astral_industries:block/lunar_vessel_panel_196"
+    },
+    "facing=east,form=196": {
+      "model": "astral_industries:block/lunar_vessel_panel_196",
+      "y": 90
+    },
+    "facing=south,form=196": {
+      "model": "astral_industries:block/lunar_vessel_panel_196",
+      "y": 180
+    },
+    "facing=west,form=196": {
+      "model": "astral_industries:block/lunar_vessel_panel_196",
+      "y": 270
+    },
+    "facing=north,form=197": {
+      "model": "astral_industries:block/lunar_vessel_panel_197"
+    },
+    "facing=east,form=197": {
+      "model": "astral_industries:block/lunar_vessel_panel_197",
+      "y": 90
+    },
+    "facing=south,form=197": {
+      "model": "astral_industries:block/lunar_vessel_panel_197",
+      "y": 180
+    },
+    "facing=west,form=197": {
+      "model": "astral_industries:block/lunar_vessel_panel_197",
+      "y": 270
+    },
+    "facing=north,form=198": {
+      "model": "astral_industries:block/lunar_vessel_panel_198"
+    },
+    "facing=east,form=198": {
+      "model": "astral_industries:block/lunar_vessel_panel_198",
+      "y": 90
+    },
+    "facing=south,form=198": {
+      "model": "astral_industries:block/lunar_vessel_panel_198",
+      "y": 180
+    },
+    "facing=west,form=198": {
+      "model": "astral_industries:block/lunar_vessel_panel_198",
+      "y": 270
+    },
+    "facing=north,form=199": {
+      "model": "astral_industries:block/lunar_vessel_panel_199"
+    },
+    "facing=east,form=199": {
+      "model": "astral_industries:block/lunar_vessel_panel_199",
+      "y": 90
+    },
+    "facing=south,form=199": {
+      "model": "astral_industries:block/lunar_vessel_panel_199",
+      "y": 180
+    },
+    "facing=west,form=199": {
+      "model": "astral_industries:block/lunar_vessel_panel_199",
+      "y": 270
+    },
+    "facing=north,form=200": {
+      "model": "astral_industries:block/lunar_vessel_panel_200"
+    },
+    "facing=east,form=200": {
+      "model": "astral_industries:block/lunar_vessel_panel_200",
+      "y": 90
+    },
+    "facing=south,form=200": {
+      "model": "astral_industries:block/lunar_vessel_panel_200",
+      "y": 180
+    },
+    "facing=west,form=200": {
+      "model": "astral_industries:block/lunar_vessel_panel_200",
+      "y": 270
+    },
+    "facing=north,form=201": {
+      "model": "astral_industries:block/lunar_vessel_panel_201"
+    },
+    "facing=east,form=201": {
+      "model": "astral_industries:block/lunar_vessel_panel_201",
+      "y": 90
+    },
+    "facing=south,form=201": {
+      "model": "astral_industries:block/lunar_vessel_panel_201",
+      "y": 180
+    },
+    "facing=west,form=201": {
+      "model": "astral_industries:block/lunar_vessel_panel_201",
+      "y": 270
+    },
+    "facing=north,form=202": {
+      "model": "astral_industries:block/lunar_vessel_panel_202"
+    },
+    "facing=east,form=202": {
+      "model": "astral_industries:block/lunar_vessel_panel_202",
+      "y": 90
+    },
+    "facing=south,form=202": {
+      "model": "astral_industries:block/lunar_vessel_panel_202",
+      "y": 180
+    },
+    "facing=west,form=202": {
+      "model": "astral_industries:block/lunar_vessel_panel_202",
+      "y": 270
+    },
+    "facing=north,form=203": {
+      "model": "astral_industries:block/lunar_vessel_panel_203"
+    },
+    "facing=east,form=203": {
+      "model": "astral_industries:block/lunar_vessel_panel_203",
+      "y": 90
+    },
+    "facing=south,form=203": {
+      "model": "astral_industries:block/lunar_vessel_panel_203",
+      "y": 180
+    },
+    "facing=west,form=203": {
+      "model": "astral_industries:block/lunar_vessel_panel_203",
+      "y": 270
+    },
+    "facing=north,form=204": {
+      "model": "astral_industries:block/lunar_vessel_panel_204"
+    },
+    "facing=east,form=204": {
+      "model": "astral_industries:block/lunar_vessel_panel_204",
+      "y": 90
+    },
+    "facing=south,form=204": {
+      "model": "astral_industries:block/lunar_vessel_panel_204",
+      "y": 180
+    },
+    "facing=west,form=204": {
+      "model": "astral_industries:block/lunar_vessel_panel_204",
+      "y": 270
+    },
+    "facing=north,form=205": {
+      "model": "astral_industries:block/lunar_vessel_panel_205"
+    },
+    "facing=east,form=205": {
+      "model": "astral_industries:block/lunar_vessel_panel_205",
+      "y": 90
+    },
+    "facing=south,form=205": {
+      "model": "astral_industries:block/lunar_vessel_panel_205",
+      "y": 180
+    },
+    "facing=west,form=205": {
+      "model": "astral_industries:block/lunar_vessel_panel_205",
+      "y": 270
+    },
+    "facing=north,form=206": {
+      "model": "astral_industries:block/lunar_vessel_panel_206"
+    },
+    "facing=east,form=206": {
+      "model": "astral_industries:block/lunar_vessel_panel_206",
+      "y": 90
+    },
+    "facing=south,form=206": {
+      "model": "astral_industries:block/lunar_vessel_panel_206",
+      "y": 180
+    },
+    "facing=west,form=206": {
+      "model": "astral_industries:block/lunar_vessel_panel_206",
+      "y": 270
+    },
+    "facing=north,form=207": {
+      "model": "astral_industries:block/lunar_vessel_panel_207"
+    },
+    "facing=east,form=207": {
+      "model": "astral_industries:block/lunar_vessel_panel_207",
+      "y": 90
+    },
+    "facing=south,form=207": {
+      "model": "astral_industries:block/lunar_vessel_panel_207",
+      "y": 180
+    },
+    "facing=west,form=207": {
+      "model": "astral_industries:block/lunar_vessel_panel_207",
+      "y": 270
+    },
+    "facing=north,form=208": {
+      "model": "astral_industries:block/lunar_vessel_panel_208"
+    },
+    "facing=east,form=208": {
+      "model": "astral_industries:block/lunar_vessel_panel_208",
+      "y": 90
+    },
+    "facing=south,form=208": {
+      "model": "astral_industries:block/lunar_vessel_panel_208",
+      "y": 180
+    },
+    "facing=west,form=208": {
+      "model": "astral_industries:block/lunar_vessel_panel_208",
+      "y": 270
+    },
+    "facing=north,form=209": {
+      "model": "astral_industries:block/lunar_vessel_panel_209"
+    },
+    "facing=east,form=209": {
+      "model": "astral_industries:block/lunar_vessel_panel_209",
+      "y": 90
+    },
+    "facing=south,form=209": {
+      "model": "astral_industries:block/lunar_vessel_panel_209",
+      "y": 180
+    },
+    "facing=west,form=209": {
+      "model": "astral_industries:block/lunar_vessel_panel_209",
+      "y": 270
+    },
+    "facing=north,form=210": {
+      "model": "astral_industries:block/lunar_vessel_panel_210"
+    },
+    "facing=east,form=210": {
+      "model": "astral_industries:block/lunar_vessel_panel_210",
+      "y": 90
+    },
+    "facing=south,form=210": {
+      "model": "astral_industries:block/lunar_vessel_panel_210",
+      "y": 180
+    },
+    "facing=west,form=210": {
+      "model": "astral_industries:block/lunar_vessel_panel_210",
+      "y": 270
+    },
+    "facing=north,form=211": {
+      "model": "astral_industries:block/lunar_vessel_panel_211"
+    },
+    "facing=east,form=211": {
+      "model": "astral_industries:block/lunar_vessel_panel_211",
+      "y": 90
+    },
+    "facing=south,form=211": {
+      "model": "astral_industries:block/lunar_vessel_panel_211",
+      "y": 180
+    },
+    "facing=west,form=211": {
+      "model": "astral_industries:block/lunar_vessel_panel_211",
+      "y": 270
+    },
+    "facing=north,form=212": {
+      "model": "astral_industries:block/lunar_vessel_panel_212"
+    },
+    "facing=east,form=212": {
+      "model": "astral_industries:block/lunar_vessel_panel_212",
+      "y": 90
+    },
+    "facing=south,form=212": {
+      "model": "astral_industries:block/lunar_vessel_panel_212",
+      "y": 180
+    },
+    "facing=west,form=212": {
+      "model": "astral_industries:block/lunar_vessel_panel_212",
+      "y": 270
+    },
+    "facing=north,form=213": {
+      "model": "astral_industries:block/lunar_vessel_panel_213"
+    },
+    "facing=east,form=213": {
+      "model": "astral_industries:block/lunar_vessel_panel_213",
+      "y": 90
+    },
+    "facing=south,form=213": {
+      "model": "astral_industries:block/lunar_vessel_panel_213",
+      "y": 180
+    },
+    "facing=west,form=213": {
+      "model": "astral_industries:block/lunar_vessel_panel_213",
+      "y": 270
+    },
+    "facing=north,form=214": {
+      "model": "astral_industries:block/lunar_vessel_panel_214"
+    },
+    "facing=east,form=214": {
+      "model": "astral_industries:block/lunar_vessel_panel_214",
+      "y": 90
+    },
+    "facing=south,form=214": {
+      "model": "astral_industries:block/lunar_vessel_panel_214",
+      "y": 180
+    },
+    "facing=west,form=214": {
+      "model": "astral_industries:block/lunar_vessel_panel_214",
+      "y": 270
+    },
+    "facing=north,form=215": {
+      "model": "astral_industries:block/lunar_vessel_panel_215"
+    },
+    "facing=east,form=215": {
+      "model": "astral_industries:block/lunar_vessel_panel_215",
+      "y": 90
+    },
+    "facing=south,form=215": {
+      "model": "astral_industries:block/lunar_vessel_panel_215",
+      "y": 180
+    },
+    "facing=west,form=215": {
+      "model": "astral_industries:block/lunar_vessel_panel_215",
+      "y": 270
+    },
+    "facing=north,form=216": {
+      "model": "astral_industries:block/lunar_vessel_panel_216"
+    },
+    "facing=east,form=216": {
+      "model": "astral_industries:block/lunar_vessel_panel_216",
+      "y": 90
+    },
+    "facing=south,form=216": {
+      "model": "astral_industries:block/lunar_vessel_panel_216",
+      "y": 180
+    },
+    "facing=west,form=216": {
+      "model": "astral_industries:block/lunar_vessel_panel_216",
+      "y": 270
+    },
+    "facing=north,form=217": {
+      "model": "astral_industries:block/lunar_vessel_panel_217"
+    },
+    "facing=east,form=217": {
+      "model": "astral_industries:block/lunar_vessel_panel_217",
+      "y": 90
+    },
+    "facing=south,form=217": {
+      "model": "astral_industries:block/lunar_vessel_panel_217",
+      "y": 180
+    },
+    "facing=west,form=217": {
+      "model": "astral_industries:block/lunar_vessel_panel_217",
+      "y": 270
+    },
+    "facing=north,form=218": {
+      "model": "astral_industries:block/lunar_vessel_panel_218"
+    },
+    "facing=east,form=218": {
+      "model": "astral_industries:block/lunar_vessel_panel_218",
+      "y": 90
+    },
+    "facing=south,form=218": {
+      "model": "astral_industries:block/lunar_vessel_panel_218",
+      "y": 180
+    },
+    "facing=west,form=218": {
+      "model": "astral_industries:block/lunar_vessel_panel_218",
+      "y": 270
+    },
+    "facing=north,form=219": {
+      "model": "astral_industries:block/lunar_vessel_panel_219"
+    },
+    "facing=east,form=219": {
+      "model": "astral_industries:block/lunar_vessel_panel_219",
+      "y": 90
+    },
+    "facing=south,form=219": {
+      "model": "astral_industries:block/lunar_vessel_panel_219",
+      "y": 180
+    },
+    "facing=west,form=219": {
+      "model": "astral_industries:block/lunar_vessel_panel_219",
+      "y": 270
+    },
+    "facing=north,form=220": {
+      "model": "astral_industries:block/lunar_vessel_panel_220"
+    },
+    "facing=east,form=220": {
+      "model": "astral_industries:block/lunar_vessel_panel_220",
+      "y": 90
+    },
+    "facing=south,form=220": {
+      "model": "astral_industries:block/lunar_vessel_panel_220",
+      "y": 180
+    },
+    "facing=west,form=220": {
+      "model": "astral_industries:block/lunar_vessel_panel_220",
+      "y": 270
+    },
+    "facing=north,form=221": {
+      "model": "astral_industries:block/lunar_vessel_panel_221"
+    },
+    "facing=east,form=221": {
+      "model": "astral_industries:block/lunar_vessel_panel_221",
+      "y": 90
+    },
+    "facing=south,form=221": {
+      "model": "astral_industries:block/lunar_vessel_panel_221",
+      "y": 180
+    },
+    "facing=west,form=221": {
+      "model": "astral_industries:block/lunar_vessel_panel_221",
+      "y": 270
+    },
+    "facing=north,form=222": {
+      "model": "astral_industries:block/lunar_vessel_panel_222"
+    },
+    "facing=east,form=222": {
+      "model": "astral_industries:block/lunar_vessel_panel_222",
+      "y": 90
+    },
+    "facing=south,form=222": {
+      "model": "astral_industries:block/lunar_vessel_panel_222",
+      "y": 180
+    },
+    "facing=west,form=222": {
+      "model": "astral_industries:block/lunar_vessel_panel_222",
+      "y": 270
+    },
+    "facing=north,form=223": {
+      "model": "astral_industries:block/lunar_vessel_panel_223"
+    },
+    "facing=east,form=223": {
+      "model": "astral_industries:block/lunar_vessel_panel_223",
+      "y": 90
+    },
+    "facing=south,form=223": {
+      "model": "astral_industries:block/lunar_vessel_panel_223",
+      "y": 180
+    },
+    "facing=west,form=223": {
+      "model": "astral_industries:block/lunar_vessel_panel_223",
+      "y": 270
+    },
+    "facing=north,form=224": {
+      "model": "astral_industries:block/lunar_vessel_panel_224"
+    },
+    "facing=east,form=224": {
+      "model": "astral_industries:block/lunar_vessel_panel_224",
+      "y": 90
+    },
+    "facing=south,form=224": {
+      "model": "astral_industries:block/lunar_vessel_panel_224",
+      "y": 180
+    },
+    "facing=west,form=224": {
+      "model": "astral_industries:block/lunar_vessel_panel_224",
+      "y": 270
+    },
+    "facing=north,form=225": {
+      "model": "astral_industries:block/lunar_vessel_panel_225"
+    },
+    "facing=east,form=225": {
+      "model": "astral_industries:block/lunar_vessel_panel_225",
+      "y": 90
+    },
+    "facing=south,form=225": {
+      "model": "astral_industries:block/lunar_vessel_panel_225",
+      "y": 180
+    },
+    "facing=west,form=225": {
+      "model": "astral_industries:block/lunar_vessel_panel_225",
+      "y": 270
+    },
+    "facing=north,form=226": {
+      "model": "astral_industries:block/lunar_vessel_panel_226"
+    },
+    "facing=east,form=226": {
+      "model": "astral_industries:block/lunar_vessel_panel_226",
+      "y": 90
+    },
+    "facing=south,form=226": {
+      "model": "astral_industries:block/lunar_vessel_panel_226",
+      "y": 180
+    },
+    "facing=west,form=226": {
+      "model": "astral_industries:block/lunar_vessel_panel_226",
+      "y": 270
+    },
+    "facing=north,form=227": {
+      "model": "astral_industries:block/lunar_vessel_panel_227"
+    },
+    "facing=east,form=227": {
+      "model": "astral_industries:block/lunar_vessel_panel_227",
+      "y": 90
+    },
+    "facing=south,form=227": {
+      "model": "astral_industries:block/lunar_vessel_panel_227",
+      "y": 180
+    },
+    "facing=west,form=227": {
+      "model": "astral_industries:block/lunar_vessel_panel_227",
+      "y": 270
+    },
+    "facing=north,form=228": {
+      "model": "astral_industries:block/lunar_vessel_panel_228"
+    },
+    "facing=east,form=228": {
+      "model": "astral_industries:block/lunar_vessel_panel_228",
+      "y": 90
+    },
+    "facing=south,form=228": {
+      "model": "astral_industries:block/lunar_vessel_panel_228",
+      "y": 180
+    },
+    "facing=west,form=228": {
+      "model": "astral_industries:block/lunar_vessel_panel_228",
+      "y": 270
+    },
+    "facing=north,form=229": {
+      "model": "astral_industries:block/lunar_vessel_panel_229"
+    },
+    "facing=east,form=229": {
+      "model": "astral_industries:block/lunar_vessel_panel_229",
+      "y": 90
+    },
+    "facing=south,form=229": {
+      "model": "astral_industries:block/lunar_vessel_panel_229",
+      "y": 180
+    },
+    "facing=west,form=229": {
+      "model": "astral_industries:block/lunar_vessel_panel_229",
+      "y": 270
+    },
+    "facing=north,form=230": {
+      "model": "astral_industries:block/lunar_vessel_panel_230"
+    },
+    "facing=east,form=230": {
+      "model": "astral_industries:block/lunar_vessel_panel_230",
+      "y": 90
+    },
+    "facing=south,form=230": {
+      "model": "astral_industries:block/lunar_vessel_panel_230",
+      "y": 180
+    },
+    "facing=west,form=230": {
+      "model": "astral_industries:block/lunar_vessel_panel_230",
+      "y": 270
+    },
+    "facing=north,form=231": {
+      "model": "astral_industries:block/lunar_vessel_panel_231"
+    },
+    "facing=east,form=231": {
+      "model": "astral_industries:block/lunar_vessel_panel_231",
+      "y": 90
+    },
+    "facing=south,form=231": {
+      "model": "astral_industries:block/lunar_vessel_panel_231",
+      "y": 180
+    },
+    "facing=west,form=231": {
+      "model": "astral_industries:block/lunar_vessel_panel_231",
+      "y": 270
+    },
+    "facing=north,form=232": {
+      "model": "astral_industries:block/lunar_vessel_panel_232"
+    },
+    "facing=east,form=232": {
+      "model": "astral_industries:block/lunar_vessel_panel_232",
+      "y": 90
+    },
+    "facing=south,form=232": {
+      "model": "astral_industries:block/lunar_vessel_panel_232",
+      "y": 180
+    },
+    "facing=west,form=232": {
+      "model": "astral_industries:block/lunar_vessel_panel_232",
+      "y": 270
+    },
+    "facing=north,form=233": {
+      "model": "astral_industries:block/lunar_vessel_panel_233"
+    },
+    "facing=east,form=233": {
+      "model": "astral_industries:block/lunar_vessel_panel_233",
+      "y": 90
+    },
+    "facing=south,form=233": {
+      "model": "astral_industries:block/lunar_vessel_panel_233",
+      "y": 180
+    },
+    "facing=west,form=233": {
+      "model": "astral_industries:block/lunar_vessel_panel_233",
+      "y": 270
+    },
+    "facing=north,form=234": {
+      "model": "astral_industries:block/lunar_vessel_panel_234"
+    },
+    "facing=east,form=234": {
+      "model": "astral_industries:block/lunar_vessel_panel_234",
+      "y": 90
+    },
+    "facing=south,form=234": {
+      "model": "astral_industries:block/lunar_vessel_panel_234",
+      "y": 180
+    },
+    "facing=west,form=234": {
+      "model": "astral_industries:block/lunar_vessel_panel_234",
+      "y": 270
+    },
+    "facing=north,form=235": {
+      "model": "astral_industries:block/lunar_vessel_panel_235"
+    },
+    "facing=east,form=235": {
+      "model": "astral_industries:block/lunar_vessel_panel_235",
+      "y": 90
+    },
+    "facing=south,form=235": {
+      "model": "astral_industries:block/lunar_vessel_panel_235",
+      "y": 180
+    },
+    "facing=west,form=235": {
+      "model": "astral_industries:block/lunar_vessel_panel_235",
+      "y": 270
+    },
+    "facing=north,form=236": {
+      "model": "astral_industries:block/lunar_vessel_panel_236"
+    },
+    "facing=east,form=236": {
+      "model": "astral_industries:block/lunar_vessel_panel_236",
+      "y": 90
+    },
+    "facing=south,form=236": {
+      "model": "astral_industries:block/lunar_vessel_panel_236",
+      "y": 180
+    },
+    "facing=west,form=236": {
+      "model": "astral_industries:block/lunar_vessel_panel_236",
+      "y": 270
+    },
+    "facing=north,form=237": {
+      "model": "astral_industries:block/lunar_vessel_panel_237"
+    },
+    "facing=east,form=237": {
+      "model": "astral_industries:block/lunar_vessel_panel_237",
+      "y": 90
+    },
+    "facing=south,form=237": {
+      "model": "astral_industries:block/lunar_vessel_panel_237",
+      "y": 180
+    },
+    "facing=west,form=237": {
+      "model": "astral_industries:block/lunar_vessel_panel_237",
+      "y": 270
+    },
+    "facing=north,form=238": {
+      "model": "astral_industries:block/lunar_vessel_panel_238"
+    },
+    "facing=east,form=238": {
+      "model": "astral_industries:block/lunar_vessel_panel_238",
+      "y": 90
+    },
+    "facing=south,form=238": {
+      "model": "astral_industries:block/lunar_vessel_panel_238",
+      "y": 180
+    },
+    "facing=west,form=238": {
+      "model": "astral_industries:block/lunar_vessel_panel_238",
+      "y": 270
+    },
+    "facing=north,form=239": {
+      "model": "astral_industries:block/lunar_vessel_panel_239"
+    },
+    "facing=east,form=239": {
+      "model": "astral_industries:block/lunar_vessel_panel_239",
+      "y": 90
+    },
+    "facing=south,form=239": {
+      "model": "astral_industries:block/lunar_vessel_panel_239",
+      "y": 180
+    },
+    "facing=west,form=239": {
+      "model": "astral_industries:block/lunar_vessel_panel_239",
+      "y": 270
+    },
+    "facing=north,form=240": {
+      "model": "astral_industries:block/lunar_vessel_panel_240"
+    },
+    "facing=east,form=240": {
+      "model": "astral_industries:block/lunar_vessel_panel_240",
+      "y": 90
+    },
+    "facing=south,form=240": {
+      "model": "astral_industries:block/lunar_vessel_panel_240",
+      "y": 180
+    },
+    "facing=west,form=240": {
+      "model": "astral_industries:block/lunar_vessel_panel_240",
+      "y": 270
+    },
+    "facing=north,form=241": {
+      "model": "astral_industries:block/lunar_vessel_panel_241"
+    },
+    "facing=east,form=241": {
+      "model": "astral_industries:block/lunar_vessel_panel_241",
+      "y": 90
+    },
+    "facing=south,form=241": {
+      "model": "astral_industries:block/lunar_vessel_panel_241",
+      "y": 180
+    },
+    "facing=west,form=241": {
+      "model": "astral_industries:block/lunar_vessel_panel_241",
+      "y": 270
+    },
+    "facing=north,form=242": {
+      "model": "astral_industries:block/lunar_vessel_panel_242"
+    },
+    "facing=east,form=242": {
+      "model": "astral_industries:block/lunar_vessel_panel_242",
+      "y": 90
+    },
+    "facing=south,form=242": {
+      "model": "astral_industries:block/lunar_vessel_panel_242",
+      "y": 180
+    },
+    "facing=west,form=242": {
+      "model": "astral_industries:block/lunar_vessel_panel_242",
+      "y": 270
+    },
+    "facing=north,form=243": {
+      "model": "astral_industries:block/lunar_vessel_panel_243"
+    },
+    "facing=east,form=243": {
+      "model": "astral_industries:block/lunar_vessel_panel_243",
+      "y": 90
+    },
+    "facing=south,form=243": {
+      "model": "astral_industries:block/lunar_vessel_panel_243",
+      "y": 180
+    },
+    "facing=west,form=243": {
+      "model": "astral_industries:block/lunar_vessel_panel_243",
+      "y": 270
+    },
+    "facing=north,form=244": {
+      "model": "astral_industries:block/lunar_vessel_panel_244"
+    },
+    "facing=east,form=244": {
+      "model": "astral_industries:block/lunar_vessel_panel_244",
+      "y": 90
+    },
+    "facing=south,form=244": {
+      "model": "astral_industries:block/lunar_vessel_panel_244",
+      "y": 180
+    },
+    "facing=west,form=244": {
+      "model": "astral_industries:block/lunar_vessel_panel_244",
+      "y": 270
+    },
+    "facing=north,form=245": {
+      "model": "astral_industries:block/lunar_vessel_panel_245"
+    },
+    "facing=east,form=245": {
+      "model": "astral_industries:block/lunar_vessel_panel_245",
+      "y": 90
+    },
+    "facing=south,form=245": {
+      "model": "astral_industries:block/lunar_vessel_panel_245",
+      "y": 180
+    },
+    "facing=west,form=245": {
+      "model": "astral_industries:block/lunar_vessel_panel_245",
+      "y": 270
+    },
+    "facing=north,form=246": {
+      "model": "astral_industries:block/lunar_vessel_panel_246"
+    },
+    "facing=east,form=246": {
+      "model": "astral_industries:block/lunar_vessel_panel_246",
+      "y": 90
+    },
+    "facing=south,form=246": {
+      "model": "astral_industries:block/lunar_vessel_panel_246",
+      "y": 180
+    },
+    "facing=west,form=246": {
+      "model": "astral_industries:block/lunar_vessel_panel_246",
+      "y": 270
+    },
+    "facing=north,form=247": {
+      "model": "astral_industries:block/lunar_vessel_panel_247"
+    },
+    "facing=east,form=247": {
+      "model": "astral_industries:block/lunar_vessel_panel_247",
+      "y": 90
+    },
+    "facing=south,form=247": {
+      "model": "astral_industries:block/lunar_vessel_panel_247",
+      "y": 180
+    },
+    "facing=west,form=247": {
+      "model": "astral_industries:block/lunar_vessel_panel_247",
+      "y": 270
+    },
+    "facing=north,form=248": {
+      "model": "astral_industries:block/lunar_vessel_panel_248"
+    },
+    "facing=east,form=248": {
+      "model": "astral_industries:block/lunar_vessel_panel_248",
+      "y": 90
+    },
+    "facing=south,form=248": {
+      "model": "astral_industries:block/lunar_vessel_panel_248",
+      "y": 180
+    },
+    "facing=west,form=248": {
+      "model": "astral_industries:block/lunar_vessel_panel_248",
+      "y": 270
+    },
+    "facing=north,form=249": {
+      "model": "astral_industries:block/lunar_vessel_panel_249"
+    },
+    "facing=east,form=249": {
+      "model": "astral_industries:block/lunar_vessel_panel_249",
+      "y": 90
+    },
+    "facing=south,form=249": {
+      "model": "astral_industries:block/lunar_vessel_panel_249",
+      "y": 180
+    },
+    "facing=west,form=249": {
+      "model": "astral_industries:block/lunar_vessel_panel_249",
+      "y": 270
+    },
+    "facing=north,form=250": {
+      "model": "astral_industries:block/lunar_vessel_panel_250"
+    },
+    "facing=east,form=250": {
+      "model": "astral_industries:block/lunar_vessel_panel_250",
+      "y": 90
+    },
+    "facing=south,form=250": {
+      "model": "astral_industries:block/lunar_vessel_panel_250",
+      "y": 180
+    },
+    "facing=west,form=250": {
+      "model": "astral_industries:block/lunar_vessel_panel_250",
+      "y": 270
+    },
+    "facing=north,form=251": {
+      "model": "astral_industries:block/lunar_vessel_panel_251"
+    },
+    "facing=east,form=251": {
+      "model": "astral_industries:block/lunar_vessel_panel_251",
+      "y": 90
+    },
+    "facing=south,form=251": {
+      "model": "astral_industries:block/lunar_vessel_panel_251",
+      "y": 180
+    },
+    "facing=west,form=251": {
+      "model": "astral_industries:block/lunar_vessel_panel_251",
+      "y": 270
+    },
+    "facing=north,form=252": {
+      "model": "astral_industries:block/lunar_vessel_panel_252"
+    },
+    "facing=east,form=252": {
+      "model": "astral_industries:block/lunar_vessel_panel_252",
+      "y": 90
+    },
+    "facing=south,form=252": {
+      "model": "astral_industries:block/lunar_vessel_panel_252",
+      "y": 180
+    },
+    "facing=west,form=252": {
+      "model": "astral_industries:block/lunar_vessel_panel_252",
+      "y": 270
+    },
+    "facing=north,form=253": {
+      "model": "astral_industries:block/lunar_vessel_panel_253"
+    },
+    "facing=east,form=253": {
+      "model": "astral_industries:block/lunar_vessel_panel_253",
+      "y": 90
+    },
+    "facing=south,form=253": {
+      "model": "astral_industries:block/lunar_vessel_panel_253",
+      "y": 180
+    },
+    "facing=west,form=253": {
+      "model": "astral_industries:block/lunar_vessel_panel_253",
+      "y": 270
+    },
+    "facing=north,form=254": {
+      "model": "astral_industries:block/lunar_vessel_panel_254"
+    },
+    "facing=east,form=254": {
+      "model": "astral_industries:block/lunar_vessel_panel_254",
+      "y": 90
+    },
+    "facing=south,form=254": {
+      "model": "astral_industries:block/lunar_vessel_panel_254",
+      "y": 180
+    },
+    "facing=west,form=254": {
+      "model": "astral_industries:block/lunar_vessel_panel_254",
+      "y": 270
+    },
+    "facing=north,form=255": {
+      "model": "astral_industries:block/lunar_vessel_panel_255"
+    },
+    "facing=east,form=255": {
+      "model": "astral_industries:block/lunar_vessel_panel_255",
+      "y": 90
+    },
+    "facing=south,form=255": {
+      "model": "astral_industries:block/lunar_vessel_panel_255",
+      "y": 180
+    },
+    "facing=west,form=255": {
+      "model": "astral_industries:block/lunar_vessel_panel_255",
+      "y": 270
+    },
+    "facing=north,form=256": {
+      "model": "astral_industries:block/lunar_vessel_panel_256"
+    },
+    "facing=east,form=256": {
+      "model": "astral_industries:block/lunar_vessel_panel_256",
+      "y": 90
+    },
+    "facing=south,form=256": {
+      "model": "astral_industries:block/lunar_vessel_panel_256",
+      "y": 180
+    },
+    "facing=west,form=256": {
+      "model": "astral_industries:block/lunar_vessel_panel_256",
+      "y": 270
+    },
+    "facing=north,form=257": {
+      "model": "astral_industries:block/lunar_vessel_panel_257"
+    },
+    "facing=east,form=257": {
+      "model": "astral_industries:block/lunar_vessel_panel_257",
+      "y": 90
+    },
+    "facing=south,form=257": {
+      "model": "astral_industries:block/lunar_vessel_panel_257",
+      "y": 180
+    },
+    "facing=west,form=257": {
+      "model": "astral_industries:block/lunar_vessel_panel_257",
+      "y": 270
+    },
+    "facing=north,form=258": {
+      "model": "astral_industries:block/lunar_vessel_panel_258"
+    },
+    "facing=east,form=258": {
+      "model": "astral_industries:block/lunar_vessel_panel_258",
+      "y": 90
+    },
+    "facing=south,form=258": {
+      "model": "astral_industries:block/lunar_vessel_panel_258",
+      "y": 180
+    },
+    "facing=west,form=258": {
+      "model": "astral_industries:block/lunar_vessel_panel_258",
+      "y": 270
+    },
+    "facing=north,form=259": {
+      "model": "astral_industries:block/lunar_vessel_panel_259"
+    },
+    "facing=east,form=259": {
+      "model": "astral_industries:block/lunar_vessel_panel_259",
+      "y": 90
+    },
+    "facing=south,form=259": {
+      "model": "astral_industries:block/lunar_vessel_panel_259",
+      "y": 180
+    },
+    "facing=west,form=259": {
+      "model": "astral_industries:block/lunar_vessel_panel_259",
+      "y": 270
+    },
+    "facing=north,form=260": {
+      "model": "astral_industries:block/lunar_vessel_panel_260"
+    },
+    "facing=east,form=260": {
+      "model": "astral_industries:block/lunar_vessel_panel_260",
+      "y": 90
+    },
+    "facing=south,form=260": {
+      "model": "astral_industries:block/lunar_vessel_panel_260",
+      "y": 180
+    },
+    "facing=west,form=260": {
+      "model": "astral_industries:block/lunar_vessel_panel_260",
+      "y": 270
+    },
+    "facing=north,form=261": {
+      "model": "astral_industries:block/lunar_vessel_panel_261"
+    },
+    "facing=east,form=261": {
+      "model": "astral_industries:block/lunar_vessel_panel_261",
+      "y": 90
+    },
+    "facing=south,form=261": {
+      "model": "astral_industries:block/lunar_vessel_panel_261",
+      "y": 180
+    },
+    "facing=west,form=261": {
+      "model": "astral_industries:block/lunar_vessel_panel_261",
+      "y": 270
+    },
+    "facing=north,form=262": {
+      "model": "astral_industries:block/lunar_vessel_panel_262"
+    },
+    "facing=east,form=262": {
+      "model": "astral_industries:block/lunar_vessel_panel_262",
+      "y": 90
+    },
+    "facing=south,form=262": {
+      "model": "astral_industries:block/lunar_vessel_panel_262",
+      "y": 180
+    },
+    "facing=west,form=262": {
+      "model": "astral_industries:block/lunar_vessel_panel_262",
+      "y": 270
+    },
+    "facing=north,form=263": {
+      "model": "astral_industries:block/lunar_vessel_panel_263"
+    },
+    "facing=east,form=263": {
+      "model": "astral_industries:block/lunar_vessel_panel_263",
+      "y": 90
+    },
+    "facing=south,form=263": {
+      "model": "astral_industries:block/lunar_vessel_panel_263",
+      "y": 180
+    },
+    "facing=west,form=263": {
+      "model": "astral_industries:block/lunar_vessel_panel_263",
+      "y": 270
+    },
+    "facing=north,form=264": {
+      "model": "astral_industries:block/lunar_vessel_panel_264"
+    },
+    "facing=east,form=264": {
+      "model": "astral_industries:block/lunar_vessel_panel_264",
+      "y": 90
+    },
+    "facing=south,form=264": {
+      "model": "astral_industries:block/lunar_vessel_panel_264",
+      "y": 180
+    },
+    "facing=west,form=264": {
+      "model": "astral_industries:block/lunar_vessel_panel_264",
+      "y": 270
+    },
+    "facing=north,form=265": {
+      "model": "astral_industries:block/lunar_vessel_panel_265"
+    },
+    "facing=east,form=265": {
+      "model": "astral_industries:block/lunar_vessel_panel_265",
+      "y": 90
+    },
+    "facing=south,form=265": {
+      "model": "astral_industries:block/lunar_vessel_panel_265",
+      "y": 180
+    },
+    "facing=west,form=265": {
+      "model": "astral_industries:block/lunar_vessel_panel_265",
+      "y": 270
+    },
+    "facing=north,form=266": {
+      "model": "astral_industries:block/lunar_vessel_panel_266"
+    },
+    "facing=east,form=266": {
+      "model": "astral_industries:block/lunar_vessel_panel_266",
+      "y": 90
+    },
+    "facing=south,form=266": {
+      "model": "astral_industries:block/lunar_vessel_panel_266",
+      "y": 180
+    },
+    "facing=west,form=266": {
+      "model": "astral_industries:block/lunar_vessel_panel_266",
+      "y": 270
+    },
+    "facing=north,form=267": {
+      "model": "astral_industries:block/lunar_vessel_panel_267"
+    },
+    "facing=east,form=267": {
+      "model": "astral_industries:block/lunar_vessel_panel_267",
+      "y": 90
+    },
+    "facing=south,form=267": {
+      "model": "astral_industries:block/lunar_vessel_panel_267",
+      "y": 180
+    },
+    "facing=west,form=267": {
+      "model": "astral_industries:block/lunar_vessel_panel_267",
+      "y": 270
+    },
+    "facing=north,form=268": {
+      "model": "astral_industries:block/lunar_vessel_panel_268"
+    },
+    "facing=east,form=268": {
+      "model": "astral_industries:block/lunar_vessel_panel_268",
+      "y": 90
+    },
+    "facing=south,form=268": {
+      "model": "astral_industries:block/lunar_vessel_panel_268",
+      "y": 180
+    },
+    "facing=west,form=268": {
+      "model": "astral_industries:block/lunar_vessel_panel_268",
+      "y": 270
+    },
+    "facing=north,form=269": {
+      "model": "astral_industries:block/lunar_vessel_panel_269"
+    },
+    "facing=east,form=269": {
+      "model": "astral_industries:block/lunar_vessel_panel_269",
+      "y": 90
+    },
+    "facing=south,form=269": {
+      "model": "astral_industries:block/lunar_vessel_panel_269",
+      "y": 180
+    },
+    "facing=west,form=269": {
+      "model": "astral_industries:block/lunar_vessel_panel_269",
+      "y": 270
+    },
+    "facing=north,form=270": {
+      "model": "astral_industries:block/lunar_vessel_panel_270"
+    },
+    "facing=east,form=270": {
+      "model": "astral_industries:block/lunar_vessel_panel_270",
+      "y": 90
+    },
+    "facing=south,form=270": {
+      "model": "astral_industries:block/lunar_vessel_panel_270",
+      "y": 180
+    },
+    "facing=west,form=270": {
+      "model": "astral_industries:block/lunar_vessel_panel_270",
+      "y": 270
+    },
+    "facing=north,form=271": {
+      "model": "astral_industries:block/lunar_vessel_panel_271"
+    },
+    "facing=east,form=271": {
+      "model": "astral_industries:block/lunar_vessel_panel_271",
+      "y": 90
+    },
+    "facing=south,form=271": {
+      "model": "astral_industries:block/lunar_vessel_panel_271",
+      "y": 180
+    },
+    "facing=west,form=271": {
+      "model": "astral_industries:block/lunar_vessel_panel_271",
+      "y": 270
+    },
+    "facing=north,form=272": {
+      "model": "astral_industries:block/lunar_vessel_panel_272"
+    },
+    "facing=east,form=272": {
+      "model": "astral_industries:block/lunar_vessel_panel_272",
+      "y": 90
+    },
+    "facing=south,form=272": {
+      "model": "astral_industries:block/lunar_vessel_panel_272",
+      "y": 180
+    },
+    "facing=west,form=272": {
+      "model": "astral_industries:block/lunar_vessel_panel_272",
+      "y": 270
+    },
+    "facing=north,form=273": {
+      "model": "astral_industries:block/lunar_vessel_panel_273"
+    },
+    "facing=east,form=273": {
+      "model": "astral_industries:block/lunar_vessel_panel_273",
+      "y": 90
+    },
+    "facing=south,form=273": {
+      "model": "astral_industries:block/lunar_vessel_panel_273",
+      "y": 180
+    },
+    "facing=west,form=273": {
+      "model": "astral_industries:block/lunar_vessel_panel_273",
+      "y": 270
+    },
+    "facing=north,form=274": {
+      "model": "astral_industries:block/lunar_vessel_panel_274"
+    },
+    "facing=east,form=274": {
+      "model": "astral_industries:block/lunar_vessel_panel_274",
+      "y": 90
+    },
+    "facing=south,form=274": {
+      "model": "astral_industries:block/lunar_vessel_panel_274",
+      "y": 180
+    },
+    "facing=west,form=274": {
+      "model": "astral_industries:block/lunar_vessel_panel_274",
+      "y": 270
+    },
+    "facing=north,form=275": {
+      "model": "astral_industries:block/lunar_vessel_panel_275"
+    },
+    "facing=east,form=275": {
+      "model": "astral_industries:block/lunar_vessel_panel_275",
+      "y": 90
+    },
+    "facing=south,form=275": {
+      "model": "astral_industries:block/lunar_vessel_panel_275",
+      "y": 180
+    },
+    "facing=west,form=275": {
+      "model": "astral_industries:block/lunar_vessel_panel_275",
+      "y": 270
+    },
+    "facing=north,form=276": {
+      "model": "astral_industries:block/lunar_vessel_panel_276"
+    },
+    "facing=east,form=276": {
+      "model": "astral_industries:block/lunar_vessel_panel_276",
+      "y": 90
+    },
+    "facing=south,form=276": {
+      "model": "astral_industries:block/lunar_vessel_panel_276",
+      "y": 180
+    },
+    "facing=west,form=276": {
+      "model": "astral_industries:block/lunar_vessel_panel_276",
+      "y": 270
+    },
+    "facing=north,form=277": {
+      "model": "astral_industries:block/lunar_vessel_panel_277"
+    },
+    "facing=east,form=277": {
+      "model": "astral_industries:block/lunar_vessel_panel_277",
+      "y": 90
+    },
+    "facing=south,form=277": {
+      "model": "astral_industries:block/lunar_vessel_panel_277",
+      "y": 180
+    },
+    "facing=west,form=277": {
+      "model": "astral_industries:block/lunar_vessel_panel_277",
+      "y": 270
+    },
+    "facing=north,form=278": {
+      "model": "astral_industries:block/lunar_vessel_panel_278"
+    },
+    "facing=east,form=278": {
+      "model": "astral_industries:block/lunar_vessel_panel_278",
+      "y": 90
+    },
+    "facing=south,form=278": {
+      "model": "astral_industries:block/lunar_vessel_panel_278",
+      "y": 180
+    },
+    "facing=west,form=278": {
+      "model": "astral_industries:block/lunar_vessel_panel_278",
+      "y": 270
+    },
+    "facing=north,form=279": {
+      "model": "astral_industries:block/lunar_vessel_panel_279"
+    },
+    "facing=east,form=279": {
+      "model": "astral_industries:block/lunar_vessel_panel_279",
+      "y": 90
+    },
+    "facing=south,form=279": {
+      "model": "astral_industries:block/lunar_vessel_panel_279",
+      "y": 180
+    },
+    "facing=west,form=279": {
+      "model": "astral_industries:block/lunar_vessel_panel_279",
+      "y": 270
+    },
+    "facing=north,form=280": {
+      "model": "astral_industries:block/lunar_vessel_panel_280"
+    },
+    "facing=east,form=280": {
+      "model": "astral_industries:block/lunar_vessel_panel_280",
+      "y": 90
+    },
+    "facing=south,form=280": {
+      "model": "astral_industries:block/lunar_vessel_panel_280",
+      "y": 180
+    },
+    "facing=west,form=280": {
+      "model": "astral_industries:block/lunar_vessel_panel_280",
+      "y": 270
+    },
+    "facing=north,form=281": {
+      "model": "astral_industries:block/lunar_vessel_panel_281"
+    },
+    "facing=east,form=281": {
+      "model": "astral_industries:block/lunar_vessel_panel_281",
+      "y": 90
+    },
+    "facing=south,form=281": {
+      "model": "astral_industries:block/lunar_vessel_panel_281",
+      "y": 180
+    },
+    "facing=west,form=281": {
+      "model": "astral_industries:block/lunar_vessel_panel_281",
+      "y": 270
+    },
+    "facing=north,form=282": {
+      "model": "astral_industries:block/lunar_vessel_panel_282"
+    },
+    "facing=east,form=282": {
+      "model": "astral_industries:block/lunar_vessel_panel_282",
+      "y": 90
+    },
+    "facing=south,form=282": {
+      "model": "astral_industries:block/lunar_vessel_panel_282",
+      "y": 180
+    },
+    "facing=west,form=282": {
+      "model": "astral_industries:block/lunar_vessel_panel_282",
+      "y": 270
+    },
+    "facing=north,form=283": {
+      "model": "astral_industries:block/lunar_vessel_panel_283"
+    },
+    "facing=east,form=283": {
+      "model": "astral_industries:block/lunar_vessel_panel_283",
+      "y": 90
+    },
+    "facing=south,form=283": {
+      "model": "astral_industries:block/lunar_vessel_panel_283",
+      "y": 180
+    },
+    "facing=west,form=283": {
+      "model": "astral_industries:block/lunar_vessel_panel_283",
+      "y": 270
+    },
+    "facing=north,form=284": {
+      "model": "astral_industries:block/lunar_vessel_panel_284"
+    },
+    "facing=east,form=284": {
+      "model": "astral_industries:block/lunar_vessel_panel_284",
+      "y": 90
+    },
+    "facing=south,form=284": {
+      "model": "astral_industries:block/lunar_vessel_panel_284",
+      "y": 180
+    },
+    "facing=west,form=284": {
+      "model": "astral_industries:block/lunar_vessel_panel_284",
+      "y": 270
+    },
+    "facing=north,form=285": {
+      "model": "astral_industries:block/lunar_vessel_panel_285"
+    },
+    "facing=east,form=285": {
+      "model": "astral_industries:block/lunar_vessel_panel_285",
+      "y": 90
+    },
+    "facing=south,form=285": {
+      "model": "astral_industries:block/lunar_vessel_panel_285",
+      "y": 180
+    },
+    "facing=west,form=285": {
+      "model": "astral_industries:block/lunar_vessel_panel_285",
+      "y": 270
+    },
+    "facing=north,form=286": {
+      "model": "astral_industries:block/lunar_vessel_panel_286"
+    },
+    "facing=east,form=286": {
+      "model": "astral_industries:block/lunar_vessel_panel_286",
+      "y": 90
+    },
+    "facing=south,form=286": {
+      "model": "astral_industries:block/lunar_vessel_panel_286",
+      "y": 180
+    },
+    "facing=west,form=286": {
+      "model": "astral_industries:block/lunar_vessel_panel_286",
+      "y": 270
+    },
+    "facing=north,form=287": {
+      "model": "astral_industries:block/lunar_vessel_panel_287"
+    },
+    "facing=east,form=287": {
+      "model": "astral_industries:block/lunar_vessel_panel_287",
+      "y": 90
+    },
+    "facing=south,form=287": {
+      "model": "astral_industries:block/lunar_vessel_panel_287",
+      "y": 180
+    },
+    "facing=west,form=287": {
+      "model": "astral_industries:block/lunar_vessel_panel_287",
+      "y": 270
+    },
+    "facing=north,form=288": {
+      "model": "astral_industries:block/lunar_vessel_panel_288"
+    },
+    "facing=east,form=288": {
+      "model": "astral_industries:block/lunar_vessel_panel_288",
+      "y": 90
+    },
+    "facing=south,form=288": {
+      "model": "astral_industries:block/lunar_vessel_panel_288",
+      "y": 180
+    },
+    "facing=west,form=288": {
+      "model": "astral_industries:block/lunar_vessel_panel_288",
+      "y": 270
+    },
+    "facing=north,form=289": {
+      "model": "astral_industries:block/lunar_vessel_panel_289"
+    },
+    "facing=east,form=289": {
+      "model": "astral_industries:block/lunar_vessel_panel_289",
+      "y": 90
+    },
+    "facing=south,form=289": {
+      "model": "astral_industries:block/lunar_vessel_panel_289",
+      "y": 180
+    },
+    "facing=west,form=289": {
+      "model": "astral_industries:block/lunar_vessel_panel_289",
+      "y": 270
+    },
+    "facing=north,form=290": {
+      "model": "astral_industries:block/lunar_vessel_panel_290"
+    },
+    "facing=east,form=290": {
+      "model": "astral_industries:block/lunar_vessel_panel_290",
+      "y": 90
+    },
+    "facing=south,form=290": {
+      "model": "astral_industries:block/lunar_vessel_panel_290",
+      "y": 180
+    },
+    "facing=west,form=290": {
+      "model": "astral_industries:block/lunar_vessel_panel_290",
+      "y": 270
+    },
+    "facing=north,form=291": {
+      "model": "astral_industries:block/lunar_vessel_panel_291"
+    },
+    "facing=east,form=291": {
+      "model": "astral_industries:block/lunar_vessel_panel_291",
+      "y": 90
+    },
+    "facing=south,form=291": {
+      "model": "astral_industries:block/lunar_vessel_panel_291",
+      "y": 180
+    },
+    "facing=west,form=291": {
+      "model": "astral_industries:block/lunar_vessel_panel_291",
+      "y": 270
+    },
+    "facing=north,form=292": {
+      "model": "astral_industries:block/lunar_vessel_panel_292"
+    },
+    "facing=east,form=292": {
+      "model": "astral_industries:block/lunar_vessel_panel_292",
+      "y": 90
+    },
+    "facing=south,form=292": {
+      "model": "astral_industries:block/lunar_vessel_panel_292",
+      "y": 180
+    },
+    "facing=west,form=292": {
+      "model": "astral_industries:block/lunar_vessel_panel_292",
+      "y": 270
+    },
+    "facing=north,form=293": {
+      "model": "astral_industries:block/lunar_vessel_panel_293"
+    },
+    "facing=east,form=293": {
+      "model": "astral_industries:block/lunar_vessel_panel_293",
+      "y": 90
+    },
+    "facing=south,form=293": {
+      "model": "astral_industries:block/lunar_vessel_panel_293",
+      "y": 180
+    },
+    "facing=west,form=293": {
+      "model": "astral_industries:block/lunar_vessel_panel_293",
+      "y": 270
+    },
+    "facing=north,form=294": {
+      "model": "astral_industries:block/lunar_vessel_panel_294"
+    },
+    "facing=east,form=294": {
+      "model": "astral_industries:block/lunar_vessel_panel_294",
+      "y": 90
+    },
+    "facing=south,form=294": {
+      "model": "astral_industries:block/lunar_vessel_panel_294",
+      "y": 180
+    },
+    "facing=west,form=294": {
+      "model": "astral_industries:block/lunar_vessel_panel_294",
+      "y": 270
+    },
+    "facing=north,form=295": {
+      "model": "astral_industries:block/lunar_vessel_panel_295"
+    },
+    "facing=east,form=295": {
+      "model": "astral_industries:block/lunar_vessel_panel_295",
+      "y": 90
+    },
+    "facing=south,form=295": {
+      "model": "astral_industries:block/lunar_vessel_panel_295",
+      "y": 180
+    },
+    "facing=west,form=295": {
+      "model": "astral_industries:block/lunar_vessel_panel_295",
+      "y": 270
+    },
+    "facing=north,form=296": {
+      "model": "astral_industries:block/lunar_vessel_panel_296"
+    },
+    "facing=east,form=296": {
+      "model": "astral_industries:block/lunar_vessel_panel_296",
+      "y": 90
+    },
+    "facing=south,form=296": {
+      "model": "astral_industries:block/lunar_vessel_panel_296",
+      "y": 180
+    },
+    "facing=west,form=296": {
+      "model": "astral_industries:block/lunar_vessel_panel_296",
+      "y": 270
+    },
+    "facing=north,form=297": {
+      "model": "astral_industries:block/lunar_vessel_panel_297"
+    },
+    "facing=east,form=297": {
+      "model": "astral_industries:block/lunar_vessel_panel_297",
+      "y": 90
+    },
+    "facing=south,form=297": {
+      "model": "astral_industries:block/lunar_vessel_panel_297",
+      "y": 180
+    },
+    "facing=west,form=297": {
+      "model": "astral_industries:block/lunar_vessel_panel_297",
+      "y": 270
+    },
+    "facing=north,form=298": {
+      "model": "astral_industries:block/lunar_vessel_panel_298"
+    },
+    "facing=east,form=298": {
+      "model": "astral_industries:block/lunar_vessel_panel_298",
+      "y": 90
+    },
+    "facing=south,form=298": {
+      "model": "astral_industries:block/lunar_vessel_panel_298",
+      "y": 180
+    },
+    "facing=west,form=298": {
+      "model": "astral_industries:block/lunar_vessel_panel_298",
+      "y": 270
+    },
+    "facing=north,form=299": {
+      "model": "astral_industries:block/lunar_vessel_panel_299"
+    },
+    "facing=east,form=299": {
+      "model": "astral_industries:block/lunar_vessel_panel_299",
+      "y": 90
+    },
+    "facing=south,form=299": {
+      "model": "astral_industries:block/lunar_vessel_panel_299",
+      "y": 180
+    },
+    "facing=west,form=299": {
+      "model": "astral_industries:block/lunar_vessel_panel_299",
+      "y": 270
+    },
+    "facing=north,form=300": {
+      "model": "astral_industries:block/lunar_vessel_panel_300"
+    },
+    "facing=east,form=300": {
+      "model": "astral_industries:block/lunar_vessel_panel_300",
+      "y": 90
+    },
+    "facing=south,form=300": {
+      "model": "astral_industries:block/lunar_vessel_panel_300",
+      "y": 180
+    },
+    "facing=west,form=300": {
+      "model": "astral_industries:block/lunar_vessel_panel_300",
+      "y": 270
+    },
+    "facing=north,form=301": {
+      "model": "astral_industries:block/lunar_vessel_panel_301"
+    },
+    "facing=east,form=301": {
+      "model": "astral_industries:block/lunar_vessel_panel_301",
+      "y": 90
+    },
+    "facing=south,form=301": {
+      "model": "astral_industries:block/lunar_vessel_panel_301",
+      "y": 180
+    },
+    "facing=west,form=301": {
+      "model": "astral_industries:block/lunar_vessel_panel_301",
+      "y": 270
+    },
+    "facing=north,form=302": {
+      "model": "astral_industries:block/lunar_vessel_panel_302"
+    },
+    "facing=east,form=302": {
+      "model": "astral_industries:block/lunar_vessel_panel_302",
+      "y": 90
+    },
+    "facing=south,form=302": {
+      "model": "astral_industries:block/lunar_vessel_panel_302",
+      "y": 180
+    },
+    "facing=west,form=302": {
+      "model": "astral_industries:block/lunar_vessel_panel_302",
+      "y": 270
+    },
+    "facing=north,form=303": {
+      "model": "astral_industries:block/lunar_vessel_panel_303"
+    },
+    "facing=east,form=303": {
+      "model": "astral_industries:block/lunar_vessel_panel_303",
+      "y": 90
+    },
+    "facing=south,form=303": {
+      "model": "astral_industries:block/lunar_vessel_panel_303",
+      "y": 180
+    },
+    "facing=west,form=303": {
+      "model": "astral_industries:block/lunar_vessel_panel_303",
+      "y": 270
+    },
+    "facing=north,form=304": {
+      "model": "astral_industries:block/lunar_vessel_panel_304"
+    },
+    "facing=east,form=304": {
+      "model": "astral_industries:block/lunar_vessel_panel_304",
+      "y": 90
+    },
+    "facing=south,form=304": {
+      "model": "astral_industries:block/lunar_vessel_panel_304",
+      "y": 180
+    },
+    "facing=west,form=304": {
+      "model": "astral_industries:block/lunar_vessel_panel_304",
+      "y": 270
+    },
+    "facing=north,form=305": {
+      "model": "astral_industries:block/lunar_vessel_panel_305"
+    },
+    "facing=east,form=305": {
+      "model": "astral_industries:block/lunar_vessel_panel_305",
+      "y": 90
+    },
+    "facing=south,form=305": {
+      "model": "astral_industries:block/lunar_vessel_panel_305",
+      "y": 180
+    },
+    "facing=west,form=305": {
+      "model": "astral_industries:block/lunar_vessel_panel_305",
+      "y": 270
+    },
+    "facing=north,form=306": {
+      "model": "astral_industries:block/lunar_vessel_panel_306"
+    },
+    "facing=east,form=306": {
+      "model": "astral_industries:block/lunar_vessel_panel_306",
+      "y": 90
+    },
+    "facing=south,form=306": {
+      "model": "astral_industries:block/lunar_vessel_panel_306",
+      "y": 180
+    },
+    "facing=west,form=306": {
+      "model": "astral_industries:block/lunar_vessel_panel_306",
+      "y": 270
+    },
+    "facing=north,form=307": {
+      "model": "astral_industries:block/lunar_vessel_panel_307"
+    },
+    "facing=east,form=307": {
+      "model": "astral_industries:block/lunar_vessel_panel_307",
+      "y": 90
+    },
+    "facing=south,form=307": {
+      "model": "astral_industries:block/lunar_vessel_panel_307",
+      "y": 180
+    },
+    "facing=west,form=307": {
+      "model": "astral_industries:block/lunar_vessel_panel_307",
+      "y": 270
+    },
+    "facing=north,form=308": {
+      "model": "astral_industries:block/lunar_vessel_panel_308"
+    },
+    "facing=east,form=308": {
+      "model": "astral_industries:block/lunar_vessel_panel_308",
+      "y": 90
+    },
+    "facing=south,form=308": {
+      "model": "astral_industries:block/lunar_vessel_panel_308",
+      "y": 180
+    },
+    "facing=west,form=308": {
+      "model": "astral_industries:block/lunar_vessel_panel_308",
+      "y": 270
+    },
+    "facing=north,form=309": {
+      "model": "astral_industries:block/lunar_vessel_panel_309"
+    },
+    "facing=east,form=309": {
+      "model": "astral_industries:block/lunar_vessel_panel_309",
+      "y": 90
+    },
+    "facing=south,form=309": {
+      "model": "astral_industries:block/lunar_vessel_panel_309",
+      "y": 180
+    },
+    "facing=west,form=309": {
+      "model": "astral_industries:block/lunar_vessel_panel_309",
+      "y": 270
+    },
+    "facing=north,form=310": {
+      "model": "astral_industries:block/lunar_vessel_panel_310"
+    },
+    "facing=east,form=310": {
+      "model": "astral_industries:block/lunar_vessel_panel_310",
+      "y": 90
+    },
+    "facing=south,form=310": {
+      "model": "astral_industries:block/lunar_vessel_panel_310",
+      "y": 180
+    },
+    "facing=west,form=310": {
+      "model": "astral_industries:block/lunar_vessel_panel_310",
+      "y": 270
+    },
+    "facing=north,form=311": {
+      "model": "astral_industries:block/lunar_vessel_panel_311"
+    },
+    "facing=east,form=311": {
+      "model": "astral_industries:block/lunar_vessel_panel_311",
+      "y": 90
+    },
+    "facing=south,form=311": {
+      "model": "astral_industries:block/lunar_vessel_panel_311",
+      "y": 180
+    },
+    "facing=west,form=311": {
+      "model": "astral_industries:block/lunar_vessel_panel_311",
+      "y": 270
+    },
+    "facing=north,form=312": {
+      "model": "astral_industries:block/lunar_vessel_panel_312"
+    },
+    "facing=east,form=312": {
+      "model": "astral_industries:block/lunar_vessel_panel_312",
+      "y": 90
+    },
+    "facing=south,form=312": {
+      "model": "astral_industries:block/lunar_vessel_panel_312",
+      "y": 180
+    },
+    "facing=west,form=312": {
+      "model": "astral_industries:block/lunar_vessel_panel_312",
+      "y": 270
+    },
+    "facing=north,form=313": {
+      "model": "astral_industries:block/lunar_vessel_panel_313"
+    },
+    "facing=east,form=313": {
+      "model": "astral_industries:block/lunar_vessel_panel_313",
+      "y": 90
+    },
+    "facing=south,form=313": {
+      "model": "astral_industries:block/lunar_vessel_panel_313",
+      "y": 180
+    },
+    "facing=west,form=313": {
+      "model": "astral_industries:block/lunar_vessel_panel_313",
+      "y": 270
+    },
+    "facing=north,form=314": {
+      "model": "astral_industries:block/lunar_vessel_panel_314"
+    },
+    "facing=east,form=314": {
+      "model": "astral_industries:block/lunar_vessel_panel_314",
+      "y": 90
+    },
+    "facing=south,form=314": {
+      "model": "astral_industries:block/lunar_vessel_panel_314",
+      "y": 180
+    },
+    "facing=west,form=314": {
+      "model": "astral_industries:block/lunar_vessel_panel_314",
+      "y": 270
+    },
+    "facing=north,form=315": {
+      "model": "astral_industries:block/lunar_vessel_panel_315"
+    },
+    "facing=east,form=315": {
+      "model": "astral_industries:block/lunar_vessel_panel_315",
+      "y": 90
+    },
+    "facing=south,form=315": {
+      "model": "astral_industries:block/lunar_vessel_panel_315",
+      "y": 180
+    },
+    "facing=west,form=315": {
+      "model": "astral_industries:block/lunar_vessel_panel_315",
+      "y": 270
+    },
+    "facing=north,form=316": {
+      "model": "astral_industries:block/lunar_vessel_panel_316"
+    },
+    "facing=east,form=316": {
+      "model": "astral_industries:block/lunar_vessel_panel_316",
+      "y": 90
+    },
+    "facing=south,form=316": {
+      "model": "astral_industries:block/lunar_vessel_panel_316",
+      "y": 180
+    },
+    "facing=west,form=316": {
+      "model": "astral_industries:block/lunar_vessel_panel_316",
+      "y": 270
+    },
+    "facing=north,form=317": {
+      "model": "astral_industries:block/lunar_vessel_panel_317"
+    },
+    "facing=east,form=317": {
+      "model": "astral_industries:block/lunar_vessel_panel_317",
+      "y": 90
+    },
+    "facing=south,form=317": {
+      "model": "astral_industries:block/lunar_vessel_panel_317",
+      "y": 180
+    },
+    "facing=west,form=317": {
+      "model": "astral_industries:block/lunar_vessel_panel_317",
+      "y": 270
+    },
+    "facing=north,form=318": {
+      "model": "astral_industries:block/lunar_vessel_panel_318"
+    },
+    "facing=east,form=318": {
+      "model": "astral_industries:block/lunar_vessel_panel_318",
+      "y": 90
+    },
+    "facing=south,form=318": {
+      "model": "astral_industries:block/lunar_vessel_panel_318",
+      "y": 180
+    },
+    "facing=west,form=318": {
+      "model": "astral_industries:block/lunar_vessel_panel_318",
+      "y": 270
+    },
+    "facing=north,form=319": {
+      "model": "astral_industries:block/lunar_vessel_panel_319"
+    },
+    "facing=east,form=319": {
+      "model": "astral_industries:block/lunar_vessel_panel_319",
+      "y": 90
+    },
+    "facing=south,form=319": {
+      "model": "astral_industries:block/lunar_vessel_panel_319",
+      "y": 180
+    },
+    "facing=west,form=319": {
+      "model": "astral_industries:block/lunar_vessel_panel_319",
+      "y": 270
+    },
+    "facing=north,form=320": {
+      "model": "astral_industries:block/lunar_vessel_panel_320"
+    },
+    "facing=east,form=320": {
+      "model": "astral_industries:block/lunar_vessel_panel_320",
+      "y": 90
+    },
+    "facing=south,form=320": {
+      "model": "astral_industries:block/lunar_vessel_panel_320",
+      "y": 180
+    },
+    "facing=west,form=320": {
+      "model": "astral_industries:block/lunar_vessel_panel_320",
+      "y": 270
+    },
+    "facing=north,form=321": {
+      "model": "astral_industries:block/lunar_vessel_panel_321"
+    },
+    "facing=east,form=321": {
+      "model": "astral_industries:block/lunar_vessel_panel_321",
+      "y": 90
+    },
+    "facing=south,form=321": {
+      "model": "astral_industries:block/lunar_vessel_panel_321",
+      "y": 180
+    },
+    "facing=west,form=321": {
+      "model": "astral_industries:block/lunar_vessel_panel_321",
+      "y": 270
+    },
+    "facing=north,form=322": {
+      "model": "astral_industries:block/lunar_vessel_panel_322"
+    },
+    "facing=east,form=322": {
+      "model": "astral_industries:block/lunar_vessel_panel_322",
+      "y": 90
+    },
+    "facing=south,form=322": {
+      "model": "astral_industries:block/lunar_vessel_panel_322",
+      "y": 180
+    },
+    "facing=west,form=322": {
+      "model": "astral_industries:block/lunar_vessel_panel_322",
+      "y": 270
+    },
+    "facing=north,form=323": {
+      "model": "astral_industries:block/lunar_vessel_panel_323"
+    },
+    "facing=east,form=323": {
+      "model": "astral_industries:block/lunar_vessel_panel_323",
+      "y": 90
+    },
+    "facing=south,form=323": {
+      "model": "astral_industries:block/lunar_vessel_panel_323",
+      "y": 180
+    },
+    "facing=west,form=323": {
+      "model": "astral_industries:block/lunar_vessel_panel_323",
+      "y": 270
+    },
+    "facing=north,form=324": {
+      "model": "astral_industries:block/lunar_vessel_panel_324"
+    },
+    "facing=east,form=324": {
+      "model": "astral_industries:block/lunar_vessel_panel_324",
+      "y": 90
+    },
+    "facing=south,form=324": {
+      "model": "astral_industries:block/lunar_vessel_panel_324",
+      "y": 180
+    },
+    "facing=west,form=324": {
+      "model": "astral_industries:block/lunar_vessel_panel_324",
+      "y": 270
+    },
+    "facing=north,form=325": {
+      "model": "astral_industries:block/lunar_vessel_panel_325"
+    },
+    "facing=east,form=325": {
+      "model": "astral_industries:block/lunar_vessel_panel_325",
+      "y": 90
+    },
+    "facing=south,form=325": {
+      "model": "astral_industries:block/lunar_vessel_panel_325",
+      "y": 180
+    },
+    "facing=west,form=325": {
+      "model": "astral_industries:block/lunar_vessel_panel_325",
+      "y": 270
+    },
+    "facing=north,form=326": {
+      "model": "astral_industries:block/lunar_vessel_panel_326"
+    },
+    "facing=east,form=326": {
+      "model": "astral_industries:block/lunar_vessel_panel_326",
+      "y": 90
+    },
+    "facing=south,form=326": {
+      "model": "astral_industries:block/lunar_vessel_panel_326",
+      "y": 180
+    },
+    "facing=west,form=326": {
+      "model": "astral_industries:block/lunar_vessel_panel_326",
+      "y": 270
+    },
+    "facing=north,form=327": {
+      "model": "astral_industries:block/lunar_vessel_panel_327"
+    },
+    "facing=east,form=327": {
+      "model": "astral_industries:block/lunar_vessel_panel_327",
+      "y": 90
+    },
+    "facing=south,form=327": {
+      "model": "astral_industries:block/lunar_vessel_panel_327",
+      "y": 180
+    },
+    "facing=west,form=327": {
+      "model": "astral_industries:block/lunar_vessel_panel_327",
+      "y": 270
+    },
+    "facing=north,form=328": {
+      "model": "astral_industries:block/lunar_vessel_panel_328"
+    },
+    "facing=east,form=328": {
+      "model": "astral_industries:block/lunar_vessel_panel_328",
+      "y": 90
+    },
+    "facing=south,form=328": {
+      "model": "astral_industries:block/lunar_vessel_panel_328",
+      "y": 180
+    },
+    "facing=west,form=328": {
+      "model": "astral_industries:block/lunar_vessel_panel_328",
+      "y": 270
+    },
+    "facing=north,form=329": {
+      "model": "astral_industries:block/lunar_vessel_panel_329"
+    },
+    "facing=east,form=329": {
+      "model": "astral_industries:block/lunar_vessel_panel_329",
+      "y": 90
+    },
+    "facing=south,form=329": {
+      "model": "astral_industries:block/lunar_vessel_panel_329",
+      "y": 180
+    },
+    "facing=west,form=329": {
+      "model": "astral_industries:block/lunar_vessel_panel_329",
+      "y": 270
+    },
+    "facing=north,form=330": {
+      "model": "astral_industries:block/lunar_vessel_panel_330"
+    },
+    "facing=east,form=330": {
+      "model": "astral_industries:block/lunar_vessel_panel_330",
+      "y": 90
+    },
+    "facing=south,form=330": {
+      "model": "astral_industries:block/lunar_vessel_panel_330",
+      "y": 180
+    },
+    "facing=west,form=330": {
+      "model": "astral_industries:block/lunar_vessel_panel_330",
+      "y": 270
+    },
+    "facing=north,form=331": {
+      "model": "astral_industries:block/lunar_vessel_panel_331"
+    },
+    "facing=east,form=331": {
+      "model": "astral_industries:block/lunar_vessel_panel_331",
+      "y": 90
+    },
+    "facing=south,form=331": {
+      "model": "astral_industries:block/lunar_vessel_panel_331",
+      "y": 180
+    },
+    "facing=west,form=331": {
+      "model": "astral_industries:block/lunar_vessel_panel_331",
+      "y": 270
+    },
+    "facing=north,form=332": {
+      "model": "astral_industries:block/lunar_vessel_panel_332"
+    },
+    "facing=east,form=332": {
+      "model": "astral_industries:block/lunar_vessel_panel_332",
+      "y": 90
+    },
+    "facing=south,form=332": {
+      "model": "astral_industries:block/lunar_vessel_panel_332",
+      "y": 180
+    },
+    "facing=west,form=332": {
+      "model": "astral_industries:block/lunar_vessel_panel_332",
+      "y": 270
+    },
+    "facing=north,form=333": {
+      "model": "astral_industries:block/lunar_vessel_panel_333"
+    },
+    "facing=east,form=333": {
+      "model": "astral_industries:block/lunar_vessel_panel_333",
+      "y": 90
+    },
+    "facing=south,form=333": {
+      "model": "astral_industries:block/lunar_vessel_panel_333",
+      "y": 180
+    },
+    "facing=west,form=333": {
+      "model": "astral_industries:block/lunar_vessel_panel_333",
+      "y": 270
+    },
+    "facing=north,form=334": {
+      "model": "astral_industries:block/lunar_vessel_panel_334"
+    },
+    "facing=east,form=334": {
+      "model": "astral_industries:block/lunar_vessel_panel_334",
+      "y": 90
+    },
+    "facing=south,form=334": {
+      "model": "astral_industries:block/lunar_vessel_panel_334",
+      "y": 180
+    },
+    "facing=west,form=334": {
+      "model": "astral_industries:block/lunar_vessel_panel_334",
+      "y": 270
+    },
+    "facing=north,form=335": {
+      "model": "astral_industries:block/lunar_vessel_panel_335"
+    },
+    "facing=east,form=335": {
+      "model": "astral_industries:block/lunar_vessel_panel_335",
+      "y": 90
+    },
+    "facing=south,form=335": {
+      "model": "astral_industries:block/lunar_vessel_panel_335",
+      "y": 180
+    },
+    "facing=west,form=335": {
+      "model": "astral_industries:block/lunar_vessel_panel_335",
+      "y": 270
+    },
+    "facing=north,form=336": {
+      "model": "astral_industries:block/lunar_vessel_panel_336"
+    },
+    "facing=east,form=336": {
+      "model": "astral_industries:block/lunar_vessel_panel_336",
+      "y": 90
+    },
+    "facing=south,form=336": {
+      "model": "astral_industries:block/lunar_vessel_panel_336",
+      "y": 180
+    },
+    "facing=west,form=336": {
+      "model": "astral_industries:block/lunar_vessel_panel_336",
+      "y": 270
+    },
+    "facing=north,form=337": {
+      "model": "astral_industries:block/lunar_vessel_panel_337"
+    },
+    "facing=east,form=337": {
+      "model": "astral_industries:block/lunar_vessel_panel_337",
+      "y": 90
+    },
+    "facing=south,form=337": {
+      "model": "astral_industries:block/lunar_vessel_panel_337",
+      "y": 180
+    },
+    "facing=west,form=337": {
+      "model": "astral_industries:block/lunar_vessel_panel_337",
+      "y": 270
+    },
+    "facing=north,form=338": {
+      "model": "astral_industries:block/lunar_vessel_panel_338"
+    },
+    "facing=east,form=338": {
+      "model": "astral_industries:block/lunar_vessel_panel_338",
+      "y": 90
+    },
+    "facing=south,form=338": {
+      "model": "astral_industries:block/lunar_vessel_panel_338",
+      "y": 180
+    },
+    "facing=west,form=338": {
+      "model": "astral_industries:block/lunar_vessel_panel_338",
+      "y": 270
+    },
+    "facing=north,form=339": {
+      "model": "astral_industries:block/lunar_vessel_panel_339"
+    },
+    "facing=east,form=339": {
+      "model": "astral_industries:block/lunar_vessel_panel_339",
+      "y": 90
+    },
+    "facing=south,form=339": {
+      "model": "astral_industries:block/lunar_vessel_panel_339",
+      "y": 180
+    },
+    "facing=west,form=339": {
+      "model": "astral_industries:block/lunar_vessel_panel_339",
+      "y": 270
+    },
+    "facing=north,form=340": {
+      "model": "astral_industries:block/lunar_vessel_panel_340"
+    },
+    "facing=east,form=340": {
+      "model": "astral_industries:block/lunar_vessel_panel_340",
+      "y": 90
+    },
+    "facing=south,form=340": {
+      "model": "astral_industries:block/lunar_vessel_panel_340",
+      "y": 180
+    },
+    "facing=west,form=340": {
+      "model": "astral_industries:block/lunar_vessel_panel_340",
+      "y": 270
+    },
+    "facing=north,form=341": {
+      "model": "astral_industries:block/lunar_vessel_panel_341"
+    },
+    "facing=east,form=341": {
+      "model": "astral_industries:block/lunar_vessel_panel_341",
+      "y": 90
+    },
+    "facing=south,form=341": {
+      "model": "astral_industries:block/lunar_vessel_panel_341",
+      "y": 180
+    },
+    "facing=west,form=341": {
+      "model": "astral_industries:block/lunar_vessel_panel_341",
+      "y": 270
+    },
+    "facing=north,form=342": {
+      "model": "astral_industries:block/lunar_vessel_panel_342"
+    },
+    "facing=east,form=342": {
+      "model": "astral_industries:block/lunar_vessel_panel_342",
+      "y": 90
+    },
+    "facing=south,form=342": {
+      "model": "astral_industries:block/lunar_vessel_panel_342",
+      "y": 180
+    },
+    "facing=west,form=342": {
+      "model": "astral_industries:block/lunar_vessel_panel_342",
+      "y": 270
+    },
+    "facing=north,form=343": {
+      "model": "astral_industries:block/lunar_vessel_panel_343"
+    },
+    "facing=east,form=343": {
+      "model": "astral_industries:block/lunar_vessel_panel_343",
+      "y": 90
+    },
+    "facing=south,form=343": {
+      "model": "astral_industries:block/lunar_vessel_panel_343",
+      "y": 180
+    },
+    "facing=west,form=343": {
+      "model": "astral_industries:block/lunar_vessel_panel_343",
+      "y": 270
+    },
+    "facing=north,form=344": {
+      "model": "astral_industries:block/lunar_vessel_panel_344"
+    },
+    "facing=east,form=344": {
+      "model": "astral_industries:block/lunar_vessel_panel_344",
+      "y": 90
+    },
+    "facing=south,form=344": {
+      "model": "astral_industries:block/lunar_vessel_panel_344",
+      "y": 180
+    },
+    "facing=west,form=344": {
+      "model": "astral_industries:block/lunar_vessel_panel_344",
+      "y": 270
+    },
+    "facing=north,form=345": {
+      "model": "astral_industries:block/lunar_vessel_panel_345"
+    },
+    "facing=east,form=345": {
+      "model": "astral_industries:block/lunar_vessel_panel_345",
+      "y": 90
+    },
+    "facing=south,form=345": {
+      "model": "astral_industries:block/lunar_vessel_panel_345",
+      "y": 180
+    },
+    "facing=west,form=345": {
+      "model": "astral_industries:block/lunar_vessel_panel_345",
+      "y": 270
+    },
+    "facing=north,form=346": {
+      "model": "astral_industries:block/lunar_vessel_panel_346"
+    },
+    "facing=east,form=346": {
+      "model": "astral_industries:block/lunar_vessel_panel_346",
+      "y": 90
+    },
+    "facing=south,form=346": {
+      "model": "astral_industries:block/lunar_vessel_panel_346",
+      "y": 180
+    },
+    "facing=west,form=346": {
+      "model": "astral_industries:block/lunar_vessel_panel_346",
+      "y": 270
+    },
+    "facing=north,form=347": {
+      "model": "astral_industries:block/lunar_vessel_panel_347"
+    },
+    "facing=east,form=347": {
+      "model": "astral_industries:block/lunar_vessel_panel_347",
+      "y": 90
+    },
+    "facing=south,form=347": {
+      "model": "astral_industries:block/lunar_vessel_panel_347",
+      "y": 180
+    },
+    "facing=west,form=347": {
+      "model": "astral_industries:block/lunar_vessel_panel_347",
+      "y": 270
+    },
+    "facing=north,form=348": {
+      "model": "astral_industries:block/lunar_vessel_panel_348"
+    },
+    "facing=east,form=348": {
+      "model": "astral_industries:block/lunar_vessel_panel_348",
+      "y": 90
+    },
+    "facing=south,form=348": {
+      "model": "astral_industries:block/lunar_vessel_panel_348",
+      "y": 180
+    },
+    "facing=west,form=348": {
+      "model": "astral_industries:block/lunar_vessel_panel_348",
+      "y": 270
+    },
+    "facing=north,form=349": {
+      "model": "astral_industries:block/lunar_vessel_panel_349"
+    },
+    "facing=east,form=349": {
+      "model": "astral_industries:block/lunar_vessel_panel_349",
+      "y": 90
+    },
+    "facing=south,form=349": {
+      "model": "astral_industries:block/lunar_vessel_panel_349",
+      "y": 180
+    },
+    "facing=west,form=349": {
+      "model": "astral_industries:block/lunar_vessel_panel_349",
+      "y": 270
+    },
+    "facing=north,form=350": {
+      "model": "astral_industries:block/lunar_vessel_panel_350"
+    },
+    "facing=east,form=350": {
+      "model": "astral_industries:block/lunar_vessel_panel_350",
+      "y": 90
+    },
+    "facing=south,form=350": {
+      "model": "astral_industries:block/lunar_vessel_panel_350",
+      "y": 180
+    },
+    "facing=west,form=350": {
+      "model": "astral_industries:block/lunar_vessel_panel_350",
+      "y": 270
+    },
+    "facing=north,form=351": {
+      "model": "astral_industries:block/lunar_vessel_panel_351"
+    },
+    "facing=east,form=351": {
+      "model": "astral_industries:block/lunar_vessel_panel_351",
+      "y": 90
+    },
+    "facing=south,form=351": {
+      "model": "astral_industries:block/lunar_vessel_panel_351",
+      "y": 180
+    },
+    "facing=west,form=351": {
+      "model": "astral_industries:block/lunar_vessel_panel_351",
+      "y": 270
+    },
+    "facing=north,form=352": {
+      "model": "astral_industries:block/lunar_vessel_panel_352"
+    },
+    "facing=east,form=352": {
+      "model": "astral_industries:block/lunar_vessel_panel_352",
+      "y": 90
+    },
+    "facing=south,form=352": {
+      "model": "astral_industries:block/lunar_vessel_panel_352",
+      "y": 180
+    },
+    "facing=west,form=352": {
+      "model": "astral_industries:block/lunar_vessel_panel_352",
+      "y": 270
+    },
+    "facing=north,form=353": {
+      "model": "astral_industries:block/lunar_vessel_panel_353"
+    },
+    "facing=east,form=353": {
+      "model": "astral_industries:block/lunar_vessel_panel_353",
+      "y": 90
+    },
+    "facing=south,form=353": {
+      "model": "astral_industries:block/lunar_vessel_panel_353",
+      "y": 180
+    },
+    "facing=west,form=353": {
+      "model": "astral_industries:block/lunar_vessel_panel_353",
+      "y": 270
+    },
+    "facing=north,form=354": {
+      "model": "astral_industries:block/lunar_vessel_panel_354"
+    },
+    "facing=east,form=354": {
+      "model": "astral_industries:block/lunar_vessel_panel_354",
+      "y": 90
+    },
+    "facing=south,form=354": {
+      "model": "astral_industries:block/lunar_vessel_panel_354",
+      "y": 180
+    },
+    "facing=west,form=354": {
+      "model": "astral_industries:block/lunar_vessel_panel_354",
+      "y": 270
+    },
+    "facing=north,form=355": {
+      "model": "astral_industries:block/lunar_vessel_panel_355"
+    },
+    "facing=east,form=355": {
+      "model": "astral_industries:block/lunar_vessel_panel_355",
+      "y": 90
+    },
+    "facing=south,form=355": {
+      "model": "astral_industries:block/lunar_vessel_panel_355",
+      "y": 180
+    },
+    "facing=west,form=355": {
+      "model": "astral_industries:block/lunar_vessel_panel_355",
+      "y": 270
+    },
+    "facing=north,form=356": {
+      "model": "astral_industries:block/lunar_vessel_panel_356"
+    },
+    "facing=east,form=356": {
+      "model": "astral_industries:block/lunar_vessel_panel_356",
+      "y": 90
+    },
+    "facing=south,form=356": {
+      "model": "astral_industries:block/lunar_vessel_panel_356",
+      "y": 180
+    },
+    "facing=west,form=356": {
+      "model": "astral_industries:block/lunar_vessel_panel_356",
+      "y": 270
+    },
+    "facing=north,form=357": {
+      "model": "astral_industries:block/lunar_vessel_panel_357"
+    },
+    "facing=east,form=357": {
+      "model": "astral_industries:block/lunar_vessel_panel_357",
+      "y": 90
+    },
+    "facing=south,form=357": {
+      "model": "astral_industries:block/lunar_vessel_panel_357",
+      "y": 180
+    },
+    "facing=west,form=357": {
+      "model": "astral_industries:block/lunar_vessel_panel_357",
+      "y": 270
+    },
+    "facing=north,form=358": {
+      "model": "astral_industries:block/lunar_vessel_panel_358"
+    },
+    "facing=east,form=358": {
+      "model": "astral_industries:block/lunar_vessel_panel_358",
+      "y": 90
+    },
+    "facing=south,form=358": {
+      "model": "astral_industries:block/lunar_vessel_panel_358",
+      "y": 180
+    },
+    "facing=west,form=358": {
+      "model": "astral_industries:block/lunar_vessel_panel_358",
+      "y": 270
+    },
+    "facing=north,form=359": {
+      "model": "astral_industries:block/lunar_vessel_panel_359"
+    },
+    "facing=east,form=359": {
+      "model": "astral_industries:block/lunar_vessel_panel_359",
+      "y": 90
+    },
+    "facing=south,form=359": {
+      "model": "astral_industries:block/lunar_vessel_panel_359",
+      "y": 180
+    },
+    "facing=west,form=359": {
+      "model": "astral_industries:block/lunar_vessel_panel_359",
+      "y": 270
+    },
+    "facing=north,form=360": {
+      "model": "astral_industries:block/lunar_vessel_panel_360"
+    },
+    "facing=east,form=360": {
+      "model": "astral_industries:block/lunar_vessel_panel_360",
+      "y": 90
+    },
+    "facing=south,form=360": {
+      "model": "astral_industries:block/lunar_vessel_panel_360",
+      "y": 180
+    },
+    "facing=west,form=360": {
+      "model": "astral_industries:block/lunar_vessel_panel_360",
+      "y": 270
+    },
+    "facing=north,form=361": {
+      "model": "astral_industries:block/lunar_vessel_panel_361"
+    },
+    "facing=east,form=361": {
+      "model": "astral_industries:block/lunar_vessel_panel_361",
+      "y": 90
+    },
+    "facing=south,form=361": {
+      "model": "astral_industries:block/lunar_vessel_panel_361",
+      "y": 180
+    },
+    "facing=west,form=361": {
+      "model": "astral_industries:block/lunar_vessel_panel_361",
+      "y": 270
+    },
+    "facing=north,form=362": {
+      "model": "astral_industries:block/lunar_vessel_panel_362"
+    },
+    "facing=east,form=362": {
+      "model": "astral_industries:block/lunar_vessel_panel_362",
+      "y": 90
+    },
+    "facing=south,form=362": {
+      "model": "astral_industries:block/lunar_vessel_panel_362",
+      "y": 180
+    },
+    "facing=west,form=362": {
+      "model": "astral_industries:block/lunar_vessel_panel_362",
+      "y": 270
+    },
+    "facing=north,form=363": {
+      "model": "astral_industries:block/lunar_vessel_panel_363"
+    },
+    "facing=east,form=363": {
+      "model": "astral_industries:block/lunar_vessel_panel_363",
+      "y": 90
+    },
+    "facing=south,form=363": {
+      "model": "astral_industries:block/lunar_vessel_panel_363",
+      "y": 180
+    },
+    "facing=west,form=363": {
+      "model": "astral_industries:block/lunar_vessel_panel_363",
+      "y": 270
+    },
+    "facing=north,form=364": {
+      "model": "astral_industries:block/lunar_vessel_panel_364"
+    },
+    "facing=east,form=364": {
+      "model": "astral_industries:block/lunar_vessel_panel_364",
+      "y": 90
+    },
+    "facing=south,form=364": {
+      "model": "astral_industries:block/lunar_vessel_panel_364",
+      "y": 180
+    },
+    "facing=west,form=364": {
+      "model": "astral_industries:block/lunar_vessel_panel_364",
+      "y": 270
+    },
+    "facing=north,form=365": {
+      "model": "astral_industries:block/lunar_vessel_panel_365"
+    },
+    "facing=east,form=365": {
+      "model": "astral_industries:block/lunar_vessel_panel_365",
+      "y": 90
+    },
+    "facing=south,form=365": {
+      "model": "astral_industries:block/lunar_vessel_panel_365",
+      "y": 180
+    },
+    "facing=west,form=365": {
+      "model": "astral_industries:block/lunar_vessel_panel_365",
+      "y": 270
+    },
+    "facing=north,form=366": {
+      "model": "astral_industries:block/lunar_vessel_panel_366"
+    },
+    "facing=east,form=366": {
+      "model": "astral_industries:block/lunar_vessel_panel_366",
+      "y": 90
+    },
+    "facing=south,form=366": {
+      "model": "astral_industries:block/lunar_vessel_panel_366",
+      "y": 180
+    },
+    "facing=west,form=366": {
+      "model": "astral_industries:block/lunar_vessel_panel_366",
+      "y": 270
+    },
+    "facing=north,form=367": {
+      "model": "astral_industries:block/lunar_vessel_panel_367"
+    },
+    "facing=east,form=367": {
+      "model": "astral_industries:block/lunar_vessel_panel_367",
+      "y": 90
+    },
+    "facing=south,form=367": {
+      "model": "astral_industries:block/lunar_vessel_panel_367",
+      "y": 180
+    },
+    "facing=west,form=367": {
+      "model": "astral_industries:block/lunar_vessel_panel_367",
+      "y": 270
+    },
+    "facing=north,form=368": {
+      "model": "astral_industries:block/lunar_vessel_panel_368"
+    },
+    "facing=east,form=368": {
+      "model": "astral_industries:block/lunar_vessel_panel_368",
+      "y": 90
+    },
+    "facing=south,form=368": {
+      "model": "astral_industries:block/lunar_vessel_panel_368",
+      "y": 180
+    },
+    "facing=west,form=368": {
+      "model": "astral_industries:block/lunar_vessel_panel_368",
+      "y": 270
+    },
+    "facing=north,form=369": {
+      "model": "astral_industries:block/lunar_vessel_panel_369"
+    },
+    "facing=east,form=369": {
+      "model": "astral_industries:block/lunar_vessel_panel_369",
+      "y": 90
+    },
+    "facing=south,form=369": {
+      "model": "astral_industries:block/lunar_vessel_panel_369",
+      "y": 180
+    },
+    "facing=west,form=369": {
+      "model": "astral_industries:block/lunar_vessel_panel_369",
+      "y": 270
+    },
+    "facing=north,form=370": {
+      "model": "astral_industries:block/lunar_vessel_panel_370"
+    },
+    "facing=east,form=370": {
+      "model": "astral_industries:block/lunar_vessel_panel_370",
+      "y": 90
+    },
+    "facing=south,form=370": {
+      "model": "astral_industries:block/lunar_vessel_panel_370",
+      "y": 180
+    },
+    "facing=west,form=370": {
+      "model": "astral_industries:block/lunar_vessel_panel_370",
+      "y": 270
+    },
+    "facing=north,form=371": {
+      "model": "astral_industries:block/lunar_vessel_panel_371"
+    },
+    "facing=east,form=371": {
+      "model": "astral_industries:block/lunar_vessel_panel_371",
+      "y": 90
+    },
+    "facing=south,form=371": {
+      "model": "astral_industries:block/lunar_vessel_panel_371",
+      "y": 180
+    },
+    "facing=west,form=371": {
+      "model": "astral_industries:block/lunar_vessel_panel_371",
+      "y": 270
+    },
+    "facing=north,form=372": {
+      "model": "astral_industries:block/lunar_vessel_panel_372"
+    },
+    "facing=east,form=372": {
+      "model": "astral_industries:block/lunar_vessel_panel_372",
+      "y": 90
+    },
+    "facing=south,form=372": {
+      "model": "astral_industries:block/lunar_vessel_panel_372",
+      "y": 180
+    },
+    "facing=west,form=372": {
+      "model": "astral_industries:block/lunar_vessel_panel_372",
+      "y": 270
+    },
+    "facing=north,form=373": {
+      "model": "astral_industries:block/lunar_vessel_panel_373"
+    },
+    "facing=east,form=373": {
+      "model": "astral_industries:block/lunar_vessel_panel_373",
+      "y": 90
+    },
+    "facing=south,form=373": {
+      "model": "astral_industries:block/lunar_vessel_panel_373",
+      "y": 180
+    },
+    "facing=west,form=373": {
+      "model": "astral_industries:block/lunar_vessel_panel_373",
+      "y": 270
+    },
+    "facing=north,form=374": {
+      "model": "astral_industries:block/lunar_vessel_panel_374"
+    },
+    "facing=east,form=374": {
+      "model": "astral_industries:block/lunar_vessel_panel_374",
+      "y": 90
+    },
+    "facing=south,form=374": {
+      "model": "astral_industries:block/lunar_vessel_panel_374",
+      "y": 180
+    },
+    "facing=west,form=374": {
+      "model": "astral_industries:block/lunar_vessel_panel_374",
+      "y": 270
+    },
+    "facing=north,form=375": {
+      "model": "astral_industries:block/lunar_vessel_panel_375"
+    },
+    "facing=east,form=375": {
+      "model": "astral_industries:block/lunar_vessel_panel_375",
+      "y": 90
+    },
+    "facing=south,form=375": {
+      "model": "astral_industries:block/lunar_vessel_panel_375",
+      "y": 180
+    },
+    "facing=west,form=375": {
+      "model": "astral_industries:block/lunar_vessel_panel_375",
+      "y": 270
+    },
+    "facing=north,form=376": {
+      "model": "astral_industries:block/lunar_vessel_panel_376"
+    },
+    "facing=east,form=376": {
+      "model": "astral_industries:block/lunar_vessel_panel_376",
+      "y": 90
+    },
+    "facing=south,form=376": {
+      "model": "astral_industries:block/lunar_vessel_panel_376",
+      "y": 180
+    },
+    "facing=west,form=376": {
+      "model": "astral_industries:block/lunar_vessel_panel_376",
+      "y": 270
+    },
+    "facing=north,form=377": {
+      "model": "astral_industries:block/lunar_vessel_panel_377"
+    },
+    "facing=east,form=377": {
+      "model": "astral_industries:block/lunar_vessel_panel_377",
+      "y": 90
+    },
+    "facing=south,form=377": {
+      "model": "astral_industries:block/lunar_vessel_panel_377",
+      "y": 180
+    },
+    "facing=west,form=377": {
+      "model": "astral_industries:block/lunar_vessel_panel_377",
+      "y": 270
+    },
+    "facing=north,form=378": {
+      "model": "astral_industries:block/lunar_vessel_panel_378"
+    },
+    "facing=east,form=378": {
+      "model": "astral_industries:block/lunar_vessel_panel_378",
+      "y": 90
+    },
+    "facing=south,form=378": {
+      "model": "astral_industries:block/lunar_vessel_panel_378",
+      "y": 180
+    },
+    "facing=west,form=378": {
+      "model": "astral_industries:block/lunar_vessel_panel_378",
+      "y": 270
+    },
+    "facing=north,form=379": {
+      "model": "astral_industries:block/lunar_vessel_panel_379"
+    },
+    "facing=east,form=379": {
+      "model": "astral_industries:block/lunar_vessel_panel_379",
+      "y": 90
+    },
+    "facing=south,form=379": {
+      "model": "astral_industries:block/lunar_vessel_panel_379",
+      "y": 180
+    },
+    "facing=west,form=379": {
+      "model": "astral_industries:block/lunar_vessel_panel_379",
+      "y": 270
+    },
+    "facing=north,form=380": {
+      "model": "astral_industries:block/lunar_vessel_panel_380"
+    },
+    "facing=east,form=380": {
+      "model": "astral_industries:block/lunar_vessel_panel_380",
+      "y": 90
+    },
+    "facing=south,form=380": {
+      "model": "astral_industries:block/lunar_vessel_panel_380",
+      "y": 180
+    },
+    "facing=west,form=380": {
+      "model": "astral_industries:block/lunar_vessel_panel_380",
+      "y": 270
+    },
+    "facing=north,form=381": {
+      "model": "astral_industries:block/lunar_vessel_panel_381"
+    },
+    "facing=east,form=381": {
+      "model": "astral_industries:block/lunar_vessel_panel_381",
+      "y": 90
+    },
+    "facing=south,form=381": {
+      "model": "astral_industries:block/lunar_vessel_panel_381",
+      "y": 180
+    },
+    "facing=west,form=381": {
+      "model": "astral_industries:block/lunar_vessel_panel_381",
+      "y": 270
+    },
+    "facing=north,form=382": {
+      "model": "astral_industries:block/lunar_vessel_panel_382"
+    },
+    "facing=east,form=382": {
+      "model": "astral_industries:block/lunar_vessel_panel_382",
+      "y": 90
+    },
+    "facing=south,form=382": {
+      "model": "astral_industries:block/lunar_vessel_panel_382",
+      "y": 180
+    },
+    "facing=west,form=382": {
+      "model": "astral_industries:block/lunar_vessel_panel_382",
+      "y": 270
+    },
+    "facing=north,form=383": {
+      "model": "astral_industries:block/lunar_vessel_panel_383"
+    },
+    "facing=east,form=383": {
+      "model": "astral_industries:block/lunar_vessel_panel_383",
+      "y": 90
+    },
+    "facing=south,form=383": {
+      "model": "astral_industries:block/lunar_vessel_panel_383",
+      "y": 180
+    },
+    "facing=west,form=383": {
+      "model": "astral_industries:block/lunar_vessel_panel_383",
+      "y": 270
+    },
+    "facing=north,form=384": {
+      "model": "astral_industries:block/lunar_vessel_panel_384"
+    },
+    "facing=east,form=384": {
+      "model": "astral_industries:block/lunar_vessel_panel_384",
+      "y": 90
+    },
+    "facing=south,form=384": {
+      "model": "astral_industries:block/lunar_vessel_panel_384",
+      "y": 180
+    },
+    "facing=west,form=384": {
+      "model": "astral_industries:block/lunar_vessel_panel_384",
+      "y": 270
+    },
+    "facing=north,form=385": {
+      "model": "astral_industries:block/lunar_vessel_panel_385"
+    },
+    "facing=east,form=385": {
+      "model": "astral_industries:block/lunar_vessel_panel_385",
+      "y": 90
+    },
+    "facing=south,form=385": {
+      "model": "astral_industries:block/lunar_vessel_panel_385",
+      "y": 180
+    },
+    "facing=west,form=385": {
+      "model": "astral_industries:block/lunar_vessel_panel_385",
+      "y": 270
+    },
+    "facing=north,form=386": {
+      "model": "astral_industries:block/lunar_vessel_panel_386"
+    },
+    "facing=east,form=386": {
+      "model": "astral_industries:block/lunar_vessel_panel_386",
+      "y": 90
+    },
+    "facing=south,form=386": {
+      "model": "astral_industries:block/lunar_vessel_panel_386",
+      "y": 180
+    },
+    "facing=west,form=386": {
+      "model": "astral_industries:block/lunar_vessel_panel_386",
+      "y": 270
+    },
+    "facing=north,form=387": {
+      "model": "astral_industries:block/lunar_vessel_panel_387"
+    },
+    "facing=east,form=387": {
+      "model": "astral_industries:block/lunar_vessel_panel_387",
+      "y": 90
+    },
+    "facing=south,form=387": {
+      "model": "astral_industries:block/lunar_vessel_panel_387",
+      "y": 180
+    },
+    "facing=west,form=387": {
+      "model": "astral_industries:block/lunar_vessel_panel_387",
+      "y": 270
+    },
+    "facing=north,form=388": {
+      "model": "astral_industries:block/lunar_vessel_panel_388"
+    },
+    "facing=east,form=388": {
+      "model": "astral_industries:block/lunar_vessel_panel_388",
+      "y": 90
+    },
+    "facing=south,form=388": {
+      "model": "astral_industries:block/lunar_vessel_panel_388",
+      "y": 180
+    },
+    "facing=west,form=388": {
+      "model": "astral_industries:block/lunar_vessel_panel_388",
+      "y": 270
+    },
+    "facing=north,form=389": {
+      "model": "astral_industries:block/lunar_vessel_panel_389"
+    },
+    "facing=east,form=389": {
+      "model": "astral_industries:block/lunar_vessel_panel_389",
+      "y": 90
+    },
+    "facing=south,form=389": {
+      "model": "astral_industries:block/lunar_vessel_panel_389",
+      "y": 180
+    },
+    "facing=west,form=389": {
+      "model": "astral_industries:block/lunar_vessel_panel_389",
+      "y": 270
+    },
+    "facing=north,form=390": {
+      "model": "astral_industries:block/lunar_vessel_panel_390"
+    },
+    "facing=east,form=390": {
+      "model": "astral_industries:block/lunar_vessel_panel_390",
+      "y": 90
+    },
+    "facing=south,form=390": {
+      "model": "astral_industries:block/lunar_vessel_panel_390",
+      "y": 180
+    },
+    "facing=west,form=390": {
+      "model": "astral_industries:block/lunar_vessel_panel_390",
+      "y": 270
+    },
+    "facing=north,form=391": {
+      "model": "astral_industries:block/lunar_vessel_panel_391"
+    },
+    "facing=east,form=391": {
+      "model": "astral_industries:block/lunar_vessel_panel_391",
+      "y": 90
+    },
+    "facing=south,form=391": {
+      "model": "astral_industries:block/lunar_vessel_panel_391",
+      "y": 180
+    },
+    "facing=west,form=391": {
+      "model": "astral_industries:block/lunar_vessel_panel_391",
+      "y": 270
+    },
+    "facing=north,form=392": {
+      "model": "astral_industries:block/lunar_vessel_panel_392"
+    },
+    "facing=east,form=392": {
+      "model": "astral_industries:block/lunar_vessel_panel_392",
+      "y": 90
+    },
+    "facing=south,form=392": {
+      "model": "astral_industries:block/lunar_vessel_panel_392",
+      "y": 180
+    },
+    "facing=west,form=392": {
+      "model": "astral_industries:block/lunar_vessel_panel_392",
+      "y": 270
+    },
+    "facing=north,form=393": {
+      "model": "astral_industries:block/lunar_vessel_panel_393"
+    },
+    "facing=east,form=393": {
+      "model": "astral_industries:block/lunar_vessel_panel_393",
+      "y": 90
+    },
+    "facing=south,form=393": {
+      "model": "astral_industries:block/lunar_vessel_panel_393",
+      "y": 180
+    },
+    "facing=west,form=393": {
+      "model": "astral_industries:block/lunar_vessel_panel_393",
+      "y": 270
+    },
+    "facing=north,form=394": {
+      "model": "astral_industries:block/lunar_vessel_panel_394"
+    },
+    "facing=east,form=394": {
+      "model": "astral_industries:block/lunar_vessel_panel_394",
+      "y": 90
+    },
+    "facing=south,form=394": {
+      "model": "astral_industries:block/lunar_vessel_panel_394",
+      "y": 180
+    },
+    "facing=west,form=394": {
+      "model": "astral_industries:block/lunar_vessel_panel_394",
+      "y": 270
+    },
+    "facing=north,form=395": {
+      "model": "astral_industries:block/lunar_vessel_panel_395"
+    },
+    "facing=east,form=395": {
+      "model": "astral_industries:block/lunar_vessel_panel_395",
+      "y": 90
+    },
+    "facing=south,form=395": {
+      "model": "astral_industries:block/lunar_vessel_panel_395",
+      "y": 180
+    },
+    "facing=west,form=395": {
+      "model": "astral_industries:block/lunar_vessel_panel_395",
+      "y": 270
+    },
+    "facing=north,form=396": {
+      "model": "astral_industries:block/lunar_vessel_panel_396"
+    },
+    "facing=east,form=396": {
+      "model": "astral_industries:block/lunar_vessel_panel_396",
+      "y": 90
+    },
+    "facing=south,form=396": {
+      "model": "astral_industries:block/lunar_vessel_panel_396",
+      "y": 180
+    },
+    "facing=west,form=396": {
+      "model": "astral_industries:block/lunar_vessel_panel_396",
+      "y": 270
+    },
+    "facing=north,form=397": {
+      "model": "astral_industries:block/lunar_vessel_panel_397"
+    },
+    "facing=east,form=397": {
+      "model": "astral_industries:block/lunar_vessel_panel_397",
+      "y": 90
+    },
+    "facing=south,form=397": {
+      "model": "astral_industries:block/lunar_vessel_panel_397",
+      "y": 180
+    },
+    "facing=west,form=397": {
+      "model": "astral_industries:block/lunar_vessel_panel_397",
+      "y": 270
+    },
+    "facing=north,form=398": {
+      "model": "astral_industries:block/lunar_hull_slope"
+    },
+    "facing=east,form=398": {
+      "model": "astral_industries:block/lunar_hull_slope",
+      "y": 90
+    },
+    "facing=south,form=398": {
+      "model": "astral_industries:block/lunar_hull_slope",
+      "y": 180
+    },
+    "facing=west,form=398": {
+      "model": "astral_industries:block/lunar_hull_slope",
+      "y": 270
+    }
+  }
+}

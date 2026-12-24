@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/martian_hull_slope.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "all": "astral_industries:block/martian_hull_plate",
+    "dark": "astral_industries:block/martian_bulkhead",
+    "cyan": "astral_industries:block/martian_amber_lamp",
+    "particle": "astral_industries:block/martian_hull_plate"
+  }
+}

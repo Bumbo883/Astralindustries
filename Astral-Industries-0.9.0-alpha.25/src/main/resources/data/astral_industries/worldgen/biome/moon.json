@@ -1,6 +1,6 @@
 {
   "carvers": [],
-  "downfall": 0.0,
+  "downfall": 0,
   "effects": {
     "water_color": "#9fa4ad"
   },
@@ -10,7 +10,8 @@
     [],
     [],
     [
-      "astral_industries:lunar_crater", "astral_industries:survey_site"
+      "astral_industries:lunar_crater",
+      "astral_industries:survey_site"
     ],
     [],
     [
@@ -21,7 +22,9 @@
     [],
     [],
     [],
-    []
+    [
+      "astral_industries:lunar_landscape"
+    ]
   ],
   "has_precipitation": false,
   "spawn_costs": {},
@@ -49,5 +52,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.0
+  "temperature": 0
 }

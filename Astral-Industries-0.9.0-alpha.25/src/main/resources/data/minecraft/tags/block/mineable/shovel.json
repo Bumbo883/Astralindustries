@@ -1,6 +1,10 @@
 {
   "values": [
-    "astral_industries:proxima_regolith"
+    "astral_industries:proxima_regolith",
+    "astral_industries:lunar_regolith",
+    "astral_industries:lunar_dust",
+    "astral_industries:martian_regolith",
+    "astral_industries:martian_dust"
   ],
   "replace": false
 }

@@ -2,7 +2,7 @@
 
 Mod de progressão industrial e exploração espacial para Minecraft 26.1.2 com NeoForge.
 
-A versão ativa é a [Alpha 31 - The Proxima Expedition](Astral-Industries-0.9.0-alpha.25/README.md). Próxima b ganhou identidade visual própria, quatro estruturas, exploração narrativa e um cofre gravitacional único. Veja as [pré-releases e JARs](https://github.com/Bumbo883/Astralindustries/releases) e o [roadmap atualizado](Astral-Industries-0.9.0-alpha.25/ROADMAP.md).
+A versão ativa é a [Alpha 32 - First Frontiers](Astral-Industries-0.9.0-alpha.25/README.md). Lua e Marte ganharam terrenos, arquitetura e jornadas próprias, com gravidade sincronizada. Veja as [pré-releases e JARs](https://github.com/Bumbo883/Astralindustries/releases) e o [roadmap atualizado](Astral-Industries-0.9.0-alpha.25/ROADMAP.md).
 
 Para compilar e rodar os GameTests no Windows, use Java 25 e execute `.\scripts\validate.ps1` na raiz.
 
@@ -25,3 +25,4 @@ Protótipo de fundação, não compilado. Minecraft 26.1.2, NeoForge 26.1.2.130,
 
 ## Referências e limites
 MDK oficial acima; https://docs.neoforged.net/primer/docs/26.1/ . Texturas pixel art provisórias originais. Receitas provisórias de bancada, serão revisadas quando existirem máquinas. Licença provisória All Rights Reserved, pendente de decisão antes da publicação. Nenhum JAR ou wrapper binário incluso. Não houve teste de Java/Gradle ou Minecraft neste ambiente.
+

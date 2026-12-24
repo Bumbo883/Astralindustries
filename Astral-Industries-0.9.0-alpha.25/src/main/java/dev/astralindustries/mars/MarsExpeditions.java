@@ -102,20 +102,21 @@ public final class MarsExpeditions {
         OrbitalProgress.completeMars(player, index);
         player.sendSystemMessage(Component.translatable("message.astral_industries.mars_expedition_done",
                 Component.translatable("screen.astral_industries.mars_expedition_" + (index + 1))));
+        MarsJourney.announce(player);
     }
 
     public static InteractionResult useProspector(ServerLevel level, Player player) {
         var rover = PlanetaryMissionData.get(level).planet(SurveyTarget.MARS, player.getUUID());
         boolean analyzed = (OrbitalProgress.marsBitmask(player) & (1 << Site.OBSERVATORY.ordinal())) != 0;
-        if (!analyzed && rover.surfaceRovers() == 0) {
-            player.sendOverlayMessage(Component.translatable("message.astral_industries.mars_prospector_locked"));
-            return InteractionResult.FAIL;
-        }
-        return sendExcavationSector(level, player, player.blockPosition())
-                ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+        MarsJourney.recordNearbySurvey(level, player);
+        boolean guided = MarsJourney.guide(level, player);
+        // Preserve the old rover/observatory sector-reveal behavior after the new guide.
+        int next = MarsJourney.next(OrbitalProgress.marsBitmask(player));
+        if ((analyzed || rover.surfaceRovers() > 0) && next != Site.EXCAVATION.ordinal())
+            guided = sendExcavationSector(level, player, player.blockPosition()) || guided;
+        return guided ? InteractionResult.SUCCESS : InteractionResult.FAIL;
     }
-
-    private static boolean sendExcavationSector(ServerLevel level, Player player, BlockPos origin) {
+    static boolean sendExcavationSector(ServerLevel level, Player player, BlockPos origin) {
         var excavation = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).get(Site.EXCAVATION.key).orElse(null);
         var result = excavation == null || !level.structureManager().shouldGenerateStructures() ? null
                 : level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(excavation), origin, 4, false);
@@ -132,3 +133,4 @@ public final class MarsExpeditions {
 
     private MarsExpeditions() {}
 }
+

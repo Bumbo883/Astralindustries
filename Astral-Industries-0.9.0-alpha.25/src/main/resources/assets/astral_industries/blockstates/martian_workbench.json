@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astral_industries:block/martian_workbench"
+    },
+    "facing=east": {
+      "model": "astral_industries:block/martian_workbench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "astral_industries:block/martian_workbench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "astral_industries:block/martian_workbench",
+      "y": 270
+    }
+  }
+}

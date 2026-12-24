@@ -102,7 +102,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
 
     private static final Map<String, Profile> PROFILES = Map.of(
             "earth", new Profile(1.0F, 0.15F),
-            "moon", new Profile(1.6F, 0.4F),
+            "moon", new Profile(2.0F, 0.92F),
             "mars", new Profile(0.45F, 0.0F),
             "europa", new Profile(0.8F, 0.05F),
             "titan", new Profile(0.25F, 0.0F),
@@ -255,8 +255,8 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             int alpha = (int) (255 * Math.min(1.0F, starAlpha));
             for (var star : STARS) {
                 if (star.dir.y < -0.05F) continue;
-                int perStarAlpha = (int) (alpha * star.brightness());
-                fan(builder, spans, cursor, star.dir, star.size() * 0.9F,
+                int perStarAlpha = (int) (alpha * (observer.equals("moon") ? Math.max(.60F, star.brightness()) : star.brightness()));
+                fan(builder, spans, cursor, star.dir, star.size() * (observer.equals("moon") ? .72F : .9F),
                         perStarAlpha << 24 | (star.tint() & 0xFFFFFF), 0, 8, new Vector3f());
             }
         }

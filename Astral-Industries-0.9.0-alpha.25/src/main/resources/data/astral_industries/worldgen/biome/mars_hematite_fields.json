@@ -24,7 +24,9 @@
     [],
     [],
     [],
-    []
+    [
+      "astral_industries:mars_landscape"
+    ]
   ],
   "has_precipitation": false,
   "spawn_costs": {},

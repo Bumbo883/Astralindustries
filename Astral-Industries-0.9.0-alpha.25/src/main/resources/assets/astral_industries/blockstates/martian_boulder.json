@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "form=0": {
+      "model": "astral_industries:block/martian_boulder_0"
+    },
+    "form=1": {
+      "model": "astral_industries:block/martian_boulder_0",
+      "y": 90
+    },
+    "form=2": {
+      "model": "astral_industries:block/martian_boulder_0",
+      "y": 180
+    },
+    "form=3": {
+      "model": "astral_industries:block/martian_boulder_0",
+      "y": 270
+    },
+    "form=4": {
+      "model": "astral_industries:block/martian_boulder_1"
+    },
+    "form=5": {
+      "model": "astral_industries:block/martian_boulder_1",
+      "y": 90
+    },
+    "form=6": {
+      "model": "astral_industries:block/martian_boulder_1",
+      "y": 180
+    },
+    "form=7": {
+      "model": "astral_industries:block/martian_boulder_1",
+      "y": 270
+    },
+    "form=8": {
+      "model": "astral_industries:block/martian_boulder_2"
+    },
+    "form=9": {
+      "model": "astral_industries:block/martian_boulder_2",
+      "y": 90
+    },
+    "form=10": {
+      "model": "astral_industries:block/martian_boulder_2",
+      "y": 180
+    },
+    "form=11": {
+      "model": "astral_industries:block/martian_boulder_2",
+      "y": 270
+    },
+    "form=12": {
+      "model": "astral_industries:block/martian_boulder_3"
+    },
+    "form=13": {
+      "model": "astral_industries:block/martian_boulder_3",
+      "y": 90
+    },
+    "form=14": {
+      "model": "astral_industries:block/martian_boulder_3",
+      "y": 180
+    },
+    "form=15": {
+      "model": "astral_industries:block/martian_boulder_3",
+      "y": 270
+    }
+  }
+}

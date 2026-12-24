@@ -118,6 +118,10 @@ public final class MoonGameTest {
         player.setDeltaMovement(0, 0.4, 0);
         MoonSurvival.applyLowGravity(player);
         helper.assertTrue(player.getDeltaMovement().y > 0.4, "Lunar gravity should extend an upward jump");
+        var gravity=player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY);double original=gravity.getValue();
+        MoonSurvival.syncLunarGravity(player,true);helper.assertTrue(Math.abs(gravity.getValue()-original/6)<1e-5,"Moon gravity attribute must be one sixth");
+        MoonSurvival.syncLunarGravity(player,true);helper.assertTrue(Math.abs(gravity.getValue()-original/6)<1e-5,"Repeated ticks must not stack gravity");
+        MoonSurvival.syncLunarGravity(player,false);helper.assertTrue(Math.abs(gravity.getValue()-original)<1e-5,"Exiting Moon must restore gravity");
         helper.succeed();
     }
 
