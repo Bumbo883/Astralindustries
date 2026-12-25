@@ -51,7 +51,7 @@ public final class TritonVaultStructure extends Structure {
  }
  @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
    int x=c.chunkPos().getMiddleBlockX(),z=c.chunkPos().getMiddleBlockZ();
-   if(Math.max(Math.abs(x),Math.abs(z))<220)return Optional.empty();
+   if(Math.max(Math.abs(x),Math.abs(z))<220||!TritonPopulation.vaultAllowed(c.seed(),x,z))return Optional.empty();
    var survey=SurveyTarget.TRITON;
    int rx=Math.floorDiv(x,SurveyTarget.REGION),rz=Math.floorDiv(z,SurveyTarget.REGION);
    for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
@@ -83,13 +83,24 @@ public final class TritonVaultStructure extends Structure {
          if(!clip.isInside(pos))continue;
          l.setBlock(pos,e.getValue(),Block.UPDATE_CLIENTS);
       }
+      // Blend only exposed old natural ice immediately bordering the carved cave. Ores, protected blocks and the route are never recoloured.
+      for(var e:plan.entrySet()){
+         if(!e.getValue().isAir()||!clip.isInside(e.getKey()))continue;
+         for(var dir:Direction.values()){
+            var q=e.getKey().relative(dir);
+            if(!clip.isInside(q)||!b.isInside(q)||plan.containsKey(q))continue;
+            var st=l.getBlockState(q);if(!TritonLandscape.originalIce(st))continue;
+            var mat=Math.floorMod(q.getY()+q.getX()/3+q.getZ()/5,5)<2?TritonDecor.STRATA:TritonDecor.ICE;
+            l.setBlock(q,mat.get().defaultBlockState(),Block.UPDATE_CLIENTS);
+         }
+      }
 
    }
  }
  static BlockPos[] chests(BlockPos o){return new BlockPos[]{o.offset(-5,1,-12),o.offset(5,1,-12)};}
  static Map<BlockPos,BlockState> layout(BlockPos o,int top){
    Map<BlockPos,BlockState> p=new LinkedHashMap<>();
-   var air=Blocks.AIR.defaultBlockState();var ice=Machines.TRITON_GLACIAL_ICE.get().defaultBlockState();var blue=Blocks.BLUE_ICE.defaultBlockState();
+   var air=Blocks.AIR.defaultBlockState();var ice=TritonDecor.ICE.get().defaultBlockState();var blue=TritonDecor.STRATA.get().defaultBlockState();
    var floor=Blocks.SMOOTH_STONE.defaultBlockState();var dark=Blocks.POLISHED_DEEPSLATE.defaultBlockState();var white=Blocks.QUARTZ_BLOCK.defaultBlockState();
    var gray=Blocks.GRAY_CONCRETE.defaultBlockState();var cyan=Blocks.CYAN_CONCRETE.defaultBlockState();
    var light=Blocks.SEA_LANTERN.defaultBlockState();var frost=VaultSecurity.FROST.get().defaultBlockState();
@@ -148,7 +159,7 @@ public final class TritonVaultStructure extends Structure {
       if(Math.abs(x)>4&&Math.floorMod(x,4)==0)p.put(o.offset(x,3,8),Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState());
    }
    for(int x:new int[]{-6,6}){p.put(o.offset(x,5,9),dark);p.put(o.offset(x,6,9),TritonOutposts.VENT.get().defaultBlockState());}
-   for(int y=1;y<=4;y++){p.put(o.offset(-4,y,9),Blocks.CUT_COPPER.defaultBlockState());if(y>=3)p.put(o.offset(-5,y,9),frost);}
+   for(int y=1;y<=4;y++){p.put(o.offset(-4,y,9),TritonDecor.VAULT_DUCT.get().defaultBlockState().setValue(TritonDecor.LabDisplayBlock.FORM,1));if(y>=3)p.put(o.offset(-5,y,9),frost);}
    for(int x=-4;x<=-6;x--)p.put(o.offset(x,4,9),Blocks.CUT_COPPER.defaultBlockState());
    for(int x:new int[]{7,9})p.put(o.offset(x,3,8),cyan);
    for(int y=2;y<=4;y++)p.put(o.offset(8,y,8),cyan);
@@ -163,8 +174,8 @@ public final class TritonVaultStructure extends Structure {
    p.put(o.offset(7,1,3),VaultSecurity.COOLING.get().defaultBlockState());
    p.put(o.offset(-8,1,0),TritonOutposts.SPECTROMETER.get().defaultBlockState());
    p.put(o.offset(-9,1,0),Blocks.CUT_COPPER.defaultBlockState());
-   for(int y=2;y<=4;y++)p.put(o.offset(-10,y,0),Blocks.CUT_COPPER.defaultBlockState());
-   for(int x=-10;x<=-6;x++)p.put(o.offset(x,4,0),Blocks.CUT_COPPER.defaultBlockState());
+   for(int y=2;y<=4;y++)p.put(o.offset(-10,y,0),TritonDecor.VAULT_DUCT.get().defaultBlockState().setValue(TritonDecor.LabDisplayBlock.FORM,y==4?2:1));
+   for(int x=-9;x<=-6;x++)p.put(o.offset(x,4,0),TritonDecor.VAULT_DUCT.get().defaultBlockState().setValue(TritonDecor.LabDisplayBlock.FORM,0));
    for(int x:new int[]{6,9}){p.put(o.offset(x,1,0),dark);for(int y=2;y<=3;y++)p.put(o.offset(x,y,0),VaultSecurity.COOLANT_TANK.get().defaultBlockState());p.put(o.offset(x,4,0),dark);}
    for(int x:new int[]{-11,-5,5,11})for(int z:new int[]{-1,6})p.put(o.offset(x,5,z),frost);
    for(int x:new int[]{-10,10})p.put(o.offset(x,1,6),blue);
@@ -177,6 +188,31 @@ public final class TritonVaultStructure extends Structure {
    for(int x:new int[]{-5,5})p.put(o.offset(x,1,-12),VaultSecurity.SEALED_CABINET.get().defaultBlockState());
    for(int x:new int[]{-7,7})for(int z:new int[]{-12,-9})p.put(o.offset(x,1,z),dark);
    for(int x:new int[]{-5,5})p.put(o.offset(x,5,-10),light);
+   // Architectural trim, all outside protected shell or clear above the sealed chamber's circulation.
+   // Two arch rings share the cave's cross-section; the central three-block approach is untouched.
+   for(int z:new int[]{9,10}){
+      for(int x=-5;x<=5;x++)for(int layer=0;layer<3;layer++)if(TritonDecor.LabArchBlock.occupied(x+5,layer))
+         p.put(o.offset(x,4+layer,z),(z==9?TritonDecor.VAULT_RIB:TritonDecor.VAULT_PORTAL).get().defaultBlockState().setValue(TritonDecor.LabArchBlock.FORM,layer*11+x+5));
+      for(int x:new int[]{-5,5})for(int y=1;y<=3;y++)p.put(o.offset(x,y,z),y==2?cyan:dark);
+      for(int x:new int[]{-4,4})p.put(o.offset(x,3,z),TritonDecor.RELAY_LIGHT.get().defaultBlockState());
+   }
+   p.put(o.offset(0,5,11),TritonDecor.VAULT_BADGE.get().defaultBlockState());
+   // Cold trail, embedded guide lights and ice overgrowth along the outer edges of the cave.
+   for(int z=10;z<=16;z++){
+     for(int x:new int[]{-3,3})p.put(o.offset(x,0,z),z%3==0?light:cyan);
+     if(z%3==0)for(int x:new int[]{-7,7}){p.put(o.offset(x,1,z),ice);p.put(o.offset(x,2,z),blue);}
+   }
+   // Distinct instrument niches: display and storage equipment stay decorative.
+   for(int z:new int[]{-3,0,3,6})for(int x:new int[]{-2,2})
+      p.put(o.offset(x,5,z),TritonDecor.RELAY_LIGHT.get().defaultBlockState());
+   for(int x=-10;x<=-8;x++)p.put(o.offset(x,3,-1),TritonDecor.LAB_DISPLAY.get().defaultBlockState().setValue(TritonDecor.LabDisplayBlock.FORM,x+10));
+   p.put(o.offset(-8,1,2),TritonDecor.LAB_BENCH.get().defaultBlockState());
+   p.put(o.offset(-9,1,4),TritonDecor.LAB_CAPSULE.get().defaultBlockState());
+   p.put(o.offset(9,1,4),TritonDecor.LAB_CAPSULE.get().defaultBlockState());
+   p.put(o.offset(10,1,2),TritonDecor.LAB_BENCH.get().defaultBlockState());
+   // Rear containment frame is purely visual and inside the sealed room. No envelope cell is changed.
+   for(int x=-3;x<=3;x++)p.put(o.offset(x,5,-11),TritonDecor.RELAY_RIB.get().defaultBlockState().setValue(TritonDecor.RelayArchBlock.FORM,x+3));
+   for(int x:new int[]{-3,3})for(int y=2;y<=4;y++)p.put(o.offset(x,y,-11),y==3?cyan:dark);
    p.put(o.offset(-7,1,25),TritonResources.VENT.get().defaultBlockState());return p;
  }
 }

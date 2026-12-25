@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "form=0": {
+      "model": "astral_industries:block/triton_frost_boulder_0"
+    },
+    "form=1": {
+      "y": 90,
+      "model": "astral_industries:block/triton_frost_boulder_0"
+    },
+    "form=2": {
+      "y": 180,
+      "model": "astral_industries:block/triton_frost_boulder_0"
+    },
+    "form=3": {
+      "y": 270,
+      "model": "astral_industries:block/triton_frost_boulder_0"
+    },
+    "form=4": {
+      "model": "astral_industries:block/triton_frost_boulder_1"
+    },
+    "form=5": {
+      "y": 90,
+      "model": "astral_industries:block/triton_frost_boulder_1"
+    },
+    "form=6": {
+      "y": 180,
+      "model": "astral_industries:block/triton_frost_boulder_1"
+    },
+    "form=7": {
+      "y": 270,
+      "model": "astral_industries:block/triton_frost_boulder_1"
+    },
+    "form=8": {
+      "model": "astral_industries:block/triton_frost_boulder_2"
+    },
+    "form=9": {
+      "y": 90,
+      "model": "astral_industries:block/triton_frost_boulder_2"
+    },
+    "form=10": {
+      "y": 180,
+      "model": "astral_industries:block/triton_frost_boulder_2"
+    },
+    "form=11": {
+      "y": 270,
+      "model": "astral_industries:block/triton_frost_boulder_2"
+    },
+    "form=12": {
+      "model": "astral_industries:block/triton_frost_boulder_3"
+    },
+    "form=13": {
+      "y": 90,
+      "model": "astral_industries:block/triton_frost_boulder_3"
+    },
+    "form=14": {
+      "y": 180,
+      "model": "astral_industries:block/triton_frost_boulder_3"
+    },
+    "form=15": {
+      "y": 270,
+      "model": "astral_industries:block/triton_frost_boulder_3"
+    }
+  }
+}

@@ -84,10 +84,20 @@ public final class PlanetFaunaRenderer
         private final ModelPart[] motion;
 
         FaunaModel(PlanetSpecies species) {
-            super(layer(species).bakeRoot(), species == PlanetSpecies.AMBER_FLOATER
+            super(layer(species).bakeRoot(), (species == PlanetSpecies.AMBER_FLOATER || species == PlanetSpecies.CRYOLUME)
                     ? RenderTypes::entityTranslucent : RenderTypes::entityCutout);
             this.species = species;
             body = root().getChild("body"); if(species==PlanetSpecies.PRISMATIC_GRAZER){taperPrismaticCrowns();shapePrismaticBody();} if(species==PlanetSpecies.VOID_GUARDIAN)shapeVoidGuardian();
+            if(species==PlanetSpecies.REGOLITH_CRAWLER)shapeMoonRegolith();
+            if(species==PlanetSpecies.LUNAR_SENTINEL)shapeMoonSentinel();
+            if(species==PlanetSpecies.BASALT_GRAZER)shapeMarsGrazer();
+            if(species==PlanetSpecies.DUNE_BURROWER)shapeMarsBurrower();
+            if(species==PlanetSpecies.CRIMSON_STALKER)shapeMarsStalker();
+            if(species==PlanetSpecies.ICEBREAKER)shapeEuropaCrawler();
+            if(species==PlanetSpecies.CRYOLUME)shapeEuropaCryolume();
+            if(species==PlanetSpecies.ABYSSAL_HUNTER)shapeEuropaHunter();
+            if(species==PlanetSpecies.AMBER_FLOATER)shapeOuterFloater();
+            if(species==PlanetSpecies.ICE_WARDEN)shapeOuterWarden();
             head = body.hasChild("head") ? body.getChild("head") : null;
             int moving = switch (species) {
                 case PRISMATIC_GRAZER, BASALT_GRAZER, AMBER_FLOATER, REGOLITH_CRAWLER, LUNAR_SENTINEL, CRIMSON_STALKER -> 4;
@@ -132,6 +142,7 @@ public final class PlanetFaunaRenderer
             }
             part.visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
                 if(!path.isEmpty())return;
+                FacetedCubeMarker.mark(cube);
                 cube.polygons[0]=organicFace(faces.get(index),normals.get(index),cube.polygons[0]);
             });
         }
@@ -161,8 +172,298 @@ public final class PlanetFaunaRenderer
                     var a=vs[0];var b=vs[1];var c=vs[2];
                     var normal=new org.joml.Vector3f(b.x()-a.x(),b.y()-a.y(),b.z()-a.z()).cross(c.x()-a.x(),c.y()-a.y(),c.z()-a.z());
                     if(normal.lengthSquared()<.000001F)normal.set(polygon.normal());else {normal.normalize();if(normal.dot(polygon.normal())<0)normal.negate();}
+                    FacetedCubeMarker.mark(cube);
                     cube.polygons[n]=new ModelPart.Polygon(vs,normal);
                 }
+            }
+        }
+
+        private void shapeMoonRegolith() {
+            organic(body,true,new float[][]{{-6.0F,3.4F,4.4F,.8F},{-4.5F,6.6F,7.5F,.35F},{-2.1F,9.0F,9.6F,0},{1.7F,9.25F,9.25F,-.3F},{3.55F,7.5F,7.4F,.1F}});
+            organic(body.getChild("slab_front"),true,new float[][]{{-2.6F,3.2F,2.3F,.1F},{-1.1F,6.7F,3.8F,0},{1.5F,7.5F,4.2F,-.4F},{3.0F,5.4F,3.5F,-.15F}});
+            organic(body.getChild("slab_back"),true,new float[][]{{-3.5F,3.1F,2.4F,-.45F},{-1.8F,6.1F,4.8F,0},{1.25F,6.2F,5.1F,.2F},{2.8F,4.6F,3.1F,.1F}});
+            organic(body.getChild("slab_upper"),true,new float[][]{{-3.6F,2.8F,1.9F,.35F},{-2.0F,4.5F,3.8F,-.3F},{.1F,5.3F,4.1F,0},{2.15F,3.6F,3.0F,.2F}});
+            for(String name:new String[]{"skirtL","skirtR"})organic(body.getChild(name),false,
+                    new float[][]{{-6.8F,1.7F,1.5F,0},{-1.2F,3.0F,2.1F,.25F},{6.9F,1.5F,1.45F,0}});
+            organic(body.getChild("head"),false,new float[][]{{-2.8F,2.7F,1.4F,.1F},{-.65F,3.2F,1.65F,.05F},{2.0F,2.65F,1.15F,.4F}});
+            for(int i=0;i<4;i++){
+                var leg=body.getChild("move"+i);
+                organic(leg,true,new float[][]{{0,1.65F,1.5F,.2F},{2.65F,1.9F,1.75F,.1F},{5.0F,1.45F,1.5F,0}});
+                organic(leg.getChild("foot"),true,new float[][]{{4.2F,1.45F,1.55F,.2F},{5.15F,1.92F,2.5F,-.6F},{6.4F,1.8F,2.45F,-.7F}});
+            }
+        }
+
+        private void shapeMoonSentinel() {
+            organic(body,true,new float[][]{{-9.5F,3.7F,3.55F,0},{-7.45F,6.85F,4.65F,0},{-5.1F,6.3F,4.35F,.05F},{-1.75F,4.25F,3.65F,-.05F},{.45F,3.25F,3.1F,.05F}});
+            organic(body.getChild("waist"),true,new float[][]{{-1.85F,3.6F,3.0F,0},{.30F,2.95F,2.8F,0},{2.0F,3.7F,3.1F,0}});
+            organic(body.getChild("pelvis"),true,new float[][]{{-1.0F,4.2F,3.0F,0},{.85F,5.35F,3.2F,.05F},{1.55F,4.4F,2.75F,0}});
+            organic(body.getChild("rearPlate"),true,new float[][]{{-2.8F,4.05F,1.22F,0},{.2F,5.15F,1.45F,.4F},{3.05F,3.55F,1.15F,0}});
+            var h=body.getChild("head");
+            organic(h,true,new float[][]{{-6.05F,3.6F,2.95F,.35F},{-4.7F,5.65F,4.42F,0},{-2.3F,6.1F,4.52F,0},{.1F,5.6F,4.05F,.15F},{2.1F,4.45F,3.25F,.15F}});
+            organic(h.getChild("chin"),true,new float[][]{{-1.45F,4.7F,2.32F,-.1F},{.05F,4.42F,2.21F,-.05F},{.72F,3.4F,1.55F,.35F}});
+            for(int side:new int[]{-1,1})organic(h.getChild("helmetCheek"+side),true,
+                    new float[][]{{-2.6F,1.4F,3.3F,.1F},{0,1.5F,3.75F,0},{2.1F,.86F,2.7F,.2F}});
+            for(int i=0;i<2;i++){
+                var arm=body.getChild("move"+(i+2));
+                organic(arm,true,new float[][]{{-.3F,1.32F,1.42F,0},{2.2F,1.45F,1.58F,0},{4.2F,1.3F,1.35F,.1F}});
+                organic(arm.getChild("shoulder"),true,new float[][]{{-1.7F,1.55F,1.9F,.2F},{-.48F,2.35F,2.45F,0},{1.6F,2.2F,2.26F,.1F},{3.45F,1.65F,1.68F,.05F}});
+                organic(arm.getChild("elbow"),true,new float[][]{{-1.35F,1.42F,1.40F,.05F},{0,1.8F,1.8F,.1F},{1.1F,1.3F,1.35F,0}});
+                var fore=arm.getChild("forearm");
+                organic(fore,true,new float[][]{{-.8F,1.5F,1.6F,0},{.8F,2.05F,2.25F,.1F},{2.8F,1.9F,2.1F,0},{3.8F,1.45F,1.5F,.05F}});
+                organic(fore.getChild("cuff"),true,new float[][]{{-.3F,1.42F,1.48F,0},{.8F,1.65F,1.65F,0},{1.4F,1.35F,1.4F,0}});
+                var leg=body.getChild("move"+i);
+                organic(leg,true,new float[][]{{-.3F,1.8F,1.9F,.15F},{2.35F,1.7F,1.8F,0},{4.3F,1.4F,1.45F,0}});
+                organic(leg.getChild("thigh"),true,new float[][]{{-1.15F,1.95F,1.9F,-.05F},{.45F,2.1F,2.05F,.05F},{1.9F,1.55F,1.65F,.1F}});
+                organic(leg.getChild("knee"),true,new float[][]{{-.8F,1.55F,1.65F,0},{.15F,1.9F,1.93F,-.1F},{1.0F,1.5F,1.4F,0}});
+                organic(leg.getChild("shin"),true,new float[][]{{-.7F,1.45F,1.55F,0},{.35F,1.82F,1.85F,-.05F},{1.4F,1.65F,1.62F,0}});
+                organic(leg.getChild("foot"),true,new float[][]{{4.9F,1.55F,2.05F,-.15F},{5.5F,2.18F,3.1F,-.7F},{6.1F,2.1F,3.04F,-.7F}});
+            }
+        }
+
+        private void shapeMarsGrazer(){
+            organic(body,false,new float[][]{{-8.4F,4.4F,3.8F,.25F},{-5.5F,6.8F,4.9F,.40F},{0,7.6F,5.0F,.5F},{5.9F,6.8F,4.4F,.3F},{9,3.9F,3.3F,.4F}});
+            organic(body.getChild("carapace"),false,new float[][]{{-8.6F,3.9F,2.45F,-2.7F},{-5.2F,6.65F,3.65F,-4.0F},{.5F,7.1F,3.9F,-4.1F},{5.7F,6.55F,3.45F,-3.6F},{9.3F,3.7F,2.5F,-2.5F}});
+            for(int side:new int[]{-1,1})for(int i=0;i<3;i++){
+                float w=i==2?2.7F:3.1F;
+                organic(body.getChild("plate"+side+"_"+i),false,new float[][]{{-2.75F,w*.68F,1.30F,-.2F},{-.7F,w,2.0F,-.3F},{2.85F,w*.83F,1.45F,-.1F}});
+            }
+            organic(body.getChild("tail"),false,new float[][]{{0,2.2F,1.6F,0},{3.05F,1.25F,1.05F,.1F},{5.7F,.4F,.45F,.7F}});
+            var h=body.getChild("head");
+            organic(h,false,new float[][]{{-6.0F,3.2F,2.65F,.3F},{-3.7F,4.05F,3.3F,-.15F},{-1.3F,4.35F,3.8F,-.3F},{2F,3.05F,2.5F,0}});
+            organic(h.getChild("muzzle"),false,new float[][]{{-3.5F,2.95F,1.95F,0},{-1.6F,3.55F,2.1F,-.05F},{2F,3.85F,2.3F,-.20F}});
+            for(int side:new int[]{-1,1})organic(h.getChild("brow"+side),false,new float[][]{{-1.3F,.9F,.65F,0},{-.1F,1.3F,1.05F,-.1F},{1.75F,1.15F,.8F,.1F}});
+            for(int i=0;i<4;i++){
+                var l=body.getChild("move"+i);
+                organic(l,true,new float[][]{{-1.7F,2.35F,2.4F,0},{.6F,2.30F,2.25F,0},{3.4F,1.75F,1.9F,-.1F},{5.4F,1.65F,1.8F,-.15F}});
+                organic(l.getChild("foot"),true,new float[][]{{0,1.72F,1.85F,0},{1.1F,2.18F,2.35F,-.45F},{3.35F,2.15F,2.5F,-.5F}});
+            }
+        }
+
+        private void shapeMarsBurrower(){
+            organic(body,false,new float[][]{{-8.6F,3.5F,2.3F,-.9F},{-6.1F,6.3F,3.35F,-.9F},{-.8F,6.65F,3.65F,-.9F},{5.5F,5.8F,3.1F,-.85F},{8.5F,3.2F,2.1F,-.55F}});
+            float[] widths={6.5F,8.3F,8.5F,7.7F,5.55F};
+            float[] heights={3.15F,4.05F,4.65F,4.15F,2.85F};
+            for(int i=0;i<5;i++){
+                float w=widths[i],v=heights[i];
+                organic(body.getChild("plate"+i),false,new float[][]{{-2.0F,w*.82F,v*.83F,-2.15F},{-.6F,w,v,-2.15F},{2.05F,w*.88F,v*.84F,-1.95F}});
+            }
+            var h=body.getChild("head");
+            organic(h,false,new float[][]{{-4.3F,2.85F,1.45F,.35F},{-2.5F,4.25F,2.2F,-.25F},{-.4F,4.65F,2.8F,-.5F},{1.5F,4F,2.7F,-.4F}});
+            organic(h.getChild("shovel"),false,new float[][]{{-6.8F,3.10F,.6F,.65F},{-5.0F,5.65F,1.15F,.1F},{-2.15F,5.85F,1.7F,-.35F},{1F,3.45F,1.9F,-.45F}});
+            organic(h.getChild("brow"),false,new float[][]{{-2.1F,3.5F,.65F,.15F},{-.4F,4.75F,1.3F,-.3F},{2.1F,4.45F,1.5F,-.45F}});
+            for(int i=0;i<6;i++){
+                var l=body.getChild("move"+i);
+                organic(l,true,new float[][]{{-.65F,1.45F,1.6F,0},{.9F,1.95F,2.1F,0},{2.55F,1.7F,1.75F,.1F},{3.85F,1.2F,1.2F,.1F}});
+                organic(l.getChild("foot"),true,new float[][]{{-.45F,1.35F,1.30F,0},{.8F,1.55F,1.55F,-.15F},{2.5F,1.25F,1.5F,-.25F},{3.2F,1.5F,2.05F,-.7F}});
+            }
+        }
+
+        private void shapeMarsStalker(){
+            organic(body,false,new float[][]{{-8.5F,4.6F,3.8F,-.1F},{-5.5F,5.7F,4.8F,-.5F},{-.3F,4.3F,3.8F,-.2F},{5F,4.7F,3.65F,.2F},{8.6F,2.75F,2.5F,.4F}});
+            for(int side:new int[]{-1,1})
+                organic(body.getChild("shoulder"+side),false,new float[][]{{-4.1F,1.75F,1.6F,0},{-1.1F,2.65F,2.2F,-.20F},{1.5F,2.7F,2F,0},{4.1F,1.55F,1.15F,.45F}});
+            for(int i=0;i<3;i++){
+                float w=5.7F-i*.65F;
+                organic(body.getChild("back"+i),false,new float[][]{{-3.1F,w*.64F,1.3F,0},{-1.2F,w,1.85F,-.5F},{1.4F,w*.90F,1.8F,-.2F},{3.0F,w*.64F,.95F,.15F}});
+                organic(body.getChild("ridge"+i),false,new float[][]{{-1.9F,.85F,.55F,.35F},{.2F,.78F,1.7F,-.75F},{2.1F,.55F,1.45F,-.65F}});
+            }
+            organic(body.getChild("neck"),false,new float[][]{{-3.3F,2.65F,2.75F,0},{-1.5F,3.5F,3.4F,0},{.6F,3.95F,3.85F,0},{2.5F,4.35F,3.85F,0}});
+            var h=body.getChild("head");
+            organic(h,false,new float[][]{{-4.0F,2.45F,2.25F,.2F},{-2.15F,3.65F,3.0F,-.35F},{-.1F,3.95F,3.55F,-.65F},{2.2F,3.15F,2.75F,-.35F}});
+            organic(h.getChild("muzzle"),false,new float[][]{{-3.65F,1.72F,1.18F,.3F},{-2.05F,2.25F,1.55F,.15F},{-.25F,2.85F,1.85F,-.1F},{1.4F,3.15F,2.05F,0}});
+            organic(h.getChild("jaw"),false,new float[][]{{-3.45F,1.68F,.63F,.15F},{-.9F,2.35F,.78F,.15F},{1.35F,2.7F,1F,.15F}});
+            organic(h.getChild("visor"),false,new float[][]{{-3.1F,2.2F,.85F,.05F},{-1.4F,3.65F,1.42F,-.3F},{1.1F,4.20F,1.3F,-.45F},{3.0F,3.25F,1.1F,-.35F}});
+            for(int side:new int[]{-1,1})
+                organic(h.getChild("crest"+side),false,new float[][]{{-2.05F,.8F,.5F,.2F},{.35F,1.05F,1.35F,-.7F},{2.3F,.65F,.78F,-.95F}});
+            var tail=body.getChild("tail");
+            organic(tail,false,new float[][]{{-1.0F,2.15F,1.85F,0},{2.7F,1.6F,1.4F,.15F},{6.3F,.95F,.8F,.65F},{10.5F,.32F,.3F,1.2F}});
+            for(int i=0;i<3;i++){
+                float w=1.95F-i*.5F,v=.82F-i*.14F;
+                organic(tail.getChild("scute"+i),false,new float[][]{{-1.7F,w*.83F,v*.60F,0},{-.25F,w,v,-.1F},{1.8F,w*.55F,v*.55F,.1F}});
+            }
+            for(int i=0;i<4;i++){
+                var l=body.getChild("move"+i);
+                organic(l,true,new float[][]{{-1.0F,1.8F,1.8F,.1F},{.85F,2.0F,2.1F,.25F},{3F,1.45F,1.5F,.1F},{5.1F,1.05F,1.1F,0}});
+                organic(l.getChild("plate"),true,new float[][]{{-.8F,1.6F,1.7F,.05F},{.55F,1.90F,1.9F,.05F},{2.55F,1.08F,1.2F,.1F}});
+                var shin=l.getChild("shin");
+                organic(shin,true,new float[][]{{-.45F,1.15F,1.23F,0},{.8F,1.3F,1.35F,0},{2.65F,.90F,1.05F,-.12F},{3.9F,.86F,.92F,-.20F}});
+                var f=shin.getChild("foot");
+                organic(f,true,new float[][]{{-.2F,1.0F,1.05F,0},{.9F,1.6F,1.6F,-.45F},{2.35F,1.62F,1.88F,-.5F}});
+                for(int toe=0;toe<3;toe++)organic(f.getChild("claw"+toe),false,new float[][]{{-1.35F,.37F,.38F,.25F},{-.25F,.45F,.50F,0},{.8F,.35F,.45F,0}});
+            }
+        }
+
+        private static org.joml.Vector3f europaShellPoint(float[][] rings,int ring,int face,float u,float v){
+            var a=organicVertex(rings[ring],face,true).lerp(organicVertex(rings[ring],face+1,true),u);
+            var b=organicVertex(rings[ring+1],face,true).lerp(organicVertex(rings[ring+1],face+1,true),u);
+            float angle=(float)(Math.PI*(face+1)/4);
+            return a.lerp(b,v).add(.045F*(float)Math.cos(angle),0,.045F*(float)Math.sin(angle));
+        }
+
+        private void shapeEuropaCrawler(){
+            organic(body,false,new float[][]{{-6.5F,4.85F,2.8F,.30F},{-3.5F,7.6F,3.4F,.20F},{3.9F,7.4F,3.1F,.30F},{7.0F,5.1F,2.5F,.15F}});
+            var shellRings=new float[][]{{-7.0F,4.0F,4.4F,0},{-5.8F,7.2F,6.6F,0},{-3.0F,9.7F,8.4F,0},{.15F,10.05F,8.35F,.2F},{2.1F,7.65F,6.85F,.2F}};
+            var shell=body.getChild("shell");
+            organic(shell,true,shellRings);
+            // face, ring, start U, end U, start V, end V, half-width.
+            // Three jagged seams cross the front and lateral facets; shorter branches taper out.
+            var lines=new float[][]{
+                {3,0,.75F,.49F,0,1,.045F},{3,1,.49F,.66F,0,1,.052F},{3,2,.66F,.40F,0,.82F,.041F},{3,1,.49F,.23F,.35F,.74F,.032F},
+                {5,0,.30F,.46F,0,1,.052F},{5,1,.46F,.25F,0,1,.061F},{5,2,.25F,.51F,0,.9F,.048F},{5,1,.42F,.71F,.20F,.75F,.035F},
+                {7,0,.60F,.38F,0,1,.045F},{7,1,.38F,.56F,0,1,.052F},{7,2,.56F,.30F,0,.86F,.045F},{7,1,.45F,.72F,.40F,.85F,.035F}};
+            shell.getChild("fractures").visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
+                if(!path.isEmpty())return;
+                var l=lines[index];int face=(int)l[0],r=(int)l[1];float a=l[2],b=l[3],u=l[4],v=l[5],w=l[6];
+                var va=europaShellPoint(shellRings,r,face,a-w,u);
+                var vb=europaShellPoint(shellRings,r,face,a+w,u);
+                var vc=europaShellPoint(shellRings,r,face,b+w,v);
+                var vd=europaShellPoint(shellRings,r,face,b-w,v);
+                float angle=(float)(Math.PI*(face+1)/4);
+                FacetedCubeMarker.mark(cube);
+                cube.polygons[0]=organicFace(new org.joml.Vector3f[]{va,vb,vc,vd},
+                        new org.joml.Vector3f((float)Math.cos(angle),0,(float)Math.sin(angle)),cube.polygons[0]);
+            });
+            var h=body.getChild("head");
+            organic(h,false,new float[][]{{-5.4F,3.85F,2.1F,.1F},{-3.55F,4.8F,2.65F,0},{.15F,4.6F,2.95F,-.05F},{2.2F,3.9F,2.15F,.1F}});
+            organic(h.getChild("facePlate"),false,new float[][]{{-2.9F,3.9F,.8F,-.1F},{-.8F,5.1F,1.5F,-.15F},{1.4F,4.4F,1.4F,0}});
+            for(int side:new int[]{-1,1}) organic(h.getChild("jaw"+side),false,
+                    new float[][]{{-2.7F,.45F,.46F,0},{-1.1F,1.18F,.95F,0},{1.2F,.82F,.70F,-.05F}});
+            for(int i=0;i<6;i++){
+                var leg=body.getChild("move"+i);
+                organic(leg,true,new float[][]{{-1.1F,1.45F,1.55F,0},{.75F,1.98F,2.3F,.12F},{3.15F,1.80F,1.9F,.20F},{5.30F,1.06F,1.25F,.1F}});
+                organic(leg.getChild("foot"),true,new float[][]{{-.65F,1.55F,1.62F,0},{1.5F,1.5F,1.40F,0},{4.1F,1.02F,1.12F,-.1F},{6.9F,.45F,.75F,-.32F}});
+            }
+        }
+
+        private void shapeEuropaCryolume(){
+            organic(body,true,new float[][]{{-13.85F,3.0F,3.0F,0},{-12.3F,7.2F,7.2F,0},{-9.2F,10.55F,10.55F,0},{-5.4F,11.65F,11.65F,0},{-2.1F,11.50F,11.50F,0}});
+            organic(body.getChild("rim"),true,new float[][]{{-3.2F,11.42F,11.42F,0},{-2.0F,11.68F,11.68F,0},{-.94F,10.25F,10.25F,0}});
+            organic(body.getChild("core"),true,new float[][]{{-4.6F,1.4F,1.4F,0},{-2.75F,3.60F,3.60F,0},{.80F,3.48F,3.48F,0},{2.65F,1.05F,1.05F,0}});
+            for(int i=0;i<4;i++){
+                var t=body.getChild("move"+i);
+                organic(t,true,new float[][]{{-.65F,1.30F,1.26F,0},{1.85F,1.07F,1.1F,-.45F},{4.2F,.88F,.85F,-.3F},{6.7F,.65F,.72F,.4F}});
+                organic(t.getChild("tip"),true,new float[][]{{-.35F,.7F,.75F,0},{3.9F,.56F,.61F,.9F},{6.2F,.16F,.20F,1.5F}});
+            }
+        }
+
+        private void shapeEuropaHunter(){
+            organic(body,false,new float[][]{{-17.1F,5.0F,4.1F,-.2F},{-12.6F,7.0F,5.6F,-.35F},{-4.3F,7.55F,5.7F,-.15F},{5.8F,6.5F,4.9F,.10F},{12.7F,4.5F,3.5F,.15F},{18.2F,2.35F,2.1F,0}});
+            organic(body.getChild("crest"),true,new float[][]{{-11.6F,.22F,1.05F,-5.45F},{-10.15F,.45F,3.50F,-3.5F},{-6.4F,.72F,6.40F,-.45F},{-4.6F,.80F,8.3F,.75F}});
+            var h=body.getChild("head");
+            organic(h,false,new float[][]{{-8.9F,3.95F,2.15F,-1.1F},{-6.6F,5.30F,3.15F,-1.5F},{-2.2F,6.65F,4.35F,-.85F},{2.3F,6.4F,4.55F,-.45F}});
+            var jaw=h.getChild("jaw");
+            organic(jaw,false,new float[][]{{-8.5F,3.55F,1.05F,5.2F},{-6.55F,4.64F,1.36F,5.22F},{-2.2F,5.58F,1.64F,4.95F},{.25F,4.8F,1.4F,4.6F}});
+            for(int side:new int[]{-1,1}){
+                organic(h.getChild("cheek"+side),false,new float[][]{{-4.2F,.62F,.74F,0},{-.5F,.86F,2.4F,.25F},{2.8F,.55F,1.65F,0}});
+                for(int i=0;i<4;i++){
+                    organic(h.getChild("fangU"+side+"_"+i),true,new float[][]{{-.20F,.42F,.45F,0},{1.8F,.10F,.13F,.09F}});
+                    organic(jaw.getChild("fangL"+side+"_"+i),true,new float[][]{{-1.05F,.09F,.12F,-.08F},{.18F,.40F,.41F,0}});
+                }
+            }
+            var t=body.getChild("tail");
+            organic(t,false,new float[][]{{-.7F,2.7F,2.4F,0},{3.1F,2.10F,1.83F,0},{7.0F,1.38F,1.5F,-.12F},{10.1F,.9F,1.04F,-.28F}});
+            organic(t.getChild("tailfinUpper"),true,new float[][]{{-7.05F,.16F,.9F,3.95F},{-4.45F,.45F,2.03F,2.4F},{.65F,.76F,1.35F,.45F}});
+            organic(t.getChild("tailfinLower"),true,new float[][]{{-.6F,.76F,1.35F,.45F},{4.05F,.46F,2.0F,2.25F},{6.85F,.16F,.85F,3.65F}});
+            for(int i=0;i<4;i++){
+                var f=body.getChild("move"+i); boolean front=i<2;
+                organic(f,true,new float[][]{{-.55F,.74F,2.85F,0},{2.55F,.85F,3.35F,.35F},{front?6.55F:4.65F,.58F,2.25F,1.75F},{front?8.4F:6.25F,.18F,.6F,3.1F}});
+            }
+        }
+
+        private static void shapeOuterOpenRings(ModelPart part, float[][] rings) {
+            var faces = new java.util.ArrayList<org.joml.Vector3f[]>();
+            var normals = new java.util.ArrayList<org.joml.Vector3f>();
+            for (int r=0; r<rings.length-1; r++) for (int k=0; k<8; k++) {
+                var a=organicVertex(rings[r],k,true);
+                var b=organicVertex(rings[r],k+1,true);
+                var c=organicVertex(rings[r+1],k+1,true);
+                var d=organicVertex(rings[r+1],k,true);
+                faces.add(new org.joml.Vector3f[]{a,b,c,d});
+                float angle=(float)(Math.PI*(k+1)/4);
+                normals.add(new org.joml.Vector3f((float)Math.cos(angle),0,(float)Math.sin(angle)));
+            }
+            part.visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
+                if (!path.isEmpty()) return;
+                FacetedCubeMarker.mark(cube);
+                cube.polygons[0]=organicFace(faces.get(index),normals.get(index),cube.polygons[0]);
+            });
+        }
+
+        private void shapeOuterFloater() {
+            organic(body,true,new float[][]{
+                    {-7.8F,.55F,.55F,0},{-6.1F,2.1F,2.1F,0},{-3.3F,2.9F,2.9F,0},
+                    {1.8F,1.85F,1.85F,0},{3.8F,.45F,.45F,0}});
+            // Top dome, middle and lower skirt: stepped octagonal profiles, thin and open.
+            shapeOuterOpenRings(body.getChild("veil0"),new float[][]{
+                    {-6.0F,.35F,.35F,0},{-5.3F,3.25F,3.25F,0},
+                    {-3.9F,5.9F,5.9F,0},{-1.3F,7.2F,7.2F,0},
+                    {.9F,7.95F,7.95F,0},{2.0F,8.35F,8.35F,0}});
+            shapeOuterOpenRings(body.getChild("veil1"),new float[][]{
+                    {-3.2F,5.8F,5.8F,0},{-2.0F,6.25F,6.25F,0},
+                    {-.5F,6.85F,6.85F,0},{.9F,7.6F,7.6F,0},{1.8F,7.85F,7.85F,0}});
+            shapeOuterOpenRings(body.getChild("veil2"),new float[][]{
+                    {-2.8F,4.9F,4.9F,0},{-1.8F,5.35F,5.35F,0},
+                    {-.6F,5.85F,5.85F,0},{.6F,6.70F,6.70F,0},{1.4F,7.1F,7.1F,0}});
+            for (int i=0;i<4;i++) {
+                var tendril=body.getChild("move"+i);
+                organic(tendril,true,new float[][]{
+                        {-.15F,.99F,.95F,0},{2.8F,.78F,.78F,.08F},{5.85F,.59F,.58F,.22F}});
+                organic(tendril.getChild("tip"),true,new float[][]{
+                        {-.28F,.59F,.58F,0},{2.8F,.41F,.39F,.18F},{5.35F,.14F,.14F,.72F}});
+            }
+        }
+
+        private void shapeOuterWarden() {
+            // Body underside remains near the ground; the raised neck, not the tail, sets height.
+            organic(body,false,new float[][]{
+                    {-6.7F,3.8F,4.0F,.8F},{-4F,5.8F,5.0F,.7F},
+                    {0,6.0F,5.2F,.65F},{4.6F,5.1F,4.4F,1.1F},{7.9F,4.25F,3.75F,1.6F}});
+            var middle=body.getChild("move0");
+            organic(middle,false,new float[][]{
+                    {-2.3F,4.9F,4.1F,.9F},{.6F,4.7F,3.85F,1.05F},
+                    {3.7F,4.0F,3.2F,1.65F},{6.6F,3.4F,2.9F,2.0F}});
+            var back=body.getChild("move1");
+            organic(back,false,new float[][]{
+                    {-2.3F,3.8F,3.2F,1.1F},{.3F,3.4F,2.8F,1.3F},
+                    {2.8F,2.7F,2.1F,1.9F},{5.7F,1.9F,1.5F,2.5F}});
+            organic(back.getChild("tail"),false,new float[][]{
+                    {-1.1F,2.15F,1.55F,.9F},{1.7F,1.6F,1.15F,1.15F},
+                    {4.0F,.8F,.65F,1.75F},{6.1F,.18F,.22F,1.95F}});
+            var neck=body.getChild("move2");
+            organic(neck,true,new float[][]{
+                    {-11.6F,3.45F,3.0F,1.65F},{-9.3F,3.75F,3.25F,2.1F},
+                    {-6.8F,4.15F,3.65F,1.7F},{-3.4F,4.55F,4.1F,.1F},
+                    {.8F,5.1F,4.75F,-1.15F},{4.1F,5.2F,4.75F,.2F}});
+            var head=body.getChild("head");
+            organic(head,false,new float[][]{
+                    {-6.3F,2.8F,1.8F,.3F},{-4.4F,3.9F,2.5F,.05F},{-1.8F,4.7F,3.4F,-.2F},
+                    {1.0F,4.2F,3.15F,-.1F},{3.0F,3.5F,2.6F,.25F}});
+            organic(head.getChild("muzzle"),false,new float[][]{
+                    {-8.6F,1.5F,.9F,1.45F},{-7.0F,2.7F,1.4F,.75F},
+                    {-5.1F,3.6F,1.75F,.7F},{-3.1F,3.75F,1.75F,1.1F}});
+            organic(head.getChild("brow"),false,new float[][]{
+                    {-5.7F,3.0F,1.10F,-1.15F},{-2.8F,4.65F,1.85F,-1.55F},
+                    {.6F,4.40F,2.20F,-1.2F},{2.5F,3.4F,1.55F,-.65F}});
+            for (int side:new int[]{-1,1}) {
+                organic(head.getChild("horn"+side),true,new float[][]{
+                        {-3.7F,.16F,.23F,1.0F},{-1.9F,1.25F,.95F,.45F},{.55F,1.6F,1.35F,0}});
+            }
+            organic(body.getChild("armor"),false,new float[][]{
+                    {-4.9F,3.45F,1.7F,0},{-3F,5.3F,2.7F,-.85F},
+                    {1.3F,5.0F,2.5F,-.55F},{4.7F,3.4F,1.5F,.2F}});
+            organic(middle.getChild("armor"),false,new float[][]{
+                    {-2.7F,2.8F,1.2F,0},{-.9F,4.5F,2.0F,-.55F},
+                    {2.2F,4.0F,1.85F,-.2F},{4.5F,2.4F,1.0F,.3F}});
+            organic(back.getChild("armor"),false,new float[][]{
+                    {-2.4F,1.95F,.95F,0},{-.7F,3.15F,1.55F,-.3F},
+                    {1.9F,2.7F,1.4F,0},{3.2F,1.55F,.8F,.25F}});
+            organic(back.getChild("tail").getChild("armor"),false,new float[][]{
+                    {-1.2F,1.20F,.6F,0},{.15F,1.7F,.9F,-.25F},{2.3F,.65F,.5F,.05F}});
+            for(int i=0;i<3;i++) {
+                float s=1+i*.08F;
+                organic(neck.getChild("armor"+i),true,new float[][]{
+                        {-1.65F,2.65F*s,1.15F,0},{-1.05F,3.65F*s,1.65F,.45F},
+                        {.6F,3.45F*s,1.6F,.25F},{1.65F,2.7F*s,1.05F,.05F}});
             }
         }
 
@@ -189,60 +490,60 @@ public final class PlanetFaunaRenderer
         }
 
         private static void burrower(PartDefinition root) {
-            // Rust body under sand-ochre segmented plates (board 05).
-            // Plates start 0.2 ahead of the body front face: shared z=-8 plane would z-fight.
-            var body = root.addOrReplaceChild("body", box(DETAIL, -6, -5, -8, 12, 7, 17), PartPose.offset(0, 19, 1));
-            for (int i = 0; i < 4; i++) {
-                int w = 18 - i;
-                float z = -8.2F + i * 4.4F;
-                body.addOrReplaceChild("plate" + i, box(SHELL, -w / 2f, -7 + i * 0.6F, z, w, 4, 3.6F), PartPose.ZERO);
-                for (int side : new int[]{-1, 1}) {
-                    body.addOrReplaceChild("skirt" + i + "_" + side,
-                            box(SHELL, -2, -2, 0, 4, 5, 3.6F),
-                            PartPose.offsetAndRotation(side * (w / 2f - 1), -3 + i * 0.6F, z + 0.2F, 0, 0, side * 0.42F));
-                }
+            // Soil-cutting arthropod: contiguous ochre ring plates, rust belly, shovel and six folded legs.
+            var body=root.addOrReplaceChild("body",organicPlaceholder(DETAIL,5),PartPose.offset(0,18.8F,1));
+            for(int i=0;i<5;i++){
+                body.addOrReplaceChild("plate"+i,organicPlaceholder(SHELL,3),
+                        PartPose.offsetAndRotation(0,-.85F,-7.5F+i*3.65F,(i-2)*.045F,0,0));
             }
-            // Head sits 0.2 up so its bottom face is not flush with the body bottom (y=2).
-            var head = body.addOrReplaceChild("head", box(DETAIL, -5, -3, -7, 10, 5, 8),
-                    PartPose.offset(0, -0.2F, -7));
-            // Wide flat dark shovel, dipped toward the sand.
-            head.addOrReplaceChild("shovel", box(SKIN, -8, 0, -11, 16, 2, 6),
-                    PartPose.offsetAndRotation(0, 0, -1, 0.22F, 0, 0));
-            // Brow front 0.2 proud of the head front face (shared z=-7 plane would z-fight).
-            head.addOrReplaceChild("brow", box(DETAIL, -6, -4, -7.2F, 12, 2, 4.2F), PartPose.ZERO);
-            for (int side : new int[]{-1, 1}) {
-                // Outer eye faces inset 0.2 from the head sides (flush x=+-5 would z-fight).
-                head.addOrReplaceChild("eye" + side, box(LIGHT, side * 4.1F - 0.7F, -2, -7.2F, 1.4F, 1, 1), PartPose.ZERO);
+            var h=body.addOrReplaceChild("head",organicPlaceholder(DETAIL,4),PartPose.offsetAndRotation(0,-.15F,-7.6F,.10F,0,0));
+            h.addOrReplaceChild("shovel",organicPlaceholder(SHELL,4),PartPose.offsetAndRotation(0,.85F,-3.1F,.17F,0,0));
+            h.addOrReplaceChild("brow",organicPlaceholder(SHELL,3),PartPose.offset(0,-1.55F,-1.9F));
+            for(int side:new int[]{-1,1}){
+                h.addOrReplaceChild("eye"+side,box(LIGHT,-.2F,-.43F,-.55F,.40F,.86F,1.1F),
+                        PartPose.offset(side*4.15F,-.45F,-2.15F));
             }
-            marsLegs(body, 3, 4, 3, 4.5F, DETAIL, SKIN);
+            for(int i=0;i<6;i++){
+                int side=i%2==0?-1:1;int row=i/2;
+                var l=body.addOrReplaceChild("move"+i,organicPlaceholder(DETAIL,4),PartPose.offsetAndRotation(side*5.45F,.4F,-5.6F+row*5.5F,.10F-row*.12F,0,-side*.62F));
+                l.addOrReplaceChild("foot",organicPlaceholder(DETAIL,4),PartPose.offsetAndRotation(0,3.4F,0,-.05F,0,side*.68F));
+            }
         }
 
         private static void stalker(PartDefinition root) {
-            var body = root.addOrReplaceChild("body", box(SKIN, -6, -6, -9, 12, 10, 18), PartPose.offset(0, 15, 2));
-            // Faceted overlapping crimson plates: angled shoulder guards and stepped back plates (board 06).
-            for (int side : new int[]{-1, 1}) {
-                body.addOrReplaceChild("shoulder" + side, box(SHELL, -3.5F, -3, -4, 7, 7, 9),
-                        PartPose.offsetAndRotation(side * 7, -7, -5, 0, 0, side * 0.38F));
+            // Muscular graphite hunter with tapered waist, articulated limbs and carmine overlapping armor.
+            var body=root.addOrReplaceChild("body",organicPlaceholder(SKIN,5),PartPose.offset(0,13.9F,1));
+            for(int side:new int[]{-1,1}){
+                body.addOrReplaceChild("shoulder"+side,organicPlaceholder(SHELL,4),
+                        PartPose.offsetAndRotation(side*5.05F,-3.6F,-5.55F,-.15F,side*.15F,side*.48F));
             }
-            body.addOrReplaceChild("back1", box(SHELL, -7, -12, -9, 14, 4, 6), PartPose.ZERO);
-            body.addOrReplaceChild("back2", box(SHELL, -6, -13, -3, 12, 4, 6),
-                    PartPose.offsetAndRotation(0, 0, 0, 0.12F, 0, 0));
-            body.addOrReplaceChild("back3", box(SHELL, -5, -12, 3, 10, 4, 6),
-                    PartPose.offsetAndRotation(0, 0, 0, 0.2F, 0, 0));
-            var tail = body.addOrReplaceChild("tail", box(DETAIL, -2, -2, 0, 4, 4, 6),
-                    PartPose.offsetAndRotation(0, -2, 8, 0.36F, 0, 0));
-            tail.addOrReplaceChild("tip", box(SHELL, -2.5F, -1, 5, 5, 3, 3), PartPose.ZERO);
-            var head = body.addOrReplaceChild("head", box(SKIN, -5, -5, -8, 10, 8, 9), PartPose.offset(0, -1, -9));
-            // Broad tapered muzzle low under the crimson brow plate; indigo eyes recessed beneath it.
-            head.addOrReplaceChild("muzzle", box(DETAIL, -3.5F, -2, -6, 7, 4, 5), PartPose.offset(0, 2, -8));
-            head.addOrReplaceChild("jaw", box(DETAIL, -3.5F, 3, -5, 7, 2, 4), PartPose.offset(0, 1, -8));
-            // Visor plate 0.2 proud of the head on top/front faces: sharing y=-5 / z=-8
-            // with the head caused red/black z-fighting on the brow (screenshot 10).
-            head.addOrReplaceChild("visor", box(SHELL, -6, -5.2F, -8.2F, 12, 2.2F, 5.2F), PartPose.ZERO);
-            for (int side : new int[]{-1, 1}) {
-                head.addOrReplaceChild("eye" + side, box(LIGHT, side * 3 - 1.5F, -2, -8.2F, 3, 1, 1), PartPose.ZERO);
+            for(int i=0;i<3;i++){
+                body.addOrReplaceChild("back"+i,organicPlaceholder(SHELL,4),
+                        PartPose.offsetAndRotation(0,-4.0F+i*.42F,-5.35F+i*5.35F,.10F+i*.04F,0,0));
+                body.addOrReplaceChild("ridge"+i,organicPlaceholder(SHELL,3),
+                        PartPose.offsetAndRotation(0,-5.9F+i*.55F,-5.35F+i*5.35F,-.40F,0,0));
             }
-            marsLegs(body, 2, 6, 4, 5, SKIN, DETAIL);
+            body.addOrReplaceChild("neck",organicPlaceholder(SKIN,4),PartPose.offsetAndRotation(0,-.25F,-6.7F,.20F,0,0));
+            var h=body.addOrReplaceChild("head",organicPlaceholder(SKIN,4),PartPose.offsetAndRotation(0,-1.0F,-8.4F,.20F,0,0));
+            h.addOrReplaceChild("muzzle",organicPlaceholder(SKIN,4),PartPose.offset(0,1.2F,-3.6F));
+            h.addOrReplaceChild("jaw",organicPlaceholder(SKIN,3),PartPose.offset(0,2.55F,-3.7F));
+            h.addOrReplaceChild("visor",organicPlaceholder(SHELL,4),PartPose.offsetAndRotation(0,-1.85F,-1.5F,-.06F,0,0));
+            for(int side:new int[]{-1,1}){
+                h.addOrReplaceChild("eye"+side,box(LIGHT,-.2F,-.58F,-.88F,.4F,1.16F,1.76F),
+                        PartPose.offsetAndRotation(side*3.5F,-.55F,-1.7F,0,-side*.25F,side*.10F));
+                h.addOrReplaceChild("crest"+side,organicPlaceholder(SHELL,3),PartPose.offsetAndRotation(side*2.25F,-2.7F,-.5F,-.24F,side*.04F,side*.15F));
+            }
+            var tail=body.addOrReplaceChild("tail",organicPlaceholder(SKIN,4),PartPose.offsetAndRotation(0,.05F,7.1F,.04F,0,0));
+            for(int i=0;i<3;i++)tail.addOrReplaceChild("scute"+i,organicPlaceholder(SHELL,3),PartPose.offsetAndRotation(0,-1.35F+i*.25F,1.7F+i*3.45F,.13F,0,0));
+            for(int i=0;i<4;i++){
+                int side=i%2==0?-1:1;boolean front=i<2;
+                var l=body.addOrReplaceChild("move"+i,organicPlaceholder(SKIN,4),PartPose.offsetAndRotation(side*(front?4.55F:3.65F),1.1F,front?-5.65F:5.95F,front?.30F:-.50F,0,-side*.10F));
+                l.addOrReplaceChild("plate",organicPlaceholder(SHELL,3),PartPose.offsetAndRotation(side*.40F,1.15F,-.1F,0,0,side*.17F));
+                var shin=l.addOrReplaceChild("shin",organicPlaceholder(SKIN,4),PartPose.offsetAndRotation(0,4.1F,.15F,front?-.47F:.72F,0,side*.10F));
+                var foot=shin.addOrReplaceChild("foot",organicPlaceholder(SKIN,3),PartPose.offsetAndRotation(0,2.9F,0,front?.17F:-.22F,0,0));
+                for(int toe=0;toe<3;toe++)
+                    foot.addOrReplaceChild("claw"+toe,organicPlaceholder(DETAIL,3),PartPose.offset((toe-1)*.8F,1.35F,-1.48F));
+            }
         }
 
         private static void marsLegs(PartDefinition body, int pairs, int upperLength, int lowerLength,
@@ -291,6 +592,7 @@ public final class PlanetFaunaRenderer
                 float z0=index==0?-2.92F:-2.91F,z1=index==0?-2.91F:-1.82F;
                 float y0=index==0?-.43F:-.59F,y1=index==0?-.59F:-1.04F;
                 var v=new org.joml.Vector3f[]{new org.joml.Vector3f(side*x0,y0-.32F,z0),new org.joml.Vector3f(side*x1,y1-.32F,z1),new org.joml.Vector3f(side*x1,y1+.32F,z1),new org.joml.Vector3f(side*x0,y0+.32F,z0)};
+                FacetedCubeMarker.mark(cube);
                 cube.polygons[0]=organicFace(v,new org.joml.Vector3f(side*.3F,0,-1),cube.polygons[0]);
             });
         }
@@ -364,93 +666,103 @@ public final class PlanetFaunaRenderer
         }
 
         private static void grazer(PartDefinition root) {
-            var body = root.addOrReplaceChild("body", box(SKIN, -7.5F, -4, -8, 15, 9, 17), PartPose.offset(0, 12, 2));
-            body.addOrReplaceChild("carapace", box(SHELL, -7, -4, -6, 14, 4, 15)
-                    .texOffs(SHELL, 45).addBox(-5, -7, -1, 10, 3, 10), PartPose.offset(0, -2, -2));
-            for (int side : new int[]{-1, 1}) {
-                for (int row = 0; row < 3; row++) {
-                    body.addOrReplaceChild("plate" + side + "_" + row, box(SHELL, -3, -2, -3, 6, 3, 6),
-                            PartPose.offsetAndRotation(side * 6, -3, -6 + row * 6, (row - 1) * 0.24F, 0, side * 0.43F));
-                }
+            // Compact terracotta quadruped beneath a rounded basalt armature.
+            var body = root.addOrReplaceChild("body", organicPlaceholder(SKIN,5), PartPose.offset(0,12,1));
+            body.addOrReplaceChild("carapace",organicPlaceholder(SHELL,5),PartPose.offset(0,0,0));
+            for(int side:new int[]{-1,1}) for(int i=0;i<3;i++) {
+                body.addOrReplaceChild("plate"+side+"_"+i,organicPlaceholder(SHELL,3),
+                        PartPose.offsetAndRotation(side*(i==2?5.4F:6.1F),-2.1F,-5.6F+i*5.5F,
+                                (i-1)*.08F,side*.06F,side*.45F));
             }
-            body.addOrReplaceChild("tail", box(SKIN, -2.5F, -1, 0, 5, 4, 6), PartPose.offsetAndRotation(0, 0, 7, -0.35F, 0, 0));
-            var head = body.addOrReplaceChild("head", box(SKIN, -4, -4, -6, 8, 7, 7)
-                    .texOffs(DETAIL, 0).addBox(-3.5F, -1, -10, 7, 5, 5),
-                    PartPose.offsetAndRotation(0, 1, -7, 0.24F, 0, 0));
-            addSideEyes(head, 4.05F, -1.7F, -4.2F);
-            for (int i = 0; i < 4; i++) {
-                int side = i % 2 == 0 ? -1 : 1;
-                body.addOrReplaceChild("move" + i, box(SKIN, -2.1F, 0, -2.4F, 4, 7, 5)
-                        .texOffs(DETAIL, 32).addBox(-2.1F, 5, -2.8F, 4, 4, 5),
-                        PartPose.offset(side * 5.1F, 3, i < 2 ? -5 : 5));
+            body.addOrReplaceChild("tail",organicPlaceholder(SKIN,3),PartPose.offsetAndRotation(0,.8F,7.6F,.30F,0,0));
+            var head=body.addOrReplaceChild("head",organicPlaceholder(SKIN,4),PartPose.offsetAndRotation(0,1.8F,-7F,.13F,0,0));
+            head.addOrReplaceChild("muzzle",organicPlaceholder(DETAIL,3),PartPose.offset(0,1.5F,-3.9F));
+            for(int side:new int[]{-1,1}){
+                head.addOrReplaceChild("brow"+side,organicPlaceholder(SKIN,3),PartPose.offsetAndRotation(side*2.9F,-1.7F,-2.55F,0,side*.12F,side*.13F));
+                head.addOrReplaceChild("eye"+side,box(LIGHT,-.23F,-.6F,-.85F,.46F,1.2F,1.7F),PartPose.offset(side*3.67F,-.65F,-2.7F));
+            }
+            for(int i=0;i<4;i++){
+                int side=i%2==0?-1:1;
+                var leg=body.addOrReplaceChild("move"+i,organicPlaceholder(SKIN,4),
+                        PartPose.offsetAndRotation(side*4.9F,4.0F,i<2?-5.1F:5.6F,i<2?.10F:-.10F,0,side*.07F));
+                leg.addOrReplaceChild("foot",organicPlaceholder(SHELL,3),PartPose.offsetAndRotation(0,4.6F,0,i<2?-.10F:.10F,0,-side*.07F));
             }
         }
 
         private static void crawler(PartDefinition root) {
-            var body = root.addOrReplaceChild("body", box(SKIN, -7.5F, -3, -6, 15, 6, 13),
-                    PartPose.offset(0, 13.4F, 1.5F));
-            body.addOrReplaceChild("shell", box(SHELL, -9, -3, -7, 18, 3, 14)
-                    .texOffs(SHELL, 44).addBox(-6, -5, -5, 12, 3, 10),
-                    PartPose.offset(0, -1, 1));
-            body.addOrReplaceChild("crack", box(LIGHT, -0.6F, -0.25F, -4, 1, 0.3F, 8),
-                    PartPose.offsetAndRotation(-3, -6.05F, 1, 0, -0.35F, 0));
-            var head = body.addOrReplaceChild("head", box(SHELL, -4.5F, -3, -5, 9, 5, 6)
-                    .texOffs(LIGHT, 0).addBox(-3.3F, -0.5F, -5.22F, 2, 2, 0.4F)
-                    .texOffs(LIGHT, 0).addBox(1.3F, -0.5F, -5.22F, 2, 2, 0.4F),
-                    PartPose.offset(0, 1, -5));
-            for (int side : new int[]{-1, 1}) {
-                head.addOrReplaceChild("jaw" + side, box(DETAIL, -0.8F, 0, -3, 2, 2, 3),
-                        PartPose.offset(side * 3.5F, 1.7F, -3.8F));
+            // A squat six-legged snow crab with a broad, naturally faceted glacial shield.
+            var body = root.addOrReplaceChild("body", organicPlaceholder(SKIN,4), PartPose.offset(0,13.4F,1.5F));
+            var shell=body.addOrReplaceChild("shell",organicPlaceholder(SHELL,5),PartPose.offset(0,-1,1));
+            // Seam quads are reshaped onto exact octagonal shell facets after the bake.
+            var seams=CubeListBuilder.create();
+            for(int i=0;i<12;i++) seams.texOffs(LIGHT,0).addBox(0,0,0,4,4,4,java.util.Set.of(net.minecraft.core.Direction.NORTH));
+            shell.addOrReplaceChild("fractures",seams,PartPose.ZERO);
+            var head = body.addOrReplaceChild("head",organicPlaceholder(SKIN,4),PartPose.offset(0,1,-5.8F));
+            head.addOrReplaceChild("facePlate",organicPlaceholder(SHELL,3),PartPose.offset(0,-1.35F,-2.4F));
+            for(int side:new int[]{-1,1}){
+                head.addOrReplaceChild("eye"+side,box(LIGHT,-.65F,-.60F,-.22F,1.3F,1.4F,.44F),
+                        PartPose.offset(side*2.35F,-.2F,-5.45F));
+                head.addOrReplaceChild("jaw"+side,organicPlaceholder(DETAIL,3),
+                        PartPose.offsetAndRotation(side*2.6F,1.25F,-3.7F,.1F,side*.15F,0));
             }
-            for (int i = 0; i < 6; i++) {
-                int side = i % 2 == 0 ? -1 : 1;
-                int row = i / 2;
-                var joint = body.addOrReplaceChild("move" + i, box(SHELL, -1.35F, -1, -1.4F, 3, 6, 3),
-                        PartPose.offsetAndRotation(side * 6.4F, 2, -5 + row * 5, -0.34F + row * 0.32F, 0, -side * 0.91F));
-                joint.addOrReplaceChild("foot", box(DETAIL, -1.1F, 0, -1.2F, 2, 7, 2),
-                        PartPose.offsetAndRotation(0, 4.9F, 0, 0.05F, 0, side * 0.64F));
+            for(int i=0;i<6;i++){
+                int side=i%2==0?-1:1,row=i/2;
+                var joint=body.addOrReplaceChild("move"+i,organicPlaceholder(SHELL,4),
+                        PartPose.offsetAndRotation(side*6.4F,1.7F,-5+row*5,-.34F+row*.32F,0,-side*.91F));
+                joint.addOrReplaceChild("foot",organicPlaceholder(DETAIL,4),
+                        PartPose.offsetAndRotation(0,4.9F,0,.05F,0,side*.64F));
             }
         }
 
         private static void floater(PartDefinition root) {
-            var body = root.addOrReplaceChild("body", box(LIGHT, -2, -5, -2, 4, 11, 4), PartPose.offset(0, 10, 0));
-            for (int i = 0; i < 3; i++) {
-                float half = 6.8F + i * 0.52F;
-                var veil = box(SHELL, -half, -3, -half, half * 2, 3, half * 2)
-                        .texOffs(DETAIL, 0).addBox(-half - 0.45F, 0, -half - 0.45F, half * 2 + 0.9F, 1.4F, half * 2 + 0.9F);
-                if (i == 0) veil.texOffs(SKIN, 32).addBox(-4.9F, -5.5F, -4.9F, 9.8F, 3, 9.8F);
-                body.addOrReplaceChild("veil" + i, veil, PartPose.offset(0, -3.5F + i * 5, 0));
-            }
+            // Three independently pulsing translucent octagonal veils around a warm gas sac.
+            var body = root.addOrReplaceChild("body", organicPlaceholder(LIGHT, 5), PartPose.offset(0, 10, 0));
+            body.addOrReplaceChild("veil0", organicPlaceholder(SHELL, 4), PartPose.offset(0, -3.5F, 0));
+            body.addOrReplaceChild("veil1", organicPlaceholder(SHELL, 3), PartPose.offset(0, 1.0F, 0));
+            body.addOrReplaceChild("veil2", organicPlaceholder(SHELL, 3), PartPose.offset(0, 3.2F, 0));
             for (int i = 0; i < 4; i++) {
-                body.addOrReplaceChild("move" + i, box(SKIN, -0.7F, 0, -0.7F, 1.4F, 6 + i % 2, 1.4F)
-                        .texOffs(LIGHT, 20).addBox(-0.45F, 5 + i % 2, -0.45F, 0.9F, 2, 0.9F),
-                        PartPose.offset((i % 2 == 0 ? -1 : 1) * 2.7F, 7.5F, (i < 2 ? -1 : 1) * 2.2F));
+                int sx = i % 2 == 0 ? -1 : 1;
+                int sz = i < 2 ? -1 : 1;
+                var tendril = body.addOrReplaceChild("move" + i, organicPlaceholder(DETAIL, 3),
+                        PartPose.offsetAndRotation(sx * 3.15F, 3.6F, sz * 2.55F,
+                                sz * 0.14F, 0, sx * -0.20F));
+                tendril.addOrReplaceChild("tip", organicPlaceholder(DETAIL, 3),
+                        PartPose.offsetAndRotation(0, 5.6F, sz * 0.22F,
+                                sz * 0.28F, 0, sx * 0.22F));
             }
         }
 
         private static void warden(PartDefinition root) {
-            var body = root.addOrReplaceChild("body", box(SKIN, -7, -8, -6, 14, 12, 14), PartPose.offset(0, 18, 2));
-            body.addOrReplaceChild("move0", box(SKIN, -5.5F, -6, -3, 11, 8, 10),
-                    PartPose.offsetAndRotation(0, -1, 7, -0.44F, 0, 0));
-            var back = body.addOrReplaceChild("move1", box(SKIN, -4, -4, -2, 8, 5, 7),
-                    PartPose.offsetAndRotation(0, 0, 12, -0.37F, 0, 0));
-            back.addOrReplaceChild("tail", box(DETAIL, -2.5F, -2, -1, 5, 4, 5), PartPose.offset(0, 1, 5));
-            var neck = body.addOrReplaceChild("move2", box(SKIN, -5.8F, -11, -5.4F, 12, 12, 10),
-                    PartPose.offsetAndRotation(0, -2, -4, 0.34F, 0, 0));
-            var head = body.addOrReplaceChild("head", box(SKIN, -5.5F, -4, -7, 11, 7, 9)
-                    .texOffs(DETAIL, 45).addBox(-4, -1.8F, -10, 8, 3.5F, 6), PartPose.offset(0, -12, -5));
-            for (int side : new int[]{-1, 1}) {
-                head.addOrReplaceChild("horn" + side, box(DETAIL, -1.7F, -6, -0.8F, 3, 7, 3),
-                        PartPose.offsetAndRotation(side * 4.5F, -2, -3, -0.6F, 0, side * 0.68F));
+            // Connected tapered body and independently animated posterior segments.
+            var body = root.addOrReplaceChild("body", organicPlaceholder(SKIN, 5), PartPose.offset(0, 18, 2));
+            var middle = body.addOrReplaceChild("move0", organicPlaceholder(SKIN, 4),
+                    PartPose.offset(0, 0.4F, 5.4F));
+            var back = body.addOrReplaceChild("move1", organicPlaceholder(SKIN, 4),
+                    PartPose.offset(0, 1.0F, 11.5F));
+            var tail = back.addOrReplaceChild("tail", organicPlaceholder(SKIN, 4),
+                    PartPose.offsetAndRotation(0, 1.8F, 4.8F, -0.04F, 0, 0));
+            var neck = body.addOrReplaceChild("move2", organicPlaceholder(SKIN, 6),
+                    PartPose.offsetAndRotation(0, -2.2F, -4.2F, 0.12F, 0, 0));
+            var head = body.addOrReplaceChild("head", organicPlaceholder(SKIN, 5),
+                    PartPose.offset(0, -12.5F, -5));
+            head.addOrReplaceChild("muzzle", organicPlaceholder(DETAIL, 4), PartPose.ZERO);
+            head.addOrReplaceChild("brow", organicPlaceholder(SHELL, 4), PartPose.offset(0, 0.25F, 0));
+            for (int side : new int[]{-1,1}) {
+                head.addOrReplaceChild("eye" + side, box(LIGHT, -0.35F, -0.55F, 0, 0.7F, 1.1F, 2.4F),
+                        PartPose.offsetAndRotation(side * 4.05F, -0.65F, -4.25F,
+                                -0.12F, side * 0.12F, 0));
+                head.addOrReplaceChild("horn" + side, organicPlaceholder(SHELL, 3),
+                        PartPose.offsetAndRotation(side*2.8F,-1.1F,1.20F,-0.52F,0,side*0.38F));
             }
-            addSideEyes(head, 5.55F, -1.6F, -5.5F);
-            for (int i = 0; i < 5; i++) {
-                float side = (i % 2 == 0 ? -1 : 1) * 3.5F;
-                var parent = i < 2 ? neck : body;
-                parent.addOrReplaceChild("crystal" + i, box(SHELL, -1.9F, -7, -2, 4, 8, 4)
-                        .texOffs(SHELL, 38).addBox(-1, -9, -1, 2, 3, 2),
-                        PartPose.offsetAndRotation(side, i < 2 ? -8.6F : -7F, i < 2 ? 2 + i : i * 2 - 5,
-                                -0.48F, 0, side * 0.13F));
+            // The plates follow their local bone rather than remaining behind when the serpent slithers.
+            body.addOrReplaceChild("armor", organicPlaceholder(SHELL, 4), PartPose.offset(0,-2.7F,1.0F));
+            middle.addOrReplaceChild("armor", organicPlaceholder(SHELL, 4), PartPose.offset(0,-1.7F,1.0F));
+            back.addOrReplaceChild("armor", organicPlaceholder(SHELL, 4), PartPose.offset(0,-0.95F,1.3F));
+            tail.addOrReplaceChild("armor", organicPlaceholder(SHELL, 3), PartPose.offset(0,0.15F,1.6F));
+            for (int i = 0; i < 3; i++) {
+                neck.addOrReplaceChild("armor" + i, organicPlaceholder(SHELL, 4),
+                        PartPose.offsetAndRotation(0,-9.35F+i*3.65F,4.3F-i*0.66F,
+                                -0.10F+i*0.20F,0,0));
             }
         }
 
@@ -460,36 +772,28 @@ public final class PlanetFaunaRenderer
          * and exactly four stout graphite feet that fold away under the skirt at rest.
          */
         private static void regolith(PartDefinition root) {
-            var body = root.addOrReplaceChild("body", box(SHELL, -9, -1, -10, 18, 4, 19), PartPose.offset(0, 14, 0));
-            // Irregular inclined base skirt (front-left slab kicked outward/down).
-            body.addOrReplaceChild("skirtL", box(SHELL, -4, -2, -6, 8, 3, 12),
-                    PartPose.offsetAndRotation(-7, 1, -1, 0.18F, 0.12F, 0.30F));
-            body.addOrReplaceChild("skirtR", box(SHELL, -4, -2, -6, 8, 3, 12),
-                    PartPose.offsetAndRotation(7, 1.5F, 0, -0.10F, -0.20F, -0.22F));
-            // Contiguous offset steps (alternating sizes/positions — rock, not a pyramid).
-            body.addOrReplaceChild("stepMid", box(SHELL, -7, -4, -7, 14, 3, 15)
-                    .texOffs(SHELL, 44).addBox(-4.5F, -3, -2, 9, 3, 7), PartPose.offset(1, 0, 1));
-            body.addOrReplaceChild("stepTop", box(SHELL, -3, -6.5F, -2.5F, 6.5F, 2.5F, 5.5F),
-                    PartPose.offsetAndRotation(-2, -1, 2.5F, 0, 0.22F, 0.07F));
-            // Faceted shoulder band across the front.
-            body.addOrReplaceChild("shoulderL", box(SHELL, -3.5F, -2, -1, 7, 4, 2.5F),
-                    PartPose.offsetAndRotation(-4.5F, -2, -9, -0.5F, 0.35F, 0.18F));
-            body.addOrReplaceChild("shoulderR", box(SHELL, -3, -2, -1, 6, 4, 2.5F),
-                    PartPose.offsetAndRotation(4.5F, -2.5F, -9, -0.38F, -0.3F, -0.14F));
-            // Inclined frontal plate covering the head like a brow slab.
-            body.addOrReplaceChild("browPlate", box(SHELL, -5, -2.5F, -1, 10, 5, 2),
-                    PartPose.offsetAndRotation(0, -1, -10, -0.52F, 0, 0.04F));
-            // Recessed head under the plate, with small soft amber eyes (~1/10 head width each).
-            body.addOrReplaceChild("head", box(DETAIL, -3.5F, -1.5F, -2, 7, 3, 3.5F)
-                    .texOffs(LIGHT, 0).addBox(-2.4F, -0.6F, -2.2F, 0.9F, 0.9F, 0.4F)
-                    .texOffs(LIGHT, 0).addBox(1.5F, -0.6F, -2.2F, 0.9F, 0.9F, 0.4F),
-                    PartPose.offset(0, 2.5F, -9));
-            for (int i = 0; i < 4; i++) {
-                int side = i % 2 == 0 ? -1 : 1;
-                var leg = body.addOrReplaceChild("move" + i, box(DETAIL, -1.8F, 0, -2, 3.6F, 5, 4),
-                        PartPose.offset(side * 6.5F, 3, i < 2 ? -5.5F : 5.5F));
-                leg.addOrReplaceChild("foot", box(DETAIL, -2, 4.5F, -2.4F, 4, 2, 4.8F),
-                        PartPose.offset(0, 0, -0.4F));
+            // Low neutral rock mimic: broad irregular stone silhouette and four tucked legs.
+            var body = root.addOrReplaceChild("body", organicPlaceholder(SHELL,5), PartPose.offset(0,14,0));
+            body.addOrReplaceChild("slab_front", organicPlaceholder(SKIN,4),
+                    PartPose.offsetAndRotation(-1.1F,-2.6F,-5.4F,.06F,.13F,.15F));
+            body.addOrReplaceChild("slab_back", organicPlaceholder(SHELL,4),
+                    PartPose.offsetAndRotation(1.2F,-4.0F,3.3F,-.18F,-.15F,-.09F));
+            body.addOrReplaceChild("slab_upper", organicPlaceholder(SKIN,4),
+                    PartPose.offsetAndRotation(-1.0F,-4.5F,1.4F,-.19F,.28F,.13F));
+            body.addOrReplaceChild("skirtL", organicPlaceholder(SHELL,3),
+                    PartPose.offsetAndRotation(-5.9F,1.1F,-.4F,.11F,.16F,.30F));
+            body.addOrReplaceChild("skirtR", organicPlaceholder(SHELL,3),
+                    PartPose.offsetAndRotation(5.9F,1.4F,.3F,-.08F,-.26F,-.30F));
+            var head=body.addOrReplaceChild("head",organicPlaceholder(DETAIL,3),PartPose.offset(0,2.5F,-9));
+            // Separate tiny light boxes retain the emissive atlas and don't wash out the camouflage.
+            for (int side : new int[]{-1, 1})
+                head.addOrReplaceChild("eye"+side,box(LIGHT,-.46F,-.54F,-.48F,.92F,1.04F,.30F),
+                        PartPose.offset(side*1.6F,-.3F,-2.45F));
+            for(int i=0;i<4;i++){
+                int side=i%2==0?-1:1;
+                var leg=body.addOrReplaceChild("move"+i,organicPlaceholder(DETAIL,3),
+                        PartPose.offset(side*5.9F,3,i<2?-5.5F:5.5F));
+                leg.addOrReplaceChild("foot",organicPlaceholder(DETAIL,3),PartPose.offset(0,0,-.35F));
             }
         }
 
@@ -550,58 +854,44 @@ public final class PlanetFaunaRenderer
             }
         }
         private static void sentinel(PartDefinition root) {
-            var body = root.addOrReplaceChild("body", box(SKIN, -6, -6, -4.5F, 12, 7, 9), PartPose.offset(0, 14, 0));
-            // Tapered torso stack (wide chest -> narrow waist) + back plate.
-            body.addOrReplaceChild("chest", box(SKIN, -7, -9, -5, 14, 4, 10), PartPose.offset(0, -1, 0));
-            body.addOrReplaceChild("waist", box(SKIN, -4, -2, -3.4F, 8, 3.8F, 6.8F), PartPose.offset(0, 2, 0));
-            body.addOrReplaceChild("backPlate", box(SHELL, -6, -8, 4.2F, 12, 9, 1.8F),
-                    PartPose.offsetAndRotation(0, -1, 0.5F, 0.10F, 0, 0));
-            // Reactor plate: two ALWAYS-amber bars (LIGHT rows >=16 are amber in both textures).
-            body.addOrReplaceChild("reactor", box(DETAIL, -2.5F, -4, -5.4F, 5, 5, 0.8F)
-                    .texOffs(LIGHT, 32).addBox(-1.5F, -3.2F, -5.9F, 3, 1, 0.4F)
-                    .texOffs(LIGHT, 32).addBox(-1.5F, -1.2F, -5.9F, 3, 1, 0.4F),
-                    PartPose.offset(0, -3, 0));
-            // Inclined dome helmet with distinct chin; small inset square visor on the black band.
-            var head = body.addOrReplaceChild("head", box(SKIN, -6.5F, -4, -4.1F, 13, 6, 8.6F)
-                    .texOffs(SKIN, 45).addBox(-4.5F, -5.8F, -3.6F, 9, 2.2F, 7.2F),
-                    PartPose.offset(0, -10, 0));
-            head.addOrReplaceChild("visorBand", box(SHELL, -6.1F, -2.5F, -4.33F, 12.2F, 2.5F, 0.5F),
-                    PartPose.ZERO);
-            head.addOrReplaceChild("visor", box(LIGHT, -1.12F, -2.38F, -4.48F, 2.24F, 2.24F, 0.2F),
-                    PartPose.offset(0, 0, 0));
-            head.addOrReplaceChild("helmetBrow", box(SKIN, -6.45F, -4, -5.2F, 12.9F, 1.6F, 2), PartPose.ZERO);
-            head.addOrReplaceChild("chin", box(SKIN, -5.8F, 0, -5.05F, 11.6F, 1.9F, 2), PartPose.ZERO);
-            // Oxidized-copper shoulder pauldrons; right carries a small riveted repair patch.
-            for (int side : new int[]{-1, 1}) {
-                var shoulder = body.addOrReplaceChild("shoulder" + side, box(DETAIL, -2.8F, -2.8F, -3.2F, 5.6F, 5.6F, 6.4F),
-                        PartPose.offset(side * 9, -8, 0));
-                if (side > 0) {
-                    var patch = shoulder.addOrReplaceChild("patch", box(SKIN, -1.4F, -1.4F, -3.5F, 2.8F, 2.8F, 0.6F),
-                            PartPose.offset(0, 0, 0));
-                    for (int r = 0; r < 3; r++) {
-                        patch.addOrReplaceChild("rivet" + r, box(DETAIL, -0.3F, -0.3F, -0.4F, 0.6F, 0.6F, 0.4F),
-                                PartPose.offset(-1 + r, -1 + (r % 2) * 2, 0));
-                    }
-                }
+            // Compact lunar installation guard: ceramic shell over graphite articulation.
+            var body=root.addOrReplaceChild("body",organicPlaceholder(SKIN,5),PartPose.offset(0,14,0));
+            body.addOrReplaceChild("waist",organicPlaceholder(SHELL,3),PartPose.offset(0,1.0F,0));
+            body.addOrReplaceChild("pelvis",organicPlaceholder(SHELL,3),PartPose.offset(0,3.2F,0));
+            body.addOrReplaceChild("rearPlate",organicPlaceholder(SKIN,3),PartPose.offset(0,-5.2F,3.2F));
+            body.addOrReplaceChild("reactorRecess",box(SHELL,-2.35F,-2.2F,-.58F,4.7F,4.4F,1.15F),PartPose.offset(0,-3.5F,-4.05F));
+            body.addOrReplaceChild("reactor",CubeListBuilder.create().texOffs(LIGHT,32)
+                    .addBox(-1.42F,-1.5F,-.9F,2.84F,3.0F,.44F),PartPose.offset(0,-3.5F,-4.05F));
+            var head=body.addOrReplaceChild("head",organicPlaceholder(SKIN,5),PartPose.offset(0,-10,0));
+            head.addOrReplaceChild("visorBand",box(SHELL,-5.4F,-2.6F,-.48F,10.8F,2.5F,.96F),
+                    PartPose.offset(0,0,-4.65F));
+            head.addOrReplaceChild("visor",box(LIGHT,-3.92F,-1.96F,-.55F,7.84F,1.08F,.20F),
+                    PartPose.offset(0,0,-5.18F));
+            head.addOrReplaceChild("chin",organicPlaceholder(SKIN,3),PartPose.offset(0,1.6F,-2.4F));
+            for(int side:new int[]{-1,1}){
+                head.addOrReplaceChild("helmetCheek"+side,organicPlaceholder(SKIN,3),
+                        PartPose.offsetAndRotation(side*4.9F,-.1F,0,0,side*.14F,side*.19F));
+                head.addOrReplaceChild("marker"+side,CubeListBuilder.create().texOffs(LIGHT,32)
+                        .addBox(-.54F,-.15F,-.46F,1.08F,.68F,.31F),PartPose.offset(side*4.5F,-2.9F,-4.65F));
             }
-            // Two short graphite arms (move2/move3) with copper cuffs; crossed forward at rest (anim).
-            for (int i = 0; i < 2; i++) {
-                int side = i == 0 ? -1 : 1;
-                var arm = body.addOrReplaceChild("move" + (i + 2), box(SHELL, -1.4F, 0, -1.4F, 2.8F, 6, 2.8F),
-                        PartPose.offset(side * 9.5F, -5, 0));
-                arm.addOrReplaceChild("forearm", box(SKIN, -1.3F, 0, -1.3F, 2.6F, 5, 2.6F)
-                        .texOffs(DETAIL, 32).addBox(-1.4F, 3.5F, -1.4F, 2.8F, 1.6F, 2.8F),
-                        PartPose.offsetAndRotation(0, 6, 0, 0.35F, 0, 0));
-            }
-            // Two squat legs (move0/move1): graphite thighs, oxidized-copper knees, long graphite boots.
-            for (int i = 0; i < 2; i++) {
-                int side = i == 0 ? -1 : 1;
-                var leg = body.addOrReplaceChild("move" + i, box(SHELL, -1.8F, 0, -1.8F, 3.6F, 4, 3.6F),
-                        PartPose.offset(side * 3.5F, 4, 0));
-                leg.addOrReplaceChild("knee", box(DETAIL, -2, 2.4F, -3.0F, 4, 2.4F, 4.2F),
-                        PartPose.offset(0, 0, 0));
-                leg.addOrReplaceChild("foot", box(SHELL, -2.3F, 4.8F, -4.1F, 4.6F, 1.5F, 6.9F),
-                        PartPose.offset(0, 0, 0));
+            for(int i=0;i<2;i++){
+                int side=i==0?-1:1;
+                var arm=body.addOrReplaceChild("move"+(i+2),organicPlaceholder(SHELL,3),
+                        PartPose.offset(side*8.2F,-7.5F,0));
+                arm.addOrReplaceChild("shoulder",organicPlaceholder(SKIN,4),
+                        PartPose.offsetAndRotation(0,.25F,0,0,0,-side*.19F));
+                arm.addOrReplaceChild("elbow",organicPlaceholder(SHELL,3),PartPose.offset(0,4.25F,.15F));
+                var forearm=arm.addOrReplaceChild("forearm",organicPlaceholder(SKIN,4),
+                        PartPose.offsetAndRotation(0,4.9F,0,.18F,0,side*.04F));
+                forearm.addOrReplaceChild("cuff",organicPlaceholder(SHELL,3),PartPose.offset(0,3.7F,0));
+                forearm.addOrReplaceChild("claw",box(SHELL,-1.52F,0,-1.55F,3.04F,1.50F,2.6F),PartPose.offset(0,4.75F,0));
+                for(int digit:new int[]{-1,1})forearm.addOrReplaceChild("finger"+digit,
+                        box(SHELL,-.42F,0,-.75F,.84F,1.25F,1.3F),PartPose.offset(digit*.92F,5.8F,-.65F));
+                var leg=body.addOrReplaceChild("move"+i,organicPlaceholder(SHELL,3),PartPose.offset(side*3.4F,4,0));
+                leg.addOrReplaceChild("thigh",organicPlaceholder(SKIN,3),PartPose.offset(0,.9F,0));
+                leg.addOrReplaceChild("knee",organicPlaceholder(SHELL,3),PartPose.offset(0,3.1F,-.12F));
+                leg.addOrReplaceChild("shin",organicPlaceholder(SKIN,3),PartPose.offset(0,4.2F,-.2F));
+                leg.addOrReplaceChild("foot",organicPlaceholder(SHELL,3),PartPose.offset(0,0,-.45F));
             }
         }
 
@@ -613,35 +903,54 @@ public final class PlanetFaunaRenderer
         }
 
         private static void cryolume(PartDefinition root) {
-            // Translucent bell (side / three-quarter boards) with four thin tentacles and glowing eyes.
-            var body = root.addOrReplaceChild("body", box(SKIN, -11, -13, -11, 22, 11, 22)
-                    .texOffs(SKIN, 32).addBox(-9, -10, -9, 18, 8, 18), PartPose.offset(0, 21, 0));
-            body.addOrReplaceChild("eyeL", box(LIGHT, -6, -9, -11.4F, 3, 3, 1), PartPose.ZERO);
-            body.addOrReplaceChild("eyeR", box(LIGHT, 3, -9, -11.4F, 3, 3, 1), PartPose.ZERO);
-            body.addOrReplaceChild("core", box(LIGHT, -3, -5, -3, 6, 5, 6), PartPose.ZERO);
-            int[][] tent = {{-7, -7}, {7, -7}, {-7, 7}, {7, 7}};
-            for (int i = 0; i < 4; i++) {
-                body.addOrReplaceChild("move" + i, box(SKIN, -1, 0, -1, 2, 13, 2),
-                        PartPose.offset(tent[i][0], -1, tent[i][1]));
+            // Curved, glassy 8-sided bell and individually flexing tapered tendrils.
+            // Dedicated lower-bell UV band: soft surface luminescence remains visible through water
+            // even when the shell's translucent depth pass occludes the interior EyesLayer.
+            var bell=CubeListBuilder.create();
+            for(int i=0;i<48;i++){
+                int v=(i>=16 && i<32 || i>=40 ? 48:0)+(i%3)*12;
+                bell.texOffs(SHELL+(i%4)*8,v).addBox(0,0,0,4,4,4,java.util.Set.of(net.minecraft.core.Direction.NORTH));
+            }
+            var body=root.addOrReplaceChild("body",bell,PartPose.offset(0,20,0));
+            body.addOrReplaceChild("rim",organicPlaceholder(DETAIL,3),PartPose.ZERO);
+            body.addOrReplaceChild("eyeL",box(LIGHT,-.93F,-.93F,-.2F,1.86F,1.86F,.4F),PartPose.offset(-4.3F,-7.8F,-10.55F));
+            body.addOrReplaceChild("eyeR",box(LIGHT,-.93F,-.93F,-.2F,1.86F,1.86F,.4F),PartPose.offset(4.3F,-7.8F,-10.55F));
+            body.addOrReplaceChild("core",organicPlaceholder(LIGHT,4),PartPose.offset(0,-.7F,0));
+            int[][] tent={{-7,-7},{7,-7},{-7,7},{7,7}};
+            for(int i=0;i<4;i++){
+                var tendril=body.addOrReplaceChild("move"+i,organicPlaceholder(SKIN,4),
+                        PartPose.offset(tent[i][0],-1.4F,tent[i][1]));
+                tendril.addOrReplaceChild("tip",organicPlaceholder(SKIN,3),PartPose.offsetAndRotation(0,6.3F,.4F,i%2==0?.24F:-.20F,0,i<2?.12F:-.12F));
             }
         }
 
         private static void hunter(PartDefinition root) {
-            // Streamlined deep predator: elongated body, toothed jaw head, dorsal membrane crest,
-            // tail fin and four side flippers (move0..3).
-            var body = root.addOrReplaceChild("body", box(DETAIL, -7, -5, -18, 14, 10, 36), PartPose.offset(0, 14, 0));
-            body.addOrReplaceChild("crest", box(SHELL, -1, -11, -14, 2, 7, 16), PartPose.ZERO);
-            var head = body.addOrReplaceChild("head", box(SKIN, -6, -4, -8, 12, 8, 9), PartPose.offset(0, -1, -18));
-            head.addOrReplaceChild("jaw", box(SKIN, -5, 4, -9, 10, 3, 9), PartPose.ZERO);
-            head.addOrReplaceChild("eyeL", box(LIGHT, -6.4F, -2, -6, 1, 3, 4), PartPose.ZERO);
-            head.addOrReplaceChild("eyeR", box(LIGHT, 5.4F, -2, -6, 1, 3, 4), PartPose.ZERO);
-            body.addOrReplaceChild("tail", box(DETAIL, -3, -3, 0, 6, 6, 9), PartPose.offset(0, 0, 18));
-            body.addOrReplaceChild("tailfin", box(SHELL, -1, -7, 7, 2, 12, 5), PartPose.offset(0, 0, 24));
-            int[][] flips = {{-8, -10}, {8, -10}, {-8, 10}, {8, 10}};
-            for (int i = 0; i < 4; i++) {
-                float sx = flips[i][0] < 0 ? -6 : 0;
-                body.addOrReplaceChild("move" + i, box(SHELL, sx, -1, -3, 6, 2, 6),
-                        PartPose.offset(flips[i][0], 2, flips[i][1]));
+            // Four articulated flippers, a tall swept dorsal membrane, fusiform body and true jaw.
+            var body=root.addOrReplaceChild("body",organicPlaceholder(SKIN,6),PartPose.offset(0,14,0));
+            body.addOrReplaceChild("crest",organicPlaceholder(SHELL,4),PartPose.ZERO);
+            var head=body.addOrReplaceChild("head",organicPlaceholder(SKIN,4),PartPose.offset(0,-.5F,-16.0F));
+            var jawPart=head.addOrReplaceChild("jaw",organicPlaceholder(SHELL,4),PartPose.ZERO);
+            for(int side:new int[]{-1,1}){
+                head.addOrReplaceChild("eye"+side,box(LIGHT,-.22F,-.55F,-1.30F,.44F,1.12F,2.60F),
+                        PartPose.offsetAndRotation(side*5.12F,-1.05F,-5.65F,0,side*-.31F,0));
+                head.addOrReplaceChild("cheek"+side,organicPlaceholder(SHELL,3),
+                        PartPose.offsetAndRotation(side*5.15F,-.7F,-.55F,0,side*.15F,0));
+                for(int i=0;i<4;i++){
+                    float z=-7.35F+i*1.65F,x=side*(2.85F+i*.20F);
+                    head.addOrReplaceChild("fangU"+side+"_"+i,organicPlaceholder(DETAIL,2),
+                            PartPose.offsetAndRotation(x,1.40F+i*.21F,z,.05F,0,side*.08F));
+                    jawPart.addOrReplaceChild("fangL"+side+"_"+i,organicPlaceholder(DETAIL,2),
+                            PartPose.offsetAndRotation(x*.97F,4.08F,z+.25F,-.05F,0,-side*.10F));
+                }
+            }
+            var tail=body.addOrReplaceChild("tail",organicPlaceholder(SKIN,4),PartPose.offset(0,0,17));
+            tail.addOrReplaceChild("tailfinUpper",organicPlaceholder(SHELL,3),PartPose.offset(0,0,9.2F));
+            tail.addOrReplaceChild("tailfinLower",organicPlaceholder(SHELL,3),PartPose.offset(0,0,9.2F));
+            for(int i=0;i<4;i++){
+                int side=i%2==0?-1:1;boolean front=i<2;
+                body.addOrReplaceChild("move"+i,organicPlaceholder(SHELL,4),
+                        PartPose.offsetAndRotation(side*(front?6.45F:5.45F),1.7F,front?-9.6F:7.8F,
+                                -.11F,0,-side*1.07F));
             }
         }
 
@@ -779,4 +1088,8 @@ public final class PlanetFaunaRenderer
         }
     }
 }
+
+
+
+
 

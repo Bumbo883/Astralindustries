@@ -131,10 +131,11 @@ public final class VaultSecurity {
          boolean ok=active(l,p,this)||restore(l,p,held,player.isCreative());
          player.sendSystemMessage(Component.translatable(ok?"message.astral_industries.vault_restored":kind==0?"message.astral_industries.vault_control_need":"message.astral_industries.vault_cooling_need"));
        }else if(!restored(l,p))player.sendSystemMessage(Component.translatable("message.astral_industries.vault_systems_required"));
-       else if(open(l,p))player.sendSystemMessage(Component.translatable("message.astral_industries.vault_open"));
+       else if(open(l,p)){TritonJourney.complete(player,TritonJourney.SYSTEMS);TritonJourney.complete(player,TritonJourney.VAULT);player.sendSystemMessage(Component.translatable("message.astral_industries.vault_open"));}
        else if(active(l,p,ACCESS.get()))player.sendSystemMessage(Component.translatable("message.astral_industries.vault_integrity_required"));
        else if(ensureGuard(server,p)){
-          if(open(l,p))player.sendSystemMessage(Component.translatable("message.astral_industries.vault_open"));
+          TritonJourney.complete(player,TritonJourney.SYSTEMS);
+          if(open(l,p)){TritonJourney.complete(player,TritonJourney.VAULT);player.sendSystemMessage(Component.translatable("message.astral_industries.vault_open"));}
           else player.sendSystemMessage(Component.translatable("message.astral_industries.vault_guard"));
        }
        return InteractionResult.SUCCESS;

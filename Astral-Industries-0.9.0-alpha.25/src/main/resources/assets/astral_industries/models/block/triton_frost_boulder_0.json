@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/triton_frost_boulder_0.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "all": "astral_industries:block/triton_exposed_rock",
+    "particle": "astral_industries:block/triton_exposed_rock"
+  }
+}

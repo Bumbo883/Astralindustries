@@ -6,7 +6,8 @@
     "astral_industries:martian_regolith",
     "astral_industries:martian_dust",
     "astral_industries:europa_frost",
-    "astral_industries:titan_amber_dune"
+    "astral_industries:titan_amber_dune",
+    "astral_industries:triton_frost_crust"
   ],
   "replace": false
 }

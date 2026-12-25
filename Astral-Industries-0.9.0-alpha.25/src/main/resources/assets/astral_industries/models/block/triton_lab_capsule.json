@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "minecraft:block/block",
+  "model": "astral_industries:models/block/europa_sample_capsule.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "all": "minecraft:block/quartz_block_bottom",
+    "dark": "minecraft:block/blue_concrete",
+    "cyan": "astral_industries:block/triton_frosted_ice",
+    "particle": "minecraft:block/quartz_block_bottom"
+  }
+}

@@ -49,6 +49,7 @@ public final class IndustrialJeiPlugin implements IModPlugin {
         runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,dev.astralindustries.mars.MarsDecor.collectible().stream().map(b->new net.minecraft.world.item.ItemStack(b.get())).toList());
         runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,dev.astralindustries.europa.EuropaDecor.collectible().stream().map(b->new net.minecraft.world.item.ItemStack(b.get())).toList());
         runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,dev.astralindustries.industrial.TitanDecor.collectible().stream().map(b->new net.minecraft.world.item.ItemStack(b.get())).toList());
+        runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,dev.astralindustries.industrial.TritonDecor.collectible().stream().map(b->new net.minecraft.world.item.ItemStack(b.get())).toList());
     }
 
     @Override public void registerCategories(IRecipeCategoryRegistration registration) {

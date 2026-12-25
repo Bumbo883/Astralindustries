@@ -15,7 +15,7 @@ public final class TritonIceTint {
     private TritonIceTint() {}
     @SubscribeEvent public static void register(RegisterColorHandlersEvent.BlockTintSources event) {
         event.register(List.of(new BlockTintSource() {
-            @Override public int color(BlockState state) { return 0xffd0a6ff; }
+            @Override public int color(BlockState state) { return 0xffa8b2d9; }
             @Override public Set<Property<?>> relevantProperties() { return Set.of(); }
         }), Machines.TRITON_GLACIAL_ICE.get());
     }

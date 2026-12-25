@@ -101,6 +101,8 @@ public final class SurveySiteFeature extends Feature<NoneFeatureConfiguration> {
             } else if(target==SurveyTarget.TITAN){
                 var lake=dev.astralindustries.industrial.TitanLakePlan.atChunk(level.getSeed(),center.getX()>>4,center.getZ()>>4);
                 if(structuresEnabled(level)&&dev.astralindustries.industrial.TitanPopulation.visibleSurvey(level.getSeed(),center))buildTitanSurvey(level,base,foundation);
+            } else if(target==SurveyTarget.TRITON){
+                if(structuresEnabled(level)&&dev.astralindustries.industrial.TritonPopulation.visibleSurvey(level.getSeed(),center))buildRelay(level,base,foundation,shell);
             } else buildRelay(level, base, foundation, shell);
             if (target == SurveyTarget.MARS && structuresEnabled(level)) {
                 BlockPos chestPos = base.offset(3, 0, 0);

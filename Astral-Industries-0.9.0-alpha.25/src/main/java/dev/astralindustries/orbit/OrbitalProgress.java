@@ -58,6 +58,14 @@ public final class OrbitalProgress {
         return true;
     }
 
+    private static final Supplier<AttachmentType<Integer>> TRITON_OBJECTIVES = ATTACHMENTS.register("triton_expeditions",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("triton_expeditions")).copyOnDeath().build());
+    public static int tritonBitmask(Player p){return p.getData(TRITON_OBJECTIVES);}
+    public static boolean completeTriton(Player p,int bit){
+        int old=tritonBitmask(p),next=old|bit;
+        if(old==next)return false;
+        p.setData(TRITON_OBJECTIVES,next);return true;
+    }
     private static final java.util.List<Supplier<AttachmentType<Boolean>>> OBJECTIVES = registerObjectives();
 
     private static java.util.List<Supplier<AttachmentType<Boolean>>> registerObjectives() {

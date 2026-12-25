@@ -85,7 +85,7 @@ public final class PlanetFaunaEntity extends PathfinderMob {
                 .add(Attributes.KNOCKBACK_RESISTANCE, species == PlanetSpecies.VOID_GUARDIAN ? 0.75 : species == PlanetSpecies.VAULT_CUSTODIAN ? 0.8 : species == PlanetSpecies.ICE_WARDEN ? 0.6 : 0.1);
     }
 
-    @Override protected net.minecraft.world.phys.AABB getAttackBoundingBox(double reach) { return super.getAttackBoundingBox(species==PlanetSpecies.VOID_GUARDIAN ? reach+.65 : reach); }
+    @Override protected net.minecraft.world.phys.AABB getAttackBoundingBox(double reach) { return super.getAttackBoundingBox(species==PlanetSpecies.VOID_GUARDIAN ? reach+.65 : species==PlanetSpecies.VAULT_CUSTODIAN ? reach+.55 : reach); }
 
     /** PathfinderMob's default obstruction test rejects every liquid. Aquatic species need
      *  a real submerged body-sized opening, while all terrestrial species keep vanilla checks. */
@@ -318,7 +318,7 @@ public final class PlanetFaunaEntity extends PathfinderMob {
         @Override protected void checkAndPerformAttack(LivingEntity target) {
             if (windup == 0) {
                 if (!canPerformAttack(target)) return;
-                windup = species==PlanetSpecies.VOID_GUARDIAN ? 18 : species == PlanetSpecies.VAULT_CUSTODIAN ? 24 : species == PlanetSpecies.DUNE_BURROWER ? 15 : 12;
+                windup = species==PlanetSpecies.VOID_GUARDIAN ? 18 : species == PlanetSpecies.VAULT_CUSTODIAN ? 18 : species == PlanetSpecies.DUNE_BURROWER ? 15 : 12;
                 setAlert(true);
             }
             getNavigation().stop();

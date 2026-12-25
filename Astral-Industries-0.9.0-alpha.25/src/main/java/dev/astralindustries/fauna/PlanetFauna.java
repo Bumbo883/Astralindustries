@@ -86,6 +86,9 @@ public final class PlanetFauna {
                         if (species == PlanetSpecies.AMBER_FLOATER && reason == net.minecraft.world.entity.EntitySpawnReason.NATURAL) {
                             return species.canSpawn(level,pos,random)&&hasAmberFloaterCapacity(level.getLevel(),pos);
                         }
+                        if (species == PlanetSpecies.ICE_WARDEN && reason == net.minecraft.world.entity.EntitySpawnReason.NATURAL) {
+                            return species.canSpawn(level,pos,random)&&hasIceWardenCapacity(level.getLevel(),pos);
+                        }
                         if (species == PlanetSpecies.ICEBREAKER && reason == net.minecraft.world.entity.EntitySpawnReason.NATURAL) {
                             return species.canSpawn(level, pos, random)
                                     && hasIcebreakerCapacity(level.getLevel(), pos);
@@ -146,6 +149,18 @@ public final class PlanetFauna {
         }).size();
     }
 
+    public static boolean hasIceWardenCapacity(net.minecraft.server.level.ServerLevel level,net.minecraft.core.BlockPos pos){
+        double x=pos.getX()+.5,z=pos.getZ()+.5;
+        if(countWardens(level,x,z,24)>=2||countWardens(level,x,z,128)>=7)return false;
+        for(var p:level.players()){
+            double dx=p.getX()-x,dz=p.getZ()-z;
+            if(!p.isSpectator()&&dx*dx+dz*dz<=128*128&&countWardens(level,p.getX(),p.getZ(),128)>=7)return false;
+        }return true;
+    }
+    private static int countWardens(net.minecraft.server.level.ServerLevel level,double x,double z,int r){
+        var box=new net.minecraft.world.phys.AABB(x-r,-2048,z-r,x+r,2048,z+r);
+        return level.getEntitiesOfClass(PlanetFaunaEntity.class,box,e->{double dx=e.getX()-x,dz=e.getZ()-z;return e.isAlive()&&e.species()==PlanetSpecies.ICE_WARDEN&&dx*dx+dz*dz<=r*r;}).size();
+    }
     // Natural spawns only. Preserve existing mobs, commands and other planets.
     public static boolean hasIcebreakerCapacity(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos) {
         double x=pos.getX()+0.5, z=pos.getZ()+0.5;

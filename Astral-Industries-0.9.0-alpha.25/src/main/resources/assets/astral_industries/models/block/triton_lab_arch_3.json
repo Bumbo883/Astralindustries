@@ -1,0 +1,1 @@
+{"textures":{"all":"minecraft:block/quartz_block_bottom","particle":"minecraft:block/quartz_block_bottom","dark":"minecraft:block/quartz_block_bottom"},"flip_v":true,"automatic_culling":false,"model":"astral_industries:models/block/triton_lab_arch_3.obj","emissive_ambient":false,"loader":"neoforge:obj","parent":"minecraft:block/block"}

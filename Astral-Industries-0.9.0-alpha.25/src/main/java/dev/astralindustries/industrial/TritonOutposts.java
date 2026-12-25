@@ -64,7 +64,7 @@ public final class TritonOutposts extends Feature<NoneFeatureConfiguration> {
         var rng=RandomSource.create(seed^k.salt^(long)rx*341873128712L^(long)rz*132897987541L);
         return Math.floorMod(cx,k.region)==rng.nextInt(k.region)&&Math.floorMod(cz,k.region)==rng.nextInt(k.region);
     }
-    static @Nullable Kind candidate(long seed,int cx,int cz){
+    static @Nullable Kind legacyCandidate(long seed,int cx,int cz){
         if(Math.abs((long)cx*16+8)<128&&Math.abs((long)cz*16+8)<128)return null;
         if(TritonResources.candidate(seed,cx,cz)!=null)return null;
         for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++){
@@ -74,6 +74,9 @@ public final class TritonOutposts extends Feature<NoneFeatureConfiguration> {
         }
         if(raw(seed,cx,cz,Kind.RELAY))return Kind.RELAY;
         return raw(seed,cx,cz,Kind.LAB)?Kind.LAB:null;
+    }
+    static @Nullable Kind candidate(long seed,int cx,int cz){
+        var k=legacyCandidate(seed,cx,cz);return k!=null&&TritonPopulation.allowed(seed,cx,cz,k)?k:null;
     }
     @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context){
         var world=context.level();
@@ -116,6 +119,33 @@ public final class TritonOutposts extends Feature<NoneFeatureConfiguration> {
             boolean pillar=(x==0||x==w-1)&&(z==0||z==d-1)||((z==0||z==d-1)&&(x==c-2||x==c+2));
             for(int y=1;y<roof;y++)edits.put(o.offset(x,y,z),edge?(pillar?rib:(k==Kind.LAB?(y==roof-2?rib:panel):(y==roof-1?Blocks.POLISHED_DEEPSLATE.defaultBlockState():y==1?dark:panel))):air);
             edits.put(o.offset(x,roof,z),edge?panel:Blocks.POLISHED_DEEPSLATE.defaultBlockState());
+            if(k==Kind.LAB){
+                if(edge){
+                    edits.put(o.offset(x,1,z),Blocks.SMOOTH_QUARTZ.defaultBlockState());
+                    edits.put(o.offset(x,2,z),Blocks.BLUE_CONCRETE.defaultBlockState());
+                    edits.put(o.offset(x,3,z),Blocks.SMOOTH_QUARTZ.defaultBlockState());
+                    edits.put(o.offset(x,4,z),Blocks.SMOOTH_QUARTZ.defaultBlockState());
+                    if((x==0||x==w-1)&&(z>=2&&z<=6)){
+                       edits.put(o.offset(x,2,z),Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState());
+                       edits.put(o.offset(x,3,z),Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState());
+                    }
+                }
+                for(int layer=0;layer<3;layer++)if(TritonDecor.LabArchBlock.occupied(x,layer))
+                    edits.put(o.offset(x,roof+layer,z),(z==0||z==4||z==d-1?TritonDecor.LAB_RIB:TritonDecor.LAB_ARCH).get().defaultBlockState().setValue(TritonDecor.LabArchBlock.FORM,layer*11+x));
+            }
+            if(k==Kind.RELAY){
+                if(edge){
+                    edits.put(o.offset(x,1,z),Blocks.POLISHED_DEEPSLATE.defaultBlockState());
+                    edits.put(o.offset(x,2,z),pillar?Blocks.CYAN_TERRACOTTA.defaultBlockState():Blocks.GRAY_CONCRETE.defaultBlockState());
+                    edits.put(o.offset(x,3,z),Blocks.GRAY_CONCRETE.defaultBlockState());
+                    if((x==0||x==w-1)&&(z==0||z==d-1)){
+                       int turn=x==0?(z==0?0:3):(z==0?1:2);
+                       for(int y=1;y<=3;y++)edits.put(o.offset(x,y,z),TritonDecor.RELAY_CORNER.get().defaultBlockState().setValue(TritonDecor.RelayCornerBlock.FORM,turn));
+                    }
+                    if((x==0||x==w-1)&&z>=2&&z<=4)edits.put(o.offset(x,2,z),Blocks.CYAN_STAINED_GLASS.defaultBlockState());
+                }
+                edits.put(o.offset(x,roof,z),(z==0||z==d-1||z==3?TritonDecor.RELAY_RIB:TritonDecor.RELAY_ARCH).get().defaultBlockState().setValue(TritonDecor.RelayArchBlock.FORM,x));
+            }
         }
         // Usable iron door with a button on each side; exploration and retreat always cost zero.
         var door=Blocks.IRON_DOOR.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH);
@@ -133,22 +163,24 @@ public final class TritonOutposts extends Feature<NoneFeatureConfiguration> {
         // Readable front grille, roof equipment and restrained warm lighting.
         edits.put(o.offset(c-2,2,d-1),VENT.get().defaultBlockState());
         if(k==Kind.RELAY){
-            for(int x=1;x<w-1;x++)for(int z:new int[]{1,d-2})edits.put(o.offset(x,roof+1,z),Blocks.IRON_BARS.defaultBlockState().setValue(BlockStateProperties.EAST,true).setValue(BlockStateProperties.WEST,true));
-            for(int z=2;z<d-2;z++)for(int x:new int[]{1,w-2})edits.put(o.offset(x,roof+1,z),Blocks.IRON_BARS.defaultBlockState().setValue(BlockStateProperties.NORTH,true).setValue(BlockStateProperties.SOUTH,true));
-            for(int y=roof+1;y<=roof+4;y++)edits.put(o.offset(c,y,3),dark);
-            edits.put(o.offset(c,roof+3,3),amber);
-            for(int x=c-2;x<=c+2;x++)edits.put(o.offset(x,roof+5,3),x==c?dark:Blocks.SMOOTH_STONE_SLAB.defaultBlockState().setValue(BlockStateProperties.SLAB_TYPE,net.minecraft.world.level.block.state.properties.SlabType.TOP));
+            edits.put(o.offset(c,roof+1,3),Blocks.POLISHED_DEEPSLATE.defaultBlockState());
+            for(int y=roof+2;y<=roof+4;y++)edits.put(o.offset(c,y,3),Blocks.LIGHTNING_ROD.defaultBlockState().setValue(BlockStateProperties.FACING,Direction.UP));
+            for(int x=c-2;x<=c+2;x++)edits.put(o.offset(x,roof+5,3),x==c?Blocks.POLISHED_DEEPSLATE.defaultBlockState():Blocks.SMOOTH_STONE_SLAB.defaultBlockState().setValue(BlockStateProperties.SLAB_TYPE,net.minecraft.world.level.block.state.properties.SlabType.TOP));
             for(int x:new int[]{c-2,c,c+2})for(int y=roof+6;y<=roof+7+(x==c?1:0);y++)edits.put(o.offset(x,y,3),Blocks.END_ROD.defaultBlockState().setValue(BlockStateProperties.FACING,Direction.UP));
-            edits.put(o.offset(3,roof-1,3),amber);
-            edits.put(o.offset(4,1,1),Blocks.GRAY_CONCRETE.defaultBlockState());
+            edits.put(o.offset(2,roof-1,2),TritonDecor.RELAY_LIGHT.get().defaultBlockState());
+            edits.put(o.offset(4,roof-1,4),TritonDecor.RELAY_LIGHT.get().defaultBlockState());
+            edits.put(o.offset(4,1,1),TritonDecor.RELAY_BENCH.get().defaultBlockState());
             edits.put(o.offset(1,1,4),Blocks.BARREL.defaultBlockState());
         }else{
-            for(int x:new int[]{2,8})for(int z=1;z<d-1;z++)edits.put(o.offset(x,roof-1,z),rib);
-            for(int x:new int[]{3,7})edits.put(o.offset(x,roof-1,4),amber);
-            for(int x:new int[]{3,7})edits.put(o.offset(x,roof+1,4),VENT.get().defaultBlockState());
+            for(int x:new int[]{2,8})for(int z:new int[]{2,5,7})edits.put(o.offset(x,roof-1,z),TritonDecor.RELAY_LIGHT.get().defaultBlockState());
+            for(int x=3;x<=5;x++)edits.put(o.offset(x,3,0),TritonDecor.LAB_DISPLAY.get().defaultBlockState().setValue(TritonDecor.LabDisplayBlock.FORM,x-3));
+            edits.put(o.offset(2,1,3),TritonDecor.LAB_CAPSULE.get().defaultBlockState());
+            edits.put(o.offset(2,1,5),TritonDecor.LAB_CAPSULE.get().defaultBlockState());
+            edits.put(o.offset(4,1,3),TritonDecor.LAB_BENCH.get().defaultBlockState());
+            edits.put(o.offset(3,1,1),TritonDecor.LAB_BENCH.get().defaultBlockState());
             edits.put(o.offset(2,1,1),SPECTROMETER.get().defaultBlockState());
             edits.put(o.offset(4,1,1),PARTICLE_ANALYZER.get().defaultBlockState());
-            edits.put(o.offset(8,1,6),Blocks.GRAY_CONCRETE.defaultBlockState());
+            edits.put(o.offset(8,1,6),TritonDecor.LAB_BENCH.get().defaultBlockState());
             edits.put(o.offset(9,1,1),CABINET.get().defaultBlockState());
             edits.put(o.offset(9,2,1),CABINET.get().defaultBlockState());
             for(int x:new int[]{1,9})for(int z:new int[]{1,7})edits.put(o.offset(x,roof-1,z),FROST.get().defaultBlockState());
@@ -176,12 +208,12 @@ public final class TritonOutposts extends Feature<NoneFeatureConfiguration> {
         private InteractionResult read(Level level,BlockPos pos,Player p,ItemStack held){
             if(level.isClientSide())return InteractionResult.SUCCESS;
             if(relay){
-                p.sendSystemMessage(Component.translatable("message.astral_industries.triton_relay_signal",pos.getX(),pos.getZ()));
+                p.sendSystemMessage(Component.translatable("message.astral_industries.triton_relay_signal",pos.getX(),pos.getZ())); TritonJourney.complete(p,TritonJourney.RELAY);
             }else{
                 BlockState s=level.getBlockState(pos);
                 if(!s.getValue(ACTIVE)&&!restore(level,pos,held,p.isCreative())){
                     p.sendSystemMessage(Component.translatable("message.astral_industries.triton_lab_off"));
-                }else p.sendSystemMessage(Component.translatable("message.astral_industries.triton_lab_record"));
+                }else {p.sendSystemMessage(Component.translatable("message.astral_industries.triton_lab_record")); TritonJourney.complete(p,TritonJourney.RESEARCH);}
             }
             return InteractionResult.SUCCESS;
         }

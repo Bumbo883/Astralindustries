@@ -40,6 +40,8 @@ public final class AstralIndustries {
         dev.astralindustries.orbit.SurveySiteFeature.register(bus);
         dev.astralindustries.industrial.TitanDecor.register(bus);
         dev.astralindustries.industrial.TitanLandscape.register(bus);
+        dev.astralindustries.industrial.TritonDecor.register(bus);
+        dev.astralindustries.industrial.TritonLandscape.register(bus);
         dev.astralindustries.europa.EuropaDecor.register(bus);
         dev.astralindustries.europa.EuropaLandscape.register(bus);
         dev.astralindustries.europa.EuropaFissureFeature.register(bus);

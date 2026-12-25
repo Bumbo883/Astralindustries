@@ -66,7 +66,7 @@ public final class TritonVaultGameTest {
    if(level.getDifficulty()!=net.minecraft.world.Difficulty.PEACEFUL){
       var tag=VaultSecurity.guardTag(gate);
       var list=level.getEntitiesOfClass(PlanetFaunaEntity.class,new AABB(home).inflate(12),m->m.entityTags().contains(tag));
-      h.assertTrue(list.size()==1,"Exactly one guardian");h.assertTrue(list.getFirst().species()==dev.astralindustries.fauna.PlanetSpecies.VAULT_CUSTODIAN&&list.getFirst().getBbHeight()>=3f&&list.getFirst().getMaxHealth()==60f,"New 3-block Custodian guard");h.assertTrue(!list.getFirst().species().canSpawn(level,home),"No natural spawning");
+      h.assertTrue(list.size()==1,"Exactly one guardian");h.assertTrue(list.getFirst().species()==dev.astralindustries.fauna.PlanetSpecies.VAULT_CUSTODIAN&&list.getFirst().getBbHeight()>=3f&&list.getFirst().getMaxHealth()==120f,"New 3-block Custodian guard");h.assertTrue(!list.getFirst().species().canSpawn(level,home),"No natural spawning");
       h.assertTrue(VaultSecurity.ensureGuard(level,gate),"Second activation");
       h.assertTrue(level.getEntitiesOfClass(PlanetFaunaEntity.class,new AABB(home).inflate(12),m->m.entityTags().contains(tag)).size()==1,"No duplicate guardian");
       list.getFirst().hurtServer(level,level.damageSources().genericKill(),1000);

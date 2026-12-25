@@ -1,5 +1,5 @@
 {
-  "ambient_light": 0.18,
+  "ambient_light": 0.15,
   "attributes": {
     "neoforge:custom_skybox": "astral_industries:celestial",
     "minecraft:gameplay/bed_rule": {
@@ -8,15 +8,15 @@
       "explodes": true
     },
     "minecraft:gameplay/respawn_anchor_works": false,
-    "minecraft:visual/ambient_light_color": "#b7c5ef",
-    "minecraft:visual/fog_color": "#798bb1",
-    "minecraft:visual/sky_color": "#25334e",
+    "minecraft:visual/ambient_light_color": "#a9b9e7",
+    "minecraft:visual/fog_color": "#222f4d",
+    "minecraft:visual/sky_color": "#0d1429",
     "minecraft:visual/sky_light_color": "#c8d7ff",
     "minecraft:visual/sky_light_factor": 0.68,
-    "minecraft:visual/fog_start_distance": 28,
-    "minecraft:visual/fog_end_distance": 106,
-    "minecraft:visual/sky_fog_end_distance": 118,
-    "minecraft:visual/cloud_fog_end_distance": 118
+    "minecraft:visual/fog_start_distance": 92,
+    "minecraft:visual/fog_end_distance": 230,
+    "minecraft:visual/sky_fog_end_distance": 1024,
+    "minecraft:visual/cloud_fog_end_distance": 1024
   },
   "coordinate_scale": 1,
   "default_clock": "minecraft:overworld",

@@ -23,6 +23,22 @@ public final class TritonOutpostsGameTest {
       h.assertTrue(TritonResources.candidate(42,x,z)==null,"Outposts may not overlap resource chunks");
    }
    h.assertTrue(seen>0,"Outpost candidates exist");
+   for(long seed:new long[]{42,0,517}){
+     int oldR=0,oldL=0,newR=0,newL=0,oldM=0,newM=0;var relays=new java.util.ArrayList<BlockPos>();var labs=new java.util.ArrayList<BlockPos>();
+     for(int x=-64;x<=64;x++)for(int z=-64;z<=64;z++){
+       var old=TritonOutposts.legacyCandidate(seed,x,z);var now=TritonOutposts.candidate(seed,x,z);
+       if(old==TritonOutposts.Kind.RELAY)oldR++;else if(old==TritonOutposts.Kind.LAB)oldL++;
+       if(now==TritonOutposts.Kind.RELAY){newR++;relays.add(new BlockPos(x*16+8,0,z*16+8));}
+       else if(now==TritonOutposts.Kind.LAB){newL++;labs.add(new BlockPos(x*16+8,0,z*16+8));}
+     }
+     double gap=Double.MAX_VALUE;for(var a:relays)for(var b:labs)gap=Math.min(gap,Math.sqrt(a.distSqr(b)));
+     for(int x=-10;x<=10;x++)for(int z=-10;z<=10;z++){oldM++;if(TritonPopulation.visibleSurvey(seed,dev.astralindustries.orbit.SurveyTarget.TRITON.siteCenter(seed,x,z)))newM++;}
+     h.assertTrue(newR>0&&newL>0&&newR<oldR&&newL<oldL,"Balanced candidates remain");
+     h.assertTrue(gap>=TritonPopulation.MIN_OUTPOST_GAP,"Cross-kind candidates too close");
+     h.assertTrue(newM>0&&newM<oldM,"Visible markers only, not veins");
+     System.out.println("TRITON_POPULATION seed="+seed+" legacyRelays="+oldR+" relays="+newR+" legacyLabs="+oldL+" labs="+newL+" legacyMarkers="+oldM+" markers="+newM+" minimumGap="+gap);
+   }
+   h.assertTrue(TritonJourney.next(0)==TritonJourney.RELAY&&TritonJourney.next(TritonJourney.RELAY)==TritonJourney.RESEARCH&&TritonJourney.next(3)==TritonJourney.SYSTEMS&&TritonJourney.next(7)==TritonJourney.VAULT&&TritonJourney.next(15)==0,"Expedition order");
    BlockPos base=h.absolutePos(new BlockPos(2,4,2));
    for(var k:TritonOutposts.Kind.values()){
       int ox=base.getX(),oz=base.getZ()+(k==TritonOutposts.Kind.LAB?16:0),y=base.getY();

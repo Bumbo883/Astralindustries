@@ -1,4 +1,9 @@
-# Astral Industries 0.9.0-alpha.33 - Ice and Amber
+# Astral Industries 0.9.0-alpha.34 - Echoes of Ice — Christmas Edition
+
+## Echoes of Ice — Triton and planetary fauna
+- Triton: glacial landscape, relay, laboratory, cryogenic complex, four connected optional objectives, gravity and guardian balancing.
+- Eleven creature models redesigned; three previously approved designs preserved. Sodium rendering compatibility verified in a full modpack.
+- See the [changelog](../CHANGELOG.md) and [release notes](../docs/release/alpha.34/RELEASE_NOTES.md).
 
 ## Ice and Amber - Europa e Titã
 - Europa: terreno glacial, observatório realmente submerso, mina, estação criogênica e laboratório congelado remodelados; quatro objetivos de pesquisa.
@@ -276,4 +281,5 @@ Consulte o [roadmap](ROADMAP.md) para a fauna planetária e os marcos da versão
 - **Tritão.** O Vigia de Gelo patrulha áreas pouco iluminadas próximas aos sinais de prospecção e abandona a perseguição quando o jogador sai de seu território.
 
 Os ovos ficam na aba criativa do mod e permitem conferir as espécies em qualquer dimensão. A fauna também pode surgir em áreas já visitadas quando o habitat atende às condições.
+
 

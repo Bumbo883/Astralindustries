@@ -170,6 +170,10 @@
     "astral_industries:titan_layered_regolith",
     "astral_industries:titan_hydrocarbon_crust",
     "astral_industries:titan_dark_boulder",
-    "astral_industries:titan_fissure_breccia"
+    "astral_industries:titan_fissure_breccia",
+    "astral_industries:triton_frosted_ice",
+    "astral_industries:triton_glacial_strata",
+    "astral_industries:triton_exposed_rock",
+    "astral_industries:triton_frost_boulder"
   ]
 }

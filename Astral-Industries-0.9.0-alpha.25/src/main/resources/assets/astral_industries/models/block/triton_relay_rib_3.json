@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","model":"astral_industries:models/block/triton_relay_arch_3.obj","textures":{"dark":"minecraft:block/polished_deepslate","all":"minecraft:block/light_blue_terracotta","particle":"minecraft:block/gray_concrete"},"emissive_ambient":false,"automatic_culling":false,"loader":"neoforge:obj","flip_v":true}

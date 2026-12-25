@@ -23,7 +23,7 @@
       "astral_industries:icy_moon_relief"
     ],
     [
-      "astral_industries:triton_resources", "astral_industries:triton_research_outposts"
+      "astral_industries:triton_resources", "astral_industries:triton_research_outposts", "astral_industries:triton_landscape"
     ]
   ],
   "has_precipitation": false,

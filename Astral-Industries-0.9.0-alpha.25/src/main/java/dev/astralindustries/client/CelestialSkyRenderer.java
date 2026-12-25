@@ -106,7 +106,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             "mars", new Profile(0.45F, 0.0F),
             "europa", new Profile(1.8F, 1.0F),
             "titan", new Profile(0.25F, 0.0F),
-            "triton", new Profile(0.7F, 0.05F),
+            "triton", new Profile(1.45F, 1.0F),
             "proxima_b", new Profile(1.8F, 0.75F));
 
     private record Star(Vector3f dir, float size, float brightness, int tint) {}
@@ -213,6 +213,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             float radius = catalog.skyDiscRadius(observer, body.id(),
                     (float) Math.max(0.9, Math.min(28.0, Math.tan(angular) * DISTANCE)));
             boolean titanHaze=observer.equals("titan"); if(titanHaze&&body.id().equals("saturn"))radius*=.72F;
+            boolean tritonNeptune=observer.equals("triton")&&body.id().equals("neptune"); if(tritonNeptune)radius*=.64F;
             int color = COLORS.getOrDefault(body.id(), 0xFFFFFFFF);
             var dir = new Vector3f((float) dirVec.x, (float) dirVec.y, (float) dirVec.z).normalize();
 
@@ -229,13 +230,13 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
                 if (body.id().equals("earth")) {
                     fan(builder, spans, cursor, dir, radius * 1.05F, (110 << 24) | 0x78C3FF, 0.8F);
                 }
-                quads.add(new TexturedQuad(body.id(), dir, radius, 0.0F,titanHaze?0x65FFFFFF:0xFFFFFFFF));
+                quads.add(new TexturedQuad(body.id(), dir, radius, 0.0F,titanHaze?0x65FFFFFF:tritonNeptune?0xC0D6E1FF:0xFFFFFFFF));
                 if (body.type() == dev.astralindustries.orbit.CelestialBody.Type.MOON) {
                     phaseShadow(overlayBuilder, overlaySpans, overlayCursor, catalog, observer, body.id(),
                             dir, radius, epoch, 0xFF23232E, titanHaze?32:95);
                 } else if (body.type() == dev.astralindustries.orbit.CelestialBody.Type.PLANET) {
                     phaseShadow(overlayBuilder, overlaySpans, overlayCursor, catalog, observer, body.id(),
-                            dir, radius, epoch, mix(color, sky.skyColor, 0.78F), titanHaze?24:70);
+                            dir, radius, epoch, mix(color, sky.skyColor, 0.78F), titanHaze?24:tritonNeptune?42:70);
                 }
                 if (body.ringed()) saturnRing(overlayBuilder, overlaySpans, overlayCursor, dir, radius, true, titanHaze?100:255);
             }
@@ -256,8 +257,8 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             int alpha = (int) (255 * Math.min(1.0F, starAlpha));
             for (var star : STARS) {
                 if (star.dir.y < -0.05F) continue;
-                int perStarAlpha = (int) (alpha * (observer.equals("moon") ? Math.max(.60F, star.brightness()) : observer.equals("europa") ? Math.max(.88F, star.brightness()) : star.brightness()));
-                fan(builder, spans, cursor, star.dir, star.size() * (observer.equals("moon") ? .72F : observer.equals("europa") ? .38F : .9F),
+                int perStarAlpha = (int) (alpha * (observer.equals("moon") ? Math.max(.60F, star.brightness()) : observer.equals("europa") ? Math.max(.88F, star.brightness()) : observer.equals("triton") ? Math.max(.72F,star.brightness()) : star.brightness()));
+                fan(builder, spans, cursor, star.dir, star.size() * (observer.equals("moon") ? .72F : observer.equals("europa") ? .38F : observer.equals("triton") ? .42F : .9F),
                         perStarAlpha << 24 | (star.tint() & 0xFFFFFF), 0, 8, new Vector3f());
             }
         }

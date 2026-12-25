@@ -123,3 +123,12 @@ Beta: public testing, gameplay refinement, compatibility/performance, migração
 Antes: escopo, dependências, arquivos afetados, baseline, riscos e rollback. Depois: commits/artefato, comandos efetivamente executados, resultados, testes manuais, evidências, migração, limitações, tarefas pendentes, changelog EN e próxima proposta. Aguardar autorização para iniciar novo marco; não confundir aprovação do design com aprovação de código.
 
 Estado deste pacote: especificações de design consolidadas (revisão 1.1, 2026-12-09). Nenhuma alteração funcional, compilação ou teste do mod foi executado nesta consolidação documental. Auditoria de HEAD e valores finais continuam necessárias antes de cada marco.
+
+### Atualizacao de 25/12/2026 - Alpha 34 / Echoes of Ice
+
+- Tritao e a revitalizacao de 11 mobs aprovados visualmente. O Ice Warden de Tritao entrou no rebrand com autorizacao explicita; Vault Custodian e os dois mobs de Proxima b permanecem com os modelos aprovados.
+- Proxima etapa: revisao da infraestrutura orbital existente e revitalizacao global do Overworld, incluindo mecanicas, animacoes de decolagem/pouso, HUD/contagem regressiva, itens, blocos e maquinas, ceus noturnos de todos os mundos e bases orbitais.
+- A auditoria global de oxigenio fica para o final desta revisao, antes de A07 Eventide / A08 A.R.I.S., sem alterar os IDs dos marcos.
+
+**Correcao pendente (24/12/2026, relato de Lucas) - oxigenio:** na Lua, clicar com o botao direito em qualquer lugar aparentemente recupera oxigenio. Reproduzir em Sobrevivencia com oxigenio parcialmente gasto, mao vazia e itens/blocos comuns; medir antes/depois, incluindo mao secundaria e outros mundos. Corrigir para reabastecer apenas por fonte legitima (recipiente consumido, recarga, habitat/estacao pressurizada conforme regra existente), sem prejudicar interacoes normais. Incluir regressao de uso incorreto, uso correto, multiplayer e modpack na auditoria mecanica global pre-Eventide. Ainda nao investigado nem corrigido.
+

@@ -2,7 +2,7 @@
 
 Mod de progressão industrial e exploração espacial para Minecraft 26.1.2 com NeoForge.
 
-A versão ativa é a [Alpha 33 - Ice and Amber](Astral-Industries-0.9.0-alpha.25/README.md). Europa e Titã ganharam terrenos, arquitetura, expedições e gravidade próprias. Veja as [pré-releases e JARs](https://github.com/Bumbo883/Astralindustries/releases) e o [changelog](CHANGELOG.md).
+The active version is [Alpha 34 - Echoes of Ice](Astral-Industries-0.9.0-alpha.25/README.md). Triton and eleven planetary creatures have been revitalized, with Sodium compatibility verified. See the [pre-releases and JARs](https://github.com/Bumbo883/Astralindustries/releases) and [changelog](CHANGELOG.md).
 
 Para compilar e rodar os GameTests no Windows, use Java 25 e execute `.\scripts\validate.ps1` na raiz.
 
@@ -25,4 +25,5 @@ Protótipo de fundação, não compilado. Minecraft 26.1.2, NeoForge 26.1.2.130,
 
 ## Referências e limites
 MDK oficial acima; https://docs.neoforged.net/primer/docs/26.1/ . Texturas pixel art provisórias originais. Receitas provisórias de bancada, serão revisadas quando existirem máquinas. Licença provisória All Rights Reserved, pendente de decisão antes da publicação. Nenhum JAR ou wrapper binário incluso. Não houve teste de Java/Gradle ou Minecraft neste ambiente.
+
 

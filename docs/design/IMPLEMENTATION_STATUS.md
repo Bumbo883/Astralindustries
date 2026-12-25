@@ -44,3 +44,10 @@
 - Próxima b: identidade visual, biomas, árvores cristalinas, flora subterrânea e pulso gravitacional; xenoliga, cristal ressonante, Grazer e Void Guardian; posto, quatro monólitos determinísticos, laboratório e cofre único. Progresso pessoal, plano de localizações persistido e futura autorização de Eventide; rota indisponível.
 - Auditoria candidata: 115/115 GameTests, cinco seeds, modpack 201 JARs e jornada completa/reabertura, migração 2646 chunks planetários e 47 baús intactos, T6 ida/volta 42s cada. FPS normal, multiplayer simultâneo e dificuldade humana não verificados; mundos pré-gerados extensos podem exigir fallback de busca.
 - Próximo marco PEV após Alpha 31: revitalizar Lua, Marte, Europa, Titã e Tritão antes de Eventide; Próxima b congelada, identidade distinta e mecânicas preservadas. Um planeta de cada vez com conceito, capturas reais e regressão.
+
+## 2026-12-25 - Alpha 34, Echoes of Ice / Christmas Edition
+- Tritao: terreno e ceu revisados, Deep Space Relay, Frozen Particle Laboratory e complexo criogenico renovados, quatro objetivos opcionais. Gravidade de aproximadamente 7,9% da Terra e ajustes de populacao/guardiao.
+- Dev13: 118 GameTests; voo T5 integrado de ida e retorno, quatro objetivos e quatro baus Lootr, portao permanente, sem respawn do guardiao apos reabertura. Migracao verificada em copia de 522 chunks de Tritao, 10 recipientes e 81 chunks de Overworld sem alteracoes.
+- Onze modelos remodelados com aprovacao de Lucas; conservados IDs, atributos, hitboxes e IA. Prismatic Grazer, Void Guardian e Vault Custodian mantidos. Dev3 corrigiu a incompatibilidade do cache de cubos do Sodium com faces pos-bake apenas em cubos marcados do Astral, sem desativar otimizacoes.
+- Dev3: 118 GameTests, 14 modelos visualmente conferidos no perfil integrado de 201 JARs, 28 capturas reais e encerramento normal. Prova visual de criaturas posicionadas, nao teste completo natural/multiplayer/FPS. A build oficial difere da dev3 apenas no metadado da versao, 7369 entradas comparadas.
+- Proximos passos: infraestrutura orbital, Overworld e auditoria visual/mecanica global, auditoria de oxigenio por ultimo antes de Eventide e A.R.I.S.
