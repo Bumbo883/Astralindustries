@@ -31,6 +31,13 @@ public final class DarkEnergyProgressionGameTest {
     }
 
     private static void progression(GameTestHelper helper) {
+        helper.assertValueEqual(MachineEntity.affordableWork(10, 2, 50), 5, "Nondefault work cost cannot overdraw 10 FE");
+        helper.assertValueEqual(MachineEntity.affordableWork(10, 1, 50), 10, "Default work cost is unchanged");
+        helper.assertValueEqual(MachineEntity.affordableWork(10, 7, 50), 1, "Fractional work cannot overdraw FE");
+        helper.assertValueEqual(MachineEntity.affordableWork(0, 2, 50), 0, "No energy means no work");
+        helper.assertValueEqual(MachineEntity.affordableWork(1, 2, 50), 0, "Insufficient energy means no work");
+        helper.assertValueEqual(MachineEntity.affordableWork(2000, 1000, 50), 2, "Max configured work cost");
+        helper.assertValueEqual(MachineEntity.affordableWork(500, 2, 3), 3, "Work cannot exceed remaining recipe");
         var ore = Machines.PROXIMA_CRYSTAL_ORE.get().defaultBlockState();
         helper.assertFalse(new ItemStack(Items.DIAMOND_PICKAXE).isCorrectToolForDrops(ore), "Diamond pickaxe must not harvest the ore");
         helper.assertTrue(new ItemStack(Items.NETHERITE_PICKAXE).isCorrectToolForDrops(ore), "Netherite pickaxe must harvest the ore");

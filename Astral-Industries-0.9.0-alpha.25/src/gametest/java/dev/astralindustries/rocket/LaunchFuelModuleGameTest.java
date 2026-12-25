@@ -91,10 +91,22 @@ public final class LaunchFuelModuleGameTest {
         helper.assertValueEqual(menu.roundTripFuel(), 56, "The console should read the linked trip");
         helper.assertFalse(menu.clickMenuButton(player, -1), "Invalid commands must be ignored");
         helper.assertTrue(menu.clickMenuButton(player, LaunchFuelMenu.TRANSFER_CRYOGENIC), "The docked rocket must accept cryogenics");
+        helper.assertValueEqual(RocketItem.cryogenicFuel(rocket.getItem()), 0, "Fuel must not teleport into the tank");
+        helper.runAfterDelay(11, () -> {
+            int partial = RocketItem.cryogenicFuel(rocket.getItem());
+            helper.assertTrue(partial > 0 && partial < 64, "Fueling must progress over time");
+            helper.assertTrue(menu.clickMenuButton(player, LaunchFuelMenu.TRANSFER_CRYOGENIC), "Operator can stop fueling");
+            helper.runAfterDelay(11, () -> {
+                helper.assertValueEqual(RocketItem.cryogenicFuel(rocket.getItem()), partial, "Stopped fueling must conserve fuel");
+                helper.assertTrue(menu.clickMenuButton(player, LaunchFuelMenu.TRANSFER_CRYOGENIC), "Operator can resume fueling");
+            });
+        });
+        helper.runAfterDelay(350, () -> {
         helper.assertValueEqual(RocketItem.cryogenicFuel(rocket.getItem()), 64, "Cryogenic tank capacity");
         helper.assertValueEqual(reservoir.reserve(true), 16, "Excess cryogenic fuel must remain in the module");
         helper.assertFalse(menu.clickMenuButton(player, LaunchFuelMenu.TRANSFER_CRYOGENIC), "A full tank must not draw more");
         helper.assertTrue(menu.clickMenuButton(player, LaunchFuelMenu.TRANSFER_STANDARD), "Standard reserve must transfer separately");
+        helper.runAfterDelay(55, () -> {
         helper.assertValueEqual(RocketItem.fuelLevel(rocket.getItem()), 10, "Standard fuel level");
         helper.assertValueEqual(reservoir.reserveMb(false), 115, "Fuel below one unit must remain in the module");
         helper.assertValueEqual(RocketItem.destination(rocket.getItem()), RocketLaunchPadBlock.chartRoute(FlightSite.TRITON),
@@ -117,5 +129,7 @@ public final class LaunchFuelModuleGameTest {
                 "The module must require a contiguous line of launch pads");
         player.closeContainer();
         helper.succeed();
+        });
+        });
     }
 }

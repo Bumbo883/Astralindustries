@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "astral_industries:block/coal_generator"
-    }
-  }
-}
+{"multipart":[{"apply":{"model":"astral_industries:block/generator_rebrand_frame"}},{"when":{"burning":"false"},"apply":{"model":"astral_industries:block/generator_rebrand_cold"}},{"when":{"burning":"true"},"apply":{"model":"astral_industries:block/generator_rebrand_hot"}},{"when":{"coal_loaded":"true"},"apply":{"model":"astral_industries:block/generator_rebrand_coal"}},{"when":{"lit":"true"},"apply":{"model":"astral_industries:block/generator_rebrand_power"}}]}

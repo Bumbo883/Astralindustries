@@ -12,8 +12,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 public final class FluidTankBlock extends Block implements EntityBlock {
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty LEVEL=net.minecraft.world.level.block.state.properties.IntegerProperty.create("fill_level",0,8);
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty FLUID=net.minecraft.world.level.block.state.properties.IntegerProperty.create("fluid_type",0,6);
+    @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block,BlockState> b){b.add(LEVEL,FLUID);}
+    @Override public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level,BlockState state,net.minecraft.world.level.block.entity.BlockEntityType<T> type){
+      return level.isClientSide()?null:(w,pos,st,be)->{if(be instanceof FluidTankEntity tank) tank.refreshVisual();};
+    }
     public FluidTankBlock(Properties properties) {
-        super(properties);
+        super(properties); registerDefaultState(defaultBlockState().setValue(LEVEL,0).setValue(FLUID,0));
     }
 
     @Override
@@ -38,3 +44,4 @@ public final class FluidTankBlock extends Block implements EntityBlock {
         return InteractionResult.SUCCESS;
     }
 }
+

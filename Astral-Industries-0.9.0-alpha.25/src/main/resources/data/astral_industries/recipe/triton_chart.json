@@ -2,14 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PPP",
+    "NPP",
     "PXP",
     "PCP"
   ],
   "key": {
     "P": "minecraft:paper",
     "X": "astral_industries:refined_titan_compound",
-    "C": "minecraft:compass"
+    "C": "minecraft:compass",
+    "N": "astral_industries:navigation_data_triton"
   },
   "result": {
     "id": "astral_industries:triton_chart"

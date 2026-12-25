@@ -22,7 +22,7 @@ public final class LaunchFuelMenu extends AbstractContainerMenu {
     private final LaunchFuelModuleEntity module;
     private final ContainerLevelAccess access;
     private final Player owner;
-    private final SimpleContainerData data = new SimpleContainerData(10);
+    private final SimpleContainerData data = new SimpleContainerData(12);
 
     public LaunchFuelMenu(int id, Inventory inventory) {
         this(id, inventory, null);
@@ -64,6 +64,8 @@ public final class LaunchFuelMenu extends AbstractContainerMenu {
         data.set(CAPACITY, RocketItem.fuelCapacity(rocket));
         data.set(CAPACITY + 1, RocketItem.cryogenicCapacity(rocket));
         data.set(PROFILE, profile == null ? 0 : profile.ordinal() + 1);
+        data.set(10, docked != null && module.active(false) ? 1 : 0);
+        data.set(11, docked != null && module.active(true) ? 1 : 0);
 
         FlightSite origin = FlightSite.at(owner.level());
         FlightSite target = FlightSite.fromChart(owner.getOffhandItem());
@@ -79,10 +81,7 @@ public final class LaunchFuelMenu extends AbstractContainerMenu {
                 || (button != TRANSFER_STANDARD && button != TRANSFER_CRYOGENIC)) return false;
         BoardableRocketEntity docked = dockedRocket();
         if (docked == null) return false;
-        ItemStack updated = module.transfer(docked.getItem(), button == TRANSFER_CRYOGENIC);
-        if (updated.isEmpty()) return false;
-        docked.setItem(updated);
-        owner.getInventory().setChanged();
+        if (!module.toggleTransfer(docked, owner, button == TRANSFER_CRYOGENIC)) return false;
         refresh();
         return true;
     }
@@ -91,6 +90,7 @@ public final class LaunchFuelMenu extends AbstractContainerMenu {
     public int reserve(boolean cold) { return reserveMb(cold) / PropellantFluids.MILLIBUCKETS_PER_FUEL_ITEM; }
     public int fuel(boolean cold) { return data.get(FUEL + (cold ? 1 : 0)); }
     public int capacity(boolean cold) { return data.get(CAPACITY + (cold ? 1 : 0)); }
+    public boolean transferring(boolean cold) { return data.get(cold ? 11 : 10) != 0; }
     public int roundTripFuel() { return data.get(TRIP); }
     public boolean tripUsesCryogenics() { return data.get(ROUTE_TYPE) == 1; }
 

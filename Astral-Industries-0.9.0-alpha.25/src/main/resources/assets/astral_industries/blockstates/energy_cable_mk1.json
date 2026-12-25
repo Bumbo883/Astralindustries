@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "astral_industries:block/energy_cable_mk1"
-    }
-  }
-}
+{"multipart":[{"apply":{"model":"astral_industries:block/cable_core"}},{"when":{"transferring":"true"},"apply":{"model":"astral_industries:block/cable_active_core"}},{"when":{"north":"true"},"apply":{"model":"astral_industries:block/cable_arm"}},{"when":{"north":"true","transferring":"true"},"apply":{"model":"astral_industries:block/cable_active_arm"}},{"when":{"east":"true"},"apply":{"model":"astral_industries:block/cable_arm","y":90}},{"when":{"east":"true","transferring":"true"},"apply":{"model":"astral_industries:block/cable_active_arm","y":90}},{"when":{"south":"true"},"apply":{"model":"astral_industries:block/cable_arm","y":180}},{"when":{"south":"true","transferring":"true"},"apply":{"model":"astral_industries:block/cable_active_arm","y":180}},{"when":{"west":"true"},"apply":{"model":"astral_industries:block/cable_arm","y":270}},{"when":{"west":"true","transferring":"true"},"apply":{"model":"astral_industries:block/cable_active_arm","y":270}},{"when":{"up":"true"},"apply":{"model":"astral_industries:block/cable_arm","x":270}},{"when":{"up":"true","transferring":"true"},"apply":{"model":"astral_industries:block/cable_active_arm","x":270}},{"when":{"down":"true"},"apply":{"model":"astral_industries:block/cable_arm","x":90}},{"when":{"down":"true","transferring":"true"},"apply":{"model":"astral_industries:block/cable_active_arm","x":90}}]}

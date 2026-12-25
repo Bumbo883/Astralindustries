@@ -2,14 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PPP",
+    "NPP",
     "PTP",
     "PCP"
   ],
   "key": {
     "P": "minecraft:paper",
     "T": "astral_industries:triton_crystal",
-    "C": "minecraft:compass"
+    "C": "minecraft:compass",
+    "N": "astral_industries:navigation_data_proxima"
   },
   "result": {
     "id": "astral_industries:proxima_chart"

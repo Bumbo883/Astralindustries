@@ -43,22 +43,22 @@ public final class Machines {
     public static final DeferredHolder<EntityType<?>, EntityType<LunarAlienEntity>> LUNAR_ALIEN =
             MOBILE_ENTITIES.registerEntityType("lunar_alien", LunarAlienEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(0.8F, 1.5F).clientTrackingRange(8));
-    public static final DeferredBlock<MachineBlock> GENERATOR = BLOCKS.registerBlock("coal_generator", MachineBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
-    public static final DeferredBlock<MachineBlock> DARK_ENERGY_BATTERY = BLOCKS.registerBlock("dark_energy_battery", MachineBlock::new,
+    public static final DeferredBlock<MachineBlock> GENERATOR = BLOCKS.registerBlock("coal_generator", GeneratorBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> DARK_ENERGY_BATTERY = BLOCKS.registerBlock("dark_energy_battery", BatteryBlock::new,
             p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
-    public static final DeferredBlock<MachineBlock> BATTERY = BLOCKS.registerBlock("energy_battery", MachineBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> BATTERY = BLOCKS.registerBlock("energy_battery", BatteryBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<dev.astralindustries.moon.BunkerDoorBlock> BUNKER_DOOR = BLOCKS.registerBlock("bunker_door", dev.astralindustries.moon.BunkerDoorBlock::new,
             p -> p.strength(4.0f).requiresCorrectToolForDrops());
     public static final DeferredBlock<dev.astralindustries.moon.BunkerTerminalBlock> BUNKER_TERMINAL = BLOCKS.registerBlock("bunker_terminal", dev.astralindustries.moon.BunkerTerminalBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().lightLevel(state -> 7));
-    public static final DeferredBlock<MachineBlock> PRESS = BLOCKS.registerBlock("industrial_press", MachineBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
-    public static final DeferredBlock<MachineBlock> ALLOY_SMELTER = BLOCKS.registerBlock("alloy_smelter", MachineBlock::new,
+    public static final DeferredBlock<MachineBlock> PRESS = BLOCKS.registerBlock("industrial_press", PressBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> ALLOY_SMELTER = BLOCKS.registerBlock("alloy_smelter", SmelterBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
-    public static final DeferredBlock<MachineBlock> AEROSPACE_FORGE = BLOCKS.registerBlock("aerospace_forge", MachineBlock::new,
+    public static final DeferredBlock<MachineBlock> AEROSPACE_FORGE = BLOCKS.registerBlock("aerospace_forge", ForgeBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
-    public static final DeferredBlock<MachineBlock> OXYGENATOR = BLOCKS.registerBlock("oxygenator", MachineBlock::new,
+    public static final DeferredBlock<MachineBlock> OXYGENATOR = BLOCKS.registerBlock("oxygenator", LifeSupportBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
-    public static final DeferredBlock<MachineBlock> PRESSURE_CONTROLLER = BLOCKS.registerBlock("pressure_controller", MachineBlock::new,
+    public static final DeferredBlock<MachineBlock> PRESSURE_CONTROLLER = BLOCKS.registerBlock("pressure_controller", LifeSupportBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<dev.astralindustries.europa.AirlockPanelBlock> AIRLOCK_PANEL = BLOCKS.registerBlock(
             "airlock_panel", dev.astralindustries.europa.AirlockPanelBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops());
@@ -96,20 +96,20 @@ public final class Machines {
             "hydrothermal_sulfide", p -> p.strength(3.0f).requiresCorrectToolForDrops());
     public static final DeferredBlock<Block> CRYOLITE_ORE = BLOCKS.registerSimpleBlock(
             "cryolite_ore", p -> p.strength(4.0f).requiresCorrectToolForDrops());
-    public static final DeferredBlock<MachineBlock> ORBITAL_RECEIVER = BLOCKS.registerBlock("orbital_receiver", MachineBlock::new,
+    public static final DeferredBlock<MachineBlock> ORBITAL_RECEIVER = BLOCKS.registerBlock("orbital_receiver", ReceiverBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
-    public static final DeferredBlock<MachineBlock> DYSON_RECEIVER = BLOCKS.registerBlock("dyson_receiver", MachineBlock::new,
+    public static final DeferredBlock<MachineBlock> DYSON_RECEIVER = BLOCKS.registerBlock("dyson_receiver", ReceiverBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
-    public static final DeferredBlock<MachineBlock> DARK_ENERGY_RECEIVER = BLOCKS.registerBlock("dark_energy_receiver", MachineBlock::new,
+    public static final DeferredBlock<MachineBlock> DARK_ENERGY_RECEIVER = BLOCKS.registerBlock("dark_energy_receiver", AdvancedProcessBlock::new,
             p -> p.strength(4.5f).requiresCorrectToolForDrops().noOcclusion());
-    public static final DeferredBlock<MachineBlock> ANTIMATTER_SYNTHESIZER = BLOCKS.registerBlock("antimatter_synthesizer", MachineBlock::new,
+    public static final DeferredBlock<MachineBlock> ANTIMATTER_SYNTHESIZER = BLOCKS.registerBlock("antimatter_synthesizer", AdvancedProcessBlock::new,
             p -> p.strength(4.5f).requiresCorrectToolForDrops());
-    public static final DeferredBlock<MachineBlock> ORBITAL_REFINER = BLOCKS.registerBlock("orbital_refiner", MachineBlock::new,
+    public static final DeferredBlock<MachineBlock> ORBITAL_REFINER = BLOCKS.registerBlock("orbital_refiner", AdvancedProcessBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops());
-    public static final DeferredBlock<MachineBlock> OIL_PUMP = BLOCKS.registerBlock("oil_pump", MachineBlock::new,
-            p -> p.strength(3.5f).requiresCorrectToolForDrops());
-    public static final DeferredBlock<MachineBlock> OIL_REFINERY = BLOCKS.registerBlock("oil_refinery", MachineBlock::new,
-            p -> p.strength(3.5f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<MachineBlock> OIL_PUMP = BLOCKS.registerBlock("oil_pump", PumpBlock::new,
+            p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MachineBlock> OIL_REFINERY = BLOCKS.registerBlock("oil_refinery", RefineryBlock::new,
+            p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<Block> OIL_RESERVOIR = BLOCKS.registerSimpleBlock("oil_reservoir",
             p -> p.strength(2.5f, 6.0f).requiresCorrectToolForDrops());
     public static final DeferredBlock<MiningDroneBlock> MINING_DRONE = BLOCKS.registerBlock("mining_drone", MiningDroneBlock::new,
@@ -154,8 +154,8 @@ public final class Machines {
     public static final DeferredHolder<net.minecraft.world.inventory.MenuType<?>, net.minecraft.world.inventory.MenuType<MachineMenu>> MENU =
             MENUS.register("machine", () -> net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create(MachineMenu::new));
     public static final DeferredBlock<net.minecraft.world.level.block.Block> CABLE =
-            BLOCKS.registerBlock("energy_cable_mk1", net.minecraft.world.level.block.Block::new,
-                    p -> p.strength(1.5f).requiresCorrectToolForDrops());
+            BLOCKS.registerBlock("energy_cable_mk1", CableBlock::new,
+                    p -> p.strength(1.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<CargoLaunchControlBlock> CARGO_LAUNCH_CONTROL =
             BLOCKS.registerBlock("cargo_launch_control", CargoLaunchControlBlock::new,
                     p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
@@ -312,3 +312,7 @@ public final class Machines {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, LAB_CONSOLE_ENTITY.get(), (be, side) -> be.energy());
     }
 }
+
+
+
+

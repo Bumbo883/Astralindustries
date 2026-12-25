@@ -48,7 +48,7 @@ public final class InterferometerScreen extends AbstractContainerScreen<Interfer
         commission = addRenderableWidget(new ConsoleButton(leftPos + 169, topPos + 174, 137, 20,
                 text("black_hole_commission"), button -> {
                     if (minecraft.gameMode != null) {
-                        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, InterferometerMenu.COMMISSION);
+                        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, InterferometerMenu.COMMISSION + selectedOrbit);
                     }
                 }, AMBER));
         for (int i = 0; i < orbits.length; i++) {
@@ -68,8 +68,8 @@ public final class InterferometerScreen extends AbstractContainerScreen<Interfer
     }
 
     private void updateButtons() {
-        commission.visible = !menu.commissioned();
-        commission.active = commission.visible && menu.installedPairs() > 0;
+        commission.visible = !menu.orbitCommissioned(selectedOrbit);
+        commission.active = commission.visible && menu.stabilizers(selectedOrbit) >= BlackHoleArray.requiredPairs(selectedOrbit);
         for (int i = 0; i < orbits.length; i++) {
             orbits[i].active = i != selectedOrbit;
         }
@@ -92,7 +92,7 @@ public final class InterferometerScreen extends AbstractContainerScreen<Interfer
             rect(g, x, 219, x + ORBIT_BUTTON_WIDTH, 221, FRAME);
             if (pairs > 0) {
                 int progress = ORBIT_BUTTON_WIDTH * pairs / BlackHoleArray.PAIRS_PER_ORBIT;
-                rect(g, x, 219, x + progress, 221, menu.commissioned() ? CYAN : AMBER);
+                rect(g, x, 219, x + progress, 221, menu.orbitCommissioned(i) ? CYAN : AMBER);
             }
         }
         super.extractContents(g, mouseX, mouseY, partialTick);
@@ -116,12 +116,13 @@ public final class InterferometerScreen extends AbstractContainerScreen<Interfer
                     menu.remainingSeconds(orbit)), 15, 149, AMBER, false);
         }
 
-        boolean ready = menu.installedPairs() > 0;
-        String status = menu.commissioned() ? "black_hole_commissioned"
+        boolean ready = menu.stabilizers(orbit) >= BlackHoleArray.requiredPairs(orbit);
+        String status = menu.orbitCommissioned(orbit) ? "black_hole_commissioned"
                 : ready ? "black_hole_ready" : "black_hole_incomplete";
         g.text(font, text("horizon_remaining_parts", menu.remainingCollectors(), menu.remainingStabilizers(),
                 menu.remainingFuel()), 12, 164, menu.awaitingCollectors() ? AMBER : TEXT, false);
-        g.text(font, text(status), 12, 181, ready ? CYAN : AMBER, false);
+        g.text(font, text(status, BlackHoleArray.requiredPairs(orbit)), 12, 181, ready ? CYAN : AMBER, false);
+        g.text(font, text("horizon_work_rate", menu.workRate()), 172, 153, CYAN, false);
         g.text(font, text("horizon_cargo_hint"), 12, 227, MUTED, false);
     }
 

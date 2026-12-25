@@ -1,7 +1,7 @@
 license="All Rights Reserved"
 [[mods]]
 modId="astral_industries"
-version="0.9.0-alpha.34"
+version="0.9.0-alpha.35"
 displayName="Astral Industries"
 description="Explore the Solar System, build orbital industry, and lead lunar expeditions."
 [[dependencies.astral_industries]]
@@ -19,5 +19,6 @@ side="BOTH"
 
 [[mixins]]
 config="astral_industries.mixins.json"
+
 
 

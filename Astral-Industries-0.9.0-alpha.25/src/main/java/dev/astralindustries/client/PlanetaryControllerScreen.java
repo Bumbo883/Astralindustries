@@ -37,6 +37,7 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
     private final EnumMap<View, Button> tabs = new EnumMap<>(View.class);
     private Button claim;
     private Button nextRelay;
+    private final Button[] calibrationButtons = new Button[DysonArray.SECTORS];
     private View view = View.MISSIONS;
     private int age;
 
@@ -65,6 +66,14 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
         }
         nextRelay = missionButton("planetary_next_relay", PlanetaryControllerMenu.NEXT_RELAY, 8, 182);
         claim = missionButton("planetary_claim", PlanetaryControllerMenu.CLAIM, 161, 182);
+        for (int sector = 0; sector < DysonArray.SECTORS; sector++) {
+            int index = sector;
+            calibrationButtons[sector] = addRenderableWidget(new ConsoleButton(leftPos + 162 + sector * 24,
+                    topPos + 173, 22, 16, Component.literal(Integer.toString(sector + 1)), button -> {
+                if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId,
+                        PlanetaryControllerMenu.CALIBRATE_DYSON + index);
+            }, CYAN));
+        }
         tabs.clear();
         addTab(View.MISSIONS, "planetary_missions_tab", 8, 58);
         addTab(View.DYSON, "dyson_tab", 68, 50);
@@ -101,6 +110,13 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
             button.visible = missions;
             button.active = site != menu.site();
         });
+        for (int sector = 0; sector < calibrationButtons.length; sector++) {
+            Button calibration = calibrationButtons[sector];
+            int state = menu.dysonCalibrationState(sector);
+            calibration.visible = view == View.DYSON;
+            calibration.active = calibration.visible && state == 1 && menu.canCalibrateDyson();
+            calibration.setTooltip(Tooltip.create(label("dyson_calibration_state_" + state)));
+        }
         claim.visible = missions;
         nextRelay.visible = missions && menu.surfaceRovers() > 0;
         nextRelay.active = nextRelay.visible && status != MissionStatus.ROVER_READY;
@@ -178,16 +194,20 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
                 g.text(font, value("planetary_detected_ore", tier, target.resource(tier).getDefaultInstance().getHoverName()), 14,
                         140 + (tier - 1) * 9, TEXT, false);
             }
+            g.text(font, value("planetary_mineral_reserves", menu.mineralReserve(1), menu.mineralReserve(2), menu.mineralReserve(3)),
+                    14, 163, AMBER, false);
             int mapped = menu.mappedSectors();
             g.text(font, value("planetary_coverage", PlanetState.coverageRemaining(mapped, PlanetState.ROVER_COVERAGE),
                     PlanetState.coverageRemaining(mapped, PlanetState.DRONE_COVERAGE)), 14, 182, TEXT, false);
-            if (menu.discoveryTier() < 3) {
+            if (menu.discoveryTier() < 3 && menu.sensorTier() <= menu.discoveryTier()) {
+                g.text(font, label("planetary_sensor_upgrade"), 14, 192, TEXT, false);
+            } else if (menu.discoveryTier() < 3) {
                 g.text(font, value("planetary_discovery_next", PlanetState.discoveryRemaining(mapped)), 14, 192, TEXT, false);
             } else {
                 g.text(font, label("planetary_discovery_max"), 14, 192, TEXT, false);
             }
             if (menu.missionStatus() == MissionStatus.SATELLITE_IN_FLIGHT || menu.missionStatus() == MissionStatus.SATELLITE_READY) {
-                g.text(font, value("planetary_satellite_objective", PlanetState.SECTORS_PER_SATELLITE), 9, 172, CYAN, false);
+                g.text(font, value("planetary_satellite_objective", menu.pendingSatelliteCoverage()), 9, 172, CYAN, false);
             } else if (menu.surfaceRovers() > 0) {
                 g.text(font, value("planetary_rover_waypoint", menu.roverX(), menu.roverZ()), 9, 172, AMBER, false);
             } else {
@@ -249,7 +269,7 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
             double angle = point * Math.TAU / 180;
             int x = cx + (int) (Math.cos(angle) * 58);
             int y = cy + (int) (Math.sin(angle) * 41);
-            int color = menu.dysonSegments(sector) == DysonArray.SEGMENTS_PER_SECTOR ? CYAN
+            int color = menu.dysonCalibrationState(sector) == 3 ? CYAN
                     : menu.dysonCollectors(sector) > 0 ? AMBER : BORDER;
             rect(g, x - 1, y - 1, x + 2, y + 2, color);
         }
@@ -263,7 +283,7 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
             int segments = menu.dysonSegments(sector);
             int seconds = menu.dysonSeconds(sector);
             int y = 65 + sector * 16;
-            if (segments == DysonArray.SEGMENTS_PER_SECTOR) complete++;
+            if (menu.dysonCalibrationState(sector) == 3) complete++;
             g.text(font, value("dyson_sector_row", sector + 1, collectors, segments), 14, y, TEXT, false);
             if (seconds > 0) g.text(font, value("dyson_timer", seconds), 118, y, AMBER, false);
         }
@@ -271,7 +291,9 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
         if (menu.dysonAwaitingCollectors()) g.text(font, label("dyson_bottleneck_collectors"), 14, 196, AMBER, false);
         g.text(font, label(complete == DysonArray.SECTORS ? "dyson_complete" : "dyson_incomplete"), 167, 154,
                 complete == DysonArray.SECTORS ? CYAN : AMBER, false);
-        g.text(font, value("dyson_progress", complete, DysonArray.SECTORS), 14, 171, TEXT, false);
+        g.text(font, value("dyson_calibration_progress", complete, DysonArray.SECTORS), 14, 171, TEXT, false);
+        g.text(font, label("dyson_calibration_label"), 166, 163, TEXT, false);
+        g.text(font, label(menu.canCalibrateDyson() ? "dyson_calibration_ready" : "dyson_calibration_hint"), 162, 192, AMBER, false);
         g.text(font, value("dyson_generation", menu.solarRate()), 14, 208, CYAN, false);
         int capacity = menu.receiverCapacity();
         g.text(font, capacity < 0 ? label("dyson_receiver_unloaded") : value("dyson_receiver", capacity), 163, 208, TEXT, false);

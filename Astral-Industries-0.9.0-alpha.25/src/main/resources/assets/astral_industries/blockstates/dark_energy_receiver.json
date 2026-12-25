@@ -1,10 +1,1 @@
-{
-  "variants": {
-    "lit=false": {
-      "model": "astral_industries:block/dark_energy_receiver"
-    },
-    "lit=true": {
-      "model": "astral_industries:block/dark_energy_receiver_on"
-    }
-  }
-}
+{"multipart":[{"apply":{"model":"astral_industries:block/dark_energy_receiver"}},{"when":{"process_pose":"1"},"apply":{"model":"astral_industries:block/dark_energy_receiver_work_1"}},{"when":{"process_pose":"2"},"apply":{"model":"astral_industries:block/dark_energy_receiver_work_2"}},{"when":{"process_pose":"3"},"apply":{"model":"astral_industries:block/dark_energy_receiver_work_3"}},{"when":{"process_pose":"4"},"apply":{"model":"astral_industries:block/dark_energy_receiver_work_4"}},{"when":{"process_pose":"5"},"apply":{"model":"astral_industries:block/dark_energy_receiver_work_5"}},{"when":{"process_pose":"6"},"apply":{"model":"astral_industries:block/dark_energy_receiver_work_6"}},{"when":{"process_pose":"7"},"apply":{"model":"astral_industries:block/dark_energy_receiver_work_7"}},{"when":{"process_pose":"8"},"apply":{"model":"astral_industries:block/dark_energy_receiver_work_8"}},{"when":{"process_pose":"9"},"apply":{"model":"astral_industries:block/dark_energy_receiver_work_9"}},{"when":{"process_pose":"10"},"apply":{"model":"astral_industries:block/dark_energy_receiver_work_10"}},{"when":{"process_pose":"11"},"apply":{"model":"astral_industries:block/dark_energy_receiver_work_11"}}]}

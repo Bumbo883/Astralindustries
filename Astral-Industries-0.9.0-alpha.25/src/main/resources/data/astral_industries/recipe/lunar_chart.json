@@ -2,13 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PPP",
+    "NPP",
     "PCP",
     "PPP"
   ],
   "key": {
     "P": "minecraft:paper",
-    "C": "minecraft:compass"
+    "C": "minecraft:compass",
+    "N": "astral_industries:navigation_data_moon"
   },
   "result": {
     "id": "astral_industries:lunar_chart",

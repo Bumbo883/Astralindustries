@@ -17,6 +17,8 @@ import net.minecraft.world.item.ItemStack;
 public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
     public static final int RECORD_BASE = 100;
     public static final int UNLOCK_BASE = 200;
+    public static final int EXPORT_BASE = 300;
+    public static final int UPGRADE = 400;
     public static final int RADIO_ARRAY_COST = 3;
     public static final int DEEP_FIELD_COST = 6;
     /** Deterministic on client and server (catalog map order is not). */
@@ -26,7 +28,7 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
     private final Player owner;
     private final RadioObservatoryEntity observatory;
     private final net.minecraft.world.inventory.ContainerLevelAccess access;
-    private final SimpleContainerData data = new SimpleContainerData(3);
+    private final SimpleContainerData data = new SimpleContainerData(8);
 
     public CelestialDiscoveryMenu(int id, Inventory inventory) {
         this(id, inventory, null);
@@ -44,6 +46,10 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
 
     public boolean discovered(int index) { return (data.get(0) & (1 << index)) != 0; }
     public int stellarData() { return data.get(1); }
+    public int observatoryTier() { return data.get(3); }
+    public boolean canUpgrade() { return data.get(4) != 0; }
+    public boolean prerequisiteVisited(int tier) { return (data.get(5) & (1 << tier)) != 0; }
+    public int storedEnergy() { return (data.get(7) << 16) | (data.get(6) & 0xffff); }
     public boolean hasUnlock(int slot) { return (data.get(2) & (1 << slot)) != 0; }
 
     private void refresh(ServerLevel level) {
@@ -60,18 +66,92 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
         if (research.hasUnlock(owner.getUUID(), CelestialResearchData.RADIO_ARRAY)) unlockMask |= 1;
         if (research.hasUnlock(owner.getUUID(), CelestialResearchData.DEEP_FIELD)) unlockMask |= 2;
         data.set(2, unlockMask);
+        int tier = observatory == null ? 0 : observatory.tier();
+        data.set(3, tier);
+        data.set(4, tier > 0 && tier < 6 && hasUpgradeMaterials(tier + 1) && ObservatoryProgression.visitedPrerequisite(owner, tier + 1) ? 1 : 0);
+        int visited = 0;
+        for (int i = 1; i <= 6; i++) if (ObservatoryProgression.visitedPrerequisite(owner, i)) visited |= 1 << i;
+        data.set(5, visited);
+        int energy = observatory == null ? 0 : observatory.storedEnergy();
+        data.set(6, energy & 0xffff);
+        data.set(7, energy >>> 16);
     }
 
     @Override public boolean stillValid(Player player) {
-        return observatory == null ? player == owner
-                : stillValid(access, player, observatory.getBlockState().getBlock());
+        return player == owner && (observatory == null ? true
+                : stillValid(access, player, observatory.getBlockState().getBlock()) && access.evaluate((level, pos) -> level.getBlockEntity(pos) == observatory, false));
+    }
+
+    @Override public void broadcastChanges() {
+        if (owner.level() instanceof ServerLevel level) refresh(level);
+        super.broadcastChanges();
+    }
+
+    private boolean reject(String key, Object... args) {
+        owner.sendOverlayMessage(Component.translatable("message.astral_industries." + key, args));
+        return false;
+    }
+
+    private int count(net.minecraft.world.item.Item item) {
+        return owner.getInventory().getNonEquipmentItems().stream().filter(stack -> stack.is(item)).mapToInt(ItemStack::getCount).sum();
+    }
+
+    private void consume(net.minecraft.world.item.Item item, int count) {
+        for (ItemStack stack : owner.getInventory().getNonEquipmentItems()) {
+            if (count <= 0) break;
+            if (!stack.is(item)) continue;
+            int used = Math.min(stack.getCount(), count);
+            stack.shrink(used);
+            count -= used;
+        }
+    }
+
+    private boolean hasUpgradeMaterials(int tier) {
+        return count(ObservatoryProgression.upgradeMaterial(tier)) >= 2 && count(AstralContent.ADVANCED_CIRCUIT.get()) >= 1;
+    }
+
+    private boolean upgrade(ServerLevel level) {
+        if (observatory == null || observatory.tier() >= 6) return false;
+        int next = observatory.tier() + 1;
+        if (!ObservatoryProgression.visitedPrerequisite(owner, next)) return reject("observatory_visit_required");
+        if (!hasUpgradeMaterials(next)) return reject("observatory_upgrade_materials");
+        if (!level.setBlockAndUpdate(observatory.getBlockPos(), observatory.getBlockState().setValue(RadioObservatoryBlock.TIER, next))) return false;
+        consume(ObservatoryProgression.upgradeMaterial(next), 2);
+        consume(AstralContent.ADVANCED_CIRCUIT.get(), 1);
+        owner.getInventory().setChanged();
+        refresh(level);
+        return true;
+    }
+
+    private boolean export(ServerLevel level, int index) {
+        if (observatory == null) return reject("observatory_required");
+        var body = BODIES.get(index);
+        int tier = ObservatoryProgression.routeTier(body.id());
+        if (tier == 0) return false;
+        if (tier > observatory.tier()) return reject("observatory_tier_required", tier);
+        if (!ObservatoryProgression.visitedPrerequisite(owner, tier)) return reject("observatory_visit_required");
+        var output = new ItemStack(ObservatoryProgression.navigationData(tier));
+        var slots = owner.getInventory().getNonEquipmentItems();
+        if (slots.stream().noneMatch(stack -> stack.isEmpty() || ItemStack.isSameItemSameComponents(stack, output) && stack.getCount() < stack.getMaxStackSize()))
+            return reject("planetary_inventory_full");
+        int cost = (observatory instanceof OrbitalObservatoryEntity ? OrbitalObservatoryEntity.SCAN_COST_FE : RadioObservatoryEntity.SCAN_COST_FE) * tier;
+        if (CelestialResearchData.get(level).hasUnlock(owner.getUUID(), CelestialResearchData.RADIO_ARRAY)) cost /= 2;
+        if (!observatory.trySpendForScan(cost)) return reject("celestial_insufficient_energy");
+        owner.getInventory().add(output);
+        owner.getInventory().setChanged();
+        CelestialDiscoveryData.get(level).record(owner.getUUID(), body.id());
+        owner.sendOverlayMessage(Component.translatable("message.astral_industries.observatory_data_ready"));
+        refresh(level);
+        return true;
     }
 
     @Override public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
 
     @Override public boolean clickMenuButton(Player player, int button) {
-        if (player != owner || !(owner.level() instanceof ServerLevel level)) return false;
-        if (button >= UNLOCK_BASE) {
+        if (!stillValid(player) || !(owner.level() instanceof ServerLevel level)) return false;
+        if (button == UPGRADE) return upgrade(level);
+        if (button >= EXPORT_BASE && button < EXPORT_BASE + BODIES.size()) return export(level, button - EXPORT_BASE);
+        if (button >= UNLOCK_BASE && button < UNLOCK_BASE + 2) {
             String unlockId = switch (button - UNLOCK_BASE) {
                 case 0 -> CelestialResearchData.RADIO_ARRAY;
                 case 1 -> CelestialResearchData.DEEP_FIELD;
@@ -111,6 +191,8 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
         }
         var research = CelestialResearchData.get(level);
         if (observatory != null) {
+            int route = ObservatoryProgression.routeTier(body.id());
+            if (route > observatory.tier()) return reject("observatory_tier_required", route);
             // Observatory mode (AS-08): signal scan needs FE, no horizon requirement.
             boolean arrayDiscount = research.hasUnlock(owner.getUUID(), CelestialResearchData.RADIO_ARRAY);
             int scanCost = observatory instanceof OrbitalObservatoryEntity

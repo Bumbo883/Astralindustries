@@ -1,10 +1,1 @@
-{
-  "variants": {
-    "lit=false": {
-      "model": "astral_industries:block/orbital_receiver"
-    },
-    "lit=true": {
-      "model": "astral_industries:block/orbital_receiver_on"
-    }
-  }
-}
+{"multipart":[{"apply":{"model":"astral_industries:block/orbital_receiver"}},{"when":{"collecting":"true"},"apply":{"model":"astral_industries:block/orbital_receiver_collecting"}},{"when":{"buffer_level":"1"},"apply":{"model":"astral_industries:block/orbital_receiver_buffer_1"}},{"when":{"buffer_level":"2"},"apply":{"model":"astral_industries:block/orbital_receiver_buffer_2"}},{"when":{"buffer_level":"3"},"apply":{"model":"astral_industries:block/orbital_receiver_buffer_3"}},{"when":{"buffer_level":"4"},"apply":{"model":"astral_industries:block/orbital_receiver_buffer_4"}},{"when":{"buffer_level":"5"},"apply":{"model":"astral_industries:block/orbital_receiver_buffer_5"}},{"when":{"buffer_level":"6"},"apply":{"model":"astral_industries:block/orbital_receiver_buffer_6"}},{"when":{"buffer_level":"7"},"apply":{"model":"astral_industries:block/orbital_receiver_buffer_7"}},{"when":{"buffer_level":"8"},"apply":{"model":"astral_industries:block/orbital_receiver_buffer_8"}}]}

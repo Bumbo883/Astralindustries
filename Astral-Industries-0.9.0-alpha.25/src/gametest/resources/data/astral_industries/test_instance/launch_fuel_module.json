@@ -2,7 +2,7 @@
   "type": "minecraft:function",
   "environment": "minecraft:default",
   "function": "astral_industries:launch_fuel_module",
-  "max_ticks": 60,
+  "max_ticks": 450,
   "required": true,
   "structure": "minecraft:empty",
   "padding": 20

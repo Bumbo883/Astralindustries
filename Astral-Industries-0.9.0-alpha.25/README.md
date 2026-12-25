@@ -1,3 +1,7 @@
+# Astral Industries 0.9.0-alpha.35 - Engines of Discovery
+
+Industrial visuals and individual machine interfaces, gradual rocket fueling, astronomical research, remote mining and megastructure progression. See the [full release notes](../docs/release/alpha.35/RELEASE_NOTES.md).
+
 # Astral Industries 0.9.0-alpha.34 - Echoes of Ice — Christmas Edition
 
 ## Echoes of Ice — Triton and planetary fauna

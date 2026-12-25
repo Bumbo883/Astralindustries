@@ -34,6 +34,8 @@ public final class DysonArrayGameTest {
         var batchArray = new DysonArray();
         helper.assertTrue(batchArray.dispatch(3, DysonArray.Part.COLLECTOR, 2, 0), "Batch of 2 collectors must fit an empty sector");
         helper.assertFalse(batchArray.dispatch(3, DysonArray.Part.SEGMENT, 1, 0), "Batch must reserve its sector while in transit");
+        helper.assertValueEqual(batchArray.readiness(4, DysonArray.Part.COLLECTOR, 3, 0), DysonArray.Readiness.FULL,
+                "Preview must reject oversized batches before launch");
         helper.assertFalse(batchArray.dispatch(4, DysonArray.Part.COLLECTOR, 3, 0), "Batch over sector capacity must be rejected");
         batchArray.deliver(DysonArray.Part.COLLECTOR.duration());
         helper.assertValueEqual(batchArray.collectors(3), 2, "Batched delivery must apply its full count");
@@ -78,14 +80,38 @@ public final class DysonArrayGameTest {
         }
         helper.assertFalse(array.dispatch(0, DysonArray.Part.SEGMENT, start), "Completed sector accepted duplicates");
         helper.assertValueEqual(restore(array).completedSectors(), DysonArray.SECTORS, "Full sphere must persist");
-        helper.assertValueEqual(array.generation(0), 192, "Sphere generation and completion bonus");
+        helper.assertValueEqual(array.generation(0), 96, "Uncalibrated sectors only generate collector output");
+        helper.assertValueEqual(restore(array).calibratedSectors(), 0, "New sectors must remain uncalibrated on reload");
+        var legacy = DysonArray.CODEC.encodeStart(JsonOps.INSTANCE, array).getOrThrow().getAsJsonObject();
+        for (var sector : legacy.getAsJsonArray("sectors")) {
+            sector.getAsJsonObject().remove("calibrated");
+            sector.getAsJsonObject().remove("calibration_ready_at");
+        }
+        var migrated = DysonArray.CODEC.parse(JsonOps.INSTANCE, legacy).getOrThrow();
+        helper.assertValueEqual(migrated.calibratedSectors(), DysonArray.SECTORS, "Legacy completed sectors must retain their operation");
+        helper.assertValueEqual(migrated.generation(0), 1000, "Legacy full sphere receives new rated power");
+        helper.assertTrue(array.startCalibration(0, start), "First complete sector should calibrate");
+        helper.assertFalse(array.startCalibration(0, start), "Calibration cannot be started twice");
+        var pending = restore(array);
+        pending.deliver(start + DysonArray.CALIBRATION_TICKS - 1);
+        helper.assertValueEqual(pending.calibratedSectors(), 0, "Calibration completed early after reload");
+        pending.deliver(start + DysonArray.CALIBRATION_TICKS);
+        helper.assertValueEqual(pending.calibratedSectors(), 1, "Calibration deadline survives reload");
+        helper.assertValueEqual(pending.generation(0), 240, "One calibrated sector unlocks rated output");
+        array.deliver(start + DysonArray.CALIBRATION_TICKS);
+        start += DysonArray.CALIBRATION_TICKS;
+        for (int sector = 1; sector < DysonArray.SECTORS; sector++) helper.assertTrue(array.startCalibration(sector, start), "Complete sector calibration");
+        array.deliver(start + DysonArray.CALIBRATION_TICKS);
+        helper.assertFalse(array.startCalibration(0, start + DysonArray.CALIBRATION_TICKS), "Calibrated sector cannot repeat");
+        helper.assertValueEqual(restore(array).calibratedSectors(), DysonArray.SECTORS, "Calibrated sphere must persist");
+        helper.assertValueEqual(array.generation(0), 1000, "Full sphere rated power");
 
         // A06: receivers share one authoritative per-tick budget instead of multiplying output.
         long budgetTick = start + 10_000;
-        helper.assertValueEqual(array.drawSolar(budgetTick, 0, 256), 192, "First receiver takes the whole sphere output");
+        helper.assertValueEqual(array.drawSolar(budgetTick, 0, 1000), 1000, "First receiver takes the whole sphere output");
         helper.assertValueEqual(array.drawSolar(budgetTick, 0, 256), 0, "Second receiver must not duplicate the same tick");
         helper.assertValueEqual(array.drawSolar(budgetTick + 1, 0, 100), 100, "Next tick allows a fresh draw");
-        helper.assertValueEqual(array.drawSolar(budgetTick + 1, 0, 500), 92, "Remaining budget is capped by the sphere output");
+        helper.assertValueEqual(array.drawSolar(budgetTick + 1, 0, 1000), 900, "Remaining budget is capped by the sphere output");
 
         var port = OrbitalStation.SOLAR_RECEIVER;
         var oldPort = level.getBlockState(port);
@@ -93,7 +119,7 @@ public final class DysonArrayGameTest {
         level.setBlock(port, Machines.ORBITAL_RECEIVER.get().defaultBlockState(), Block.UPDATE_ALL);
         helper.assertValueEqual(DysonArray.receiverCapacityAtStation(level), 64, "Standard receiver cap");
         level.setBlock(port, Machines.DYSON_RECEIVER.get().defaultBlockState(), Block.UPDATE_ALL);
-        helper.assertValueEqual(DysonArray.receiverCapacityAtStation(level), 256, "Advanced receiver cap");
+        helper.assertValueEqual(DysonArray.receiverCapacityAtStation(level), 1000, "Advanced receiver cap");
         level.setBlock(port.above(), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
         helper.assertValueEqual(DysonArray.receiverCapacityAtStation(level), 0, "Obstruction must cut the link");
         level.setBlock(port.above(), oldAbove, Block.UPDATE_ALL);

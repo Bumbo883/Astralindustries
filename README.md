@@ -2,7 +2,7 @@
 
 Mod de progressão industrial e exploração espacial para Minecraft 26.1.2 com NeoForge.
 
-The active version is [Alpha 34 - Echoes of Ice](Astral-Industries-0.9.0-alpha.25/README.md). Triton and eleven planetary creatures have been revitalized, with Sodium compatibility verified. See the [pre-releases and JARs](https://github.com/Bumbo883/Astralindustries/releases) and [changelog](CHANGELOG.md).
+The active version is [Alpha 35 - Engines of Discovery](Astral-Industries-0.9.0-alpha.25/README.md). Industrial machinery, interfaces, remote exploration, rocket refueling and scientific progression have been revitalized. See the [pre-releases and JARs](https://github.com/Bumbo883/Astralindustries/releases) and [changelog](CHANGELOG.md).
 
 Para compilar e rodar os GameTests no Windows, use Java 25 e execute `.\scripts\validate.ps1` na raiz.
 

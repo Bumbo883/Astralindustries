@@ -129,7 +129,7 @@ public final class MachineEntity extends BlockEntity {
     private boolean habitatPressurized;
     private SynthesisLink synthesisLink = SynthesisLink.STATION_REQUIRED;
     private DarkEnergyLink darkEnergyLink = DarkEnergyLink.STATION_REQUIRED;
-    private int darkEnergyPairs;
+    private int darkEnergyPairs, darkEnergyWorkRate;
 
     public MachineEntity(BlockPos pos, BlockState state) {
         super(Machines.ENTITY.get(), pos, state);
@@ -205,6 +205,7 @@ public final class MachineEntity extends BlockEntity {
 
     DarkEnergyLink darkEnergyLink() { return darkEnergyLink; }
     int darkEnergyPairs() { return darkEnergyPairs; }
+    int darkEnergyWorkRate() { return darkEnergyWorkRate; }
     SynthesisLink synthesisLink() { return synthesisLink; }
     public EnergyHandler energy() { return energy; }
     int stored() { return energy.getAmountAsInt(); }
@@ -241,14 +242,14 @@ public final class MachineEntity extends BlockEntity {
     public void tick() {
         if (!(getLevel() instanceof ServerLevel world)) return;
         int stored = stored();
-        boolean active = false;
+        boolean active = false; boolean burning=false; boolean collecting=false;
         if (kind == Kind.GENERATOR && stored <= kind.capacity() - IndustrialConfig.GENERATOR_FE_PER_TICK.get()) {
             if (burn == 0 && kind.accepts(0, inventory.getItem(0))) {
                 inventory.removeItem(0, 1);
                 burn = IndustrialConfig.GENERATOR_FUEL_TICKS.get();
             }
             if (burn > 0) {
-                active = true;
+                active = true; burning=true;
                 burn--;
                 energy.set(stored + IndustrialConfig.GENERATOR_FE_PER_TICK.get());
                 setChanged();
@@ -263,7 +264,7 @@ public final class MachineEntity extends BlockEntity {
         if (kind == Kind.DARK_ENERGY_RECEIVER) active = tickDarkEnergy(world, stored);
         if (kind == Kind.OXYGENATOR) active = tickOxygenator(world, stored);
         if (kind == Kind.PRESSURE_CONTROLLER) active = tickPressureController(world, stored);
-        if (kind == Kind.ORBITAL_RECEIVER) active = tickOrbitalReceiver(world, stored);
+        if (kind == Kind.ORBITAL_RECEIVER) { collecting=tickOrbitalReceiver(world, stored);active=collecting; }
         if (kind == Kind.ORBITAL_REFINER && FlightSite.at(world) != null && FlightSite.at(world).isStation()) {
             var input = new SingleRecipeInput(inventory.getItem(0));
             var recipe = world.recipeAccess().getRecipeFor(OrbitalRefiningRecipe.TYPE.get(), input, world).orElse(null);
@@ -273,9 +274,43 @@ public final class MachineEntity extends BlockEntity {
             if (distributeEnergy(world)) active = true;
         }
         BlockState state = getBlockState();
-        if (state.getValue(MachineBlock.ACTIVE) != active) {
-            world.setBlock(getBlockPos(), state.setValue(MachineBlock.ACTIVE, active), Block.UPDATE_CLIENTS);
+        BlockState visual = state.setValue(MachineBlock.ACTIVE, active);
+        if (state.hasProperty(AdvancedProcessBlock.PHASE)) {
+            boolean linked = switch(kind) {
+                case ORBITAL_REFINER -> FlightSite.at(world)!=null && FlightSite.at(world).isStation();
+                case ANTIMATTER_SYNTHESIZER -> synthesisLink==SynthesisLink.READY;
+                case DARK_ENERGY_RECEIVER -> darkEnergyLink==DarkEnergyLink.READY;
+                default -> false;
+            };
+            int pose = !linked && !inventory.getItem(0).isEmpty()?11:
+                       progress>0?(active?Math.min(8,1+(int)((long)progress*8/Math.max(1,kind.workTicks()))):9):
+                       !inventory.getItem(kind.inputSlots).isEmpty()?10:0;
+            visual=visual.setValue(AdvancedProcessBlock.PHASE,pose);
         }
+        if (kind == Kind.ORBITAL_RECEIVER && state.hasProperty(ReceiverBlock.COLLECTING)) visual=visual.setValue(ReceiverBlock.COLLECTING,collecting).setValue(ReceiverBlock.LEVEL,BatteryBlock.gauge(energy.getAmountAsLong(),energy.getCapacityAsLong()));
+        if (state.hasProperty(LifeSupportBlock.PHASE)) {
+            if (kind == Kind.OXYGENATOR) visual=visual.setValue(LifeSupportBlock.PHASE,progress>0?(active?1:2):!inventory.getItem(kind.inputSlots).isEmpty()?3:0);
+            if (kind == Kind.PRESSURE_CONTROLLER) visual=visual.setValue(LifeSupportBlock.PHASE,habitatPressurized?3:habitatSealed?2:stored()>0?1:0);
+        }
+        if (kind.storesEnergyForDistribution() && state.hasProperty(BatteryBlock.LEVEL)) visual=visual.setValue(BatteryBlock.LEVEL,BatteryBlock.gauge(energy.getAmountAsLong(),energy.getCapacityAsLong()));
+        if (kind == Kind.PRESS && state.hasProperty(PressBlock.PHASE)) {
+            // Server-derived pose; no visual-only inventory or energy mutations.
+            int phase = progress > 0 ? Math.min(11, 1 + (int)((long) progress * 11 / Math.max(1, kind.workTicks())))
+                    : inventory.getItem(kind.inputSlots).isEmpty() ? 0 : 12;
+            visual = visual.setValue(PressBlock.PHASE, phase);
+        }
+        if (kind == Kind.GENERATOR && state.hasProperty(GeneratorBlock.BURNING)) visual=visual.setValue(GeneratorBlock.BURNING,burning).setValue(GeneratorBlock.COAL_LOADED,!inventory.getItem(0).isEmpty());
+        if (kind == Kind.AEROSPACE_FORGE && state.hasProperty(ForgeBlock.PHASE)) visual=visual.setValue(ForgeBlock.PHASE, progress>0 ? (progress*2<kind.workTicks()?1:2) : inventory.getItem(kind.inputSlots).isEmpty()?0:3);
+        if (kind == Kind.ALLOY_SMELTER && state.hasProperty(SmelterBlock.PHASE)) visual=visual.setValue(SmelterBlock.PHASE, progress>0 ? (progress*2<kind.workTicks()?1:2) : (!inventory.getItem(kind.inputSlots).isEmpty() || fluidTanks.getAmountAsInt(MachineFluidTanks.OUTPUT)>0) ? 3:0);
+        if (kind == Kind.OIL_PUMP && state.hasProperty(PumpBlock.PHASE)) visual=visual.setValue(PumpBlock.PHASE,progress>0 ? Math.min(12,1+(int)((long)progress*12/Math.max(1,kind.workTicks()))):0).setValue(PumpBlock.READY,!inventory.getItem(kind.inputSlots).isEmpty() || fluidTanks.getAmountAsInt(MachineFluidTanks.OUTPUT)>0);
+        if (kind == Kind.OIL_REFINERY && state.hasProperty(RefineryBlock.INPUT_LEVEL)) {
+            int bucket=PropellantFluids.MILLIBUCKETS_PER_BUCKET;
+            int in=Math.min(8,(fluidTanks.getAmountAsInt(MachineFluidTanks.INPUT)+bucket-1)/bucket);
+            int out=Math.min(8,(fluidTanks.getAmountAsInt(MachineFluidTanks.OUTPUT)+bucket-1)/bucket);
+            if(in>0 && fluidTanks.getResource(MachineFluidTanks.INPUT).getFluid()==MethaneFluids.STILL.get()) in+=8;
+            visual=visual.setValue(RefineryBlock.INPUT_LEVEL,in).setValue(RefineryBlock.OUTPUT_LEVEL,out).setValue(RefineryBlock.ITEM_READY,!inventory.getItem(kind.inputSlots).isEmpty());
+        }
+        if (state != visual) world.setBlock(getBlockPos(), visual, Block.UPDATE_CLIENTS);
     }
 
     /**
@@ -290,12 +325,12 @@ public final class MachineEntity extends BlockEntity {
         int budget = Math.min(IndustrialConfig.TRANSFER_FE_PER_TICK.get(), stored());
         if (budget <= 0) return false;
         var receivers = new ArrayList<EnergyHandler>();
-        for (EnergyRoutes.Target target : EnergyRoutes.find(world, getBlockPos())) {
+        var search=EnergyRoutes.find(world,getBlockPos()); var routes=new ArrayList<EnergyRoutes.Target>(); for (EnergyRoutes.Target target : search.targets()) {
             if (kind.storesEnergyForDistribution() && world.getBlockEntity(target.pos()) instanceof MachineEntity other
                     && other.kind.storesEnergyForDistribution()) continue;
             EnergyHandler receiver = world.getCapability(Capabilities.Energy.BLOCK, target.pos(), target.face());
             if (receiver == null || receiver == energy) continue;
-            receivers.add(receiver);
+            receivers.add(receiver); routes.add(target);
         }
         int count = receivers.size();
         if (count == 0) return false;
@@ -311,7 +346,7 @@ public final class MachineEntity extends BlockEntity {
                     int moved = receivers.get(index).insert(offer, tx);
                     if (moved > 0 && energy.extract(moved, tx) == moved) {
                         tx.commit();
-                        budget -= moved;
+                        budget -= moved; search.pulse(world,routes.get(index));
                         movedAny = true;
                         lastServed = index;
                     }
@@ -530,12 +565,12 @@ public final class MachineEntity extends BlockEntity {
         FlightSite site = FlightSite.at(world);
         if (site == null || !site.isStation()) {
             darkEnergyLink = DarkEnergyLink.STATION_REQUIRED;
-            darkEnergyPairs = 0;
+            darkEnergyPairs = 0; darkEnergyWorkRate = 0;
             return false;
         }
         var ring = BlackHoleArray.get(world);
         long now = OrbitalLogistics.clock(world);
-        darkEnergyPairs = ring.isCommissioned(now) ? ring.activePairs() : 0;
+        darkEnergyPairs = ring.isCommissioned(now) ? ring.activePairs() : 0; darkEnergyWorkRate = ring.workRate();
         darkEnergyLink = darkEnergyPairs > 0 ? DarkEnergyLink.READY : DarkEnergyLink.RING_REQUIRED;
         ItemStack cell = inventory.getItem(0);
         if (cell.isEmpty()) return false;
@@ -556,7 +591,7 @@ public final class MachineEntity extends BlockEntity {
         if (FlightSite.at(world) != FlightSite.STATION) return SynthesisLink.STATION_REQUIRED;
         var dyson = DysonArray.get(world);
         dyson.deliver(OrbitalLogistics.clock(world));
-        if (dyson.completedSectors() < DysonArray.SECTORS) return SynthesisLink.SPHERE_REQUIRED;
+        if (dyson.calibratedSectors() < DysonArray.SECTORS) return SynthesisLink.SPHERE_REQUIRED;
         if (DysonArray.receiverCapacity(world) != DysonArray.ADVANCED_CAPACITY) return SynthesisLink.RECEIVER_REQUIRED;
         return SynthesisLink.READY;
     }
@@ -589,7 +624,7 @@ public final class MachineEntity extends BlockEntity {
         int count = output.getCount() + result.getCount();
         if (count > result.getMaxStackSize()
                 || (!output.isEmpty() && !ItemStack.isSameItemSameComponents(output, result))) return false;
-        int work = ring == null ? 1 : ring.claimWork(now, Math.min(stored, kind.workTicks() - progress));
+        int work = ring == null ? 1 : ring.claimWork(now, affordableWork(stored, cost, kind.workTicks() - progress));
         if (work == 0) return false;
         energy.set(stored - cost * work);
         progress += work;
@@ -600,6 +635,10 @@ public final class MachineEntity extends BlockEntity {
         }
         setChanged();
         return true;
+    }
+
+    static int affordableWork(int stored, int cost, int remaining) {
+        return Math.max(0, Math.min(stored / Math.max(1, cost), remaining));
     }
 
     private void selectRecipe(Identifier id) {
@@ -703,3 +742,8 @@ public final class MachineEntity extends BlockEntity {
         }
     }
 }
+
+
+
+
+

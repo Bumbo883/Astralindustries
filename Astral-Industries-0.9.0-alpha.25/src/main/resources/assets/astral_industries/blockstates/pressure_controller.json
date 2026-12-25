@@ -1,1 +1,1 @@
-{"variants":{"lit=false":{"model":"astral_industries:block/pressure_controller"},"lit=true":{"model":"astral_industries:block/pressure_controller_on"}}}
+{"multipart":[{"apply":{"model":"astral_industries:block/pressure_controller"}},{"when":{"support_phase":"1"},"apply":{"model":"astral_industries:block/pressure_controller_phase_1"}},{"when":{"support_phase":"2"},"apply":{"model":"astral_industries:block/pressure_controller_phase_2"}},{"when":{"support_phase":"3"},"apply":{"model":"astral_industries:block/pressure_controller_phase_3"}}]}

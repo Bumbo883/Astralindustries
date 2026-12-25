@@ -1,10 +1,1 @@
-{
-  "variants": {
-    "lit=false": {
-      "model": "astral_industries:block/aerospace_forge"
-    },
-    "lit=true": {
-      "model": "astral_industries:block/aerospace_forge_on"
-    }
-  }
-}
+{"multipart":[{"apply":{"model":"astral_industries:block/forge_rebrand_frame"}},{"when":{"lit":"true"},"apply":{"model":"astral_industries:block/forge_rebrand_heat"}},{"when":{"forge_phase":"1"},"apply":{"model":"astral_industries:block/forge_rebrand_raw"}},{"when":{"forge_phase":"2"},"apply":{"model":"astral_industries:block/forge_rebrand_working"}},{"when":{"forge_phase":"3"},"apply":{"model":"astral_industries:block/forge_rebrand_finished"}}]}

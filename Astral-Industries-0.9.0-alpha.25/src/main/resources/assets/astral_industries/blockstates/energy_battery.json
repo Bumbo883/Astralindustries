@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "astral_industries:block/energy_battery"
-    }
-  }
-}
+{"multipart":[{"apply":{"model":"astral_industries:block/energy_battery"}},{"apply":{"model":"astral_industries:block/energy_battery_gauge_1_1"},"when":{"charge_level":"1"}},{"apply":{"model":"astral_industries:block/energy_battery_gauge_1_2"},"when":{"charge_level":"2"}},{"apply":{"model":"astral_industries:block/energy_battery_gauge_1_3"},"when":{"charge_level":"3"}},{"apply":{"model":"astral_industries:block/energy_battery_gauge_1_4"},"when":{"charge_level":"4"}},{"apply":{"model":"astral_industries:block/energy_battery_gauge_1_5"},"when":{"charge_level":"5"}},{"apply":{"model":"astral_industries:block/energy_battery_gauge_1_6"},"when":{"charge_level":"6"}},{"apply":{"model":"astral_industries:block/energy_battery_gauge_1_7"},"when":{"charge_level":"7"}},{"apply":{"model":"astral_industries:block/energy_battery_gauge_1_8"},"when":{"charge_level":"8"}}]}

@@ -111,11 +111,14 @@ public final class EarthMoonSupplyGameTest {
             helper.assertTrue(player.containerMenu instanceof LaunchFuelMenu, "The liquid can be pumped into the vehicle");
             var fuel = (LaunchFuelMenu) player.containerMenu;
             helper.assertTrue(fuel.clickMenuButton(player, LaunchFuelMenu.TRANSFER_STANDARD), "The T1 must accept the fuel");
+            helper.assertValueEqual(RocketItem.fuelLevel(rocket.getItem()), 0, "A transfer must start without instantly filling the rocket");
+            helper.runAfterDelay(required * LaunchFuelModuleEntity.TRANSFER_INTERVAL + 10, () -> {
             helper.assertValueEqual(RocketItem.fuelLevel(rocket.getItem()), required, "The T1 must carry a return reserve");
             helper.assertValueEqual(reserve.reserveMb(false), 0, "The fuel transferred exactly once");
             player.closeContainer();
             rocket.discard();
             helper.succeed();
+            });
         });
     }
 }

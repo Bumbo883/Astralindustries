@@ -2,14 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PPP",
+    "NPP",
     "PXP",
     "PCP"
   ],
   "key": {
     "P": "minecraft:paper",
     "X": "astral_industries:europa_salts",
-    "C": "minecraft:compass"
+    "C": "minecraft:compass",
+    "N": "astral_industries:navigation_data_titan"
   },
   "result": {
     "id": "astral_industries:titan_chart"

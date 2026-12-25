@@ -1,1 +1,1 @@
-{"variants":{"lit=false":{"model":"astral_industries:block/oxygenator"},"lit=true":{"model":"astral_industries:block/oxygenator_on"}}}
+{"multipart":[{"apply":{"model":"astral_industries:block/oxygenator"}},{"when":{"support_phase":"1"},"apply":{"model":"astral_industries:block/oxygenator_phase_1"}},{"when":{"support_phase":"2"},"apply":{"model":"astral_industries:block/oxygenator_phase_2"}},{"when":{"support_phase":"3"},"apply":{"model":"astral_industries:block/oxygenator_phase_3"}}]}

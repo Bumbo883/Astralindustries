@@ -313,15 +313,14 @@ public final class BoardableRocketEntity extends ItemEntity {
                 && cargoMission() != null && cargoStatus(level, owner) == Status.READY;
     }
 
-    /** Removes the batched extras (bay holds the first) after a successful dispatch. */
-    private void consumeStockForBatch(int batch) {
-        ItemStack bay = cargo.getItem(0);
-        int needed = Math.max(0, batch - 1);
-        while (needed > 0 && !routeStock.isEmpty()
-                && ItemStack.isSameItemSameComponents(routeStock.get(0), bay)) {
-            routeStock.remove(0);
-            needed--;
+    /** Validate the exact queued prefix before dispatch mutates the bay. */
+    private boolean hasStockForBatch(ItemStack bay, int batch) {
+        int extras = batch - 1;
+        if (bay.isEmpty() || extras < 0 || extras > routeStock.size()) return false;
+        for (int i = 0; i < extras; i++) {
+            if (!ItemStack.isSameItemSameComponents(routeStock.get(i), bay)) return false;
         }
+        return true;
     }
 
     public int routeStockCount() { return routeStock.size(); }
@@ -432,12 +431,14 @@ public final class BoardableRocketEntity extends ItemEntity {
             int batch = projectedBatchCount(level);
             CargoMission mission = CargoMission.ofBatch(cargo.getItem(0), cargoTarget, solarSector, blackHoleOrbit, batch);
             ItemStack rocket = getItem().copy();
-            if (mission == null || checkCargo(level, owner, cargoDeparture) != Status.READY
+            if (mission == null || !hasStockForBatch(cargo.getItem(0), batch)
+                    || checkCargo(level, owner, cargoDeparture) != Status.READY
                     || !CargoMission.dispatch(level, owner, rocket, cargo.getItem(0), cargoTarget, mission.sector(), batch)) {
                 abortCargo(level, owner);
                 return;
             }
-            consumeStockForBatch(batch);
+            // Server thread: dispatch consumed the bay; debit the already validated prefix exactly.
+            routeStock.subList(0, batch - 1).clear();
             setItem(rocket);
             cargo.setItem(0, ItemStack.EMPTY);
             cargoReturning = true;

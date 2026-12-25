@@ -31,6 +31,15 @@ public final class FluidTankEntity extends BlockEntity {
     }
 
     public int capacity() { return capacity; }
+    // Read committed contents only; the gauge cannot change storage or transfer.
+    void refreshVisual(){
+        if(level==null||level.isClientSide()||!getBlockState().hasProperty(FluidTankBlock.LEVEL))return;
+        int amount=contents.getAmountAsInt(0);
+        var state=getBlockState();
+        var next=state.setValue(FluidTankBlock.LEVEL,BatteryBlock.gauge(amount,capacity))
+                      .setValue(FluidTankBlock.FLUID,amount<=0?0:ConduitVisual.fluidType(contents.getResource(0)));
+        if(next!=state)level.setBlock(getBlockPos(),next,net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+    }
 
     public FluidStacksResourceHandler contents() {
         return contents;
@@ -77,3 +86,4 @@ public final class FluidTankEntity extends BlockEntity {
         contents.set(0, FluidResource.of(fluid), Math.min(fluid.getAmount(), capacity));
     }
 }
+

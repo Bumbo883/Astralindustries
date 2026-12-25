@@ -55,7 +55,8 @@ public enum RocketAssemblyRecipe {
             case 4 -> switch (this) {
                 case T1 -> ItemStack.EMPTY;
                 case CARGO -> new ItemStack(AstralContent.STRUCTURAL_ALLOY_PLATE.get(), 2);
-                case T2, T3, T4, T6 -> new ItemStack(AstralContent.ILMENITE_ALLOY_PLATE.get(), 2);
+                case T2 -> new ItemStack(AstralContent.ILMENITE_ALLOY_PLATE.get(), 4);
+                case T3, T4, T6 -> new ItemStack(AstralContent.ILMENITE_ALLOY_PLATE.get(), 2);
                 case T5 -> new ItemStack(AstralContent.ILMENITE_ALLOY_PLATE.get());
                 case INTERSTELLAR_CARGO -> new ItemStack(AstralContent.STRUCTURAL_ALLOY_PLATE.get(), 2);
             };
@@ -67,7 +68,8 @@ public enum RocketAssemblyRecipe {
                 case T5, T6 -> new ItemStack(Machines.PRESSURE_CONTROLLER.get());
             };
             case 6 -> switch (this) {
-                case T1, T2, T3, T4 -> ItemStack.EMPTY;
+                case T1, T3, T4 -> ItemStack.EMPTY;
+                case T2 -> new ItemStack(AstralContent.LUNAR_ALLOY_PLATE.get(), 4);
                 case CARGO -> new ItemStack(AstralContent.INDUSTRIAL_FRAME.get(), 2);
                 case T5, T6 -> new ItemStack(AstralContent.REFINED_TITAN_COMPOUND.get());
                 case INTERSTELLAR_CARGO -> new ItemStack(AstralContent.PROXIMA_STABILIZATION_COMPONENT.get(), 2);
@@ -85,9 +87,9 @@ public enum RocketAssemblyRecipe {
             case 2 -> new ItemStack(AstralContent.ROCKET_ENGINE.get());
             case 3 -> new ItemStack(AstralContent.ROCKET_TAIL.get());
             case 4 -> new ItemStack(AstralContent.NAVIGATION_CORE.get());
-            case 5 -> new ItemStack(AstralContent.STRUCTURAL_ALLOY_PLATE.get(), 6);
-            case 6 -> new ItemStack(AstralContent.ROCKET_TANK.get(), 2);
-            case 7 -> new ItemStack(AstralContent.INDUSTRIAL_FRAME.get(), 2);
+            case 5 -> new ItemStack(AstralContent.STRUCTURAL_ALLOY_PLATE.get(), 2);
+            case 6 -> new ItemStack(AstralContent.ROCKET_TANK.get());
+            case 7 -> new ItemStack(AstralContent.INDUSTRIAL_FRAME.get());
             default -> throw new IndexOutOfBoundsException(slot);
         };
     }

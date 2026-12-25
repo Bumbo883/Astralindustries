@@ -1,10 +1,1 @@
-{
-  "variants": {
-    "lit=false": {
-      "model": "astral_industries:block/alloy_smelter"
-    },
-    "lit=true": {
-      "model": "astral_industries:block/alloy_smelter_on"
-    }
-  }
-}
+{"multipart":[{"apply":{"model":"astral_industries:block/smelter_rebrand_frame"}},{"when":{"lit":"false"},"apply":{"model":"astral_industries:block/smelter_rebrand_cold"}},{"when":{"lit":"true"},"apply":{"model":"astral_industries:block/smelter_rebrand_hot"}},{"when":{"smelter_phase":"1"},"apply":{"model":"astral_industries:block/smelter_rebrand_stage1"}},{"when":{"smelter_phase":"2"},"apply":{"model":"astral_industries:block/smelter_rebrand_stage2"}},{"when":{"smelter_phase":"3"},"apply":{"model":"astral_industries:block/smelter_rebrand_stage3"}}]}

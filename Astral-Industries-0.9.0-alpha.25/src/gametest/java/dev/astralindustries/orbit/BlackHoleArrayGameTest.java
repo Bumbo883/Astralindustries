@@ -56,7 +56,7 @@ public final class BlackHoleArrayGameTest {
         long now = Part.COLLECTOR.duration();
         helper.assertTrue(ring.dispatch(0, Part.STABILIZER, now), "One delivered collector should accept one stabilizer");
         now += Part.STABILIZER.duration();
-        helper.assertFalse(ring.commission(now - 1), "Ring commissioned before the first pair was delivered");
+        helper.assertFalse(ring.commission(0, now - 1), "Ring commissioned before the first pair was delivered");
         helper.assertValueEqual(ring.claimWork(now, 2), 0, "An uncommissioned ring supplied work");
         helper.assertValueEqual(ring.pairedCount(), 1, "The delivered first pair should be ready to commission");
         helper.assertValueEqual(ring.remainingCollectors(), BlackHoleArray.MAX_PAIRS - 1, "Projection lost a delivered collector");
@@ -66,9 +66,9 @@ public final class BlackHoleArrayGameTest {
                 "Remaining fuel projection");
         helper.assertFalse(ring.awaitingCollectors(), "A complete pair must not report the collector bottleneck");
         helper.assertValueEqual(ring.activePairs(), 0, "Uncommissioned pairs should be inactive");
-        helper.assertTrue(ring.commission(now), "The first pair should suffice to commission");
+        helper.assertTrue(ring.commission(0, now), "The first pair should suffice to commission");
         helper.assertTrue(roundTrip(ring).isCommissioned(now), "Commissioning did not survive serialization");
-        helper.assertFalse(ring.commission(now), "Commissioning must be idempotent");
+        helper.assertFalse(ring.commission(0, now), "Commissioning must be idempotent");
         helper.assertValueEqual(ring.claimWork(now, 0), 0, "Requesting no work must leave capacity available");
         helper.assertValueEqual(ring.claimWork(now, 2), 1, "One active pair should supply one unit in a tick");
         helper.assertValueEqual(ring.claimWork(now, 2), 0, "A second consumer exceeded the shared capacity");
@@ -87,7 +87,18 @@ public final class BlackHoleArrayGameTest {
                 helper.assertTrue(ring.dispatch(orbit, Part.STABILIZER, now), "Matching stabilizer rejected");
             }
             now += Part.STABILIZER.duration();
-            if (pair == 0) helper.assertTrue(ring.commission(now), "Early commissioning failed");
+            for (int orbit = 0; orbit < BlackHoleArray.ORBITS; orbit++) {
+                if (pair + 1 < BlackHoleArray.requiredPairs(orbit)) {
+                    helper.assertFalse(ring.commission(orbit, now), "Orbit commissioned below its pair threshold");
+                } else if (pair + 1 == BlackHoleArray.requiredPairs(orbit)) {
+                    helper.assertTrue(ring.commission(orbit, now), "Independent orbit commissioning failed");
+                    helper.assertFalse(ring.commission(orbit, now), "Orbit commissioning was not idempotent");
+                }
+            }
+            if (pair == 0) {
+                helper.assertValueEqual(ring.activePairs(), 1, "Only the first orbit should supply work");
+                helper.assertValueEqual(ring.pairedCount(), 5, "Uncommissioned installed pairs must remain intact");
+            }
         }
         for (int orbit = 0; orbit < BlackHoleArray.ORBITS; orbit++) {
             helper.assertValueEqual(ring.collectors(orbit), 10, "Each orbit should have ten delivered collectors");
@@ -97,8 +108,9 @@ public final class BlackHoleArrayGameTest {
         }
         ring = roundTrip(ring);
         helper.assertValueEqual(ring.activePairs(), 50, "Five full orbits should have fifty active pairs");
+        helper.assertValueEqual(ring.workRate(), 75, "Full orbit completion bonus must reward every commissioned orbit");
         helper.assertValueEqual(ring.claimWork(now, 12), 12, "Claim should respect the consumer's limit");
-        helper.assertValueEqual(ring.claimWork(now, 50), 38, "Second claim should receive the shared remainder");
+        helper.assertValueEqual(ring.claimWork(now, 100), 63, "Second claim should receive the shared remainder");
         helper.assertValueEqual(ring.claimWork(now, 1), 0, "Full capacity should still be shared");
     }
 
@@ -119,13 +131,14 @@ public final class BlackHoleArrayGameTest {
         }
         ring = roundTrip(ring);
         helper.assertValueEqual(ring.pending(4), Part.COLLECTOR, "The earlier fifth-orbit shipment should be first");
-        helper.assertTrue(ring.commission(1_020), "Migrated complete pair could not commission");
+        helper.assertFalse(ring.commission(4, 1_020), "Uncommissioned legacy orbit must meet the new threshold");
         helper.assertValueEqual(ring.collectors(4), 4, "Merged orbit lost collectors");
         helper.assertValueEqual(ring.pending(4), Part.STABILIZER, "Second legacy shipment lost after first arrived");
         helper.assertValueEqual(ring.remainingSeconds(4, 1_020), 19, "Legacy arrival time changed");
-        helper.assertValueEqual(ring.claimWork(1_399, 10), 1, "Legacy pending pair supplied capacity before arrival");
-        helper.assertValueEqual(ring.claimWork(1_400, 10), 2, "Legacy pending pair did not expand capacity on arrival");
+        helper.assertValueEqual(ring.claimWork(1_399, 10), 0, "Legacy pending pair supplied capacity before arrival");
+        helper.assertValueEqual(ring.claimWork(1_400, 10), 0, "Uncommissioned legacy pair must remain inactive after arrival");
         helper.assertValueEqual(ring.pendingCount(4), 0, "Delivered legacy shipment remained pending");
+        helper.assertValueEqual(ring.stabilizers(4), 2, "Legacy migration lost completed pairs");
         helper.assertValueEqual(BlackHoleArray.orbitFromLegacySector(5), 4, "Old destination six no longer points to migrated cargo");
 
         ListTag commissionedSectors = new ListTag();
@@ -136,6 +149,20 @@ public final class BlackHoleArrayGameTest {
         helper.assertTrue(ring.isCommissioned(0), "Old commissioned state was lost");
         helper.assertValueEqual(ring.activePairs(), 12, "Migration lost commissioned legacy pairs");
         helper.assertTrue(ring.dispatch(4, Part.COLLECTOR, 0), "A commissioned legacy ring should still expand");
+
+        // Alpha 34's most recent pair-based format lacked an orbit bitmask.
+        var current = new BlackHoleArray();
+        helper.assertTrue(current.dispatch(3, Part.COLLECTOR, 1, 0), "Legacy pair setup");
+        helper.assertTrue(current.dispatch(3, Part.STABILIZER, 1, Part.COLLECTOR.duration()), "Legacy stabilization setup");
+        long end = Part.COLLECTOR.duration() + Part.STABILIZER.duration();
+        current.isCommissioned(end);
+        var legacyPairs = (CompoundTag) BlackHoleArray.CODEC.encodeStart(NbtOps.INSTANCE, current).getOrThrow();
+        legacyPairs.remove("commissioned_orbits");
+        legacyPairs.putBoolean("commissioned", true);
+        var migrated = BlackHoleArray.CODEC.parse(NbtOps.INSTANCE, legacyPairs).getOrThrow();
+        helper.assertValueEqual(migrated.activePairs(), 1, "Old active pair must remain active despite new threshold");
+        helper.assertTrue(migrated.orbitCommissioned(3), "Old commissioned orbit must migrate");
+        helper.assertFalse(migrated.orbitCommissioned(0), "Empty legacy orbit must not be automatically activated");
     }
 
     private static CompoundTag legacySector(int collectors, int stabilizers, Part part, long arrival) {

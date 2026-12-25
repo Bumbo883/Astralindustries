@@ -57,7 +57,7 @@ public final class TitanProgressionGameTest {
         helper.assertValueEqual(RocketItem.cryogenicFuel(rocket), 0, "Newly crafted rocket must need refueling");
 
         var paper = new ItemStack(Items.PAPER);
-        craft(helper, CraftingInput.of(3, 3, List.of(paper, paper, paper, paper, salts, paper, paper,
+        craft(helper, CraftingInput.of(3, 3, List.of(new ItemStack(AstralContent.NAV_DATA_TITAN.get()), paper, paper, paper, salts, paper, paper,
                 new ItemStack(Items.COMPASS), paper)), AstralContent.TITAN_CHART.get());
 
         var iron = new ItemStack(Items.IRON_INGOT);
@@ -85,7 +85,7 @@ public final class TitanProgressionGameTest {
         helper.assertTrue(level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, t5, level).isEmpty(),
                 "The T5 must require the assembly bench");
         helper.assertTrue(RocketAssemblyRecipe.T5.requirement(6).is(refined.getItem()), "T5 must require the refined Titan compound");
-        craft(helper, CraftingInput.of(3, 3, List.of(paper, paper, paper, paper, refined, paper, paper,
+        craft(helper, CraftingInput.of(3, 3, List.of(new ItemStack(AstralContent.NAV_DATA_TRITON.get()), paper, paper, paper, refined, paper, paper,
                 new ItemStack(Items.COMPASS), paper)), AstralContent.TRITON_CHART.get());
 
         var registries = level.registryAccess();

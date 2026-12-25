@@ -1,3 +1,7 @@
+# Alpha 35 - Engines of Discovery
+
+Industrial visual overhaul and revised logistics, astronomy and endgame progression validated. Next: comprehensive visual audit, orbital infrastructure, oxygen and balance review before Eventide and A.R.I.S. See [release notes](../docs/release/alpha.35/RELEASE_NOTES.md).
+
 # Alpha 33 - Ice and Amber (validado em candidatas)
 
 - Europa e Titã: revitalização, expedições opcionais, gravidade, fauna e migração. Próximos marcos: revitalização restante; fauna de Lua, Marte, Europa e Titã; revisão orbital e auditoria visual/mecânica global antes de Eventide e A.R.I.S. Consulte [roadmap mestre](../docs/design/ALPHA_MASTER_ROADMAP.md).

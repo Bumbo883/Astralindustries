@@ -26,6 +26,7 @@ public class RadioObservatoryEntity extends BlockEntity {
         super(type, pos, state);
     }
 
+    public int tier() { return getBlockState().getValue(RadioObservatoryBlock.TIER); }
     public EnergyHandler energy() { return energy; }
     public int storedEnergy() { return energy.getAmountAsInt(); }
 

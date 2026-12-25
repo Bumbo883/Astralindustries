@@ -24,10 +24,12 @@ public final class DysonArray extends SavedData {
     public static final int COLLECTORS_PER_SECTOR = 2;
     public static final int SEGMENTS_PER_SECTOR = 2;
     public static final int STANDARD_CAPACITY = 64;
-    public static final int ADVANCED_CAPACITY = 256;
+    public static final int ADVANCED_CAPACITY = 1000;
+    public static final int CALIBRATION_FE = 8000;
+    public static final int CALIBRATION_TICKS = 200;
     private static final int FE_PER_COLLECTOR = 8;
-    private static final int FE_PER_SECTOR = 8;
-    private static final int COMPLETION_BONUS = 48;
+    private static final int FE_PER_SECTOR = 144;
+    private static final int COMPLETION_BONUS = 40;
 
     public enum Part implements StringRepresentable {
         COLLECTOR("collector", 14, 240), SEGMENT("segment", 20, 360);
@@ -62,11 +64,21 @@ public final class DysonArray extends SavedData {
         ).apply(instance, Shipment::new));
     }
 
-    private record Sector(int collectors, int segments, Optional<Shipment> pending) {
+    private record Sector(int collectors, int segments, Optional<Shipment> pending, boolean calibrated, long calibrationReadyAt) {
+        private Sector {
+            // Legacy completed sectors remain commissioned; incomplete sectors cannot be commissioned.
+            if (collectors != COLLECTORS_PER_SECTOR || segments != SEGMENTS_PER_SECTOR) {
+                calibrated = false;
+                calibrationReadyAt = 0;
+            }
+            if (calibrated) calibrationReadyAt = 0;
+        }
         private static final Codec<Sector> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.intRange(0, COLLECTORS_PER_SECTOR).fieldOf("collectors").forGetter(Sector::collectors),
                 Codec.intRange(0, SEGMENTS_PER_SECTOR).fieldOf("segments").forGetter(Sector::segments),
-                Shipment.CODEC.optionalFieldOf("pending").forGetter(Sector::pending)
+                Shipment.CODEC.optionalFieldOf("pending").forGetter(Sector::pending),
+                Codec.BOOL.optionalFieldOf("calibrated", true).forGetter(Sector::calibrated),
+                Codec.LONG.optionalFieldOf("calibration_ready_at", 0L).forGetter(Sector::calibrationReadyAt)
         ).apply(instance, Sector::new));
 
         boolean complete() { return collectors == COLLECTORS_PER_SECTOR && segments == SEGMENTS_PER_SECTOR; }
@@ -80,7 +92,7 @@ public final class DysonArray extends SavedData {
 
     private final List<Sector> sectors;
 
-    DysonArray() { this(Collections.nCopies(SECTORS, new Sector(0, 0, Optional.empty()))); }
+    DysonArray() { this(Collections.nCopies(SECTORS, new Sector(0, 0, Optional.empty(), false, 0))); }
     private DysonArray(List<Sector> sectors) { this.sectors = new ArrayList<>(sectors); }
 
     public static DysonArray get(ServerLevel source) {
@@ -90,11 +102,16 @@ public final class DysonArray extends SavedData {
     public void deliver(long now) {
         for (int index = 0; index < SECTORS; index++) {
             Sector sector = sectors.get(index);
+            if (!sector.calibrated() && sector.calibrationReadyAt() > 0 && sector.calibrationReadyAt() <= now) {
+                sectors.set(index, new Sector(sector.collectors(), sector.segments(), sector.pending(), true, 0));
+                setDirty();
+                continue;
+            }
             Shipment payload = sector.pending().orElse(null);
             if (payload == null || payload.arrival() > now) continue;
             int collectors = sector.collectors() + (payload.part() == Part.COLLECTOR ? payload.count() : 0);
             int segments = sector.segments() + (payload.part() == Part.SEGMENT ? payload.count() : 0);
-            sectors.set(index, new Sector(collectors, segments, Optional.empty()));
+            sectors.set(index, new Sector(collectors, segments, Optional.empty(), false, 0));
             setDirty();
         }
     }
@@ -112,7 +129,7 @@ public final class DysonArray extends SavedData {
         int room = part == Part.COLLECTOR
                 ? COLLECTORS_PER_SECTOR - sector.collectors()
                 : SEGMENTS_PER_SECTOR - sector.segments();
-        if (room <= 0) return Readiness.FULL;
+        if (room < Math.clamp(count, 1, 4)) return Readiness.FULL;
         if (part == Part.COLLECTOR) return Readiness.READY;
         if (sector.collectors() < COLLECTORS_PER_SECTOR) return Readiness.NEEDS_COLLECTORS;
         return Readiness.READY;
@@ -132,10 +149,31 @@ public final class DysonArray extends SavedData {
                 : SEGMENTS_PER_SECTOR - sector.segments();
         if (count > room) return false;
         sectors.set(index, new Sector(sector.collectors(), sector.segments(),
-                Optional.of(new Shipment(part, now + part.duration(), count))));
+                Optional.of(new Shipment(part, now + part.duration(), count)), false, 0));
         setDirty();
         return true;
     }
+
+    public int calibrationState(int index) {
+        Sector sector = sectors.get(index);
+        return sector.calibrated() ? 3 : sector.calibrationReadyAt() > 0 ? 2 : sector.complete() ? 1 : 0;
+    }
+
+    public boolean canCalibrate(int index, long now) {
+        deliver(now);
+        return index >= 0 && index < SECTORS && calibrationState(index) == 1;
+    }
+
+    boolean startCalibration(int index, long now) {
+        if (!canCalibrate(index, now)) return false;
+        Sector sector = sectors.get(index);
+        sectors.set(index, new Sector(sector.collectors(), sector.segments(), sector.pending(), false,
+                now + CALIBRATION_TICKS));
+        setDirty();
+        return true;
+    }
+
+    public int calibratedSectors() { return (int) sectors.stream().filter(Sector::calibrated).count(); }
 
     public int collectors(int index) { return sectors.get(index).collectors(); }
     public int segments(int index) { return sectors.get(index).segments(); }
@@ -152,7 +190,9 @@ public final class DysonArray extends SavedData {
     }
 
     public int remainingSeconds(int index, long now) {
-        return sectors.get(index).pending().map(shipment -> (int) Math.clamp((shipment.arrival() - now + 19) / 20, 0, 60)).orElse(0);
+        Sector sector = sectors.get(index);
+        if (sector.calibrationReadyAt() > 0) return (int) Math.clamp((sector.calibrationReadyAt() - now + 19) / 20, 0, 60);
+        return sector.pending().map(shipment -> (int) Math.clamp((shipment.arrival() - now + 19) / 20, 0, 60)).orElse(0);
     }
 
     public int collectorCount() { return sectors.stream().mapToInt(Sector::collectors).sum(); }
@@ -204,8 +244,8 @@ public final class DysonArray extends SavedData {
         return sectors.stream().anyMatch(sector -> sector.pending().isPresent());
     }
     public int generation(int legacy) {
-        return legacy + FE_PER_COLLECTOR * collectorCount() + FE_PER_SECTOR * completedSectors()
-                + (completedSectors() == SECTORS ? COMPLETION_BONUS : 0);
+        return legacy + FE_PER_COLLECTOR * collectorCount() + FE_PER_SECTOR * calibratedSectors()
+                + (calibratedSectors() == SECTORS ? COMPLETION_BONUS : 0);
     }
 
     public static int receiverCapacity(ServerLevel source) {

@@ -106,8 +106,8 @@ public final class RocketAssemblyGameTest {
         var inputs = List.of(new ItemStack(AstralContent.ROCKET_COCKPIT.get()),
                 new ItemStack(AstralContent.ROCKET_HULL.get()), new ItemStack(AstralContent.ROCKET_ENGINE.get()),
                 new ItemStack(AstralContent.ROCKET_TAIL.get()), new ItemStack(AstralContent.NAVIGATION_CORE.get()),
-                new ItemStack(AstralContent.STRUCTURAL_ALLOY_PLATE.get(), 6),
-                new ItemStack(AstralContent.ROCKET_TANK.get(), 2), new ItemStack(AstralContent.INDUSTRIAL_FRAME.get(), 2));
+                new ItemStack(AstralContent.STRUCTURAL_ALLOY_PLATE.get(), 2),
+                new ItemStack(AstralContent.ROCKET_TANK.get()), new ItemStack(AstralContent.INDUSTRIAL_FRAME.get()));
         helper.assertValueEqual(OUTPUT, inputs.size(), "T1 must use all assembly positions");
         Item rocket = AstralContent.MODULAR_ROCKET.get();
         helper.assertTrue(menu.stillValid(player), "The bench rejected a valid nearby player");
@@ -218,7 +218,9 @@ public final class RocketAssemblyGameTest {
         var oldChartInput = CraftingInput.of(3, 3, List.of(paper, paper, paper, paper, crystal, paper, paper, compass, paper));
         helper.assertTrue(recipes.getRecipeFor(RecipeType.CRAFTING, oldChartInput, level).isEmpty(),
                 "The Mars chart must require survey data in place of raw lunar crystal");
-        var chartInput = CraftingInput.of(3, 3, List.of(paper, paper, paper, paper, data, paper, paper, compass, paper));
+        var unresearched = CraftingInput.of(3, 3, List.of(paper, paper, paper, paper, data, paper, paper, compass, paper));
+        helper.assertTrue(recipes.getRecipeFor(RecipeType.CRAFTING, unresearched, level).isEmpty(), "Mars chart requires observatory route data");
+        var chartInput = CraftingInput.of(3, 3, List.of(new ItemStack(AstralContent.NAV_DATA_MARS.get()), paper, paper, paper, data, paper, paper, compass, paper));
         var chart = recipes.getRecipeFor(RecipeType.CRAFTING, chartInput, level).orElseThrow().value().assemble(chartInput);
         helper.assertTrue(chart.is(AstralContent.MARS_CHART.get()), "The survey data must craft the Mars chart");
         return calibrated;
@@ -243,6 +245,15 @@ public final class RocketAssemblyGameTest {
         helper.assertTrue(menu.quickMoveStack(player, OUTPUT).isEmpty(), "Shift-click must require a calibrated core");
         helper.assertTrue(coreSlot.mayPlace(calibrated), "The T2 bench must accept the crafted calibrated core");
         coreSlot.set(calibrated);
+        helper.assertValueEqual(recipe.requirement(4).getCount(), 4, "T2 must require four ilmenite plates");
+        helper.assertTrue(recipe.requirement(6).is(AstralContent.LUNAR_ALLOY_PLATE.get()), "T2 must require processed lunar alloy");
+        helper.assertValueEqual(recipe.requirement(6).getCount(), 4, "T2 must require four lunar alloy plates");
+        menu.getSlot(4).set(new ItemStack(AstralContent.ILMENITE_ALLOY_PLATE.get(), 2));
+        helper.assertTrue(menu.getSlot(OUTPUT).getItem().isEmpty(), "The legacy two-plate cost must not assemble T2");
+        menu.getSlot(4).set(recipe.requirement(4));
+        menu.getSlot(6).set(ItemStack.EMPTY);
+        helper.assertTrue(menu.getSlot(OUTPUT).getItem().isEmpty(), "T2 cannot bypass lunar alloy processing");
+        menu.getSlot(6).set(recipe.requirement(6));
         assertRocket(helper, menu.quickMoveStack(player, OUTPUT), AstralContent.ROCKET_TIER_2.get());
         for (int slot = 0; slot < OUTPUT; slot++) {
             helper.assertTrue(menu.getSlot(slot).getItem().isEmpty(), "T2 must consume all its assembly inputs");

@@ -1,10 +1,1 @@
-{
-  "variants": {
-    "lit=false": {
-      "model": "astral_industries:block/oil_pump"
-    },
-    "lit=true": {
-      "model": "astral_industries:block/oil_pump_active"
-    }
-  }
-}
+{"multipart":[{"apply":{"model":"astral_industries:block/pump_rebrand_frame"}},{"apply":{"model":"astral_industries:block/pump_rebrand_pose_0"},"when":{"pump_phase":"0"}},{"apply":{"model":"astral_industries:block/pump_rebrand_pose_1"},"when":{"pump_phase":"1"}},{"apply":{"model":"astral_industries:block/pump_rebrand_pose_2"},"when":{"pump_phase":"2"}},{"apply":{"model":"astral_industries:block/pump_rebrand_pose_3"},"when":{"pump_phase":"3"}},{"apply":{"model":"astral_industries:block/pump_rebrand_pose_4"},"when":{"pump_phase":"4"}},{"apply":{"model":"astral_industries:block/pump_rebrand_pose_5"},"when":{"pump_phase":"5"}},{"apply":{"model":"astral_industries:block/pump_rebrand_pose_6"},"when":{"pump_phase":"6"}},{"apply":{"model":"astral_industries:block/pump_rebrand_pose_7"},"when":{"pump_phase":"7"}},{"apply":{"model":"astral_industries:block/pump_rebrand_pose_8"},"when":{"pump_phase":"8"}},{"apply":{"model":"astral_industries:block/pump_rebrand_pose_9"},"when":{"pump_phase":"9"}},{"apply":{"model":"astral_industries:block/pump_rebrand_pose_10"},"when":{"pump_phase":"10"}},{"apply":{"model":"astral_industries:block/pump_rebrand_pose_11"},"when":{"pump_phase":"11"}},{"apply":{"model":"astral_industries:block/pump_rebrand_pose_12"},"when":{"pump_phase":"12"}},{"apply":{"model":"astral_industries:block/pump_rebrand_on"},"when":{"lit":"true"}},{"apply":{"model":"astral_industries:block/pump_rebrand_ready"},"when":{"output_ready":"true"}}]}

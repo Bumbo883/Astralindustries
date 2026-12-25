@@ -45,8 +45,10 @@ public final class LaunchFuelScreen extends LaunchConsoleScreen<LaunchFuelMenu> 
     }
 
     private void updateButtons() {
-        standardTransfer.active = menu.reserve(false) > 0 && menu.fuel(false) < menu.capacity(false);
-        cryogenicTransfer.active = menu.reserve(true) > 0 && menu.fuel(true) < menu.capacity(true);
+        standardTransfer.active = menu.transferring(false) || (menu.reserve(false) > 0 && menu.fuel(false) < menu.capacity(false));
+        cryogenicTransfer.active = menu.transferring(true) || (menu.reserve(true) > 0 && menu.fuel(true) < menu.capacity(true));
+        standardTransfer.setMessage(text(menu.transferring(false) ? "stop_transfer" : "transfer"));
+        cryogenicTransfer.setMessage(text(menu.transferring(true) ? "stop_transfer" : "transfer"));
     }
 
     @Override protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {

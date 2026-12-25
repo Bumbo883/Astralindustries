@@ -19,6 +19,54 @@ public final class LaunchFuelModuleEntity extends BlockEntity {
     public static final int CAPACITY = 128;
     public static final int CAPACITY_MB = CAPACITY * PropellantFluids.MILLIBUCKETS_PER_FUEL_ITEM;
     static final int CRYOGENIC_UNITS_PER_CANISTER = 8;
+    static final int TRANSFER_INTERVAL = 5;
+    private java.util.UUID fuelingOwner, fuelingRocket;
+    private int activeMask;
+    private long nextTransfer;
+
+    boolean active(boolean cold) { return (activeMask & (cold ? 2 : 1)) != 0; }
+
+    boolean toggleTransfer(BoardableRocketEntity rocket, Player owner, boolean cold) {
+        int bit = cold ? 2 : 1;
+        if (activeMask != 0 && (!owner.getUUID().equals(fuelingOwner) || !rocket.getUUID().equals(fuelingRocket))) return false;
+        if (active(cold)) {
+            activeMask &= ~bit;
+            return true;
+        }
+        ItemStack item = rocket.getItem();
+        int filled = cold ? RocketItem.cryogenicFuel(item) : RocketItem.fuelLevel(item);
+        int capacity = cold ? RocketItem.cryogenicCapacity(item) : RocketItem.fuelCapacity(item);
+        if (filled >= capacity || reserve(cold) < 1) return false;
+        if (activeMask == 0) {
+            fuelingOwner = owner.getUUID();
+            fuelingRocket = rocket.getUUID();
+            nextTransfer = owner.level().getGameTime() + TRANSFER_INTERVAL;
+        }
+        activeMask |= bit;
+        return true;
+    }
+
+    void tickTransfer() {
+        if (activeMask == 0 || !(level instanceof net.minecraft.server.level.ServerLevel server)
+                || server.getGameTime() < nextTransfer) return;
+        nextTransfer = server.getGameTime() + TRANSFER_INTERVAL;
+        Player owner = server.getPlayerByUUID(fuelingOwner);
+        BoardableRocketEntity rocket = owner == null ? null : LaunchFuelModuleBlock.dockedRocket(server, getBlockPos(), getBlockState(), owner);
+        if (rocket == null || !rocket.getUUID().equals(fuelingRocket)) {
+            activeMask = 0;
+            return;
+        }
+        for (int channel = 0; channel < 2; channel++) {
+            boolean cold = channel == 1;
+            if (!active(cold)) continue;
+            ItemStack updated = transfer(rocket.getItem(), cold);
+            if (updated.isEmpty()) { activeMask &= ~(1 << channel); continue; }
+            rocket.setItem(updated);
+            int filled = cold ? RocketItem.cryogenicFuel(updated) : RocketItem.fuelLevel(updated);
+            int capacity = cold ? RocketItem.cryogenicCapacity(updated) : RocketItem.fuelCapacity(updated);
+            if (filled >= capacity || reserve(cold) < 1) activeMask &= ~(1 << channel);
+        }
+    }
     private final FluidStacksResourceHandler reserves = new FluidStacksResourceHandler(2, CAPACITY_MB) {
         @Override public boolean isValid(int index, FluidResource resource) {
             return index >= 0 && index < size() && resource.equals(fuelResource(index == 1));
@@ -67,7 +115,7 @@ public final class LaunchFuelModuleEntity extends BlockEntity {
         int current = cold ? RocketItem.cryogenicFuel(rocket) : RocketItem.fuelLevel(rocket);
         int capacity = cold ? RocketItem.cryogenicCapacity(rocket) : RocketItem.fuelCapacity(rocket);
         int available = reserve(cold);
-        int amount = Math.min(capacity - current, available);
+        int amount = Math.min(1, Math.min(capacity - current, available));
         if (amount <= 0) return ItemStack.EMPTY;
 
         ItemStack next = rocket.copy();

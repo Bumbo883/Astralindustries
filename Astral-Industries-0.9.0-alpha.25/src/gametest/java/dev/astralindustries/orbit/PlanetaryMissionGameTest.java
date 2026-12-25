@@ -203,7 +203,7 @@ public final class PlanetaryMissionGameTest {
             ownerMenu.broadcastChanges();
             helper.assertValueEqual(ownerMenu.activeSatellites(), 1, "The orbital map did not preview the completed satellite");
             helper.assertValueEqual(ownerMenu.mappedPercent(), 25, "The orbital map did not preview the satellite survey");
-            helper.assertValueEqual(ownerMenu.discoveryTier(), 0, "One satellite (3 of 12 sectors) must stay below the first discovery tier");
+            helper.assertValueEqual(ownerMenu.discoveryTier(), 1, "MK I must reveal common resources at 3 mapped sectors");
             withoutMoonChanges(helper, moon, () -> {
                 outsiderMenu.clickMenuButton(outsider, PlanetaryControllerMenu.CLAIM);
                 ownerMenu.clickMenuButton(owner, PlanetaryControllerMenu.CLAIM);
@@ -253,12 +253,17 @@ public final class PlanetaryMissionGameTest {
         var data = PlanetaryMissionData.get(level);
         UUID owner = player.getUUID();
         verifyLegacyTier(helper, owner);
+        UUID mk2Owner = UUID.randomUUID();
+        helper.assertTrue(data.start(mk2Owner, MissionType.SATELLITE, clock(level), 2), "MK II fixture");
+        data.complete(mk2Owner, MissionStatus.SATELLITE_READY);
+        helper.assertValueEqual(roundTrip(helper, data).planet(mk2Owner).mappedSectors(), 5, "MK II maps five sectors");
+        helper.assertValueEqual(roundTrip(helper, data).planet(mk2Owner).discoveryTier(), 2, "MK II reveals intermediate resources");
 
         Player lowSurvey = helper.makeMockPlayer(GameType.SURVIVAL);
         var lowSurveyMenu = menu(helper, helper.absolutePos(controller), lowSurvey);
         UUID lowSurveyOwner = lowSurvey.getUUID();
         long initialTime = clock(level);
-        // Three satellites and one rover map 10 of 12 sectors (discovery tier 2) before the T3 drone.
+        // Three satellites and one rover map 10 of 12 sectors (sensor caps discovery at tier 1) before the T3 drone.
         for (int i = 0; i < 3; i++) {
             helper.assertTrue(data.start(lowSurveyOwner, MissionType.SATELLITE, initialTime, 1), "Could not set up the satellite");
             data.complete(lowSurveyOwner, MissionStatus.SATELLITE_READY);
@@ -272,9 +277,9 @@ public final class PlanetaryMissionGameTest {
                 CargoMission.DRONE_FUEL);
         helper.runAfterDelay(CargoMission.DRONE_DURATION + 5, () -> {
             claimPayload(helper, moon, lowSurvey, lowSurveyMenu);
-            helper.assertValueEqual(lowSurvey.getInventory().countItem(Items.RAW_IRON), 8, "T3 drone raw iron at 50% survey");
-            helper.assertValueEqual(lowSurvey.getInventory().countItem(AstralContent.LUNAR_CRYSTAL.get()), 2,
-                    "T3 drone lunar crystal at 50% survey");
+            helper.assertValueEqual(lowSurvey.getInventory().countItem(Items.RAW_IRON), 32, "T3 drone raw iron under MK I sensor");
+            helper.assertValueEqual(lowSurvey.getInventory().countItem(AstralContent.LUNAR_CRYSTAL.get()), 0,
+                    "MK I sensor must not reveal intermediate minerals despite broad coverage");
             helper.assertValueEqual(lowSurvey.getInventory().countItem(AstralContent.LUNAR_ICE.get()), 0,
                     "T3 drone obtained lunar ice before the required discovery");
         });
@@ -282,6 +287,7 @@ public final class PlanetaryMissionGameTest {
         var cargo = new ItemStack(AstralContent.CARGO_ROCKET.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, cargo);
         var drone = new ItemStack(AstralContent.MINING_DRONE_TIER_3.get());
+        drone.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("MK III QA"));
         player.setItemInHand(InteractionHand.OFF_HAND, drone);
         RocketItem.setFuelLevel(cargo, CargoMission.DRONE_FUEL);
         withoutMoonChanges(helper, moon, () -> helper.assertFalse(
@@ -295,17 +301,17 @@ public final class PlanetaryMissionGameTest {
         int satelliteClaim = CargoMission.SATELLITE_DURATION + 5;
         helper.runAfterDelay(satelliteClaim, () -> {
             claimPayload(helper, moon, player, menu);
-            helper.assertValueEqual(data.planet(owner).mappedPercent(), 25, "T3 satellite must map exactly 3 of 12 sectors");
+            helper.assertValueEqual(data.planet(owner).mappedPercent(), 66, "MK III satellite must map 8 of 12 sectors");
             helper.assertValueEqual(PlanetaryMissionData.PlanetState.coverageRemaining(3, PlanetaryMissionData.PlanetState.ROVER_COVERAGE), 0,
                     "Three sectors must already satisfy the rover coverage");
             helper.assertValueEqual(PlanetaryMissionData.PlanetState.coverageRemaining(3, PlanetaryMissionData.PlanetState.DRONE_COVERAGE), 1,
                     "Three sectors must still leave one sector for the drone coverage");
-            helper.assertValueEqual(PlanetaryMissionData.PlanetState.discoveryRemaining(3), 1,
-                    "Three sectors must be one sector away from discovery tier 1");
-            helper.assertValueEqual(PlanetaryMissionData.PlanetState.discoveryRemaining(8), 4,
-                    "Eight sectors are discovery tier 2 and need four more for tier 3");
-            helper.assertValueEqual(PlanetaryMissionData.PlanetState.discoveryRemaining(4), 4,
-                    "Four sectors are discovery tier 1 and need four more for tier 2");
+            helper.assertValueEqual(PlanetaryMissionData.PlanetState.discoveryRemaining(3), 2,
+                    "Three sectors require two more for intermediate coverage");
+            helper.assertValueEqual(PlanetaryMissionData.PlanetState.discoveryRemaining(8), 0,
+                    "Eight sectors meet the rare discovery coverage threshold");
+            helper.assertValueEqual(PlanetaryMissionData.PlanetState.discoveryRemaining(4), 1,
+                    "Four sectors need one more for intermediate coverage");
             helper.assertValueEqual(PlanetaryMissionData.PlanetState.discoveryRemaining(12), 0,
                     "Full coverage must have no remaining discovery");
             launchPayload(helper, moon, player, cargo, new ItemStack(AstralContent.LUNAR_ROVER_TIER_2.get()),
@@ -316,7 +322,7 @@ public final class PlanetaryMissionGameTest {
         helper.runAfterDelay(roverClaim, () -> {
             claimPayload(helper, moon, player, menu);
             var planet = roundTrip(helper, data).planet(owner);
-            helper.assertValueEqual(planet.mappedPercent(), 41, "Persisted mapped coverage after T2 rover (5 of 12)");
+            helper.assertValueEqual(planet.mappedPercent(), 83, "Persisted mapped coverage after T2 rover (10 of 12)");
             helper.assertValueEqual(planet.surfaceRovers(), 1, "Persisted rover count");
             helper.assertValueEqual(planet.activeSatellites(), 1, "Persisted satellite count");
             helper.assertValueEqual(player.getInventory().countItem(AstralContent.LUNAR_CRYSTAL.get()), 3, "Reward from a T2 rover");
@@ -324,15 +330,16 @@ public final class PlanetaryMissionGameTest {
                 helper.assertTrue(data.start(owner, MissionType.SATELLITE, clock(level), 1), "Could not add a satellite for coverage");
                 data.complete(owner, MissionStatus.SATELLITE_READY);
             }
-            helper.assertValueEqual(data.planet(owner).discoveryTier(), 2, "11 of 12 sectors must reach discovery tier 2");
+            helper.assertValueEqual(data.planet(owner).discoveryTier(), 3, "MK III sensor preserves rare discovery at full coverage");
             launchPayload(helper, moon, player, cargo, new ItemStack(AstralContent.MINING_DRONE_TIER_2.get()),
                     CargoMission.DRONE_FUEL);
         });
         int tierTwoClaim = roverClaim + CargoMission.DRONE_DURATION + 5;
         helper.runAfterDelay(tierTwoClaim, () -> {
             claimPayload(helper, moon, player, menu);
-            helper.assertValueEqual(player.getInventory().countItem(Items.RAW_IRON), 6, "T2 drone raw iron");
-            helper.assertValueEqual(player.getInventory().countItem(AstralContent.LUNAR_CRYSTAL.get()), 4, "T2 drone lunar crystal");
+            helper.assertValueEqual(player.getInventory().countItem(Items.RAW_IRON), 24, "T2 drone raw iron");
+            helper.assertValueEqual(player.getInventory().countItem(AstralContent.MINING_DRONE_TIER_2.get()), 0, "MK II must remain consumable");
+            helper.assertValueEqual(player.getInventory().countItem(AstralContent.LUNAR_CRYSTAL.get()), 7, "T2 drone lunar crystal");
             helper.assertValueEqual(player.getInventory().countItem(AstralContent.LUNAR_ICE.get()), 0, "A T2 drone obtained T3-exclusive lunar ice");
             helper.assertTrue(data.start(owner, MissionType.SATELLITE, clock(level), 1), "Could not add the final satellite");
             data.complete(owner, MissionStatus.SATELLITE_READY);
@@ -341,15 +348,46 @@ public final class PlanetaryMissionGameTest {
             var restored = roundTrip(helper, data);
             long now = clock(level);
             helper.assertValueEqual(restored.payloadTier(owner), 3, "The active drone lost its tier on reload");
+            helper.assertValueEqual(restored.recoverableDrone(SurveyTarget.MOON, owner).getHoverName().getString(),
+                    "MK III QA", "Exact recoverable payload components must survive reload");
             helper.assertValueEqual(restored.view(owner, now + CargoMission.DRONE_DURATION),
                     MissionStatus.DRONE_READY, "Reload changed the drone completion deadline");
         });
         helper.runAfterDelay(tierTwoClaim + CargoMission.DRONE_DURATION + 5, () -> {
             claimPayload(helper, moon, player, menu);
-            helper.assertValueEqual(player.getInventory().countItem(Items.RAW_IRON), 14, "Combined drone raw iron");
-            helper.assertValueEqual(player.getInventory().countItem(AstralContent.LUNAR_CRYSTAL.get()), 6, "Combined lunar crystal rewards");
-            helper.assertValueEqual(player.getInventory().countItem(AstralContent.LUNAR_ICE.get()), 1, "T3 drone lunar ice at full discovery");
+            helper.assertValueEqual(player.getInventory().countItem(Items.RAW_IRON), 56, "Combined drone raw iron");
+            helper.assertValueEqual(player.getInventory().countItem(AstralContent.LUNAR_CRYSTAL.get()), 15, "Combined lunar crystal rewards");
+            helper.assertValueEqual(player.getInventory().countItem(AstralContent.LUNAR_ICE.get()), 3, "T3 drone lunar ice at full discovery");
             helper.assertFalse(menu.clickMenuButton(player, PlanetaryControllerMenu.CLAIM), "T3 reward was claimable twice");
+            helper.assertValueEqual(player.getInventory().countItem(AstralContent.MINING_DRONE_TIER_3.get()), 1, "Exactly one MK III must be recovered");
+            helper.assertTrue(player.getInventory().getNonEquipmentItems().stream().anyMatch(stack ->
+                    stack.is(AstralContent.MINING_DRONE_TIER_3.get()) && stack.getHoverName().getString().equals("MK III QA")), "Recovered drone lost its name");
+            helper.assertTrue(data.recoverableDrone(SurveyTarget.MOON, owner).isEmpty(), "Claim did not clear the recoverable payload");
+            var remaining = roundTrip(helper, data).planet(owner);
+            helper.assertValueEqual(remaining.remainingMineral(1), 520, "Common reserve must persist after both collections");
+            helper.assertValueEqual(remaining.remainingMineral(2), 132, "Intermediate reserve must persist");
+            helper.assertValueEqual(remaining.remainingMineral(3), 45, "Rare reserve must persist");
+            Player depletedPlayer = helper.makeMockPlayer(GameType.SURVIVAL); UUID depleted = depletedPlayer.getUUID();
+            helper.assertTrue(data.start(depleted, MissionType.SATELLITE, clock(level), 1), "Finite deposit satellite setup");
+            data.complete(depleted, MissionStatus.SATELLITE_READY);
+            helper.assertTrue(data.start(depleted, MissionType.ROVER, clock(level), 1), "Finite deposit rover setup");
+            data.complete(depleted, MissionStatus.ROVER_READY);
+            for (int i = 0; i < 8; i++) {
+                helper.assertTrue(data.start(depleted, MissionType.DRONE, clock(level), 2), "Finite reserve drone setup");
+                data.complete(depleted, MissionStatus.DRONE_READY);
+            }
+            helper.assertTrue(roundTrip(helper, data).planet(depleted).miningYield(2).empty(), "Depleted reserve must survive reload");
+            var depletedRocket = new ItemStack(AstralContent.CARGO_ROCKET.get());
+            RocketItem.setFuelLevel(depletedRocket, CargoMission.DRONE_FUEL);
+            var depletedDrone = new ItemStack(AstralContent.MINING_DRONE_TIER_2.get());
+            helper.assertValueEqual(CargoMission.of(depletedDrone).readiness(level, depletedPlayer, depletedRocket),
+                    CargoMission.Status.DEPOSIT_DEPLETED, "Exhausted deposit should refuse a launch");
+            helper.assertFalse(CargoMission.dispatch(level, depletedPlayer, depletedRocket, depletedDrone), "Exhausted launch must be rejected");
+            helper.assertValueEqual(RocketItem.fuelLevel(depletedRocket), CargoMission.DRONE_FUEL, "Rejected launch must preserve fuel");
+            helper.assertValueEqual(depletedDrone.getCount(), 1, "Rejected launch must preserve payload");
+            helper.assertTrue(data.start(depleted, MissionType.SATELLITE, clock(level), 1), "Survey expansion setup");
+            data.complete(depleted, MissionStatus.SATELLITE_READY);
+            helper.assertValueEqual(data.planet(depleted).remainingMineral(1), 144, "New mapped sectors must extend reserves, not reset old ones");
             helper.succeed();
         });
     }

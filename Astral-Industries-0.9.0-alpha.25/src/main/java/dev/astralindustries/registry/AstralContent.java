@@ -124,6 +124,12 @@ public final class AstralContent {
     public static final DeferredItem<Item> RAW_ILMENITE = ITEMS.registerSimpleItem("raw_ilmenite", p -> p);
     public static final DeferredItem<Item> ILMENITE_INGOT = ITEMS.registerSimpleItem("ilmenite_ingot", p -> p);
     public static final DeferredItem<Item> ILMENITE_ALLOY_PLATE = ITEMS.registerSimpleItem("ilmenite_alloy_plate", p -> p);
+    public static final DeferredItem<Item> NAV_DATA_MOON = ITEMS.registerSimpleItem("navigation_data_moon", p -> p);
+    public static final DeferredItem<Item> NAV_DATA_MARS = ITEMS.registerSimpleItem("navigation_data_mars", p -> p);
+    public static final DeferredItem<Item> NAV_DATA_EUROPA = ITEMS.registerSimpleItem("navigation_data_europa", p -> p);
+    public static final DeferredItem<Item> NAV_DATA_TITAN = ITEMS.registerSimpleItem("navigation_data_titan", p -> p);
+    public static final DeferredItem<Item> NAV_DATA_TRITON = ITEMS.registerSimpleItem("navigation_data_triton", p -> p);
+    public static final DeferredItem<Item> NAV_DATA_PROXIMA = ITEMS.registerSimpleItem("navigation_data_proxima", p -> p);
     public static final DeferredItem<Item> LUNAR_CHART = ITEMS.registerSimpleItem("lunar_chart", p -> p.stacksTo(1));
     public static final DeferredItem<Item> ORBITAL_CHART = ITEMS.registerSimpleItem("orbital_chart", p -> p.stacksTo(1));
     public static final DeferredItem<Item> MARS_CHART = ITEMS.registerSimpleItem("mars_chart", p -> p.stacksTo(1));
@@ -237,6 +243,12 @@ public final class AstralContent {
             output.accept(RAW_ILMENITE.get());
             output.accept(ILMENITE_INGOT.get());
             output.accept(ILMENITE_ALLOY_PLATE.get());
+            output.accept(NAV_DATA_MOON.get());
+            output.accept(NAV_DATA_MARS.get());
+            output.accept(NAV_DATA_EUROPA.get());
+            output.accept(NAV_DATA_TITAN.get());
+            output.accept(NAV_DATA_TRITON.get());
+            output.accept(NAV_DATA_PROXIMA.get());
             output.accept(LUNAR_CHART.get());
             output.accept(ORBITAL_CHART.get());
             output.accept(MARS_CHART.get());

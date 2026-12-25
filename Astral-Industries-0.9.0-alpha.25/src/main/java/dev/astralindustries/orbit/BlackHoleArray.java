@@ -21,6 +21,7 @@ public final class BlackHoleArray extends SavedData {
     public static final int ORBITS = 5;
     public static final int PAIRS_PER_ORBIT = 10;
     public static final int MAX_PAIRS = ORBITS * PAIRS_PER_ORBIT;
+    public static final int FULL_ORBIT_WORK_BONUS = 5;
     private static final int LEGACY_SECTORS = 6;
     private static final int LEGACY_SLOTS_PER_SECTOR = 2;
 
@@ -114,7 +115,7 @@ public final class BlackHoleArray extends SavedData {
                             slot == pendingSlot ? sector.pending() : Optional.empty()));
                 }
             }
-            var array = new BlackHoleArray(pairs, commissioned);
+            var array = new BlackHoleArray(pairs, commissioned ? legacyOrbitMask(pairs) : 0);
             array.setDirty();
             return array;
         }
@@ -122,29 +123,30 @@ public final class BlackHoleArray extends SavedData {
 
     private static final Codec<BlackHoleArray> PAIR_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Pair.CODEC.listOf(MAX_PAIRS, MAX_PAIRS).fieldOf("pairs").forGetter(array -> array.pairs),
-            Codec.BOOL.fieldOf("commissioned").forGetter(array -> array.commissioned)
-    ).apply(instance, BlackHoleArray::new));
+            Codec.BOOL.optionalFieldOf("commissioned", false).forGetter(array -> array.commissionedOrbits != 0),
+            Codec.intRange(-1, (1 << ORBITS) - 1).optionalFieldOf("commissioned_orbits", -1).forGetter(array -> array.commissionedOrbits)
+    ).apply(instance, (pairs, legacy, mask) -> new BlackHoleArray(pairs, mask < 0 ? (legacy ? legacyOrbitMask(pairs) : 0) : mask)));
     static final Codec<BlackHoleArray> CODEC = PAIR_CODEC.withAlternative(LegacyArray.CODEC, LegacyArray::migrate)
-            .validate(array -> array.commissioned && array.pairedCount() == 0
+            .validate(array -> array.commissionedOrbits != 0 && array.activePairs() == 0
                     ? DataResult.error(() -> "Commissioned accretion ring has no completed pair") : DataResult.success(array));
     private static final SavedDataType<BlackHoleArray> TYPE = new SavedDataType<>(
             Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "black_hole_array"), BlackHoleArray::new, CODEC);
 
     private final List<Pair> pairs;
     private int pairedCount;
-    private boolean commissioned;
+    private int commissionedOrbits;
     private long deliveriesCheckedAt = Long.MIN_VALUE;
     private long workTick = Long.MIN_VALUE;
     private int claimedWork;
 
     BlackHoleArray() {
-        this(Collections.nCopies(MAX_PAIRS, Pair.EMPTY), false);
+        this(Collections.nCopies(MAX_PAIRS, Pair.EMPTY), 0);
     }
 
-    private BlackHoleArray(List<Pair> pairs, boolean commissioned) {
+    private BlackHoleArray(List<Pair> pairs, int commissionedOrbits) {
         this.pairs = new ArrayList<>(pairs);
         pairedCount = (int) pairs.stream().filter(Pair::stabilizer).count();
-        this.commissioned = commissioned;
+        this.commissionedOrbits = commissionedOrbits;
     }
 
     public static BlackHoleArray get(ServerLevel level) {
@@ -226,14 +228,37 @@ public final class BlackHoleArray extends SavedData {
         return false;
     }
 
-    public boolean isCommissioned(long now) {
-        deliver(now);
-        return commissioned;
+    private static int legacyOrbitMask(List<Pair> pairs) {
+        // Preserve already operating and incoming stabilization shipments from global commissioning.
+        int mask = 0;
+        for (int orbit = 0; orbit < ORBITS; orbit++) {
+            int start = orbit * PAIRS_PER_ORBIT;
+            if (pairs.subList(start, start + PAIRS_PER_ORBIT).stream().anyMatch(pair ->
+                    pair.stabilizer() || pair.pending().filter(shipment -> shipment.part() == Part.STABILIZER).isPresent()))
+                mask |= 1 << orbit;
+        }
+        return mask;
     }
 
-    public boolean commission(long now) {
-        if (isCommissioned(now) || pairedCount() == 0) return false;
-        commissioned = true;
+    public static int requiredPairs(int orbit) { return Math.clamp(orbit + 1, 1, ORBITS); }
+
+    public boolean orbitCommissioned(int orbit) {
+        return orbit >= 0 && orbit < ORBITS && (commissionedOrbits & (1 << orbit)) != 0;
+    }
+
+    public boolean canCommission(int orbit, long now) {
+        deliver(now);
+        return orbit >= 0 && orbit < ORBITS && !orbitCommissioned(orbit) && stabilizers(orbit) >= requiredPairs(orbit);
+    }
+
+    public boolean isCommissioned(long now) {
+        deliver(now);
+        return commissionedOrbits != 0;
+    }
+
+    public boolean commission(int orbit, long now) {
+        if (!canCommission(orbit, now)) return false;
+        commissionedOrbits |= 1 << orbit;
         setDirty();
         return true;
     }
@@ -270,7 +295,18 @@ public final class BlackHoleArray extends SavedData {
         return collectors > stabilizers;
     }
 
-    public int activePairs() { return commissioned ? pairedCount() : 0; }
+    public int activePairs() {
+        int count = 0;
+        for (int orbit = 0; orbit < ORBITS; orbit++) if (orbitCommissioned(orbit)) count += stabilizers(orbit);
+        return count;
+    }
+
+    public int workRate() {
+        int rate = activePairs();
+        for (int orbit = 0; orbit < ORBITS; orbit++) if (orbitCommissioned(orbit) && stabilizers(orbit) == PAIRS_PER_ORBIT)
+            rate += FULL_ORBIT_WORK_BONUS;
+        return rate;
+    }
 
     public int claimWork(long now, int limit) {
         if (limit <= 0 || !isCommissioned(now)) return 0;
@@ -278,7 +314,7 @@ public final class BlackHoleArray extends SavedData {
             workTick = now;
             claimedWork = 0;
         }
-        int work = Math.clamp(activePairs() - claimedWork, 0, limit);
+        int work = Math.clamp(workRate() - claimedWork, 0, limit);
         claimedWork += work;
         return work;
     }

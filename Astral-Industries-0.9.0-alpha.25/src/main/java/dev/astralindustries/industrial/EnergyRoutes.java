@@ -3,6 +3,8 @@ package dev.astralindustries.industrial;
 import dev.astralindustries.registry.Machines;
 import java.util.ArrayDeque;
 import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
@@ -40,11 +42,12 @@ final class EnergyRoutes {
         MAX_CABLES_VISITED.set(0);
     }
 
-    static Set<Target> find(ServerLevel level, BlockPos source) {
+    record Search(Set<Target> targets,Map<BlockPos,BlockPos> parents,Set<BlockPos> pulsed) { void pulse(ServerLevel level,Target target){BlockPos p=target.pos().relative(target.face());while(parents.containsKey(p)&&pulsed.add(p)){ConduitVisual.pulse(level,p,1);p=parents.get(p);}} }
+    static Search find(ServerLevel level, BlockPos source) {
         int maxCables = IndustrialConfig.CABLE_SEARCH_LIMIT.get();
         var targets = new LinkedHashSet<Target>();
         var visitedCables = new HashSet<BlockPos>();
-        var frontier = new ArrayDeque<BlockPos>();
+        var frontier = new ArrayDeque<BlockPos>(); var parents=new HashMap<BlockPos,BlockPos>();
         frontier.add(source);
         while (!frontier.isEmpty()) {
             BlockPos current = frontier.remove();
@@ -52,7 +55,7 @@ final class EnergyRoutes {
                 BlockPos next = current.relative(direction);
                 if (next.equals(source) || !level.hasChunkAt(next)) continue;
                 if (level.getBlockState(next).is(Machines.CABLE.get())) {
-                    if (visitedCables.size() < maxCables && visitedCables.add(next)) frontier.add(next);
+                    if (visitedCables.size() < maxCables && visitedCables.add(next)) {frontier.add(next);parents.put(next,current);}
                 } else if (!level.getBlockState(next).isAir()) {
                     targets.add(new Target(next, direction.getOpposite()));
                 }
@@ -62,6 +65,6 @@ final class EnergyRoutes {
         CABLE_VISITS.addAndGet(visitedCables.size());
         TARGETS_FOUND.addAndGet(targets.size());
         MAX_CABLES_VISITED.accumulateAndGet(visitedCables.size(), Math::max);
-        return targets;
+        return new Search(targets,parents,new HashSet<>());
     }
 }

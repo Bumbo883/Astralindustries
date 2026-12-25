@@ -7,6 +7,8 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import dev.astralindustries.registry.AstralContent;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -29,15 +31,15 @@ public final class PlanetaryMissionData extends SavedData {
         IDLE, SATELLITE_IN_FLIGHT, SATELLITE_READY, ROVER_IN_FLIGHT, ROVER_READY, DRONE_IN_FLIGHT, DRONE_READY
     }
 
-    public record PlanetState(int activeSatellites, int surfaceRovers, int mappedSectors, int droneRuns, int relayIndex) {
+    public record PlanetState(int activeSatellites, int surfaceRovers, int mappedSectors, int droneRuns, int relayIndex, int sensorTier, int commonMined, int intermediateMined, int rareMined) {
         public static final int MAX_ASSETS = 4;
         public static final int TOTAL_SECTORS = 12;
         public static final int SECTORS_PER_SATELLITE = 3;
         public static final int ROVER_COVERAGE = 3;
         public static final int DRONE_COVERAGE = 4;
         private static final int LEGACY_TOTAL_SECTORS = 4;
-        private static final PlanetState EMPTY = new PlanetState(0, 0, 0, 0, 0);
-        private record Stored(int satellites, int rovers, int sectors, int droneRuns, int relayIndex, int scale) {}
+        private static final PlanetState EMPTY = new PlanetState(0, 0, 0, 0, 0, 0, 0, 0, 0);
+        private record Stored(int satellites, int rovers, int sectors, int droneRuns, int relayIndex, int scale, int sensorTier, int commonMined, int intermediateMined, int rareMined) {}
         private static final Codec<PlanetState> CODEC = RecordCodecBuilder.<Stored>create(instance -> instance.group(
                 Codec.intRange(0, MAX_ASSETS).fieldOf("satellites").forGetter(Stored::satellites),
                 Codec.intRange(0, MAX_ASSETS).fieldOf("rovers").forGetter(Stored::rovers),
@@ -45,41 +47,83 @@ public final class PlanetaryMissionData extends SavedData {
                 Codec.intRange(0, 32767).optionalFieldOf("drone_runs", 0).forGetter(Stored::droneRuns),
                 Codec.intRange(0, 63).optionalFieldOf("relay_index", 0).forGetter(Stored::relayIndex),
                 Codec.intRange(LEGACY_TOTAL_SECTORS, TOTAL_SECTORS).optionalFieldOf("sector_scale", LEGACY_TOTAL_SECTORS)
-                        .forGetter(Stored::scale)
+                        .forGetter(Stored::scale),
+                Codec.intRange(-1, 3).optionalFieldOf("sensor_tier", -1).forGetter(Stored::sensorTier),
+                Codec.intRange(0, 576).optionalFieldOf("common_mined", 0).forGetter(Stored::commonMined),
+                Codec.intRange(0, 144).optionalFieldOf("intermediate_mined", 0).forGetter(Stored::intermediateMined),
+                Codec.intRange(0, 48).optionalFieldOf("rare_mined", 0).forGetter(Stored::rareMined)
         ).apply(instance, Stored::new)).xmap(
-                stored -> new PlanetState(stored.satellites(), stored.rovers(),
-                        stored.scale() == TOTAL_SECTORS ? stored.sectors() : stored.sectors() * TOTAL_SECTORS / stored.scale(),
-                        stored.droneRuns(), stored.relayIndex()),
+                stored -> {
+                    int sectors = Math.min(TOTAL_SECTORS, stored.scale() == TOTAL_SECTORS ? stored.sectors() : stored.sectors() * TOTAL_SECTORS / stored.scale());
+                    // Alpha 34 did not store satellite grades; preserve every previously discovered tier.
+                    int sensor = stored.sensorTier() >= 0 ? stored.sensorTier()
+                            : Math.max(stored.satellites() > 0 ? 1 : 0, Math.min(3, sectors * 3 / TOTAL_SECTORS));
+                    return new PlanetState(stored.satellites(), stored.rovers(), sectors, stored.droneRuns(), stored.relayIndex(), sensor, stored.commonMined(), stored.intermediateMined(), stored.rareMined());
+                },
                 planet -> new Stored(planet.activeSatellites(), planet.surfaceRovers(), planet.mappedSectors(),
-                        planet.droneRuns(), planet.relayIndex(), TOTAL_SECTORS));
+                        planet.droneRuns(), planet.relayIndex(), TOTAL_SECTORS, planet.sensorTier(), planet.commonMined(), planet.intermediateMined(), planet.rareMined()));
+
+        public record MiningYield(int common, int intermediate, int rare) {
+            public boolean empty() { return common == 0 && intermediate == 0 && rare == 0; }
+        }
+
+        // Remote reserves represent surveyed resources, not naturally generated world blocks.
+        public int remainingMineral(int resourceTier) {
+            if (discoveryTier() < resourceTier) return 0;
+            return switch (resourceTier) {
+                case 1 -> Math.max(0, mappedSectors * 48 - commonMined);
+                case 2 -> Math.max(0, mappedSectors * 12 - intermediateMined);
+                case 3 -> Math.max(0, mappedSectors * 4 - rareMined);
+                default -> 0;
+            };
+        }
+
+        public MiningYield miningYield(int droneTier) {
+            if (droneTier < 1 || droneTier > 3) return new MiningYield(0, 0, 0);
+            return new MiningYield(Math.min(8 + 8 * droneTier, remainingMineral(1)),
+                    droneTier >= 2 ? Math.min(4 * (droneTier - 1), remainingMineral(2)) : 0,
+                    droneTier == 3 ? Math.min(3, remainingMineral(3)) : 0);
+        }
 
         public int mappedPercent() { return mappedSectors * 100 / TOTAL_SECTORS; }
-        public int discoveryTier() { return Math.min(mappedSectors * 3 / TOTAL_SECTORS, 3); }
+        public int discoveryTier() { return discoveryTier(mappedSectors, sensorTier); }
+        public static int satelliteCoverage(int tier) {
+            return switch (tier) { case 1 -> 3; case 2 -> 5; case 3 -> 8; default -> 0; };
+        }
+        public static int discoveryTier(int sectors, int sensor) {
+            int coverage = sectors >= 8 ? 3 : sectors >= 5 ? 2 : sectors >= 3 ? 1 : 0;
+            return Math.min(sensor, coverage);
+        }
 
         public static int coverageRemaining(int mappedSectors, int required) { return Math.max(0, required - mappedSectors); }
 
         public static int discoveryRemaining(int mappedSectors) {
-            int tier = Math.min(mappedSectors * 3 / TOTAL_SECTORS, 3);
-            return tier >= 3 ? 0 : (tier + 1) * TOTAL_SECTORS / 3 - mappedSectors;
+            return mappedSectors >= 8 ? 0 : mappedSectors >= 5 ? 8 - mappedSectors : mappedSectors >= 3 ? 5 - mappedSectors : 3 - mappedSectors;
         }
 
         private PlanetState deploy(MissionStatus mission, int payloadTier) {
             return switch (mission) {
                 case SATELLITE_READY -> new PlanetState(Math.min(activeSatellites + 1, MAX_ASSETS), surfaceRovers,
-                        Math.min(mappedSectors + SECTORS_PER_SATELLITE, TOTAL_SECTORS), droneRuns, relayIndex);
+                        Math.min(mappedSectors + satelliteCoverage(payloadTier), TOTAL_SECTORS), droneRuns, relayIndex, Math.max(sensorTier, payloadTier), commonMined, intermediateMined, rareMined);
                 case ROVER_READY -> new PlanetState(activeSatellites, Math.min(surfaceRovers + 1, MAX_ASSETS),
-                        Math.min(mappedSectors + payloadTier, TOTAL_SECTORS), droneRuns, relayIndex);
-                case DRONE_READY -> new PlanetState(activeSatellites, surfaceRovers, mappedSectors, Math.min(32767, droneRuns + 1), relayIndex);
+                        Math.min(mappedSectors + payloadTier, TOTAL_SECTORS), droneRuns, relayIndex, sensorTier, commonMined, intermediateMined, rareMined);
+                case DRONE_READY -> {
+                    MiningYield mined = miningYield(payloadTier);
+                    yield new PlanetState(activeSatellites, surfaceRovers, mappedSectors, Math.min(32767, droneRuns + 1),
+                            relayIndex, sensorTier, commonMined + mined.common(), intermediateMined + mined.intermediate(),
+                            rareMined + mined.rare());
+                }
                 default -> this;
             };
         }
     }
 
-    private record Mission(MissionType type, long readyAt, int payloadTier) {
+    private record Mission(MissionType type, long readyAt, int payloadTier, ItemStack recoverableDrone) {
         private static final Codec<Mission> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 MissionType.CODEC.fieldOf("type").forGetter(Mission::type),
                 Codec.LONG.fieldOf("ready_at").forGetter(Mission::readyAt),
-                Codec.intRange(1, 3).optionalFieldOf("payload_tier", 1).forGetter(Mission::payloadTier)
+                Codec.intRange(1, 3).optionalFieldOf("payload_tier", 1).forGetter(Mission::payloadTier),
+                ItemStack.OPTIONAL_CODEC.optionalFieldOf("recoverable_drone", ItemStack.EMPTY).forGetter(Mission::recoverableDrone)
         ).apply(instance, Mission::new));
     }
 
@@ -176,9 +220,23 @@ public final class PlanetaryMissionData extends SavedData {
         return start(SurveyTarget.MOON, owner, type, readyAt, payloadTier);
     }
 
+    public ItemStack recoverableDrone(SurveyTarget target, UUID owner) {
+        Mission mission = mission(target, owner);
+        if (mission == null || mission.type() != MissionType.DRONE || mission.payloadTier() != 3
+                || !mission.recoverableDrone().is(AstralContent.MINING_DRONE_TIER_3.get())) return ItemStack.EMPTY;
+        return mission.recoverableDrone().copyWithCount(1);
+    }
+
     boolean start(SurveyTarget target, UUID owner, MissionType type, long readyAt, int payloadTier) {
+        return start(target, owner, type, readyAt, payloadTier, ItemStack.EMPTY);
+    }
+
+    boolean start(SurveyTarget target, UUID owner, MissionType type, long readyAt, int payloadTier, ItemStack payload) {
+        // Only a real dispatched MK III payload can be recovered. Legacy missions retain their original behavior.
+        ItemStack recoverable = type == MissionType.DRONE && payloadTier == 3
+                && payload.is(AstralContent.MINING_DRONE_TIER_3.get()) ? payload.copyWithCount(1) : ItemStack.EMPTY;
         Destination data = target == SurveyTarget.MOON ? moon : destinations.computeIfAbsent(target, key -> new Destination());
-        if (data.missions.putIfAbsent(owner, new Mission(type, readyAt, payloadTier)) != null) return false;
+        if (data.missions.putIfAbsent(owner, new Mission(type, readyAt, payloadTier, recoverable)) != null) return false;
         setDirty();
         return true;
     }
@@ -188,7 +246,7 @@ public final class PlanetaryMissionData extends SavedData {
         var planet = planet(target, owner);
         if (data == null || planet.surfaceRovers() == 0) return false;
         data.planets.put(owner, new PlanetState(planet.activeSatellites(), planet.surfaceRovers(),
-                planet.mappedSectors(), planet.droneRuns(), (planet.relayIndex() + 1) % 64));
+                planet.mappedSectors(), planet.droneRuns(), (planet.relayIndex() + 1) % 64, planet.sensorTier(), planet.commonMined(), planet.intermediateMined(), planet.rareMined()));
         setDirty();
         return true;
     }
@@ -200,7 +258,9 @@ public final class PlanetaryMissionData extends SavedData {
         if (data == null) return;
         Mission mission = data.missions.remove(owner);
         if (mission == null) return;
-        data.planets.put(owner, planet(target, owner).deploy(status, mission.payloadTier()));
+        if (status != MissionStatus.DRONE_READY || mission.payloadTier() >= PlanetaryMiningRules.requiredModuleTier(target)) {
+            data.planets.put(owner, planet(target, owner).deploy(status, mission.payloadTier()));
+        }
         setDirty();
     }
 }

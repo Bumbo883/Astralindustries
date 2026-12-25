@@ -23,7 +23,7 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
     public static final int SATELLITE_DURATION = 200, ROVER_DURATION = 400, DRONE_DURATION = 600;
 
     public enum Route { EARTH_ORBIT, MOON_ORBIT, MOON_SURFACE, STATION, SOLAR_ORBIT, PLANETARY_STATION, DYSON, BLACK_HOLE }
-    public enum Status { NO_ROCKET, EMPTY, OBSTRUCTED, FUEL, BUSY, TARGET_TIER, COVERAGE_REQUIRED, ROVER_REQUIRED, LIMIT, READY, COUNTDOWN, ASCENT, RETURNING, VISIT_REQUIRED, STATION_RESERVED, COLLECTORS_REQUIRED, INTERSTELLAR_REQUIRED, BLACK_HOLE_PAYLOAD_REQUIRED, MODULE_TIER }
+    public enum Status { NO_ROCKET, EMPTY, OBSTRUCTED, FUEL, BUSY, TARGET_TIER, COVERAGE_REQUIRED, ROVER_REQUIRED, LIMIT, READY, COUNTDOWN, ASCENT, RETURNING, VISIT_REQUIRED, STATION_RESERVED, COLLECTORS_REQUIRED, INTERSTELLAR_REQUIRED, BLACK_HOLE_PAYLOAD_REQUIRED, MODULE_TIER, DEPOSIT_DEPLETED }
 
     public static CargoMission of(ItemStack cargo) { return of(cargo, SurveyTarget.MOON); }
 
@@ -111,7 +111,8 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
             return Status.COVERAGE_REQUIRED;
         }
         if (planetary == MissionType.DRONE && planet.surfaceRovers() == 0) return Status.ROVER_REQUIRED;
-        if ((planetary == MissionType.SATELLITE && planet.activeSatellites() == PlanetState.MAX_ASSETS)
+        if (planetary == MissionType.DRONE && planet.miningYield(tier).empty()) return Status.DEPOSIT_DEPLETED;
+        if ((planetary == MissionType.SATELLITE && (planet.activeSatellites() == PlanetState.MAX_ASSETS || planet.mappedSectors() == PlanetState.TOTAL_SECTORS) && tier <= planet.sensorTier())
                 || (planetary == MissionType.ROVER && planet.surfaceRovers() == PlanetState.MAX_ASSETS)) return Status.LIMIT;
         return Status.READY;
     }
@@ -158,7 +159,7 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
             int advance = mission.planetary == MissionType.DRONE ? 0
                     : Math.min(OrbitalLogistics.MAX_SATELLITES, logistics.surveySatellites()) * 25;
             started = PlanetaryMissionData.get(level).start(target, owner.getUUID(), mission.planetary,
-                    now + mission.duration - advance, mission.tier);
+                    now + mission.duration - advance, mission.tier, cargo);
         }
         if (!started) return false;
         if (mission.usesCryogenicFuel()) RocketItem.setCryogenicFuel(rocket, RocketItem.cryogenicFuel(rocket) - mission.fuel);

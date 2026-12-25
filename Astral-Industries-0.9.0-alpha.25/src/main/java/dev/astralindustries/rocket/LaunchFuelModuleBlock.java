@@ -62,6 +62,13 @@ public final class LaunchFuelModuleBlock extends Block implements EntityBlock {
         return new LaunchFuelModuleEntity(pos, state);
     }
 
+    @Override public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(
+            Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        return level.isClientSide() ? null : (world, pos, st, be) -> {
+            if (be instanceof LaunchFuelModuleEntity module) module.tickTransfer();
+        };
+    }
+
     static BoardableRocketEntity dockedRocket(Level level, BlockPos module, BlockState state, Player player) {
         return findDocked(level, module, state, 0, (rocket, deck) ->
                 rocket.blockPosition().equals(deck) && (rocket.canPlanFlight(player) || rocket.canHandleCargo(player)));

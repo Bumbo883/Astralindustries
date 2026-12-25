@@ -29,10 +29,11 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
     private Button record;
     private Button researchRadio;
     private Button researchDeep;
+    private Button exportData, upgrade;
     private int selected;
 
     public CelestialDiscoveryScreen(CelestialDiscoveryMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 292, 224);
+        super(menu, inventory, title, 292, 264);
         inventoryLabelY = imageHeight + 4;
     }
 
@@ -43,7 +44,7 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
 
     @Override protected void init() {
         super.init();
-        rows.clear();
+        rows.clear(); exportData = null; upgrade = null;
         for (int i = 0; i < CelestialDiscoveryMenu.BODIES.size(); i++) {
             int index = i;
             int column = i < 7 ? 0 : 1;
@@ -58,6 +59,14 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
                 .bounds(leftPos + 8, topPos + 196, 136, 20).build());
         researchDeep = addRenderableWidget(Button.builder(label("research_deep_field"), pressed -> research(1))
                 .bounds(leftPos + 148, topPos + 196, 136, 20).build());
+        if (exportData == null) {
+            exportData = addRenderableWidget(Button.builder(label("export_data"), pressed -> {
+                if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, CelestialDiscoveryMenu.EXPORT_BASE + selected);
+            }).bounds(leftPos + 8, topPos + 222, 136, 20).build());
+            upgrade = addRenderableWidget(Button.builder(label("upgrade"), pressed -> {
+                if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, CelestialDiscoveryMenu.UPGRADE);
+            }).bounds(leftPos + 148, topPos + 222, 136, 20).build());
+        }
         refreshRows();
     }
 
@@ -84,7 +93,22 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
             String marker = menu.discovered(i) ? " ✓" : "";
             rows.get(i).setMessage(Component.translatable(body.nameKey()).append(Component.literal(marker)));
         }
-        if (record != null) record.active = selected >= 0 && !menu.discovered(selected);
+        int bodyTier = dev.astralindustries.orbit.ObservatoryProgression.routeTier(CelestialDiscoveryMenu.BODIES.get(selected).id());
+        if (record != null) record.active = selected >= 0 && !menu.discovered(selected) && (menu.observatoryTier() == 0 || bodyTier <= menu.observatoryTier());
+        if (exportData != null) {
+            exportData.visible = menu.observatoryTier() > 0;
+            exportData.active = exportData.visible && bodyTier > 0 && bodyTier <= menu.observatoryTier() && menu.prerequisiteVisited(bodyTier);
+        }
+        if (upgrade != null) {
+            upgrade.visible = menu.observatoryTier() > 0 && menu.observatoryTier() < 6;
+            upgrade.active = upgrade.visible && menu.canUpgrade();
+            if (upgrade.visible) {
+                int next = menu.observatoryTier() + 1;
+                upgrade.setMessage(label("upgrade_to", next));
+                upgrade.setTooltip(net.minecraft.client.gui.components.Tooltip.create(label("upgrade_cost",
+                        dev.astralindustries.orbit.ObservatoryProgression.upgradeMaterial(next).getDefaultInstance().getHoverName())));
+            }
+        }
         if (researchRadio != null) {
             researchRadio.setMessage(label("research_radio_array").append(Component.literal(menu.hasUnlock(0) ? " ✓" : "")));
             researchRadio.active = !menu.hasUnlock(0) && menu.stellarData() >= CelestialDiscoveryMenu.RADIO_ARRAY_COST;
@@ -138,6 +162,7 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
         };
         Component tierText = tier == null ? label("no_destination") : label("tier", tier);
         graphics.text(font, tierText, 152, 186, WHITE, false);
+        if (menu.observatoryTier() > 0) graphics.text(font, label("observatory_status", menu.observatoryTier(), menu.storedEnergy()), 8, 249, CYAN, false);
     }
 
     private static net.minecraft.network.chat.MutableComponent label(String key, Object... args) {

@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "astral_industries:block/industrial_press"
-    }
-  }
-}
+{"multipart":[{"apply":{"model":"astral_industries:block/press_prototype_frame"}},{"when":{"press_phase":"0"},"apply":{"model":"astral_industries:block/press_prototype_pose_0"}},{"when":{"press_phase":"1"},"apply":{"model":"astral_industries:block/press_prototype_pose_1"}},{"when":{"press_phase":"2"},"apply":{"model":"astral_industries:block/press_prototype_pose_2"}},{"when":{"press_phase":"3"},"apply":{"model":"astral_industries:block/press_prototype_pose_3"}},{"when":{"press_phase":"4"},"apply":{"model":"astral_industries:block/press_prototype_pose_4"}},{"when":{"press_phase":"5"},"apply":{"model":"astral_industries:block/press_prototype_pose_5"}},{"when":{"press_phase":"6"},"apply":{"model":"astral_industries:block/press_prototype_pose_6"}},{"when":{"press_phase":"7"},"apply":{"model":"astral_industries:block/press_prototype_pose_7"}},{"when":{"press_phase":"8"},"apply":{"model":"astral_industries:block/press_prototype_pose_8"}},{"when":{"press_phase":"9"},"apply":{"model":"astral_industries:block/press_prototype_pose_9"}},{"when":{"press_phase":"10"},"apply":{"model":"astral_industries:block/press_prototype_pose_10"}},{"when":{"press_phase":"11"},"apply":{"model":"astral_industries:block/press_prototype_pose_11"}},{"when":{"press_phase":"12"},"apply":{"model":"astral_industries:block/press_prototype_pose_12"}},{"when":{"lit":"true"},"apply":{"model":"astral_industries:block/press_prototype_on"}}]}

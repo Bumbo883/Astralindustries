@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-public final class MachineBlock extends Block implements EntityBlock {
+public class MachineBlock extends Block implements EntityBlock {
     public static final BooleanProperty ACTIVE = BlockStateProperties.LIT;
 
     public MachineBlock(Properties properties) {

@@ -12,12 +12,14 @@ import net.minecraft.world.item.ItemStack;
 
 public final class InterferometerMenu extends AbstractContainerMenu {
     public static final int COMMISSION = 0;
-    private static final int FIELDS_PER_ORBIT = 5;
+    private static final int FIELDS_PER_ORBIT = 6;
     private static final int COLLECTORS = 0;
     private static final int STABILIZERS = 1;
     private static final int SECONDS = 2;
     private static final int SHIPMENT = 3;
     private static final int SHIPMENT_COUNT = 4;
+    private static final int ORBIT_COMMISSIONED = 5;
+    private final DataSlot workRate = DataSlot.standalone();
 
     private final Player owner;
     private final ContainerLevelAccess access;
@@ -39,6 +41,7 @@ public final class InterferometerMenu extends AbstractContainerMenu {
         this.owner = inventory.player;
         this.access = access;
         addDataSlots(orbits);
+        addDataSlot(workRate);
         addDataSlot(commissioned);
         addDataSlot(installedPairs);
         addDataSlot(activePairs);
@@ -53,6 +56,8 @@ public final class InterferometerMenu extends AbstractContainerMenu {
     public int stabilizers(int orbit) { return orbits.get(orbit * FIELDS_PER_ORBIT + STABILIZERS); }
     public int remainingSeconds(int orbit) { return orbits.get(orbit * FIELDS_PER_ORBIT + SECONDS); }
     public int pendingCount(int orbit) { return orbits.get(orbit * FIELDS_PER_ORBIT + SHIPMENT_COUNT); }
+    public boolean orbitCommissioned(int orbit) { return orbits.get(orbit * FIELDS_PER_ORBIT + ORBIT_COMMISSIONED) != 0; }
+    public int workRate() { return workRate.get(); }
     public boolean commissioned() { return commissioned.get() != 0; }
     public int installedPairs() { return installedPairs.get(); }
     public int activePairs() { return activePairs.get(); }
@@ -74,12 +79,14 @@ public final class InterferometerMenu extends AbstractContainerMenu {
             commissioned.set(array.isCommissioned(now) ? 1 : 0);
             installedPairs.set(array.pairedCount());
             activePairs.set(array.activePairs());
+            workRate.set(array.workRate());
             remainingCollectors.set(array.remainingCollectors());
             remainingStabilizers.set(array.remainingStabilizers());
             remainingFuel.set(array.remainingFuel());
             awaitingCollectors.set(array.awaitingCollectors() ? 1 : 0);
             for (int orbit = 0; orbit < BlackHoleArray.ORBITS; orbit++) {
                 int offset = orbit * FIELDS_PER_ORBIT;
+                orbits.set(offset + ORBIT_COMMISSIONED, array.orbitCommissioned(orbit) ? 1 : 0);
                 orbits.set(offset + COLLECTORS, array.collectors(orbit));
                 orbits.set(offset + STABILIZERS, array.stabilizers(orbit));
                 orbits.set(offset + SECONDS, array.remainingSeconds(orbit, now));
@@ -103,10 +110,10 @@ public final class InterferometerMenu extends AbstractContainerMenu {
     }
 
     @Override public boolean clickMenuButton(Player player, int button) {
-        if (button != COMMISSION || !stillValid(player)) return false;
+        int orbit = button - COMMISSION; if (orbit < 0 || orbit >= BlackHoleArray.ORBITS || !stillValid(player)) return false;
         boolean changed = access.evaluate((level, pos) -> {
             if (!(level instanceof ServerLevel server) || server != player.level()) return false;
-            return BlackHoleArray.get(server).commission(OrbitalLogistics.clock(server));
+            return BlackHoleArray.get(server).commission(orbit, OrbitalLogistics.clock(server));
         }, false);
         updateStatus();
         return changed;
