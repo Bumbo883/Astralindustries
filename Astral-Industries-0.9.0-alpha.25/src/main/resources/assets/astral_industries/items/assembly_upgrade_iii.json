@@ -1,6 +1,19 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "astral_industries:item/assembly_upgrade_iii"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "astral_industries:item/hotbar/assembly_upgrade_iii"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "astral_industries:item/assembly_upgrade_iii"
+    }
   }
 }

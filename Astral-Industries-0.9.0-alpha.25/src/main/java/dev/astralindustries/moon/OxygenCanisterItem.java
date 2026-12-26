@@ -20,6 +20,9 @@ public final class OxygenCanisterItem extends Item {
             if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable("message.astral_industries.oxygen_canister_moon_only"));
             return InteractionResult.FAIL;
         }
+        // Let the authoritative server decide: the reserve attachment is not client-predicted.
+        if(level.isClientSide())return InteractionResult.SUCCESS;
+        if(!canister.is(dev.astralindustries.registry.AstralContent.OXYGEN_CANISTER.get()))return InteractionResult.FAIL;
         if (MoonSurvival.oxygen(player) >= MoonSurvival.oxygenCapacity(player)) {
             if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable("message.astral_industries.oxygen_full"));
             return InteractionResult.FAIL;
@@ -34,3 +37,4 @@ public final class OxygenCanisterItem extends Item {
         return InteractionResult.SUCCESS;
     }
 }
+

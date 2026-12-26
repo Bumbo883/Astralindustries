@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "astral_industries:item/rocket_tier_3"
-  }
-}
+{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":{"type":"minecraft:model","model":"astral_industries:item/hotbar/rocket_tier_3"}}],"fallback":{"type":"minecraft:model","model":"astral_industries:item/rocket_tier_3"}}}

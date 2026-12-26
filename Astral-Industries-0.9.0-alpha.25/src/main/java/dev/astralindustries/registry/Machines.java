@@ -10,6 +10,7 @@ import dev.astralindustries.rocket.LaunchFuelMenu;
 import dev.astralindustries.rocket.RocketLaunchPadBlock;
 import dev.astralindustries.rocket.BoardableRocketEntity;
 import dev.astralindustries.rocket.CargoLaunchControlBlock;
+import dev.astralindustries.rocket.MissionControlBlock;
 import dev.astralindustries.rocket.CargoLaunchMenu;
 import dev.astralindustries.orbit.MiningDroneBlock;
 import dev.astralindustries.orbit.InterferometerBlock;
@@ -17,6 +18,7 @@ import dev.astralindustries.orbit.InterferometerMenu;
 import dev.astralindustries.orbit.MiningDroneEntity;
 import dev.astralindustries.orbit.MiningDroneItem;
 import dev.astralindustries.orbit.PlanetaryControllerBlock;
+import dev.astralindustries.orbit.DysonControllerBlock;
 import dev.astralindustries.orbit.PlanetaryControllerMenu;
 import dev.astralindustries.orbit.StationRefuelerBlock;
 import dev.astralindustries.orbit.StationRefuelerMenu;
@@ -43,6 +45,8 @@ public final class Machines {
     public static final DeferredHolder<EntityType<?>, EntityType<LunarAlienEntity>> LUNAR_ALIEN =
             MOBILE_ENTITIES.registerEntityType("lunar_alien", LunarAlienEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(0.8F, 1.5F).clientTrackingRange(8));
+    public static final DeferredBlock<dev.astralindustries.orbit.OrbitalPanelBlock> ORBITAL_SOLAR_PANEL =
+            BLOCKS.registerBlock("orbital_solar_panel", dev.astralindustries.orbit.OrbitalPanelBlock::new, p -> p.strength(2.0f).noOcclusion());
     public static final DeferredBlock<MachineBlock> GENERATOR = BLOCKS.registerBlock("coal_generator", GeneratorBlock::new, p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<MachineBlock> DARK_ENERGY_BATTERY = BLOCKS.registerBlock("dark_energy_battery", BatteryBlock::new,
             p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
@@ -120,6 +124,7 @@ public final class Machines {
             p -> p.strength(3.5f).requiresCorrectToolForDrops());
     public static final DeferredBlock<PlanetaryControllerBlock> PLANETARY_CONTROLLER = BLOCKS.registerBlock(
             "planetary_controller", PlanetaryControllerBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<DysonControllerBlock> DYSON_CONTROLLER = BLOCKS.registerBlock("dyson_controller", DysonControllerBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<InterferometerBlock> HORIZON_INTERFEROMETER = BLOCKS.registerBlock(
             "horizon_interferometer", InterferometerBlock::new,
             p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
@@ -156,6 +161,9 @@ public final class Machines {
     public static final DeferredBlock<net.minecraft.world.level.block.Block> CABLE =
             BLOCKS.registerBlock("energy_cable_mk1", CableBlock::new,
                     p -> p.strength(1.5f).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<MissionControlBlock> MISSION_CONTROL =
+            BLOCKS.registerBlock("mission_control", MissionControlBlock::new,
+                    p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<CargoLaunchControlBlock> CARGO_LAUNCH_CONTROL =
             BLOCKS.registerBlock("cargo_launch_control", CargoLaunchControlBlock::new,
                     p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
@@ -226,6 +234,7 @@ public final class Machines {
             MENUS.register("rocket_assembly_bench", () -> new MenuType<>(RocketAssemblyMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<PlanetaryControllerMenu>> PLANETARY_CONTROLLER_MENU =
             MENUS.register("planetary_controller", () -> new MenuType<>(PlanetaryControllerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<PlanetaryControllerMenu>> DYSON_CONTROLLER_MENU = MENUS.register("dyson_controller", () -> new MenuType<>((id, inv) -> new PlanetaryControllerMenu(id, inv, true), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<InterferometerMenu>> HORIZON_INTERFEROMETER_MENU =
             MENUS.register("horizon_interferometer", () -> new MenuType<>(InterferometerMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<dev.astralindustries.orbit.CelestialDiscoveryMenu>> CELESTIAL_DISCOVERY_MENU =
@@ -233,6 +242,7 @@ public final class Machines {
 
     public static void register(IEventBus bus) {
         BLOCKS.register(bus); ENTITIES.register(bus); MENUS.register(bus); MOBILE_ENTITIES.register(bus);
+        AstralContent.ITEMS.registerSimpleBlockItem(ORBITAL_SOLAR_PANEL, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(GENERATOR, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(BATTERY, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(BUNKER_DOOR, p -> p);
@@ -272,8 +282,10 @@ public final class Machines {
         AstralContent.ITEMS.registerSimpleBlockItem(ROCKET_ASSEMBLY_BENCH, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(LAUNCH_FUEL_MODULE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(CARGO_LAUNCH_CONTROL, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(MISSION_CONTROL, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(ROCKET_LAUNCH_PAD, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(PLANETARY_CONTROLLER, p -> p);
+        AstralContent.ITEMS.registerSimpleBlockItem(DYSON_CONTROLLER, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(HORIZON_INTERFEROMETER, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(MOONSTONE, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(STATION_REFUELER, p -> p);
@@ -312,6 +324,7 @@ public final class Machines {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, LAB_CONSOLE_ENTITY.get(), (be, side) -> be.energy());
     }
 }
+
 
 
 

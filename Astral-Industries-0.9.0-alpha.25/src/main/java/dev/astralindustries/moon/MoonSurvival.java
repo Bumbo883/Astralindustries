@@ -48,6 +48,24 @@ public final class MoonSurvival {
     private static final Supplier<AttachmentType<Long>> SHELTER_MARK = ATTACHMENTS.register("shelter_mark",
             () -> AttachmentType.builder(() -> Long.MIN_VALUE).build());
 
+    // Owner-only snapshot, synchronized at most twice a second, never stored in saves.
+    private static final Supplier<AttachmentType<Integer>> HUD = ATTACHMENTS.register("oxygen_hud",
+            () -> AttachmentType.builder(() -> 0).sync((holder, recipient) -> holder == recipient,
+                    net.minecraft.network.codec.ByteBufCodecs.VAR_INT).build());
+    public static int hudSnapshot(Player player) { return player.getData(HUD); }
+    public static int hudOxygen(int packed) { return Math.max(0,(packed & 32767)-1); }
+    public static int hudCapacity(int packed) { return (packed & 32768)!=0?MAX_OXYGEN_TICKS:BASE_OXYGEN_TICKS; }
+    public static boolean hudHabitat(int packed) { return (packed & 65536)!=0; }
+    public static boolean hudCold(int packed) { return (packed & 131072)!=0; }
+    public static boolean hudPressure(int packed) { return (packed & 262144)!=0; }
+    private static void syncHud(ServerPlayer player,boolean habitat) {
+        int cap=oxygenCapacity(player),reserve=Math.min(oxygen(player),cap);
+        FlightSite site=FlightSite.at(player.level());
+        int value=(reserve+1)|(cap==MAX_OXYGEN_TICKS?32768:0)|(habitat?65536:0)
+                |(exposedToCold(site,player,habitat)?131072:0)
+                |(!habitat && requiresReinforcedPressure(site) && !hasPressureProtection(site,player)?262144:0);
+        if(player.getData(HUD)!=value)player.setData(HUD,value);
+    }
     public static void register(net.neoforged.bus.api.IEventBus modBus) {
         ATTACHMENTS.register(modBus);
     }
@@ -141,7 +159,7 @@ public final class MoonSurvival {
         if (!player.hasData(SHELTER_MARK)) return false;
         long markedAt = player.getData(SHELTER_MARK);
         long now = player.level().getGameTime();
-        return now - markedAt <= 20;
+        return markedAt <= now && now - markedAt <= 20;
     }
 
     /** Shelter decision for this tick. Habitat keeps its own rule. Inside a Frozen Laboratory
@@ -175,9 +193,10 @@ public final class MoonSurvival {
         syncTritonGravity(player,FlightSite.at(player.level())==FlightSite.TRITON);
         if (requiresOxygen(player.level())) {
             FlightSite site = FlightSite.at(player.level());
-            if (sheltered(player)) {
+            boolean inHabitat=sheltered(player);
+            if (inHabitat) {
                 replenishInHabitat(player);
-                if (player.tickCount % 20 == 0) sendOxygenStatus(player, true);
+
             } else {
                 if (player.tickCount % 20 == 0) {
                     applyUnprotectedDamage(player);
@@ -192,8 +211,15 @@ public final class MoonSurvival {
                 applyVentEffects(player);
             }
             if (site == FlightSite.PROXIMA_B) applyLowGravity(player);
+            if(player.tickCount%10==0)syncHud(player,inHabitat);
+            if(site==FlightSite.TRITON && player.tickCount%20==0){
+                Component notice=dev.astralindustries.industrial.TritonResources.oxygenNotice(player);
+                if(notice!=null)player.sendOverlayMessage(notice.copy().withStyle(ChatFormatting.YELLOW));
+            }
 
-        } else if (player.hasData(OXYGEN) && oxygen(player) < MAX_OXYGEN_TICKS) {
+        } else {
+            if(player.hasData(HUD)&&player.getData(HUD)!=0)player.setData(HUD,0);
+            if(player.hasData(OXYGEN) && oxygen(player)<oxygenCapacity(player))
             player.setData(OXYGEN, Math.min(oxygenCapacity(player), oxygen(player) + 20));
         }
     }
@@ -258,6 +284,7 @@ public final class MoonSurvival {
         syncTritonGravity(player,FlightSite.at(player.level())==FlightSite.TRITON);
         player.removeData(HABITAT_MARK);
         player.removeData(SHELTER_MARK);
+        if(requiresOxygen(player.level()))syncHud(player,false);else if(player.hasData(HUD))player.setData(HUD,0);
         if (isMoon(player.level())) LunarJourney.announce(player);
         if (FlightSite.at(player.level())==FlightSite.MARS) dev.astralindustries.mars.MarsJourney.announce(player);
         if (FlightSite.at(player.level())==FlightSite.EUROPA) dev.astralindustries.europa.EuropaJourney.announce(player);
@@ -289,35 +316,7 @@ public final class MoonSurvival {
         } else if (fullSuit && player instanceof ServerPlayer serverPlayer && player.tickCount % 40 == 0) {
             serverPlayer.hurtServer((ServerLevel) player.level(), player.damageSources().drown(), 1.0F);
         }
-        if (player.tickCount % 20 == 0) sendOxygenStatus(player, false);
-    }
 
-    private static void sendOxygenStatus(Player player, boolean inHabitat) {
-        int remaining = oxygen(player);
-        FlightSite site = FlightSite.at(player.level());
-        Component reserve = Component.translatable("message.astral_industries.moon_oxygen",
-                (remaining + 19) / 20, oxygenCapacity(player) / 20);
-        if (inHabitat) {
-            reserve = Component.translatable("message.astral_industries.moon_oxygen_habitat", reserve)
-                    .withStyle(ChatFormatting.AQUA);
-        } else if (remaining <= CRITICAL_OXYGEN_TICKS) {
-            reserve = Component.translatable("message.astral_industries.moon_oxygen_critical", reserve)
-                    .withStyle(ChatFormatting.RED);
-        } else if (remaining <= LOW_OXYGEN_TICKS) {
-            reserve = Component.translatable("message.astral_industries.moon_oxygen_low", reserve)
-                    .withStyle(ChatFormatting.YELLOW);
-        } else if (exposedToCold(site, player, inHabitat)) {
-            reserve = Component.translatable("message.astral_industries.surface_cold", reserve)
-                    .withStyle(ChatFormatting.AQUA);
-        } else if (requiresReinforcedPressure(site) && !hasPressureProtection(site, player)) {
-            reserve = Component.translatable("message.astral_industries.proxima_pressure_warning", reserve)
-                    .withStyle(ChatFormatting.YELLOW);
-        }
-        if(player instanceof ServerPlayer serverPlayer && site==FlightSite.TRITON){
-            Component geyser=dev.astralindustries.industrial.TritonResources.oxygenNotice(serverPlayer);
-            if(geyser!=null)reserve=reserve.copy().append(" | ").append(geyser.copy().withStyle(ChatFormatting.YELLOW));
-        }
-        player.sendOverlayMessage(reserve);
     }
 
     /** Gravity attribute is synchronized to the real client; the old server-side delta assist did not change local-player jumps. */
@@ -384,4 +383,5 @@ public final class MoonSurvival {
 
     private MoonSurvival() {}
 }
+
 

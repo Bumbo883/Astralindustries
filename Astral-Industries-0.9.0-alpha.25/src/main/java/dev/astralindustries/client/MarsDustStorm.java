@@ -52,9 +52,20 @@ public final class MarsDustStorm {
         if (event.getCamera().getFluidInCamera() != FogType.NONE) return;
         float strength = exposedIntensity(event.getCamera().entity(), event.getCamera().blockPosition()) * 0.8F;
         if (strength == 0) return;
-        event.setRed(Mth.lerp(strength, event.getRed(), 0.65F));
-        event.setGreen(Mth.lerp(strength, event.getGreen(), 0.27F));
-        event.setBlue(Mth.lerp(strength, event.getBlue(), 0.14F));
+        float daylight=1F;
+        var level=net.minecraft.client.Minecraft.getInstance().level;
+        if(level!=null&&ClientSkyConfig.CELESTIAL_ENABLED.get()){
+            float sun=(float)Math.sin(2*Math.PI*Math.floorMod(level.getOverworldClockTime(),24000L)/24000.0);
+            float t=Mth.clamp((sun+.2F)/.73F,0F,1F);daylight=t*t*(3F-2F*t);
+        }
+        event.setRed(Mth.lerp(strength,event.getRed(),Mth.lerp(daylight,.16F,.65F)));
+        event.setGreen(Mth.lerp(strength,event.getGreen(),Mth.lerp(daylight,.09F,.27F)));
+        event.setBlue(Mth.lerp(strength,event.getBlue(),Mth.lerp(daylight,.11F,.14F)));
+    }
+
+    public static float skyIntensity(net.minecraft.client.Minecraft mc) {
+        var camera=mc.gameRenderer.getMainCamera();
+        return exposedIntensity(camera.entity(),camera.blockPosition());
     }
 
     private MarsDustStorm() {}

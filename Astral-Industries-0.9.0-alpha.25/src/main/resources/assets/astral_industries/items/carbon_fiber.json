@@ -1,6 +1,19 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "astral_industries:item/carbon_fiber"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "astral_industries:item/hotbar/carbon_fiber"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "astral_industries:item/carbon_fiber"
+    }
   }
 }

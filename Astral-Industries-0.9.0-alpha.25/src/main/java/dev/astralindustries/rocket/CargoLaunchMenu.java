@@ -50,7 +50,7 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
         this.owner = inventory.player;
         this.access = access;
         this.rocket = rocket;
-        addSlot(new Slot(rocket == null ? new SimpleContainer(1) : rocket.cargo(), 0, 260, 39) {
+        addSlot(new Slot(rocket == null ? new SimpleContainer(1) : rocket.cargo(), 0, 370, 57) {
             @Override public boolean mayPlace(ItemStack stack) {
                 return canLoad(owner) && CargoMission.of(stack) != null;
             }
@@ -58,7 +58,7 @@ public final class CargoLaunchMenu extends AbstractContainerMenu {
             @Override public boolean mayPickup(Player player) { return player == owner && canLoad(player); }
             @Override public int getMaxStackSize() { return 1; }
         });
-        addStandardInventorySlots(inventory, 66, 142);
+        addStandardInventorySlots(inventory, 122, 185);
         addDataSlots(data);
         refresh();
     }

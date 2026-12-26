@@ -67,6 +67,27 @@ public final class InterstellarCargoGameTest {
                 DysonArray.Readiness.BUSY, "Collector did not reach the selected sector queue");
         helper.assertTrue(CargoMission.dispatch(world, owner, normal, solarCollector), "The original cargo route must still launch");
         helper.assertValueEqual(RocketItem.fuelLevel(normal), 36, "Standard cargo cost changed");
+        var outer = RocketAssemblyRecipe.DEEP_SPACE_CARGO.output();
+        helper.assertValueEqual(RocketAssemblyRecipe.DEEP_SPACE_CARGO.benchLevel(), 2, "Outer cargo available after Mars");
+        helper.assertValueEqual(RocketItem.fuelCapacity(outer), 96, "Outer cargo standard fuel");
+        helper.assertValueEqual(RocketItem.cryogenicCapacity(outer), 0, "Outer cargo not a ring vehicle");
+        RocketItem.setFuelLevel(outer, 96);
+        var lunar = new ItemStack(AstralContent.ORBITAL_SATELLITE_TIER_3.get());
+        var moonMission = CargoMission.of(lunar, dev.astralindustries.orbit.SurveyTarget.MOON);
+        helper.assertValueEqual(moonMission.readiness(world, owner, outer), Status.INNER_SYSTEM_REQUIRED, "Outer cargo must not serve Moon");
+        helper.assertFalse(CargoMission.dispatch(world, owner, outer, lunar, dev.astralindustries.orbit.SurveyTarget.MARS), "Outer cargo must not serve Mars");
+        helper.assertValueEqual(lunar.getCount(), 1, "Refused route consumed payload");
+        for(var target : new dev.astralindustries.orbit.SurveyTarget[]{dev.astralindustries.orbit.SurveyTarget.EUROPA,dev.astralindustries.orbit.SurveyTarget.TITAN,dev.astralindustries.orbit.SurveyTarget.TRITON}){
+            var satellite = new ItemStack(AstralContent.ORBITAL_SATELLITE_TIER_3.get());
+            var mission = CargoMission.of(satellite, target);
+            helper.assertValueEqual(mission.readiness(world, owner, normal), Status.DEEP_SPACE_REQUIRED, "Normal cargo cannot reach outer destination");
+            helper.assertValueEqual(mission.readiness(world, owner, rocket), Status.BLACK_HOLE_PAYLOAD_REQUIRED, "Black hole cargo cannot serve planets");
+            int before = RocketItem.fuelLevel(outer);
+            helper.assertTrue(CargoMission.dispatch(world, owner, outer, satellite, target), "Outer cargo failed " + target);
+            helper.assertValueEqual(RocketItem.fuelLevel(outer), before - mission.fuel(), "Outer cargo exact fuel");
+        }
+        helper.assertValueEqual(ringMission.readiness(world, owner, outer), Status.INTERSTELLAR_REQUIRED, "Outer cargo cannot serve ring");
+        helper.assertValueEqual(RocketItem.fuelLevel(normal), 36, "Denied outer missions consumed inner fuel");
         owner.connection.disconnect(net.minecraft.network.chat.Component.literal("GameTest complete"));
         helper.succeed();
     }

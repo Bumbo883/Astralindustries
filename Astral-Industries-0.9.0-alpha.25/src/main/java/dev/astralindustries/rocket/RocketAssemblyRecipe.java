@@ -10,7 +10,7 @@ import net.minecraft.world.item.Items;
 public enum RocketAssemblyRecipe {
     T1(1, "modular_rocket"), T2(1, "rocket_tier_2"), CARGO(1, "cargo_rocket"),
     T3(2, "rocket_tier_3"), T4(2, "rocket_tier_4"), T5(3, "rocket_tier_5"), T6(3, "interstellar_rocket"),
-    INTERSTELLAR_CARGO(3, "interstellar_cargo_rocket");
+    INTERSTELLAR_CARGO(3, "interstellar_cargo_rocket"), DEEP_SPACE_CARGO(2, "deep_space_cargo_rocket");
 
     public static final int INPUT_ROWS = 4;
     public static final int INPUT_COUNT = 2 * INPUT_ROWS;
@@ -36,6 +36,7 @@ public enum RocketAssemblyRecipe {
             case T5 -> AstralContent.ROCKET_TIER_5.get();
             case T6 -> AstralContent.INTERSTELLAR_ROCKET.get();
             case INTERSTELLAR_CARGO -> AstralContent.INTERSTELLAR_CARGO_ROCKET.get();
+            case DEEP_SPACE_CARGO -> AstralContent.DEEP_SPACE_CARGO_ROCKET.get();
         });
     }
 
@@ -49,7 +50,7 @@ public enum RocketAssemblyRecipe {
                 case T1 -> AstralContent.NAVIGATION_CORE.get();
                 case T2 -> AstralContent.CALIBRATED_NAVIGATION_CORE.get();
                 case CARGO -> AstralContent.ADVANCED_CIRCUIT.get();
-                case T3, T4, T5 -> AstralContent.ORBITAL_NAVIGATION_CORE.get();
+                case T3, T4, T5, DEEP_SPACE_CARGO -> AstralContent.ORBITAL_NAVIGATION_CORE.get();
                 case T6, INTERSTELLAR_CARGO -> AstralContent.ADVANCED_PROPULSION_CORE.get();
             });
             case 4 -> switch (this) {
@@ -59,11 +60,12 @@ public enum RocketAssemblyRecipe {
                 case T3, T4, T6 -> new ItemStack(AstralContent.ILMENITE_ALLOY_PLATE.get(), 2);
                 case T5 -> new ItemStack(AstralContent.ILMENITE_ALLOY_PLATE.get());
                 case INTERSTELLAR_CARGO -> new ItemStack(AstralContent.STRUCTURAL_ALLOY_PLATE.get(), 2);
+                case DEEP_SPACE_CARGO -> new ItemStack(AstralContent.MARTIAN_TITANIUM.get(), 4);
             };
             case 5 -> switch (this) {
                 case T1 -> ItemStack.EMPTY;
                 case T2, T3 -> new ItemStack(AstralContent.ADVANCED_CIRCUIT.get());
-                case CARGO, INTERSTELLAR_CARGO -> new ItemStack(Items.CHEST);
+                case CARGO, INTERSTELLAR_CARGO, DEEP_SPACE_CARGO -> new ItemStack(Items.CHEST);
                 case T4 -> new ItemStack(AstralContent.NAVIGATION_CORE.get());
                 case T5, T6 -> new ItemStack(Machines.PRESSURE_CONTROLLER.get());
             };
@@ -73,8 +75,9 @@ public enum RocketAssemblyRecipe {
                 case CARGO -> new ItemStack(AstralContent.INDUSTRIAL_FRAME.get(), 2);
                 case T5, T6 -> new ItemStack(AstralContent.REFINED_TITAN_COMPOUND.get());
                 case INTERSTELLAR_CARGO -> new ItemStack(AstralContent.PROXIMA_STABILIZATION_COMPONENT.get(), 2);
+                case DEEP_SPACE_CARGO -> new ItemStack(AstralContent.REFINED_MARTIAN_CRYSTAL.get(), 4);
             };
-            case 7 -> this == T3 || this == T4 || this == T5 || this == T6 || this == INTERSTELLAR_CARGO ? new ItemStack(AstralContent.ENERGY_CELL.get(), 2) : ItemStack.EMPTY;
+            case 7 -> this == T3 || this == T4 || this == T5 || this == T6 || this == INTERSTELLAR_CARGO || this == DEEP_SPACE_CARGO ? new ItemStack(AstralContent.ENERGY_CELL.get(), 2) : ItemStack.EMPTY;
             default -> throw new IndexOutOfBoundsException(slot);
         };
     }

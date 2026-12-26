@@ -21,17 +21,20 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 public final class EarthStationRegistry extends SavedData {
     private UUID owner;
     private BlockPos dock = OrbitalStation.DOCK;
+    private int modules;
     private java.util.Map<UUID, Integer> slots = new java.util.LinkedHashMap<>();
 
     private static final Codec<EarthStationRegistry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             UUIDUtil.STRING_CODEC.optionalFieldOf("owner").forGetter(registry -> Optional.ofNullable(registry.owner)),
             BlockPos.CODEC.fieldOf("dock").forGetter(registry -> registry.dock),
             Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.INT).optionalFieldOf("slots")
-                    .forGetter(registry -> Optional.of(registry.slots))
-    ).apply(instance, (owner, dock, slots) -> {
+                    .forGetter(registry -> Optional.of(registry.slots)),
+            Codec.INT.optionalFieldOf("modules", 0).forGetter(registry -> registry.modules)
+    ).apply(instance, (owner, dock, slots, modules) -> {
         var registry = new EarthStationRegistry();
         registry.owner = owner.orElse(null);
         registry.dock = dock;
+        registry.modules = modules;
         registry.slots = new java.util.LinkedHashMap<>(slots.orElse(java.util.Map.of()));
         return registry;
     }));
@@ -72,6 +75,35 @@ public final class EarthStationRegistry extends SavedData {
         slots.put(id, next);
         setDirty();
         return next;
+    }
+
+    public OrbitalStation.Layout assignedLayout(UUID id) {
+        Integer slot = slots.get(id);
+        return slot == null ? OrbitalStation.DEFAULT : new OrbitalStation.Layout(OrbitalStation.DEFAULT.origin().offset(slot * 64, 0, 0));
+    }
+
+    public static OrbitalStation.Layout readyLayout(ServerLevel source, UUID id) {
+        var orbit = source.getServer().getLevel(net.minecraft.resources.ResourceKey.create(
+                net.minecraft.core.registries.Registries.DIMENSION, dev.astralindustries.rocket.FlightSite.STATION.dimension()));
+        if (orbit == null) return null;
+        var assigned = get(source).assignedLayout(id);
+        if (OrbitalStation.exists(orbit, assigned)) return assigned;
+        return OrbitalStation.exists(orbit, OrbitalStation.DEFAULT) ? OrbitalStation.DEFAULT : null;
+    }
+
+    PlanetaryStations.ModuleResult installModule(ServerLevel level, UUID installer, StationModule module, BlockPos mount, net.minecraft.core.Direction direction) {
+        if (readyLayout(level, installer) == null) return PlanetaryStations.ModuleResult.NO_STATION;
+        if (owner == null) adopt(installer);
+        var gate = PlanetaryStations.moduleGate(owner, true, modules, installer, module);
+        if (gate != null) return gate;
+        var layout = readyLayout(level, installer);
+        var standard = module.earthMount(layout);
+        boolean built = mount.equals(standard) ? module.build(level, layout, module.earthOrigin(layout), module.earthAxis()) :
+                module.build(level, layout, mount, direction);
+        if (!built) return PlanetaryStations.ModuleResult.BLOCKED;
+        modules |= module.mask();
+        setDirty();
+        return PlanetaryStations.ModuleResult.SUCCESS;
     }
 
     public OrbitalStation.Layout layoutOf(UUID id) {

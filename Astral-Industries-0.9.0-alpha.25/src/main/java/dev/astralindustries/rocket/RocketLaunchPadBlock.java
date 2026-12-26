@@ -43,11 +43,11 @@ public final class RocketLaunchPadBlock extends Block {
     public static final int FUEL_COST = 4;
     public static final int NAVIGATION_FUEL_COST = 8;
     private static final int CLEARANCE_HEIGHT = 12;
-    static final double DECK_HEIGHT = 0.25;
+    static final double DECK_HEIGHT = 0.5;
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return box(0, 0, 0, 16, 4, 16);
+        return box(0, 0, 0, 16, 8, 16);
     }
 
     public RocketLaunchPadBlock(Properties properties) {
@@ -210,6 +210,10 @@ public final class RocketLaunchPadBlock extends Block {
             rejectTier(player, from, to);
             return null;
         }
+        if (to == FlightSite.STATION && dev.astralindustries.orbit.EarthStationRegistry.readyLayout(serverLevel, player.getUUID()) == null) {
+            player.sendOverlayMessage(Component.translatable("screen.astral_industries.flight_map.station_required"));
+            return null;
+        }
         if (to.surface() != null && !dev.astralindustries.orbit.PlanetaryStations.get(serverLevel).commissioned(to, player.getUUID())) {
             player.sendOverlayMessage(Component.translatable("screen.astral_industries.flight_map.station_required"));
             return null;
@@ -248,7 +252,7 @@ public final class RocketLaunchPadBlock extends Block {
             destinationPos = registeredPad(player, to);
             if (destinationPos == null) {
                 var layout = to == FlightSite.STATION
-                        ? dev.astralindustries.orbit.EarthStationRegistry.get(destinationLevel).layoutOf(player.getUUID())
+                        ? dev.astralindustries.orbit.EarthStationRegistry.readyLayout(destinationLevel, player.getUUID())
                         : dev.astralindustries.orbit.PlanetaryStations.get(destinationLevel)
                                 .layoutFor(destinationLevel, player.getUUID(), dev.astralindustries.orbit.SurveyTarget.at(to.surface()));
                 destinationPos = OrbitalStation.prepareDock(destinationLevel, to != FlightSite.STATION, deckSize(profile), layout);
@@ -355,7 +359,7 @@ public final class RocketLaunchPadBlock extends Block {
             case TIER_1, TIER_2 -> 3;
             case TIER_3, TIER_4 -> 5;
             case TIER_5 -> 7;
-            case TIER_6, CARGO, INTERSTELLAR_CARGO -> 1;
+            case TIER_6, CARGO, INTERSTELLAR_CARGO, DEEP_SPACE_CARGO -> 1;
         };
     }
 
@@ -468,3 +472,4 @@ public final class RocketLaunchPadBlock extends Block {
 
     private record Destination(Identifier dimension, BlockPos pos) {}
 }
+

@@ -160,6 +160,7 @@ public final class BoardableRocketEntity extends ItemEntity {
 
     @Override
     public void tick() {
+        if (level() instanceof ServerLevel && departure == null && approach == null && cargoDeparture == null && !isLandingModule() && !isVehicle() && ignitionTicks == 0 && level().getBlockState(blockPosition()).is(Machines.ROCKET_LAUNCH_PAD.get()) && Math.abs(getY() - blockPosition().getY() - 0.25) < 0.06 && Math.abs(getDeltaMovement().y) < 0.2) { setPos(getX(), blockPosition().getY() + RocketLaunchPadBlock.DECK_HEIGHT + 0.01, getZ()); }
         if (level() instanceof ServerLevel && interruptedFlight) {
             interruptedFlight = false;
             abortFlight();
@@ -193,13 +194,14 @@ public final class BoardableRocketEntity extends ItemEntity {
                 entityData.set(FLIGHT_STAGE, -ignitionTicks);
                 if (ignitionTicks <= 24 && ignitionTicks % 4 == 0) {
                     server.sendParticles(ParticleTypes.POOF, getX(), getY() + 0.15, getZ(),
-                            5, 0.36, 0.10, 0.36, 0.03);
+                            8, 0.52, 0.13, 0.52, 0.035);
                 }
             }
         }
         if (level() instanceof ServerLevel serverLevel && tickCount % 2 == 0 && getDeltaMovement().y > 0.04) {
             double exhaustY = getY() - 0.1;
-            serverLevel.sendParticles(ParticleTypes.FLAME, getX(), exhaustY, getZ(), 9, 0.13, 0.27, 0.13, 0.055);
+            serverLevel.sendParticles(ParticleTypes.FLAME, getX(), exhaustY, getZ(), 12, 0.18, 0.30, 0.18, 0.065);
+            if(getFirstPassenger() instanceof Player && flightStage()>0 && flightStage()<14)serverLevel.sendParticles(ParticleTypes.CLOUD,getX(),exhaustY-.3,getZ(),14,.65,.20,.65,.06);
             serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), exhaustY - 0.35, getZ(),
                     4, 0.25, 0.3, 0.25, 0.045);
             serverLevel.sendParticles(ParticleTypes.CLOUD, getX(), exhaustY - 0.7, getZ(),
@@ -246,8 +248,8 @@ public final class BoardableRocketEntity extends ItemEntity {
     }
 
     private void updateCargoVisual() {
-        CargoMission mission = cargoMission();
-        entityData.set(BLACK_HOLE_CARGO, mission != null && mission.route() == Route.BLACK_HOLE);
+        if (RocketItem.profile(getItem()) == RocketProfile.DEEP_SPACE_CARGO && (cargoTarget == SurveyTarget.MOON || cargoTarget == SurveyTarget.MARS)) cargoTarget = SurveyTarget.EUROPA;
+        entityData.set(BLACK_HOLE_CARGO, RocketItem.profile(getItem()) == RocketProfile.INTERSTELLAR_CARGO);
     }
 
     boolean nextCargoTarget(Player player) {
@@ -260,8 +262,16 @@ public final class BoardableRocketEntity extends ItemEntity {
         }
         if (mission.target() == null) return false;
         var targets = SurveyTarget.values();
-        cargoTarget = targets[(cargoTarget.ordinal() + 1) % targets.length];
-        return true;
+        RocketProfile profile = RocketItem.profile(getItem());
+        for (int step = 1; step <= targets.length; step++) {
+            SurveyTarget next = targets[(cargoTarget.ordinal() + step) % targets.length];
+            boolean outer = next != SurveyTarget.MOON && next != SurveyTarget.MARS;
+            if (profile == RocketProfile.DEEP_SPACE_CARGO ? outer : profile == RocketProfile.CARGO && !outer) {
+                cargoTarget = next;
+                return true;
+            }
+        }
+        return false;
     }
 
     boolean canHandleCargo(Player player) {
@@ -406,7 +416,7 @@ public final class BoardableRocketEntity extends ItemEntity {
             entityData.set(FLIGHT_STAGE, -cargoCountdown);
             if (--cargoCountdown != 0) {
                 if (cargoCountdown <= 20 && cargoCountdown % 4 == 0) {
-                    level.sendParticles(ParticleTypes.POOF, getX(), getY() + 0.15, getZ(), 5, 0.36, 0.10, 0.36, 0.03);
+                    level.sendParticles(ParticleTypes.POOF, getX(), getY() + 0.15, getZ(), 8, 0.52, 0.13, 0.52, 0.035);
                 }
                 return;
             }
@@ -658,7 +668,7 @@ public final class BoardableRocketEntity extends ItemEntity {
             level.sendParticles(ParticleTypes.SMALL_FLAME, getX(), getY() - 0.43, getZ(), 5, 0.19, 0.12, 0.19, 0.04);
             if (remaining < 5) {
                 level.sendParticles(ParticleTypes.POOF, getX(), target.y + 0.1, getZ(),
-                        6, 0.6, 0.12, 0.6, 0.035);
+                        11, 0.85, 0.14, 0.85, 0.045);
             }
         }
     }
@@ -752,10 +762,10 @@ public final class BoardableRocketEntity extends ItemEntity {
             case TIER_3 -> 5.7;
             case TIER_4 -> 8.5;
             case TIER_5 -> 10.35;
-            case TIER_6 -> 3.04;
-            case CARGO, INTERSTELLAR_CARGO -> 0.85;
+            case TIER_6 -> 13.15;
+            case CARGO, INTERSTELLAR_CARGO, DEEP_SPACE_CARGO -> 0.85;
         };
-        return new Vec3(0, (isLandingModule() ? 0.85 : seat) * scale, 0);
+        return new Vec3(0, (isLandingModule() ? 0.65 : seat) * scale, 0);
     }
 
     @Override public boolean isPickable() { return !isRemoved(); }
@@ -802,9 +812,13 @@ public final class BoardableRocketEntity extends ItemEntity {
         RocketProfile profile = RocketItem.profile(getItem());
         if (profile == null || !profile.canBoard()) return InteractionResult.PASS;
         if (hand != InteractionHand.MAIN_HAND || !canPlanFlight(player)) return InteractionResult.PASS;
+        if (FlightSite.at(level()) == FlightSite.EARTH || MissionControlBlock.linkedConsoleExists(this, player)) {
+            player.sendOverlayMessage(Component.translatable("message.astral_industries.mission_control_required"));
+            return InteractionResult.SUCCESS_SERVER;
+        }
         serverPlayer.openMenu(new SimpleMenuProvider(
-                (id, inventory, owner) -> new FlightMapMenu(id, inventory, this),
-                Component.translatable("screen.astral_industries.flight_map")));
+                (id, inventory, owner) -> new FlightMapMenu(id, inventory, this, null, true),
+                Component.translatable("screen.astral_industries.mission_control_emergency")));
         return InteractionResult.SUCCESS_SERVER;
     }
 
@@ -836,3 +850,7 @@ public final class BoardableRocketEntity extends ItemEntity {
         return true;
     }
 }
+
+
+
+

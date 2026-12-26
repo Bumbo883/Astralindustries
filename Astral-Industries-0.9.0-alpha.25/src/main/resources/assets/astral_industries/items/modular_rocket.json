@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "astral_industries:item/modular_rocket"
-  }
-}
+{"model":{"type":"minecraft:select","property":"minecraft:display_context","cases":[{"when":"gui","model":{"type":"minecraft:model","model":"astral_industries:item/hotbar/modular_rocket"}}],"fallback":{"type":"minecraft:model","model":"astral_industries:item/modular_rocket"}}}

@@ -58,6 +58,7 @@ public final class AstralContent {
     public static final DeferredItem<RocketItem> ROCKET_TIER_5 = rocket("rocket_tier_5", RocketProfile.TIER_5);
     public static final DeferredItem<RocketItem> INTERSTELLAR_ROCKET = rocket("interstellar_rocket", RocketProfile.TIER_6);
     public static final DeferredItem<RocketItem> INTERSTELLAR_CARGO_ROCKET = rocket("interstellar_cargo_rocket", RocketProfile.INTERSTELLAR_CARGO);
+    public static final DeferredItem<RocketItem> DEEP_SPACE_CARGO_ROCKET = rocket("deep_space_cargo_rocket", RocketProfile.DEEP_SPACE_CARGO);
     public static final DeferredItem<RocketItem> CARGO_ROCKET = rocket("cargo_rocket", RocketProfile.CARGO);
     public static final DeferredItem<Item> STATION_EXPANSION_KIT = remotePayload("station_expansion_kit");
     public static final DeferredItem<Item> PLANETARY_STATION_KIT = remotePayload("planetary_station_kit");
@@ -202,6 +203,7 @@ public final class AstralContent {
             output.accept(ROCKET_TIER_5.get());
             output.accept(INTERSTELLAR_ROCKET.get());
             output.accept(CARGO_ROCKET.get());
+            output.accept(DEEP_SPACE_CARGO_ROCKET.get());
             output.accept(INTERSTELLAR_CARGO_ROCKET.get());
             output.accept(STATION_EXPANSION_KIT.get());
             output.accept(PLANETARY_STATION_KIT.get());
@@ -219,6 +221,7 @@ public final class AstralContent {
             output.accept(LUNAR_ROVER_TIER_2.get());
             output.accept(LUNAR_ROVER_TIER_3.get());
             output.accept(Machines.PLANETARY_CONTROLLER.get());
+            output.accept(Machines.DYSON_CONTROLLER.get());
             output.accept(Machines.HORIZON_INTERFEROMETER.get());
             output.accept(OXYGEN_CANISTER.get());
             output.accept(PRESSURE_MODULE.get());
@@ -321,6 +324,7 @@ public final class AstralContent {
             output.accept(Machines.LAUNCH_FUEL_MODULE.get());
             output.accept(Machines.ROCKET_LAUNCH_PAD.get());
             output.accept(Machines.CARGO_LAUNCH_CONTROL.get());
+            output.accept(Machines.MISSION_CONTROL.get());
             output.accept(Machines.MOONSTONE.get());
             output.accept(Machines.CABLE.get());
             output.accept(Machines.LUNAR_IRON_ORE.get());
@@ -344,3 +348,4 @@ public final class AstralContent {
     }
     private AstralContent() {}
 }
+

@@ -59,7 +59,8 @@ public final class LaunchFuelScreen extends LaunchConsoleScreen<LaunchFuelMenu> 
         var profile = menu.profile();
         Component status = profile == null ? text("no_rocket") : switch (profile) {
             case CARGO -> text("cargo");
-            case INTERSTELLAR_CARGO -> text("interstellar_cargo");
+            case INTERSTELLAR_CARGO -> text("black_hole_cargo");
+            case DEEP_SPACE_CARGO -> text("interstellar_cargo");
             default -> text("rocket", profile.tier());
         };
         if (profile != null) g.centeredText(font, Component.literal("●"), 146, 96, CYAN);

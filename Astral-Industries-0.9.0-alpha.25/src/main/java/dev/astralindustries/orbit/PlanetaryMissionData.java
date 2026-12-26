@@ -78,9 +78,13 @@ public final class PlanetaryMissionData extends SavedData {
             };
         }
 
-        public MiningYield miningYield(int droneTier) {
+        public MiningYield miningYield(int droneTier) { return miningYield(SurveyTarget.MOON, droneTier); }
+
+        public MiningYield miningYield(SurveyTarget target, int droneTier) {
             if (droneTier < 1 || droneTier > 3) return new MiningYield(0, 0, 0);
-            return new MiningYield(Math.min(8 + 8 * droneTier, remainingMineral(1)),
+            int distanceBonus = target == null ? 0 : target.fuelSurcharge() * 2;
+            // Keep mapped reserves finite and legacy extraction counters unchanged.
+            return new MiningYield(Math.min(Math.min(64, 8 + 8 * droneTier + distanceBonus), remainingMineral(1)),
                     droneTier >= 2 ? Math.min(4 * (droneTier - 1), remainingMineral(2)) : 0,
                     droneTier == 3 ? Math.min(3, remainingMineral(3)) : 0);
         }
@@ -101,14 +105,14 @@ public final class PlanetaryMissionData extends SavedData {
             return mappedSectors >= 8 ? 0 : mappedSectors >= 5 ? 8 - mappedSectors : mappedSectors >= 3 ? 5 - mappedSectors : 3 - mappedSectors;
         }
 
-        private PlanetState deploy(MissionStatus mission, int payloadTier) {
+        private PlanetState deploy(SurveyTarget target, MissionStatus mission, int payloadTier) {
             return switch (mission) {
                 case SATELLITE_READY -> new PlanetState(Math.min(activeSatellites + 1, MAX_ASSETS), surfaceRovers,
                         Math.min(mappedSectors + satelliteCoverage(payloadTier), TOTAL_SECTORS), droneRuns, relayIndex, Math.max(sensorTier, payloadTier), commonMined, intermediateMined, rareMined);
                 case ROVER_READY -> new PlanetState(activeSatellites, Math.min(surfaceRovers + 1, MAX_ASSETS),
                         Math.min(mappedSectors + payloadTier, TOTAL_SECTORS), droneRuns, relayIndex, sensorTier, commonMined, intermediateMined, rareMined);
                 case DRONE_READY -> {
-                    MiningYield mined = miningYield(payloadTier);
+                    MiningYield mined = miningYield(target, payloadTier);
                     yield new PlanetState(activeSatellites, surfaceRovers, mappedSectors, Math.min(32767, droneRuns + 1),
                             relayIndex, sensorTier, commonMined + mined.common(), intermediateMined + mined.intermediate(),
                             rareMined + mined.rare());
@@ -259,7 +263,7 @@ public final class PlanetaryMissionData extends SavedData {
         Mission mission = data.missions.remove(owner);
         if (mission == null) return;
         if (status != MissionStatus.DRONE_READY || mission.payloadTier() >= PlanetaryMiningRules.requiredModuleTier(target)) {
-            data.planets.put(owner, planet(target, owner).deploy(status, mission.payloadTier()));
+            data.planets.put(owner, planet(target, owner).deploy(target, status, mission.payloadTier()));
         }
         setDirty();
     }

@@ -120,7 +120,7 @@ public final class PlanetaryStations extends SavedData {
     }
 
     boolean dispatch(SurveyTarget target, UUID sender, long arrival) {
-        if (reserved(target, sender)) return false;
+        if (target.site().orbit() == null || reserved(target, sender)) return false;
         var key = stations.containsKey(StationKey.legacy(target)) ? StationKey.own(target, sender) : StationKey.legacy(target);
         stations.put(key, new Station(sender, arrival, false, 0));
         setDirty();

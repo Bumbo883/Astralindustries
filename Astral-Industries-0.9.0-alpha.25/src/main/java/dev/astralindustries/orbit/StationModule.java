@@ -41,6 +41,13 @@ public enum StationModule {
     }
     boolean isMount(BlockPos pos) { return isMount(pos, OrbitalStation.DEFAULT); }
     int mask() { return 1 << ordinal(); }
+    Direction earthAxis() { return this == LABORATORY ? Direction.NORTH : axis; }
+    BlockPos earthOrigin(OrbitalStation.Layout layout) {
+        return this == LABORATORY ? layout.origin().offset(10, 1, 1) : origin(layout);
+    }
+    BlockPos earthMount(OrbitalStation.Layout layout) {
+        return earthOrigin(layout).relative(earthAxis());
+    }
 
     private BlockPos at(BlockPos origin, Direction axis, int ahead, int across, int height) {
         return origin.relative(axis, ahead).relative(axis.getClockWise(), across).above(height);
@@ -68,6 +75,35 @@ public enum StationModule {
             }
         }
         OrbitalStation.place(level, at(origin, axis, 8, 0, 0), Blocks.SEA_LANTERN.defaultBlockState());
+        // Collar at the module mouth, with an unobstructed three-wide walkway.
+        for (int side : new int[]{-2, 2}) {
+            OrbitalStation.place(level, at(origin, axis, 2, side, 0), Blocks.SMOOTH_QUARTZ.defaultBlockState());
+            OrbitalStation.place(level, at(origin, axis, 2, side, 1), Blocks.CYAN_STAINED_GLASS.defaultBlockState());
+            OrbitalStation.place(level, at(origin, axis, 2, side, 2), Blocks.POLISHED_DEEPSLATE.defaultBlockState());
+        }
+        for (int side = -1; side <= 1; side++)
+            OrbitalStation.place(level, at(origin, axis, 2, side, 2), Blocks.SMOOTH_QUARTZ_SLAB.defaultBlockState());
+        // Barrel-like cross section: rounded roof, narrow ends and continuous observation band.
+        for (int forward = 3; forward <= 9; forward++) for (int side = -3; side <= 3; side++) {
+            boolean end = forward == 3 || forward == 9;
+            if (end && Math.abs(side) == 3) continue;
+            boolean rim = Math.abs(side) == 3 || end;
+            if (rim) for (int h = 0; h <= 2; h++) {
+                if (forward == 3 && Math.abs(side) <= 1 && h <= 1) continue;
+                var material = h == 1 && !end && Math.abs(side) == 3
+                        ? (this == LABORATORY ? Blocks.CYAN_STAINED_GLASS : this == FUEL ? Blocks.ORANGE_STAINED_GLASS : Blocks.GRAY_STAINED_GLASS)
+                        : h == 0 && Math.abs(side) == 3 ? Blocks.POLISHED_DEEPSLATE : Blocks.SMOOTH_QUARTZ;
+                OrbitalStation.place(level, at(origin, axis, forward, side, h), material.defaultBlockState());
+            }
+            if (Math.abs(side) == 3)
+                OrbitalStation.place(level, at(origin, axis, forward, side, 3), OrbitalStation.stair(side < 0 ? axis.getClockWise() : axis.getCounterClockWise()));
+            else if (end)
+                OrbitalStation.place(level, at(origin, axis, forward, side, 3), OrbitalStation.stair(forward == 3 ? axis : axis.getOpposite()));
+            else
+                OrbitalStation.place(level, at(origin, axis, forward, side, 3), Blocks.SMOOTH_QUARTZ.defaultBlockState());
+            if (Math.abs(side) <= 1 && forward >= 4 && forward <= 8)
+                OrbitalStation.place(level, at(origin, axis, forward, side, 4), (this == FUEL ? Blocks.CUT_COPPER_SLAB : this == STORAGE ? Blocks.POLISHED_DEEPSLATE_SLAB : Blocks.SMOOTH_QUARTZ_SLAB).defaultBlockState());
+        }
         switch (this) {
             case STORAGE -> {
                 for (int side : new int[]{-2, 2}) {

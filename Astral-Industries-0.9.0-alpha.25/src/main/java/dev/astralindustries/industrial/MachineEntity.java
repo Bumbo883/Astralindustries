@@ -227,7 +227,9 @@ public final class MachineEntity extends BlockEntity {
     }
 
     boolean refillFromStoredCanister(ServerPlayer player) {
-        if (kind != Kind.OXYGENATOR || inventory.getItem(kind.inputSlots).isEmpty()) return false;
+        if (kind != Kind.OXYGENATOR || getLevel()!=player.level()
+                || getLevel().getBlockEntity(getBlockPos())!=this || !player.isWithinBlockInteractionRange(getBlockPos(),0D)
+                || !inventory.getItem(kind.inputSlots).is(AstralContent.OXYGEN_CANISTER.get())) return false;
         if (MoonSurvival.oxygen(player) >= MoonSurvival.oxygenCapacity(player)) {
             player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.astral_industries.oxygen_full"));
             return true;
@@ -742,6 +744,7 @@ public final class MachineEntity extends BlockEntity {
         }
     }
 }
+
 
 
 

@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "astral_industries:block/orbital_observatory"
-    }
-  }
-}
+{"variants":{"tier=2":{"model":"astral_industries:block/orbital_observatory_mk2"},"tier=4":{"model":"astral_industries:block/orbital_observatory_mk4"},"tier=1":{"model":"astral_industries:block/orbital_observatory"},"tier=6":{"model":"astral_industries:block/orbital_observatory_mk6"},"tier=5":{"model":"astral_industries:block/orbital_observatory_mk5"},"tier=3":{"model":"astral_industries:block/orbital_observatory_mk3"}}}

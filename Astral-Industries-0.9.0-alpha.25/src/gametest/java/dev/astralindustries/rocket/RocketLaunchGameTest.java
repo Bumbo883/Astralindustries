@@ -124,7 +124,8 @@ public final class RocketLaunchGameTest {
             var menu = openFlightMap(helper, player, rocket);
             player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(AstralContent.TRITON_CHART.get()));
             helper.assertFalse(menu.clickMenuButton(player, FlightSite.TRITON.ordinal()), "A T1 must reject Triton");
-            helper.assertTrue(menu.clickMenuButton(player, FlightMapMenu.PRACTICE), "The practice route should board its owner");
+            helper.assertFalse(menu.clickMenuButton(player, FlightMapMenu.PRACTICE), "The removed test flight must not be exposed in the console");
+            helper.assertTrue(rocket.beginFlight(player, ""), "Internal flight-engine test still boards its owner");
             helper.assertTrue(player.getVehicle() == rocket, "The player must ride the rocket entity");
         });
         helper.runAfterDelay(9 + BoardableRocketEntity.COUNTDOWN_TICKS, () -> {
@@ -207,11 +208,11 @@ public final class RocketLaunchGameTest {
             helper.assertTrue(helper.getLevel().isPositionEntityTicking(rocket.blockPosition()), "QA fixture must be in an entity-ticking chunk");
             var menu = openFlightMap(helper, player, rocket);
             helper.setBlock(corner, Blocks.AIR);
-            helper.assertFalse(menu.clickMenuButton(player, FlightMapMenu.PRACTICE),
+            helper.assertFalse(rocket.beginFlight(player, ""),
                     "Confirming a route must reject a deck that was damaged after opening the map");
             helper.assertFalse(player.isPassenger(), "Rejected confirmation must keep the pilot outside the rocket");
             helper.setBlock(corner, Machines.ROCKET_LAUNCH_PAD.get());
-            helper.assertTrue(menu.clickMenuButton(player, FlightMapMenu.PRACTICE),
+            helper.assertTrue(rocket.beginFlight(player, ""),
                     "A repaired deck must allow the pilot to start the countdown");
             helper.assertTrue(player.getVehicle() == rocket, "The pilot must board for the countdown");
         });
@@ -344,8 +345,13 @@ public final class RocketLaunchGameTest {
 
     private static FlightMapMenu openFlightMap(GameTestHelper helper, net.minecraft.server.level.ServerPlayer player,
                                                 BoardableRocketEntity rocket) {
-        helper.assertTrue(rocket.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO).consumesAction(),
-                "Right-clicking the deployed rocket should open its flight map");
+        var level = helper.getLevel();
+        var center = rocket.blockPosition();
+        var pos = center.north(RocketLaunchPadBlock.deckSize(RocketItem.profile(rocket.getItem())) / 2 + 1);
+        var state = Machines.MISSION_CONTROL.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH);
+        level.setBlockAndUpdate(pos, state);
+        helper.assertTrue(Machines.MISSION_CONTROL.get().useWithoutItem(state, level, pos, player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false)).consumesAction(),
+                "Using the connected console should open the crewed flight map");
         helper.assertTrue(player.containerMenu instanceof FlightMapMenu, "The pilot should see the flight map");
         return (FlightMapMenu) player.containerMenu;
     }
@@ -378,3 +384,4 @@ public final class RocketLaunchGameTest {
 
     private RocketLaunchGameTest() {}
 }
+

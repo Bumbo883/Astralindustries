@@ -18,6 +18,7 @@
     "astral_industries:oxygenator",
     "astral_industries:pressure_controller",
     "astral_industries:planetary_controller",
+    "astral_industries:dyson_controller",
     "astral_industries:horizon_interferometer",
     "astral_industries:station_refueler",
     "astral_industries:martian_hematite_ore",
@@ -174,6 +175,7 @@
     "astral_industries:triton_frosted_ice",
     "astral_industries:triton_glacial_strata",
     "astral_industries:triton_exposed_rock",
-    "astral_industries:triton_frost_boulder"
+    "astral_industries:triton_frost_boulder",
+    "astral_industries:mission_control"
   ]
 }

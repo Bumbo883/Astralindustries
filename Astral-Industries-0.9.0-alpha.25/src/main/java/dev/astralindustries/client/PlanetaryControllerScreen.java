@@ -5,8 +5,8 @@ import dev.astralindustries.orbit.PlanetaryControllerMenu;
 import dev.astralindustries.orbit.DysonArray;
 import dev.astralindustries.orbit.PlanetaryMissionData.MissionStatus;
 import dev.astralindustries.orbit.PlanetaryMissionData.PlanetState;
-import dev.astralindustries.registry.Machines;
 import dev.astralindustries.orbit.SurveyTarget;
+import dev.astralindustries.registry.Machines;
 import dev.astralindustries.rocket.FlightSite;
 import java.util.EnumMap;
 import java.util.Locale;
@@ -23,334 +23,220 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
-@EventBusSubscriber(modid = AstralIndustries.MOD_ID, value = Dist.CLIENT)
-public final class PlanetaryControllerScreen extends AbstractContainerScreen<PlanetaryControllerMenu> {
-    private static final int INK = 0xff101d23;
-    private static final int PANEL = 0xff1d2b30;
-    private static final int BORDER = 0xff425b60;
-    private static final int TEXT = 0xffd5e7ee;
-    private static final int CYAN = 0xff65dcdf;
-    private static final int AMBER = 0xffffbd63;
-    private enum View { MISSIONS, DYSON, EXPEDITIONS }
-
-    private final EnumMap<FlightSite, Button> sites = new EnumMap<>(FlightSite.class);
-    private final EnumMap<View, Button> tabs = new EnumMap<>(View.class);
-    private Button claim;
-    private Button nextRelay;
-    private final Button[] calibrationButtons = new Button[DysonArray.SECTORS];
-    private View view = View.MISSIONS;
+@EventBusSubscriber(modid=AstralIndustries.MOD_ID,value=Dist.CLIENT)
+public final class PlanetaryControllerScreen extends AbstractContainerScreen<PlanetaryControllerMenu>{
+    private static final int W=404,H=252,INK=0xff101a29,PANEL=0xff142637,BORDER=0xff3e6275;
+    private static final int TEXT=0xffe4eef4,CYAN=0xff62dce8,AMBER=0xffffbc57,GREEN=0xff87e6ab,MUTED=0xff90a4bd;
+    private enum View {MISSIONS,EXPEDITIONS,DYSON}
+    private final EnumMap<FlightSite,Button> sites=new EnumMap<>(FlightSite.class);
+    private Button missions,expeditions,claim,nextRelay;
+    private final Button[] calibrationButtons=new Button[DysonArray.SECTORS];
+    private View view;
     private int age;
 
-    public PlanetaryControllerScreen(PlanetaryControllerMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 316, 240);
+    public PlanetaryControllerScreen(PlanetaryControllerMenu menu,Inventory inv,Component title){
+        super(menu,inv,title,W,H);view=menu.dysonOnly()?View.DYSON:View.MISSIONS;
     }
-
-    @SubscribeEvent
-    public static void register(RegisterMenuScreensEvent event) {
-        event.register(Machines.PLANETARY_CONTROLLER_MENU.get(), PlanetaryControllerScreen::new);
+    @SubscribeEvent public static void register(RegisterMenuScreensEvent e){
+        e.register(Machines.PLANETARY_CONTROLLER_MENU.get(),PlanetaryControllerScreen::new);
+        e.register(Machines.DYSON_CONTROLLER_MENU.get(),PlanetaryControllerScreen::new);
     }
-
-    @Override protected void init() {
-        super.init();
-        sites.clear();
-        for (var option : FlightSite.values()) {
-            if (option.surface() != null || option == FlightSite.PROXIMA_B) continue;
-            int index = option.ordinal();
-            var select = new ConsoleButton(leftPos + 145 + index * 23, topPos + 7, 22, 16,
-                    label("planet_short_" + option.dimension().getPath()), button -> {
-                if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId,
-                        PlanetaryControllerMenu.SELECT_SITE + index);
-            }, CYAN);
-            select.setTooltip(Tooltip.create(option.label()));
-            sites.put(option, addRenderableWidget(select));
+    private Button button(int x,int y,int w,int h,Component label,Runnable r,int c){
+        return addRenderableWidget(new ConsoleButton(leftPos+x,topPos+y,w,h,label,b->r.run(),c));
+    }
+    private void action(int id){if(minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
+    @Override protected void init(){
+        super.init();sites.clear();
+        if(menu.dysonOnly()){
+            for(int sector=0;sector<DysonArray.SECTORS;sector++){
+                int i=sector;
+                calibrationButtons[i]=button(338,62+i*21,55,17,label("scientific_calibrate"),()->action(PlanetaryControllerMenu.CALIBRATE_DYSON+i),AMBER);
+            }
+        }else{
+            int col=0;
+            for(FlightSite site:FlightSite.values()){
+                if(site.surface()!=null)continue;
+                int i=site.ordinal();
+                Button b=button(8+col++*49,28,47,18,site==FlightSite.STATION?label("scientific_orbit"):site==FlightSite.PROXIMA_B?label("scientific_proxima"):site.label(),()->action(PlanetaryControllerMenu.SELECT_SITE+i),CYAN);
+                b.setTooltip(Tooltip.create(site.label()));sites.put(site,b);
+            }
+            missions=button(8,49,87,17,label("planetary_missions_tab"),()->{view=View.MISSIONS;updateButtons();},CYAN);
+            expeditions=button(98,49,101,17,label("planetary_expeditions_tab"),()->{view=View.EXPEDITIONS;if(menu.site()!=FlightSite.MOON&&menu.site()!=FlightSite.MARS)action(PlanetaryControllerMenu.SELECT_SITE+FlightSite.MOON.ordinal());updateButtons();},CYAN);
+            nextRelay=button(178,215,104,18,label("planetary_next_relay"),()->action(PlanetaryControllerMenu.NEXT_RELAY),AMBER);
+            claim=button(285,215,111,18,label("planetary_claim"),()->action(PlanetaryControllerMenu.CLAIM),CYAN);
         }
-        nextRelay = missionButton("planetary_next_relay", PlanetaryControllerMenu.NEXT_RELAY, 8, 182);
-        claim = missionButton("planetary_claim", PlanetaryControllerMenu.CLAIM, 161, 182);
-        for (int sector = 0; sector < DysonArray.SECTORS; sector++) {
-            int index = sector;
-            calibrationButtons[sector] = addRenderableWidget(new ConsoleButton(leftPos + 162 + sector * 24,
-                    topPos + 173, 22, 16, Component.literal(Integer.toString(sector + 1)), button -> {
-                if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId,
-                        PlanetaryControllerMenu.CALIBRATE_DYSON + index);
-            }, CYAN));
-        }
-        tabs.clear();
-        addTab(View.MISSIONS, "planetary_missions_tab", 8, 58);
-        addTab(View.DYSON, "dyson_tab", 68, 50);
-        addTab(View.EXPEDITIONS, "planetary_expeditions_tab", 122, 76);
         updateButtons();
     }
-
-    private void addTab(View destination, String key, int x, int width) {
-        tabs.put(destination, addRenderableWidget(new ConsoleButton(leftPos + x, topPos + 27, width, 16,
-                label(key), button -> {
-            view = destination;
-            updateButtons();
-        }, CYAN)));
-    }
-
-    private Button missionButton(String key, int id, int x, int y) {
-        return addRenderableWidget(new ConsoleButton(leftPos + x, topPos + y, 147, 18, label(key), button -> {
-            if (minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
-        }, AMBER));
-    }
-
-    @Override protected void containerTick() {
-        super.containerTick();
-        if (++age == 18000) age = 0;
-        updateButtons();
-    }
-
-    private void updateButtons() {
-        MissionStatus status = menu.missionStatus();
-        boolean earth = menu.canClaimMissions();
-        boolean missions = view == View.MISSIONS;
-        tabs.forEach((tab, button) -> button.active = tab != view);
-        sites.forEach((site, button) -> {
-            button.visible = missions;
-            button.active = site != menu.site();
-        });
-        for (int sector = 0; sector < calibrationButtons.length; sector++) {
-            Button calibration = calibrationButtons[sector];
-            int state = menu.dysonCalibrationState(sector);
-            calibration.visible = view == View.DYSON;
-            calibration.active = calibration.visible && state == 1 && menu.canCalibrateDyson();
-            calibration.setTooltip(Tooltip.create(label("dyson_calibration_state_" + state)));
+    @Override protected void containerTick(){super.containerTick();age=(age+1)%24000;updateButtons();}
+    private void updateButtons(){
+        if(menu.dysonOnly()){
+            for(int i=0;i<DysonArray.SECTORS;i++){
+                Button b=calibrationButtons[i];if(b==null)continue;int st=menu.dysonCalibrationState(i);
+                b.active=st==1&&menu.canCalibrateDyson();
+                b.setMessage(label(st==3?"scientific_done":st==2?"scientific_busy":"scientific_calibrate"));
+                b.setTooltip(Tooltip.create(label("dyson_calibration_state_"+st)));
+            }return;
         }
-        claim.visible = missions;
-        nextRelay.visible = missions && menu.surfaceRovers() > 0;
-        nextRelay.active = nextRelay.visible && status != MissionStatus.ROVER_READY;
-        claim.active = earth && (status == MissionStatus.SATELLITE_READY || status == MissionStatus.ROVER_READY
-                || status == MissionStatus.DRONE_READY);
+        if(missions==null)return;
+        boolean m=view==View.MISSIONS;
+        sites.forEach((site,b)->{b.visible=m||site==FlightSite.MOON||site==FlightSite.MARS;b.active=site!=menu.site();});
+        missions.active=!m;expeditions.active=m;
+        nextRelay.visible=m&&menu.surfaceRovers()>0&&menu.site()!=FlightSite.PROXIMA_B;
+        nextRelay.active=nextRelay.visible&&menu.missionStatus()!=MissionStatus.ROVER_READY;
+        claim.visible=m;
+        var st=menu.missionStatus();
+        claim.active=menu.canClaimMissions()&&(st==MissionStatus.SATELLITE_READY||st==MissionStatus.ROVER_READY||st==MissionStatus.DRONE_READY);
     }
-
-    @Override public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        rect(g, 0, 0, imageWidth, imageHeight, BORDER);
-        rect(g, 1, 1, imageWidth - 1, imageHeight - 1, INK);
-        rect(g, 5, 5, 311, 25, PANEL);
-        rect(g, 8, 9, 10, 20, CYAN);
-        if (view == View.EXPEDITIONS) {
-            rect(g, 8, 45, 308, 170, BORDER);
-            rect(g, 9, 46, 307, 169, PANEL);
-            for (int i = 0; i < 6; i++) {
-                int y = 63 + i * 16;
-                rect(g, 12, y, 304, y + 15, INK);
+    @Override public void extractContents(GuiGraphicsExtractor g,int mouseX,int mouseY,float partial){
+        int accent=menu.dysonOnly()?AMBER:CYAN;
+        rect(g,0,0,W,H,0xff8998a3);rect(g,1,1,W-1,H-1,INK);
+        rect(g,4,4,W-4,25,0xff243448);rect(g,5,23,W-5,25,accent);rect(g,6,5,9,23,accent);
+        if(menu.dysonOnly()){drawDyson(g);}
+        else{
+            for(var entry:sites.entrySet())if(entry.getKey()==menu.site()&&entry.getValue().visible){
+                Button btn=entry.getValue();rect(g,btn.getX()-leftPos,46,btn.getX()-leftPos+btn.getWidth(),48,CYAN);
             }
-        } else {
-            rect(g, 8, 45, 154, 170, BORDER);
-            rect(g, 9, 46, 153, 169, PANEL);
-            rect(g, 160, 45, 308, 170, BORDER);
-            rect(g, 161, 46, 307, 169, INK);
-            rect(g, 161, 46, 307, 47, 0xff5c7980);
-            if (view == View.DYSON) drawDyson(g);
-            else drawMissions(g, age + partialTick);
-        }
-        super.extractContents(g, mouseX, mouseY, partialTick);
-    }
-
-    private void drawMissions(GuiGraphicsExtractor g, float time) {
-        rect(g, 9, 81, 153, 82, BORDER);
-        rect(g, 9, 137, 153, 138, BORDER);
-        rect(g, 9, 129, 153, 133, 0xff1d3341);
-        rect(g, 8, 203, 308, 237, BORDER);
-        rect(g, 9, 204, 307, 236, PANEL);
-        for (int i = 0; i < PlanetState.TOTAL_SECTORS; i++) {
-            if (i < menu.mappedSectors()) rect(g, 13 + i * 136 / 12, 129, 13 + (i + 1) * 136 / 12 - 2, 133, CYAN);
-        }
-        drawMap(g, leftPos + 234, topPos + 106, time);
-    }
-
-    @Override protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
-        Component panelTitle = switch (view) {
-            case MISSIONS -> title;
-            case DYSON -> label("dyson_title");
-            case EXPEDITIONS -> label("planetary_expeditions_tab");
-        };
-        g.text(font, panelTitle, 15, 11, TEXT, false);
-        switch (view) {
-            case DYSON -> extractDysonLabels(g);
-            case MISSIONS -> extractMissionLabels(g);
-            case EXPEDITIONS -> extractExpeditionLabels(g);
-        }
-    }
-
-    private void extractMissionLabels(GuiGraphicsExtractor g) {
-        var target = SurveyTarget.at(menu.site());
-        g.text(font, value("planetary_destination", menu.site().label()), 14, 50, TEXT, false);
-        if (target != null) {
-            g.text(font, label("mission_" + menu.missionStatus().name().toLowerCase(Locale.ROOT)),
-                    14, 60, CYAN, false);
-            if (menu.remainingSeconds() > 0) {
-                g.text(font, value("planetary_timer", menu.remainingSeconds()), 14, 70, AMBER, false);
+            if(view==View.MISSIONS){drawMission(g);}
+            else{
+                panel(g,8,70,396,206);for(int i=0;i<6;i++)panel(g,12,91+i*17,392,106+i*17);
+                panel(g,8,210,396,247);
             }
-            g.text(font, value("planetary_satellites", menu.activeSatellites()), 14, 86, TEXT, false);
-            g.text(font, value("planetary_surface_rovers", menu.surfaceRovers()), 14, 96, TEXT, false);
-            g.text(font, value("planetary_drone_runs", menu.droneRuns()), 14, 106, TEXT, false);
-            g.text(font, value("planetary_mapped", menu.mappedPercent()), 14, 116, TEXT, false);
-            if (menu.discoveryTier() == 0) {
-                g.text(font, label("planetary_no_detection"), 14, 143, TEXT, false);
+        }
+        super.extractContents(g,mouseX,mouseY,partial);
+    }
+    private void panel(GuiGraphicsExtractor g,int x,int y,int r,int b){rect(g,x,y,r,b,BORDER);rect(g,x+1,y+1,r-1,b-1,PANEL);}
+    private void texture(GuiGraphicsExtractor g,String name,int x,int y,int w,int h,int tw,int th){
+        var id=Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID,"textures/gui/"+name+".png");
+        g.blit(RenderPipelines.GUI_TEXTURED,id,leftPos+x,topPos+y,0,0,w,h,tw,th,tw,th);
+    }
+    private void rect(GuiGraphicsExtractor g,int x,int y,int r,int b,int rgb){g.fill(leftPos+x,topPos+y,leftPos+r,topPos+b,rgb);}
+    private void drawMission(GuiGraphicsExtractor g){
+        panel(g,8,70,238,207);texture(g,"navigation/starfield",9,96,228,109,512,224);
+        rect(g,9,71,237,96,0xff172d40);
+        panel(g,241,70,396,133);panel(g,241,136,396,207);panel(g,8,210,396,247);
+        SurveyTarget target=SurveyTarget.at(menu.site());
+        if(target!=null){
+            int n=menu.mappedSectors();
+            for(int i=0;i<12;i++){int x=12+i*18;rect(g,x,88,x+15,92,i<n?CYAN:0xff30485d);}
+            for(int i=0;i<3;i++){
+                if(i<menu.discoveryTier())g.fakeItem(target.resource(i+1).getDefaultInstance(),leftPos+246,topPos+149+i*18);
+                rect(g,244,167+i*18,393,168+i*18,0xff294354);
             }
-            for (int tier = 1; tier <= menu.discoveryTier(); tier++) {
-                g.text(font, value("planetary_detected_ore", tier, target.resource(tier).getDefaultInstance().getHoverName()), 14,
-                        140 + (tier - 1) * 9, TEXT, false);
+        }
+        int cx=123,cy=152;
+        // Real 12-sector coverage, not fabricated geographic deposit coordinates.
+        for(int i=0;i<180;i++){
+            double a=i*Math.TAU/180;int x=cx+(int)(Math.cos(a)*87),y=cy+(int)(Math.sin(a)*42);
+            int color=target!=null&&(i/15)<menu.mappedSectors()?0xff477f94:0xff243b52;
+            rect(g,x,y,x+1,y+1,color);
+        }
+        String portrait=menu.site()==FlightSite.EARTH?"overworld":menu.site().dimension().getPath();
+        texture(g,"planetary_"+portrait,cx-43,cy-43,86,86,69,69);
+        if(target!=null){
+            for(int i=0;i<Math.min(4,menu.activeSatellites());i++){double a=age*Math.TAU/800+i*Math.TAU/4;int x=cx+(int)(Math.cos(a)*87),y=cy+(int)(Math.sin(a)*42);rect(g,x-5,y,x+6,y+2,CYAN);rect(g,x-1,y-3,x+2,y+4,TEXT);}
+            for(int i=0;i<Math.min(4,menu.surfaceRovers());i++){double a=i*Math.TAU/4+0.5;int x=cx+(int)(Math.cos(a)*24),y=cy+(int)(Math.sin(a)*18);rect(g,x-2,y-2,x+3,y+3,AMBER);rect(g,x-4,y+1,x+5,y+3,AMBER);}
+        }
+    }
+    private void drawDyson(GuiGraphicsExtractor g){
+        panel(g,8,32,225,204);texture(g,"navigation/starfield",9,33,215,170,512,224);
+        panel(g,228,32,396,204);panel(g,8,207,396,247);
+        int cx=116,cy=115;
+        texture(g,"navigation/sun",cx-25,cy-25,50,50,64,64);
+        for(int i=0;i<6;i++){
+            int st=menu.dysonCalibrationState(i);
+            int color=st==3?0xff75d9b3:st==2?0xffffd77d:st==1?AMBER:0xff3b4b5b;
+            for(int j=4;j<56;j+=2){
+                double a=(i*60+j)*Math.PI/180-Math.PI/2;
+                for(int r=37;r<=67;r+=5){
+                    int x=cx+(int)(Math.cos(a)*r),y=cy+(int)(Math.sin(a)*r*.86);
+                    rect(g,x,y,x+2,y+2,color);
+                }
             }
-            g.text(font, value("planetary_mineral_reserves", menu.mineralReserve(1), menu.mineralReserve(2), menu.mineralReserve(3)),
-                    14, 163, AMBER, false);
-            int mapped = menu.mappedSectors();
-            g.text(font, value("planetary_coverage", PlanetState.coverageRemaining(mapped, PlanetState.ROVER_COVERAGE),
-                    PlanetState.coverageRemaining(mapped, PlanetState.DRONE_COVERAGE)), 14, 182, TEXT, false);
-            if (menu.discoveryTier() < 3 && menu.sensorTier() <= menu.discoveryTier()) {
-                g.text(font, label("planetary_sensor_upgrade"), 14, 192, TEXT, false);
-            } else if (menu.discoveryTier() < 3) {
-                g.text(font, value("planetary_discovery_next", PlanetState.discoveryRemaining(mapped)), 14, 192, TEXT, false);
-            } else {
-                g.text(font, label("planetary_discovery_max"), 14, 192, TEXT, false);
+            for(int j=4;j<56;j+=1){
+                double a=(i*60+j)*Math.PI/180-Math.PI/2;
+                int x=cx+(int)(Math.cos(a)*67),y=cy+(int)(Math.sin(a)*67*.86);
+                rect(g,x,y,x+2,y+2,color);
             }
-            if (menu.missionStatus() == MissionStatus.SATELLITE_IN_FLIGHT || menu.missionStatus() == MissionStatus.SATELLITE_READY) {
-                g.text(font, value("planetary_satellite_objective", menu.pendingSatelliteCoverage()), 9, 172, CYAN, false);
-            } else if (menu.surfaceRovers() > 0) {
-                g.text(font, value("planetary_rover_waypoint", menu.roverX(), menu.roverZ()), 9, 172, AMBER, false);
-            } else {
-                g.text(font, label("cargo_controller_hint"), 9, 172, TEXT, false);
+            panel(g,232,60+i*21,393,80+i*21);
+        }
+        int complete=0;for(int i=0;i<6;i++)if(menu.dysonCalibrationState(i)==3)complete++;
+        for(int i=0;i<6;i++){int x=16+i*33;rect(g,x,190,x+28,195,i<complete?GREEN:0xff4b5260);}
+        int rate=Math.max(0,menu.solarRate());rect(g,164,227,299,238,0xff273749);rect(g,165,228,165+Math.min(133,rate*133/1000),237,AMBER);
+    }
+    @Override protected void extractLabels(GuiGraphicsExtractor g,int mx,int my){
+        fit(g,title,13,10,266,TEXT);
+        if(menu.dysonOnly()){dysonLabels(g);return;}
+        if(view==View.EXPEDITIONS){expeditionLabels(g);return;}
+        missionLabels(g);
+    }
+    private void missionLabels(GuiGraphicsExtractor g){
+        SurveyTarget target=SurveyTarget.at(menu.site());
+        fit(g,menu.site().label(),13,76,100,CYAN);
+        if(target!=null){
+            fit(g,label("scientific_coverage",menu.mappedSectors(),12,menu.mappedPercent()),112,77,119,TEXT);
+            fit(g,label("scientific_recon"),246,74,140,CYAN);
+            fit(g,label("scientific_satellites",menu.activeSatellites(),menu.sensorTier()),246,87,145,TEXT);
+            fit(g,label("planetary_surface_rovers",menu.surfaceRovers()),246,99,145,TEXT);
+            fit(g,label("planetary_drone_runs",menu.droneRuns()),246,111,145,TEXT);
+            fit(g,label("scientific_reserves"),246,139,144,CYAN);
+            for(int i=0;i<3;i++){
+                int y=154+i*18;
+                Component name=i<menu.discoveryTier()?target.resource(i+1).getDefaultInstance().getHoverName():label("scientific_locked");
+                fit(g,name,265,y,86,i<menu.discoveryTier()?TEXT:MUTED);
+                fit(g,Component.literal(Integer.toString(menu.mineralReserve(i+1))),354,y,36,i<menu.discoveryTier()?AMBER:MUTED);
             }
-        } else {
-            boolean earth = menu.site() == FlightSite.EARTH;
-            g.text(font, label(earth ? "planetary_earth_summary" : "planetary_station_summary"), 14, 65, CYAN, false);
-            g.text(font, earth ? value("planetary_satellites", menu.communicationSatellites() + menu.surveySatellites())
-                    : label(menu.hasStationWing() ? "station_wing_installed" : "station_wing_missing"), 14, 86, TEXT, false);
+            var status=menu.missionStatus();
+            fit(g,label("mission_"+status.name().toLowerCase(Locale.ROOT)),12,214,162,status==MissionStatus.IDLE?GREEN:CYAN);
+            Component detail=menu.remainingSeconds()>0?label("planetary_timer",menu.remainingSeconds()):
+                menu.surfaceRovers()>0?(target.hasSurfaceRelay()?label("planetary_rover_waypoint",menu.roverX(),menu.roverZ()):label("planetary_remote_only")):
+                label("planetary_coverage",PlanetState.coverageRemaining(menu.mappedSectors(),PlanetState.ROVER_COVERAGE),PlanetState.coverageRemaining(menu.mappedSectors(),PlanetState.DRONE_COVERAGE));
+            fit(g,detail,12,225,162,MUTED);
+        }else{
+            fit(g,label(menu.site()==FlightSite.EARTH?"planetary_earth_summary":"planetary_station_summary"),246,74,145,CYAN);
+            fit(g,label("scientific_satellites",menu.communicationSatellites()+menu.surveySatellites(),0),246,91,145,TEXT);
+            fit(g,label(menu.hasStationWing()?"station_wing_installed":"station_wing_missing"),246,110,145,TEXT);
+            fit(g,label("scientific_orbital_assets"),246,139,145,CYAN);
+            fit(g,label("orbital_assets",menu.communicationSatellites(),menu.surveySatellites(),menu.solarCollectors()),246,154,145,TEXT);
+            fit(g,label("orbital_power",menu.solarRate()),246,170,145,AMBER);
+            if(menu.shipment()!=null)fit(g,label(menu.shipmentSeconds()>0?"orbital_in_transit":"orbital_ready",label("orbital_payload_"+menu.shipment().getSerializedName()),menu.shipmentSeconds()),12,214,162,TEXT);
         }
-        g.text(font, label("planetary_orbital_view"), 167, 51, CYAN, false);
-        g.text(font, value("orbital_assets", menu.communicationSatellites(), menu.surveySatellites(),
-                menu.solarCollectors()), 14, 207, TEXT, false);
-        g.text(font, value("orbital_power", menu.solarRate()), 14, 217, CYAN, false);
-        g.text(font, label(menu.hasStationWing() ? "station_wing_installed" : "station_wing_missing"),
-                164, 217, TEXT, false);
-        var pending = menu.shipment();
-        if (pending != null) {
-            Component cargo = label("orbital_payload_" + pending.getSerializedName());
-            Component status = menu.shipmentSeconds() > 0
-                    ? value("orbital_in_transit", cargo, menu.shipmentSeconds()) : value("orbital_ready", cargo);
-            g.text(font, status, 14, 227, AMBER, false);
-        }
+        fit(g,label("orbital_assets",menu.communicationSatellites(),menu.surveySatellites(),menu.solarCollectors()),12,238,235,MUTED);
+        fit(g,label("orbital_power",menu.solarRate()),250,238,142,CYAN);
     }
-
-    private void extractExpeditionLabels(GuiGraphicsExtractor g) {
-        boolean mars = menu.site() == dev.astralindustries.rocket.FlightSite.MARS;
-        var progress = mars ? value("mars_expeditions_progress", Integer.bitCount(menu.marsExpeditions() & dev.astralindustries.mars.MarsJourney.ALL))
-                : value("planetary_expeditions_progress", menu.lunarObjectivesDone());
-        g.text(font, progress, 14, 50, CYAN, false);
-        if (!mars) g.text(font, label(menu.lunarObjectivesDone() == 6 ? "lunar_journey_complete" : "lunar_journey_hint"), 15, 174, AMBER, false);
-        for (int i = 0; i < (mars ? 5 : 6); i++) {
-            int bit = mars ? dev.astralindustries.mars.MarsJourney.orderBit(i) : i;
-            boolean done = mars ? (menu.marsExpeditions() & (1 << bit)) != 0 : menu.lunarObjectiveDone(i);
-            int y = 66 + i * 16;
-            Component status = label(done ? "planetary_objective_done" : "planetary_objective_open");
-            int statusX = 300 - font.width(status);
-            int objectiveWidth = statusX - 15 - 10;
-            String objective = label((mars ? "mars_expedition_" : "planetary_objective_t") + (bit + 1)).getString();
-            if (font.width(objective) > objectiveWidth) {
-                objective = font.plainSubstrByWidth(objective, Math.max(0, objectiveWidth - font.width("…"))) + "…";
-            }
-            g.text(font, objective, 15, y, done ? CYAN : TEXT, false);
-            g.text(font, status, statusX, y, done ? CYAN : AMBER, false);
+    private void dysonLabels(GuiGraphicsExtractor g){
+        fit(g,label("scientific_dyson_subtitle"),13,38,200,AMBER);
+        int complete=0,parts=0;
+        for(int i=0;i<6;i++){
+            int y=62+i*21,st=menu.dysonCalibrationState(i);
+            if(st==3)complete++;
+            parts+=menu.dysonCollectors(i)+menu.dysonSegments(i);
+            fit(g,label("scientific_sector",i+1),235,y,42,TEXT);
+            fit(g,Component.literal("C "+menu.dysonCollectors(i)+"/2 S "+menu.dysonSegments(i)+"/2"),278,y,57,st==3?GREEN:TEXT);
+            fit(g,st==2?Component.literal(menu.dysonSeconds(i)+" s"):label("scientific_state_"+st),235,y+8,100,st==3?GREEN:AMBER);
         }
+        fit(g,label("scientific_sectors",complete,6),16,177,124,complete==6?GREEN:AMBER);
+        fit(g,label("scientific_parts",parts,24),146,177,71,TEXT);
+        fit(g,label("scientific_calibration_cost",DysonArray.CALIBRATION_FE,DysonArray.CALIBRATION_TICKS/20),233,36,158,AMBER);
+        fit(g,label(complete==6?"scientific_calibration_complete":menu.canCalibrateDyson()?"dyson_calibration_ready":"dyson_calibration_hint"),233,48,158,complete==6?GREEN:MUTED);
+        fit(g,label("dyson_generation",menu.solarRate()),13,214,148,AMBER);
+        fit(g,label("dyson_remaining",menu.dysonRemainingParts(),menu.dysonRemainingFuel()),13,230,148,TEXT);
+        int cap=menu.receiverCapacity();
+        fit(g,cap<0?label("dyson_receiver_unloaded"):label("dyson_receiver",cap),166,214,131,TEXT);
+        fit(g,cap>=0?label("scientific_available",Math.min(cap,menu.solarRate())):label("dyson_calibration_hint"),302,221,89,TEXT);
     }
-
-    private void drawDyson(GuiGraphicsExtractor g) {
-        int cx = 234;
-        int cy = 105;
-        for (int y = -17; y <= 17; y++) {
-            int width = (int) Math.sqrt(289 - y * y);
-            rect(g, cx - width, cy + y, cx + width + 1, cy + y + 1, AMBER);
+    private void expeditionLabels(GuiGraphicsExtractor g){
+        boolean mars=menu.site()==FlightSite.MARS;
+        fit(g,label(mars?"mars_expeditions_progress":"planetary_expeditions_progress",mars?Integer.bitCount(menu.marsExpeditions()&dev.astralindustries.mars.MarsJourney.ALL):menu.lunarObjectivesDone()),14,76,376,CYAN);
+        for(int i=0;i<(mars?5:6);i++){
+            int bit=mars?dev.astralindustries.mars.MarsJourney.orderBit(i):i;
+            boolean done=mars?(menu.marsExpeditions()&(1<<bit))!=0:menu.lunarObjectiveDone(i);
+            fit(g,label((mars?"mars_expedition_":"planetary_objective_t")+(bit+1)),17,94+i*17,257,done?GREEN:TEXT);
+            fit(g,label(done?"planetary_objective_done":"planetary_objective_open"),287,94+i*17,100,done?GREEN:AMBER);
         }
-        for (int point = 0; point < 180; point++) {
-            int sector = point / 30;
-            if (point % 30 < 2) continue;
-            double angle = point * Math.TAU / 180;
-            int x = cx + (int) (Math.cos(angle) * 58);
-            int y = cy + (int) (Math.sin(angle) * 41);
-            int color = menu.dysonCalibrationState(sector) == 3 ? CYAN
-                    : menu.dysonCollectors(sector) > 0 ? AMBER : BORDER;
-            rect(g, x - 1, y - 1, x + 2, y + 2, color);
-        }
+        fit(g,label("scientific_expeditions_hint"),13,218,370,MUTED);
     }
-
-    private void extractDysonLabels(GuiGraphicsExtractor g) {
-        int complete = 0;
-        g.text(font, label("dyson_sector_header"), 14, 50, CYAN, false);
-        for (int sector = 0; sector < DysonArray.SECTORS; sector++) {
-            int collectors = menu.dysonCollectors(sector);
-            int segments = menu.dysonSegments(sector);
-            int seconds = menu.dysonSeconds(sector);
-            int y = 65 + sector * 16;
-            if (menu.dysonCalibrationState(sector) == 3) complete++;
-            g.text(font, value("dyson_sector_row", sector + 1, collectors, segments), 14, y, TEXT, false);
-            if (seconds > 0) g.text(font, value("dyson_timer", seconds), 118, y, AMBER, false);
-        }
-        g.text(font, value("dyson_remaining", menu.dysonRemainingParts(), menu.dysonRemainingFuel()), 14, 186, TEXT, false);
-        if (menu.dysonAwaitingCollectors()) g.text(font, label("dyson_bottleneck_collectors"), 14, 196, AMBER, false);
-        g.text(font, label(complete == DysonArray.SECTORS ? "dyson_complete" : "dyson_incomplete"), 167, 154,
-                complete == DysonArray.SECTORS ? CYAN : AMBER, false);
-        g.text(font, value("dyson_calibration_progress", complete, DysonArray.SECTORS), 14, 171, TEXT, false);
-        g.text(font, label("dyson_calibration_label"), 166, 163, TEXT, false);
-        g.text(font, label(menu.canCalibrateDyson() ? "dyson_calibration_ready" : "dyson_calibration_hint"), 162, 192, AMBER, false);
-        g.text(font, value("dyson_generation", menu.solarRate()), 14, 208, CYAN, false);
-        int capacity = menu.receiverCapacity();
-        g.text(font, capacity < 0 ? label("dyson_receiver_unloaded") : value("dyson_receiver", capacity), 163, 208, TEXT, false);
-        if (capacity >= 0) g.text(font, value("dyson_available", Math.min(capacity, menu.solarRate())), 14, 222, TEXT, false);
+    private void fit(GuiGraphicsExtractor g,Component c,int x,int y,int width,int color){
+        float scale=Math.min(1f,(float)width/Math.max(1,font.width(c)));g.pose().pushMatrix();g.pose().translate(x,y);g.pose().scale(scale);g.text(font,c,0,0,color,false);g.pose().popMatrix();
     }
-
-    private void drawMap(GuiGraphicsExtractor g, int cx, int cy, float time) {
-        for (int i = 0; i < 71; i++) {
-            int x = cx - 66 + Math.floorMod(i * i * 17 + i * 5, 133);
-            int y = cy - 49 + Math.floorMod(i * i * 3 + i * 23, 106);
-            g.fill(x, y, x + 1, y + 1, i % 9 == 0 ? 0xff7490a2 : 0xff263f50);
-        }
-        for (int i = 0; i < 160; i++) {
-            double angle = i * Math.TAU / 160;
-            plotOrbit(g, cx, cy, angle, 0xff305867, 1);
-        }
-
-        FlightSite site = menu.site();
-        FlightSite surface = site.surface() == null ? site : site.surface();
-        Identifier portrait = Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID,
-                "textures/gui/planetary_" + surface.dimension().getPath() + ".png");
-        g.blit(RenderPipelines.GUI_TEXTURED, portrait, cx - 34, cy - 34, 0, 0, 69, 69, 69, 69);
-
-        int[][] sectors = {{-15, -15}, {14, -15}, {-15, 14}, {14, 14}};
-        for (int i = 0; i < sectors.length; i++) {
-            int x = cx + sectors[i][0], y = cy + sectors[i][1];
-            int color = (i + 1) * PlanetState.SECTORS_PER_SATELLITE <= menu.mappedSectors() ? CYAN : 0xff465a66;
-            g.fill(x - 3, y, x + 4, y + 1, color);
-            g.fill(x, y - 3, x + 1, y + 4, color);
-            if (i < menu.surfaceRovers()) g.fill(x + 3, y + 3, x + 6, y + 6, AMBER);
-        }
-
-        for (int i = 0; i < Math.min(4, menu.activeSatellites()); i++) {
-            plotOrbit(g, cx, cy, time * Math.TAU / 600 + i * Math.TAU / 4, CYAN, 4);
-        }
-    }
-
-    private static void plotOrbit(GuiGraphicsExtractor g, int cx, int cy, double angle, int color, int size) {
-        double x = Math.cos(angle) * 57;
-        double y = Math.sin(angle) * 43;
-        int px = cx + (int) (x + y * 0.23);
-        int py = cy + (int) (y - x * 0.18);
-        g.fill(px - size / 2, py - size / 2, px - size / 2 + size, py - size / 2 + size, color);
-        if (size > 1) g.fill(px - 5, py, px + 6, py + 1, color);
-    }
-
-    private void rect(GuiGraphicsExtractor g, int x, int y, int right, int bottom, int color) {
-        g.fill(leftPos + x, topPos + y, leftPos + right, topPos + bottom, color);
-    }
-
-    private static Component value(String key, Object... values) {
-        return Component.translatable("screen.astral_industries." + key, values);
-    }
-
-    private static Component label(String key) {
-        return Component.translatable("screen.astral_industries." + key);
-    }
-
+    private static Component label(String key,Object... args){return Component.translatable("screen.astral_industries."+key,args);}
 }
-

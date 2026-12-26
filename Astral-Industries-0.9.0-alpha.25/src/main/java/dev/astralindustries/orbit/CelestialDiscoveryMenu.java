@@ -28,7 +28,7 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
     private final Player owner;
     private final RadioObservatoryEntity observatory;
     private final net.minecraft.world.inventory.ContainerLevelAccess access;
-    private final SimpleContainerData data = new SimpleContainerData(8);
+    private final SimpleContainerData data = new SimpleContainerData(10);
 
     public CelestialDiscoveryMenu(int id, Inventory inventory) {
         this(id, inventory, null);
@@ -49,6 +49,8 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
     public int observatoryTier() { return data.get(3); }
     public boolean canUpgrade() { return data.get(4) != 0; }
     public boolean prerequisiteVisited(int tier) { return (data.get(5) & (1 << tier)) != 0; }
+    public boolean orbitalMode() { return data.get(9) != 0; }
+    public int scanCost() { return data.get(8); }
     public int storedEnergy() { return (data.get(7) << 16) | (data.get(6) & 0xffff); }
     public boolean hasUnlock(int slot) { return (data.get(2) & (1 << slot)) != 0; }
 
@@ -75,6 +77,8 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
         int energy = observatory == null ? 0 : observatory.storedEnergy();
         data.set(6, energy & 0xffff);
         data.set(7, energy >>> 16);
+        data.set(9, observatory instanceof OrbitalObservatoryEntity ? 1 : 0);
+        data.set(8, observatory == null ? 0 : (observatory instanceof OrbitalObservatoryEntity ? OrbitalObservatoryEntity.SCAN_COST_FE : RadioObservatoryEntity.SCAN_COST_FE) / ((unlockMask & 1) != 0 ? 2 : 1));
     }
 
     @Override public boolean stillValid(Player player) {

@@ -58,18 +58,21 @@ public final class BoardableRocketRenderer extends ItemEntityRenderer {
             case TIER_3 -> 8.9F;
             case TIER_4 -> 11.7F;
             case TIER_5 -> 14.1F;
-            case TIER_6 -> 5.6F;
+            case TIER_6 -> 17.5F;
             case CARGO -> 3.9F;
-            case INTERSTELLAR_CARGO -> 4.7F;
+            case INTERSTELLAR_CARGO -> 19.0F;
+            case DEEP_SPACE_CARGO -> 17.0F;
         };
         rocket.yaw = entity.getYRot();
         if (!(entity instanceof BoardableRocketEntity vehicle)) return;
+        if(vehicle.flightStage()!=0 || vehicle.descentPercent()>0){state.lightCoords=net.minecraft.util.LightCoordsUtil.withBlock(state.lightCoords,Math.max(9,net.minecraft.util.LightCoordsUtil.block(state.lightCoords)));}
         Identifier visualModel = null;
         if (vehicle.isLandingModule() && vehicle.transitSeconds() == 0) {
             visualModel = LANDER_MODEL;
-            rocket.scale = 2.5F;
-        } else if (profile == RocketProfile.INTERSTELLAR_CARGO && vehicle.isBlackHoleCargo()) {
+            rocket.scale = 6.2F;
+        } else if (profile == RocketProfile.INTERSTELLAR_CARGO) {
             visualModel = BLACK_HOLE_CARGO_MODEL;
+            rocket.scale = 19.0F;
         }
         if (visualModel != null) {
             var visual = entity.getItem().copy();
@@ -97,7 +100,27 @@ public final class BoardableRocketRenderer extends ItemEntityRenderer {
                 && profile != null && profile.tier() >= 1 && profile.tier() <= 5) {
             return entity.getBoundingBox().inflate(2.85, 1.5, 2.85).expandTowards(0, 14.1, 0);
         }
-        return entity.getBoundingBox().inflate(1.75, 1.5, 1.75).expandTowards(0, 5, 0);
+        if (entity instanceof BoardableRocketEntity rocket && !rocket.isLandingModule() && (profile == RocketProfile.TIER_6 || profile == RocketProfile.INTERSTELLAR_CARGO || profile == RocketProfile.DEEP_SPACE_CARGO)) {
+            return entity.getBoundingBox().inflate(7.0, 1.5, 7.0).expandTowards(0, 23.0, 0);
+        }
+        return entity.getBoundingBox().inflate(2.7, 1.5, 2.7).expandTowards(0, 7, 0);
+    }
+
+    /** Snapshot of the approved entity model for the high-resolution flight view. */
+    static ItemEntityRenderState cinematicState(BoardableRocketEntity vehicle,boolean module){
+        var renderer=(BoardableRocketRenderer)net.minecraft.client.Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(vehicle);
+        var state=(RocketRenderState)renderer.createRenderState();
+        renderer.extractRenderState(vehicle,state,0F);
+        if(module){
+            var visual=vehicle.getItem().copy();
+            visual.set(DataComponents.ITEM_MODEL,LANDER_MODEL);
+            renderer.models.updateForNonLiving(state.item,visual,ItemDisplayContext.GROUND,vehicle);
+            state.scale=6.2F;
+        }
+        state.yaw=0;
+        state.boundingBoxHeight=(float)(state.item.getModelBoundingBox().getYsize()*state.scale);
+        state.boundingBoxWidth=(float)(Math.max(state.item.getModelBoundingBox().getXsize(),state.item.getModelBoundingBox().getZsize())*state.scale);
+        return state;
     }
 
     private static final class RocketRenderState extends ItemEntityRenderState {
@@ -105,3 +128,9 @@ public final class BoardableRocketRenderer extends ItemEntityRenderer {
         float yaw;
     }
 }
+
+
+
+
+
+

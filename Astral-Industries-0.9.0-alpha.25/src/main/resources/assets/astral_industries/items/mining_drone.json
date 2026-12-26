@@ -1,1 +1,19 @@
-{"model":{"type":"minecraft:model","model":"astral_industries:item/mining_drone"}}
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "astral_industries:item/hotbar/mining_drone"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "astral_industries:item/mining_drone"
+    }
+  }
+}

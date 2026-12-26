@@ -100,10 +100,20 @@ public final class HabitatGameTest {
         MachineEntity oxygenator = helper.getBlockEntity(pos, MachineEntity.class);
         var player = helper.makeMockServerPlayerInLevel();
         player.getAbilities().instabuild = false;
+        BlockPos absolute=helper.absolutePos(pos);
+        player.setPos(absolute.getX()+.5,absolute.getY()+1.0,absolute.getZ()+.5);
         player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(AstralContent.PRESSURE_HELMET.get()));
         MoonSurvival.setOxygen(player, 100);
         oxygenator.inventory().setItem(1, new ItemStack(AstralContent.OXYGEN_CANISTER.get()));
 
+        player.setPos(absolute.getX()+16.5,absolute.getY()+1.0,absolute.getZ()+.5);
+        helper.assertFalse(oxygenator.refillFromStoredCanister(player),"A distant player cannot refill");
+        helper.assertValueEqual(MoonSurvival.oxygen(player),100,"Distance cannot grant oxygen");
+        player.setPos(absolute.getX()+.5,absolute.getY()+1.0,absolute.getZ()+.5);
+        oxygenator.inventory().setItem(1,new ItemStack(Items.STICK));
+        helper.assertFalse(oxygenator.refillFromStoredCanister(player),"A non-canister item must never grant oxygen");
+        helper.assertValueEqual(MoonSurvival.oxygen(player),100,"Invalid output cannot grant oxygen");
+        oxygenator.inventory().setItem(1,new ItemStack(AstralContent.OXYGEN_CANISTER.get()));
         helper.assertTrue(oxygenator.refillFromStoredCanister(player), "A stored canister should refill the player's suit directly");
         helper.assertValueEqual(MoonSurvival.oxygen(player), 100 + MoonSurvival.CANISTER_OXYGEN_TICKS,
                 "Direct refill amount");
@@ -136,3 +146,4 @@ public final class HabitatGameTest {
 
     private HabitatGameTest() {}
 }
+

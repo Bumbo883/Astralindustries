@@ -102,6 +102,7 @@ public final class PlanetaryStationsGameTest {
         for (var target : SurveyTarget.values()) {
             var surface = target.site();
             var orbit = surface.orbit();
+            if (target == SurveyTarget.PROXIMA_B) { helper.assertTrue(orbit == null, "No Proxima station"); helper.assertFalse(data.dispatch(target, outsider.getUUID(),0), "Nonexistent station rejected"); continue; }
             helper.assertTrue(orbit != null && orbit.isStation() && orbit.surface() == surface, "Missing orbit: " + surface);
             helper.assertValueEqual(orbit.minimumTier(), surface.minimumTier(), "Incorrect station tier");
             helper.assertValueEqual(FlightSite.fuelCost(surface, orbit), 4, "Local transfer fuel");

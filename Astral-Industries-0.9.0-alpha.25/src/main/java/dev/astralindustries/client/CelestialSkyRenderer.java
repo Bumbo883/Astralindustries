@@ -172,7 +172,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
     }
 
     private static final String[] TEXTURED_BODIES = {
-            "sun", "proxima_centauri", "earth", "moon", "mars", "jupiter", "saturn", "europa", "titan", "neptune", "triton"
+            "sun", "proxima_centauri", "earth", "moon", "mars", "jupiter", "saturn", "europa", "titan", "neptune", "triton", "overworld_stars", "moon_stars", "mars_atmosphere", "mars_sun", "moonview_earth", "europaview_jupiter", "europaview_jupiter_map", "titanview_saturn", "tritonview_neptune", "proximaview_dwarf", "proximaview_black_hole", "earthview_mars", "earthview_jupiter", "earthview_saturn", "earthview_black_hole"
     };
 
     @Override
@@ -184,6 +184,12 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         if (overworldDimension && !ClientSkyConfig.OVERWORLD_CELESTIAL.get()) return false;
         var site = FlightSite.at(mc.level);
         String observer = CelestialCatalog.observerBody(site);
+        boolean lunarSurface = site == FlightSite.MOON;
+        boolean martianSurface = site == FlightSite.MARS;
+        boolean europanSurface = site == FlightSite.EUROPA;
+        boolean titanianSurface = site == FlightSite.TITAN;
+        boolean tritonSurface = site == FlightSite.TRITON;
+        boolean proximaSurface = site == FlightSite.PROXIMA_B;
         if (observer == null) return false;
 
         for (var old : PENDING_CLOSE) old.close();
@@ -192,6 +198,13 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         var catalog = CelestialCatalog.DEFAULT;
         long epoch = state.gameTime;
         long dayTime = mc.level.getOverworldClockTime();
+        float titanSunY=(float)Math.sin(2*Math.PI*Math.floorMod(dayTime,24000L)/24000.0);
+        float titanDay=smooth(-.22F,.45F,titanSunY);
+        float marsSunY=(float)Math.sin(2*Math.PI*Math.floorMod(dayTime,24000L)/24000.0);
+        float marsStorm=martianSurface?MarsDustStorm.skyIntensity(mc):0F;
+        float marsPlanetAlpha=(1F-smooth(-.22F,.02F,marsSunY))*(1F-.94F*marsStorm);
+        float earthNight = Math.min(1F, Math.max(0F, sky.starBrightness * 2.2F)) * sky.rainBrightness;
+        if (overworldDimension && (!CelestialCatalog.isOverworldNight(dayTime) || earthNight < .08F)) return false;
         var byteBuilder = ByteBufferBuilder.exactlySized(1 << 20);
         var builder = new BufferBuilder(byteBuilder, VertexFormat.Mode.TRIANGLE_FAN, DefaultVertexFormat.POSITION);
         var spans = new ArrayList<Span>();
@@ -205,10 +218,10 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         for (var body : catalog.bodies()) {
             if (body.id().equals(observer)) continue;
             if (overworldDimension && !CelestialCatalog.visibleInOverworldSky(body.id(), dayTime)) continue;
-            Vec3 dirVec = catalog.skyDirection(observer, body.id(), epoch, dayTime);
+            Vec3 dirVec = lunarSurface ? lunarSkyDirection(catalog, body.id(), epoch, dayTime) : martianSurface ? marsSkyDirection(catalog,body.id(),epoch,dayTime) : europanSurface ? europaSkyDirection(catalog,body.id(),epoch,dayTime) : titanianSurface ? titanSkyDirection(catalog,body.id(),epoch,dayTime) : tritonSurface ? tritonSkyDirection(catalog,body.id(),epoch,dayTime) : proximaSurface ? proximaSkyDirection(catalog,body.id(),epoch,dayTime) : catalog.skyDirection(observer, body.id(), epoch, dayTime);
             if (dirVec.lengthSqr() < 0.5 || dirVec.y < -0.08) continue;
             double angular = catalog.angularRadius(observer, body.id(), epoch);
-            if (angular < 0.002 && body.type() != dev.astralindustries.orbit.CelestialBody.Type.STAR
+            if (!overworldDimension && !lunarSurface && !martianSurface && !europanSurface && !titanianSurface && !tritonSurface && !proximaSurface && angular < 0.002 && body.type() != dev.astralindustries.orbit.CelestialBody.Type.STAR
                     && body.type() != dev.astralindustries.orbit.CelestialBody.Type.BLACK_HOLE) continue;
             float radius = catalog.skyDiscRadius(observer, body.id(),
                     (float) Math.max(0.9, Math.min(28.0, Math.tan(angular) * DISTANCE)));
@@ -217,6 +230,180 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             int color = COLORS.getOrDefault(body.id(), 0xFFFFFFFF);
             var dir = new Vector3f((float) dirVec.x, (float) dirVec.y, (float) dirVec.z).normalize();
 
+            if(proximaSurface) {
+                float proximaRadius=switch(body.id()) {
+                    case "proxima_centauri" -> 5.5F; // core occupies only central .18 of halo sprite
+                    case "black_hole" -> 4.7F;     // lensed but distant, Eventide remains distinct
+                    case "sun" -> .12F;
+                    case "earth" -> .065F;
+                    case "mars" -> .048F;
+                    case "moon" -> .028F;
+                    case "jupiter" -> .18F;
+                    case "saturn" -> .19F;
+                    case "neptune" -> .10F;
+                    default -> 0F;
+                };
+                if(proximaRadius<=0F)continue;
+                String tex=switch(body.id()) {
+                    case "proxima_centauri" -> "proximaview_dwarf";
+                    case "black_hole" -> "proximaview_black_hole";
+                    case "earth" -> "moonview_earth";
+                    case "mars","jupiter","saturn" -> "earthview_"+body.id();
+                    case "sun" -> "mars_sun";
+                    default -> body.id();
+                };
+                quads.add(new TexturedQuad(tex,dir,proximaRadius,0F,0xFFFFFFFF));
+                continue;
+            }
+            if(tritonSurface) {
+                // Airless near-side horizon: the local parent dominates, while the inner
+                // system recedes and the distant black hole grows modestly.
+                float tritonRadius=switch(body.id()) {
+                    case "neptune" -> 11.8F;
+                    case "earth" -> .16F;
+                    case "mars" -> .13F;
+                    case "moon" -> .08F;
+                    case "jupiter" -> .65F;
+                    case "saturn" -> 1.00F;
+                    case "proxima_b" -> .27F;
+                    case "black_hole" -> 1.65F;
+                    case "sun" -> .45F;
+                    case "proxima_centauri" -> .23F;
+                    default -> 0F;
+                };
+                if(tritonRadius<=0F) continue;
+                if(!body.id().equals("neptune") && dirVec.dot(tritonSkyDirection(catalog,"neptune",epoch,dayTime)) > Math.cos(Math.atan(11.8/DISTANCE))) continue;
+                String tex=switch(body.id()) {
+                    case "neptune" -> "tritonview_neptune";
+                    case "earth" -> "moonview_earth";
+                    case "mars","jupiter","saturn","black_hole" -> "earthview_"+body.id();
+                    case "sun" -> "mars_sun";
+                    case "proxima_b" -> "neptune";
+                    default -> body.id();
+                };
+                quads.add(new TexturedQuad(tex,dir,tritonRadius,0F,body.id().equals("proxima_b")?0xC0BFD8FF:0xFFFFFFFF));
+                continue;
+            }
+            if(titanianSurface) {
+                // Thick aerosol haze, art-directed visibility of Saturn from the near side.
+                float titanRadius=switch(body.id()) {
+                    case "saturn" -> 22.8F;
+                    case "earth" -> .25F;
+                    case "mars" -> .20F;
+                    case "moon" -> .11F;
+                    case "jupiter" -> .90F;
+                    case "neptune" -> .66F;
+                    case "proxima_b" -> .23F;
+                    case "black_hole" -> 1.22F;
+                    case "sun" -> .65F;
+                    case "proxima_centauri" -> .20F;
+                    default -> 0F;
+                };
+                if(titanRadius<=0F) continue;
+                // A nearer ringed giant occludes more distant sky objects behind its solid disc.
+                if(!body.id().equals("saturn") && dirVec.dot(titanSkyDirection(catalog,"saturn",epoch,dayTime)) > Math.cos(Math.atan(10.5/DISTANCE))) continue;
+                float opacity=body.id().equals("sun")?.76F:body.id().equals("saturn")?1F-.77F*titanDay:.64F*(1F-titanDay);
+                if(opacity<.04F) continue;
+                String tex=switch(body.id()) {
+                    case "saturn" -> "titanview_saturn";
+                    case "earth" -> "moonview_earth";
+                    case "mars","jupiter","black_hole" -> "earthview_"+body.id();
+                    case "sun" -> "mars_sun";
+                    case "proxima_b" -> "neptune";
+                    default -> body.id();
+                };
+                int rgb=body.id().equals("saturn")?(mix(0xCFA578,0xF5C988,titanDay)&0xFFFFFF):body.id().equals("sun")?0xFFE3A0:0xFFFFFF;
+                quads.add(new TexturedQuad(tex,dir,titanRadius,0F,((int)(255*opacity)<<24)|rgb));
+                continue;
+            }
+            if(europanSurface) {
+                // Europa's near-side gaze: Jupiter is nearby; each distant object's disc
+                // follows the distance hierarchy of our approved Earth, Moon and Mars views.
+                float europaRadius=switch(body.id()) {
+                    case "jupiter" -> 16.5F;
+                    case "earth" -> .40F;
+                    case "mars" -> .28F;
+                    case "moon" -> .16F;
+                    case "saturn" -> 1.48F;
+                    case "neptune" -> .51F;
+                    case "proxima_b" -> .24F;
+                    case "black_hole" -> 1.04F;
+                    case "sun" -> .68F;
+                    case "proxima_centauri" -> .22F;
+                    default -> 0F;
+                };
+                if(europaRadius<=0F) continue;
+                String tex=switch(body.id()) {
+                    case "jupiter" -> "europaview_jupiter";
+                    case "earth" -> "moonview_earth";
+                    case "mars","saturn","black_hole" -> "earthview_"+body.id();
+                    case "sun" -> "mars_sun";
+                    case "proxima_b" -> "neptune";
+                    default -> body.id();
+                };
+                quads.add(new TexturedQuad(tex,dir,europaRadius,0F,body.id().equals("proxima_b")?0xC0BFD8FF:0xFFFFFFFF));
+                continue;
+            }
+            if(martianSurface) {
+                if(body.id().equals("sun")) {
+                    quads.add(new TexturedQuad("mars_sun",dir,1.28F,0F,((int)(255*(1F-.89F*marsStorm))<<24)|0xFFFFFF));
+                    continue;
+                }
+                if(marsPlanetAlpha<.08F) continue;
+                float marsRadius=switch(body.id()) {
+                    case "earth" -> .67F;
+                    case "moon" -> .22F;
+                    case "jupiter" -> .95F;
+                    case "saturn" -> 1.20F;
+                    case "neptune" -> .42F;
+                    case "proxima_b" -> .24F;
+                    case "black_hole" -> .82F;
+                    case "proxima_centauri" -> .22F;
+                    default -> 0F;
+                };
+                if(marsRadius<=0F) continue;
+                String tex=switch(body.id()) {
+                    case "earth" -> "moonview_earth";
+                    case "jupiter","saturn","black_hole" -> "earthview_"+body.id();
+                    case "proxima_b" -> "neptune";
+                    default -> body.id();
+                };
+                int rgb=body.id().equals("proxima_b")?0xBFD8FF:0xFFFFFF;
+                quads.add(new TexturedQuad(tex,dir,marsRadius,0F,((int)(255*marsPlanetAlpha)<<24)|rgb));
+                continue;
+            }
+            if (lunarSurface) {
+                // Surface-only visual scaling; catalog positions and horizon remain unchanged.
+                float lunarRadius = switch(body.id()) {
+                    case "earth" -> 4.15F;
+                    case "mars" -> .48F;
+                    case "jupiter" -> .76F;
+                    case "saturn" -> 1.08F;
+                    case "neptune" -> .40F;
+                    case "proxima_b" -> .27F;
+                    case "black_hole" -> .70F;
+                    default -> 0F;
+                };
+                if(lunarRadius > 0F) {
+                    String tex = switch(body.id()) {
+                        case "mars", "jupiter", "saturn", "black_hole" -> "earthview_"+body.id();
+                        case "earth" -> "moonview_earth";
+                        case "proxima_b" -> "neptune";
+                        default -> body.id();
+                    };
+                    quads.add(new TexturedQuad(tex,dir,lunarRadius,0F,body.id().equals("proxima_b") ? 0xC0BFD8FF : 0xFFFFFFFF));
+                    continue;
+                }
+                if(body.type()==dev.astralindustries.orbit.CelestialBody.Type.MOON && angular < .002) continue;
+            }
+            if (overworldDimension) {
+                radius = switch(body.id()) { case "moon" -> 2.25F; case "mars" -> .43F; case "jupiter" -> .70F; case "saturn" -> 1.0F; case "black_hole" -> .65F; default -> 0F; };
+                if(radius<=0)continue;
+            }
+            if (overworldDimension && (body.id().equals("mars") || body.id().equals("jupiter") || body.id().equals("saturn") || body.id().equals("black_hole"))) {
+                quads.add(new TexturedQuad("earthview_"+body.id(),dir,radius,0F));
+                continue;
+            }
             if (body.id().equals("black_hole")) {
                 blackHoleGeometry(builder, spans, cursor, dir,
                         Math.min(2.55F, radius * blackHoleScale(observer)), sky.skyColor);
@@ -253,7 +440,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         float starFloor = mc.level.dimension() == net.minecraft.world.level.Level.OVERWORLD ? 0.0F : profile.starFloor();
         float starAlpha = Math.max(sky.starBrightness * profile.starScale(), starFloor);
         if (overworldDimension && !CelestialCatalog.isOverworldNight(dayTime)) starAlpha = 0.0F;
-        if (starAlpha > 0.02F) {
+        if (!overworldDimension && !lunarSurface && !martianSurface && !europanSurface && !titanianSurface && !tritonSurface && !proximaSurface && starAlpha > 0.02F) {
             int alpha = (int) (255 * Math.min(1.0F, starAlpha));
             for (var star : STARS) {
                 if (star.dir.y < -0.05F) continue;
@@ -265,7 +452,19 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
 
         setupFog.run();
         try {
+            if(overworldDimension) drawOverworldStars(mc, earthNight, dayTime, "overworld_stars");
+            if(lunarSurface) drawOverworldStars(mc, 1F, Math.floorMod(epoch,655200L)*24000L/655200L, "moon_stars");
+            if(proximaSurface) { drawOverworldStars(mc,1F,9800L,"overworld_stars"); drawProximaAtmosphere(mc,epoch,dayTime); }
+            if(tritonSurface) drawOverworldStars(mc,.82F,Math.floorMod(32000L-epoch,141120L)*24000L/141120L,"moon_stars");
+            if(europanSurface) drawOverworldStars(mc,1F,Math.floorMod(epoch+19000L,85200L)*24000L/85200L,"moon_stars");
+            if(titanianSurface){if(titanDay<.95F)drawOverworldStars(mc,1F,dayTime,"moon_stars");drawTitanAtmosphere(mc,dayTime,titanSunY);}
+            if(martianSurface) {
+                if(marsSunY<.35F) drawOverworldStars(mc,1F,dayTime,"moon_stars");
+                drawMartianAtmosphere(mc,dayTime,marsSunY,marsStorm);
+            }
             drawFanPass(mc, builder, spans);
+            if(titanianSurface) quads.sort(java.util.Comparator.comparingInt(q -> q.bodyId().equals("titanview_saturn")?1:0));
+            if(tritonSurface) quads.sort(java.util.Comparator.comparingInt(q -> q.bodyId().equals("tritonview_neptune")?1:0));
             drawTexturedQuads(mc, quads);
             drawFanPass(mc, overlayBuilder, overlaySpans);
         } finally {
@@ -273,6 +472,244 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             byteBuilder.close();
         }
         return true;
+    }
+
+    private static float smooth(float lo,float hi,float x) {
+        float t=Math.max(0F,Math.min(1F,(x-lo)/(hi-lo)));
+        return t*t*(3F-2F*t);
+    }
+    /** Local day frame: the sun rises and sets with the existing clock; other
+     * bodies share the rotation, with their catalog separations preserved. */
+    public static Vec3 marsSkyDirection(CelestialCatalog catalog,String target,long epoch,long dayTime) {
+        double angle=2*Math.PI*Math.floorMod(dayTime,24000L)/24000.0;
+        if(target.equals("sun"))return new Vec3(Math.cos(angle),Math.sin(angle),0);
+        Vec3 solar=catalog.apparentDirection("mars","sun",epoch);
+        Vec3 east=new Vec3(solar.x,0,solar.z).normalize();
+        Vec3 north=new Vec3(-east.z,0,east.x);
+        Vec3 dir=catalog.skyDirection("mars",target,epoch,dayTime);
+        double along=dir.dot(east),c=Math.cos(angle),s=Math.sin(angle);
+        return new Vec3(along*c-dir.y*s,along*s+dir.y*c,dir.dot(north)).normalize();
+    }
+    private static int martianSkyColor(Vector3f p,float sunY,Vec3 sun,float storm) {
+        float y=Math.max(0,p.y/95F);
+        float horizon=(float)Math.exp(-y/.22F);
+        float day=smooth(.02F,.52F,sunY);
+        float twilight=(float)Math.exp(-Math.pow(sunY/.135F,2));
+        int night=mix(0x030711,0x754F43,horizon);
+        int dusk=mix(0x563F44,0xCC8054,horizon);
+        int bright=mix(0xB67C70,0xE0A17C,horizon);
+        int color=mix(mix(night,dusk,twilight),bright,day);
+        double alignment=(p.x*sun.x+p.y*sun.y+p.z*sun.z)/95.0;
+        float halo=(float)Math.exp(-Math.max(0,1-alignment)/.020F);
+        color=mix(color,0x9FC5D3,Math.min(.91F,twilight*halo*.92F));
+        color=mix(color,0xF7D4A8,day*halo*.38F);
+        float opacity=Math.max(smooth(-.24F,.20F,sunY),twilight*.96F);
+        opacity=Math.max(opacity,(float)Math.exp(-y/.095F)*.46F);
+        color=mix(color,mix(0x2E1D24,0xAD6748,day),storm*.75F);
+        opacity=Math.min(1F,Math.max(opacity,storm*.94F));
+        return ((int)(opacity*255F)<<24)|(color&0xFFFFFF);
+    }
+    /** One colored sky dome; no world, fog, time or gameplay rules are modified. */
+    private static void drawMartianAtmosphere(Minecraft mc,long dayTime,float sunY,float storm) {
+        ensureTextures(mc);
+        var texture=mc.getTextureManager().getTexture(Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID,"sky/mars_atmosphere"));
+        if(texture.getTextureView()==null)return;
+        Vec3 sun=marsSkyDirection(CelestialCatalog.DEFAULT,"sun",0,dayTime);
+        final int rings=40,slices=96;
+        var bytes=ByteBufferBuilder.exactlySized(1<<20);
+        var tb=new BufferBuilder(bytes,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR);
+        for(int y=0;y<rings;y++)for(int x=0;x<slices;x++){
+            float u0=x/(float)slices,u1=(x+1)/(float)slices,v0=y/(float)rings,v1=(y+1)/(float)rings;
+            Vector3f a=starSphere(u0,v0,0),b=starSphere(u1,v0,0),c=starSphere(u1,v1,0),d=starSphere(u0,v1,0);
+            int ca=martianSkyColor(a,sunY,sun,storm),cb=martianSkyColor(b,sunY,sun,storm),cc=martianSkyColor(c,sunY,sun,storm),cd=martianSkyColor(d,sunY,sun,storm);
+            texVertex(tb,a,.5F,.5F,ca);texVertex(tb,b,.5F,.5F,cb);texVertex(tb,c,.5F,.5F,cc);
+            texVertex(tb,a,.5F,.5F,ca);texVertex(tb,c,.5F,.5F,cc);texVertex(tb,d,.5F,.5F,cd);
+        }
+        var mesh=tb.buildOrThrow();
+        try {
+            var device=RenderSystem.getDevice();
+            var vb=device.createBuffer(()->"astral_mars_atmosphere",com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX|com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST,mesh.vertexBuffer());
+            PENDING_CLOSE.add(vb);
+            var target=mc.getMainRenderTarget();
+            var transform=RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrix(),ARGB.vector4fFromARGB32(0xFFFFFFFF),new Vector3f(),new Matrix4f());
+            try(var pass=device.createCommandEncoder().createRenderPass(()->"Astral Martian Atmosphere",target.getColorTextureView(),OptionalInt.empty(),target.getDepthTextureView(),OptionalDouble.empty())){
+                pass.setPipeline(TEXTURED_SKY);RenderSystem.bindDefaultUniforms(pass);
+                pass.bindTexture("Sampler0",texture.getTextureView(),texture.getSampler());
+                pass.setUniform("DynamicTransforms",transform);pass.setVertexBuffer(0,vb);pass.draw(0,rings*slices*6);
+            }
+        } finally {mesh.close();bytes.close();}
+    }
+    private static void drawTitanAtmosphere(Minecraft mc,long dayTime,float sunY) {
+        ensureTextures(mc);
+        var texture=mc.getTextureManager().getTexture(Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID,"sky/mars_atmosphere"));
+        if(texture.getTextureView()==null)return;
+        Vec3 sun=titanSkyDirection(CelestialCatalog.DEFAULT,"sun",0,dayTime);
+        final int rings=40,slices=96;
+        var bytes=ByteBufferBuilder.exactlySized(1<<20);
+        var tb=new BufferBuilder(bytes,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR);
+        for(int y=0;y<rings;y++)for(int x=0;x<slices;x++){
+            float u0=x/(float)slices,u1=(x+1)/(float)slices,v0=y/(float)rings,v1=(y+1)/(float)rings;
+            Vector3f a=starSphere(u0,v0,0),b=starSphere(u1,v0,0),c=starSphere(u1,v1,0),d=starSphere(u0,v1,0);
+            int ca=titanSkyColor(a,sunY,sun),cb=titanSkyColor(b,sunY,sun),cc=titanSkyColor(c,sunY,sun),cd=titanSkyColor(d,sunY,sun);
+            texVertex(tb,a,.5F,.5F,ca);texVertex(tb,b,.5F,.5F,cb);texVertex(tb,c,.5F,.5F,cc);
+            texVertex(tb,a,.5F,.5F,ca);texVertex(tb,c,.5F,.5F,cc);texVertex(tb,d,.5F,.5F,cd);
+        }
+        var mesh=tb.buildOrThrow();
+        try {
+            var device=RenderSystem.getDevice();
+            var vb=device.createBuffer(()->"astral_titan_atmosphere",com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX|com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST,mesh.vertexBuffer());
+            PENDING_CLOSE.add(vb);
+            var target=mc.getMainRenderTarget();
+            var transform=RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrix(),ARGB.vector4fFromARGB32(0xFFFFFFFF),new Vector3f(),new Matrix4f());
+            try(var pass=device.createCommandEncoder().createRenderPass(()->"Astral Titan Atmosphere",target.getColorTextureView(),OptionalInt.empty(),target.getDepthTextureView(),OptionalDouble.empty())){
+                pass.setPipeline(TEXTURED_SKY);RenderSystem.bindDefaultUniforms(pass);
+                pass.bindTexture("Sampler0",texture.getTextureView(),texture.getSampler());
+                pass.setUniform("DynamicTransforms",transform);pass.setVertexBuffer(0,vb);pass.draw(0,rings*slices*6);
+            }
+        } finally {mesh.close();bytes.close();}
+    }
+    /** Fixed twilight-side frame: preserve the local star/black-hole separation, while
+     * tilting the observational sky so the warm red dwarf sits low and the distant
+     * black hole appears above it. No orbital catalog or clock data is changed. */
+    public static Vec3 proximaSkyDirection(CelestialCatalog catalog,String target,long epoch,long dayTime) {
+        Vec3 sun=catalog.apparentDirection("proxima_b","proxima_centauri",epoch);
+        Vec3 hole=catalog.apparentDirection("proxima_b","black_hole",epoch);
+        Vec3 side=hole.subtract(sun.scale(hole.dot(sun))).normalize();
+        Vec3 cross=sun.cross(side).normalize();
+        Vec3 fixedSun=new Vec3(0,.145,.98943).normalize();
+        Vec3 up=new Vec3(0,.98943,-.145).normalize(),right=new Vec3(1,0,0);
+        Vec3 fixedSide=right.scale(.48).add(up.scale(.877)).normalize();
+        Vec3 fixedCross=fixedSun.cross(fixedSide).normalize();
+        Vec3 v=catalog.skyDirection("proxima_b",target,epoch,dayTime);
+        return fixedSun.scale(v.dot(sun)).add(fixedSide.scale(v.dot(side))).add(fixedCross.scale(v.dot(cross))).normalize();
+    }
+    private static int proximaSkyColor(Vector3f p,Vec3 sun) {
+        float y=Math.max(0,p.y/95F),horizon=(float)Math.exp(-y/.19F);
+        double align=(p.x*sun.x+p.y*sun.y+p.z*sun.z)/95.0;
+        float warm=(float)Math.exp(-Math.max(0,1-align)/.06);
+        int rgb=mix(0x210F29,0x4A1834,horizon);
+        rgb=mix(rgb,0xB84C32,warm*.90F);
+        float alpha=Math.min(.79F,.11F+.26F*horizon+.51F*warm);
+        return (int)(alpha*255)<<24 | rgb&0xFFFFFF;
+    }
+    private static void drawProximaAtmosphere(Minecraft mc,long epoch,long dayTime) {
+        ensureTextures(mc);
+        var texture=mc.getTextureManager().getTexture(Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID,"sky/mars_atmosphere"));
+        if(texture.getTextureView()==null)return;
+        Vec3 sun=proximaSkyDirection(CelestialCatalog.DEFAULT,"proxima_centauri",epoch,dayTime);
+        final int rings=40,slices=96;
+        var bytes=ByteBufferBuilder.exactlySized(1<<20);
+        var tb=new BufferBuilder(bytes,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR);
+        for(int y=0;y<rings;y++)for(int x=0;x<slices;x++){
+            float u0=x/(float)slices,u1=(x+1)/(float)slices,v0=y/(float)rings,v1=(y+1)/(float)rings;
+            Vector3f a=starSphere(u0,v0,0),b=starSphere(u1,v0,0),c=starSphere(u1,v1,0),d=starSphere(u0,v1,0);
+            int ca=proximaSkyColor(a,sun),cb=proximaSkyColor(b,sun),cc=proximaSkyColor(c,sun),cd=proximaSkyColor(d,sun);
+            texVertex(tb,a,.5F,.5F,ca);texVertex(tb,b,.5F,.5F,cb);texVertex(tb,c,.5F,.5F,cc);
+            texVertex(tb,a,.5F,.5F,ca);texVertex(tb,c,.5F,.5F,cc);texVertex(tb,d,.5F,.5F,cd);
+        }
+        var mesh=tb.buildOrThrow();
+        try {
+            var device=RenderSystem.getDevice();
+            var vb=device.createBuffer(()->"astral_proxima_atmosphere",com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX|com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST,mesh.vertexBuffer());
+            PENDING_CLOSE.add(vb);
+            var target=mc.getMainRenderTarget();
+            var transform=RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrix(),ARGB.vector4fFromARGB32(0xFFFFFFFF),new Vector3f(),new Matrix4f());
+            try(var pass=device.createCommandEncoder().createRenderPass(()->"Astral Proxima Atmosphere",target.getColorTextureView(),OptionalInt.empty(),target.getDepthTextureView(),OptionalDouble.empty())){
+                pass.setPipeline(TEXTURED_SKY);RenderSystem.bindDefaultUniforms(pass);
+                pass.bindTexture("Sampler0",texture.getTextureView(),texture.getSampler());
+                pass.setUniform("DynamicTransforms",transform);pass.setVertexBuffer(0,vb);pass.draw(0,rings*slices*6);
+            }
+        } finally {mesh.close();bytes.close();}
+    }
+    /** Representative fixed near-side frame for retrograde, tidally locked Triton. */
+    public static Vec3 tritonSkyDirection(CelestialCatalog catalog,String target,long epoch,long dayTime) {
+        Vec3 v=catalog.skyDirection("triton",target,epoch,dayTime);
+        Vec3 parent=catalog.apparentDirection("triton","neptune",epoch);
+        Vec3 north=new Vec3(parent.x,0,parent.z).normalize(),east=new Vec3(-north.z,0,north.x);
+        Vec3 fixedNorth=new Vec3(-.73,0,.68).normalize(),fixedEast=new Vec3(-fixedNorth.z,0,fixedNorth.x);
+        double shift=.30-Math.asin(parent.y),c=Math.cos(shift),s=Math.sin(shift),r=v.dot(north);
+        return fixedNorth.scale(r*c-v.y*s).add(0,r*s+v.y*c,0).add(fixedEast.scale(v.dot(east)));
+    }
+    /** Representative near-side frame for the tidally locked moon Titan. */
+    public static Vec3 titanSkyDirection(CelestialCatalog catalog,String target,long epoch,long dayTime) {
+        double a=2*Math.PI*Math.floorMod(dayTime,24000L)/24000.0;
+        if(target.equals("sun"))return new Vec3(Math.cos(a)*.35,Math.sin(a),Math.cos(a)*.93675).normalize();
+        Vec3 v=catalog.skyDirection("titan",target,epoch,dayTime);
+        Vec3 parent=catalog.apparentDirection("titan","saturn",epoch);
+        Vec3 north=new Vec3(parent.x,0,parent.z).normalize(),east=new Vec3(-north.z,0,north.x);
+        Vec3 fixedNorth=new Vec3(.654,0,.757).normalize(),fixedEast=new Vec3(-fixedNorth.z,0,fixedNorth.x);
+        double shift=.30-Math.asin(parent.y),c=Math.cos(shift),s=Math.sin(shift),r=v.dot(north);
+        return fixedNorth.scale(r*c-v.y*s).add(0,r*s+v.y*c,0).add(fixedEast.scale(v.dot(east)));
+    }
+    private static int titanSkyColor(Vector3f p,float sunY,Vec3 sun) {
+        float y=Math.max(0,p.y/95F),day=smooth(-.22F,.45F,sunY),horizon=(float)Math.exp(-y/.20F);
+        int dark=mix(0x1C1513,0x985426,horizon),bright=mix(0xC58938,0xE1A452,horizon);
+        int color=mix(dark,bright,day);
+        double alignment=(p.x*sun.x+p.y*sun.y+p.z*sun.z)/95.0;
+        float halo=(float)Math.exp(-Math.max(0,1-alignment)/.033F);
+        color=mix(color,0xFFE2A3,halo*.48F*day);
+        float opacity=Math.max(.76F+.24F*day,(float)Math.exp(-y/.11F)*.96F);
+        return ((int)(opacity*255F)<<24)|(color&0xFFFFFF);
+    }
+    /** Same near-side rule as lunar sky, now using the Jupiter parent and Europa orbit. */
+    public static Vec3 europaSkyDirection(CelestialCatalog catalog,String target,long epoch,long dayTime) {
+        Vec3 v=catalog.skyDirection("europa",target,epoch,dayTime);
+        Vec3 jupiter=catalog.apparentDirection("europa","jupiter",epoch);
+        Vec3 north=new Vec3(jupiter.x,0,jupiter.z).normalize();
+        Vec3 east=new Vec3(-north.z,0,north.x);
+        double shift=.36-Math.asin(jupiter.y),c=Math.cos(shift),s=Math.sin(shift),r=v.dot(north);
+        // Body-fixed near-side frame: Jupiter stays at nearly the same azimuth and elevation.
+        Vec3 fixedNorth=new Vec3(-.362,0,-.932).normalize();
+        Vec3 fixedEast=new Vec3(-fixedNorth.z,0,fixedNorth.x);
+        return fixedNorth.scale(r*c-v.y*s).add(0,r*s+v.y*c,0).add(fixedEast.scale(v.dot(east)));
+    }
+    /** Local near-side lunar sky frame. One common tilt preserves angular separations
+     * and keeps the tidally locked Earth above the representative landing horizon. */
+    public static Vec3 lunarSkyDirection(CelestialCatalog catalog, String target, long epoch, long dayTime) {
+        Vec3 v=catalog.skyDirection("moon",target,epoch,dayTime);
+        Vec3 earth=catalog.apparentDirection("moon","earth",epoch);
+        Vec3 north=new Vec3(earth.x,0,earth.z).normalize();
+        Vec3 east=new Vec3(-north.z,0,north.x);
+        double shift=.38-Math.asin(earth.y);
+        double c=Math.cos(shift),s=Math.sin(shift),r=v.dot(north);
+        return north.scale(r*c-v.y*s).add(0,r*s+v.y*c,0).add(east.scale(v.dot(east)));
+    }
+    /** Dense, deterministic star atlas. One batched draw rather than thousands of fans. */
+    private static void drawOverworldStars(Minecraft mc, float opacity, long dayTime, String atlas) {
+        ensureTextures(mc);
+        var texture=mc.getTextureManager().getTexture(Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID,"sky/"+atlas));
+        if(texture.getTextureView()==null)return;
+        int tint=((int)(255*Math.min(1,opacity))<<24)|0xFFFFFF;
+        var bytes=ByteBufferBuilder.exactlySized(1<<20);
+        var tb=new BufferBuilder(bytes,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR);
+        final int rings=24, slices=64;
+        // The field rotates with the clock; the texture itself has no painted celestial bodies.
+        float turn=(float)(Math.floorMod(dayTime,24000L)*2*Math.PI/24000L);
+        for(int y=0;y<rings;y++)for(int x=0;x<slices;x++){
+            float u0=x/(float)slices,u1=(x+1)/(float)slices,v0=y/(float)rings,v1=(y+1)/(float)rings;
+            Vector3f a=starSphere(u0,v0,turn),b=starSphere(u1,v0,turn),c=starSphere(u1,v1,turn),d=starSphere(u0,v1,turn);
+            texVertex(tb,a,u0,v0,tint);texVertex(tb,b,u1,v0,tint);texVertex(tb,c,u1,v1,tint);
+            texVertex(tb,a,u0,v0,tint);texVertex(tb,c,u1,v1,tint);texVertex(tb,d,u0,v1,tint);
+        }
+        var mesh=tb.buildOrThrow();
+        try {
+            var device=RenderSystem.getDevice();
+            var vb=device.createBuffer(()->"astral_overworld_star_atlas",com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX|com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST,mesh.vertexBuffer());
+            PENDING_CLOSE.add(vb);
+            var target=mc.getMainRenderTarget();
+            var transform=RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrix(),ARGB.vector4fFromARGB32(0xFFFFFFFF),new Vector3f(),new Matrix4f());
+            try(var pass=device.createCommandEncoder().createRenderPass(()->"Astral Overworld Night",target.getColorTextureView(),OptionalInt.empty(),target.getDepthTextureView(),OptionalDouble.empty())){
+                pass.setPipeline(TEXTURED_SKY);RenderSystem.bindDefaultUniforms(pass);
+                pass.bindTexture("Sampler0",texture.getTextureView(),texture.getSampler());
+                pass.setUniform("DynamicTransforms",transform);pass.setVertexBuffer(0,vb);pass.draw(0,rings*slices*6);
+            }
+        } finally {mesh.close();bytes.close();}
+    }
+
+    private static Vector3f starSphere(float u,float v,float turn){
+        double lat=Math.PI*(.5-v),lon=2*Math.PI*u+turn;
+        float r=95F;
+        return new Vector3f((float)(Math.cos(lat)*Math.cos(lon)*r),(float)(Math.sin(lat)*r),(float)(Math.cos(lat)*Math.sin(lon)*r));
     }
 
     private static void drawFanPass(Minecraft mc, BufferBuilder builder, List<Span> spans) {
@@ -308,6 +745,48 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         }
     }
 
+    /** Orthographic gas-giant surface mesh with a repeating cylindrical cloud atlas.
+     * A 9.9-hour period on our 24,000-tick day clock. Cloud longitudes move;
+     * the disc normal, apparent size and fixed solar shading do not spin. */
+    private static boolean drawRotatingJupiter(Minecraft mc,TexturedQuad quad,long clock) {
+        var texture=mc.getTextureManager().getTexture(Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID,"sky/europaview_jupiter_map"));
+        if(texture.getTextureView()==null)return false;
+        float phase=Math.floorMod(clock-18000L,9900L)/9900F;
+        var basis=discBasis(quad.dir());var u=basis[0];var v=basis[1];
+        final int latN=48,lonN=64;
+        var bytes=ByteBufferBuilder.exactlySized(1<<20);
+        var tb=new BufferBuilder(bytes,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR);
+        for(int j=0;j<latN;j++)for(int i=0;i<lonN;i++){
+            double lat0=Math.PI*(j/(double)latN-.5),lat1=Math.PI*((j+1)/(double)latN-.5);
+            double lon0=Math.PI*(i/(double)lonN-.5),lon1=Math.PI*((i+1)/(double)lonN-.5);
+            jovianVertex(tb,quad,u,v,lon0,lat0,phase);jovianVertex(tb,quad,u,v,lon1,lat0,phase);jovianVertex(tb,quad,u,v,lon1,lat1,phase);
+            jovianVertex(tb,quad,u,v,lon0,lat0,phase);jovianVertex(tb,quad,u,v,lon1,lat1,phase);jovianVertex(tb,quad,u,v,lon0,lat1,phase);
+        }
+        var mesh=tb.buildOrThrow();
+        try {
+            var device=RenderSystem.getDevice();
+            var vb=device.createBuffer(()->"astral_jupiter_rotation",com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX|com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST,mesh.vertexBuffer());
+            PENDING_CLOSE.add(vb);
+            var target=mc.getMainRenderTarget();
+            var transform=RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrix(),ARGB.vector4fFromARGB32(0xFFFFFFFF),new Vector3f(),new Matrix4f());
+            try(var pass=device.createCommandEncoder().createRenderPass(()->"Astral Rotating Jupiter",target.getColorTextureView(),OptionalInt.empty(),target.getDepthTextureView(),OptionalDouble.empty())){
+                pass.setPipeline(TEXTURED_SKY);RenderSystem.bindDefaultUniforms(pass);
+                pass.bindTexture("Sampler0",texture.getTextureView(),RenderSystem.getSamplerCache().getClampToEdge(com.mojang.blaze3d.textures.FilterMode.LINEAR));
+                pass.setUniform("DynamicTransforms",transform);pass.setVertexBuffer(0,vb);pass.draw(0,latN*lonN*6);
+            }
+        } finally {mesh.close();bytes.close();}
+        return true;
+    }
+    private static void jovianVertex(BufferBuilder b,TexturedQuad q,Vector3f u,Vector3f v,double lon,double lat,float phase) {
+        double nx=Math.cos(lat)*Math.sin(lon),ny=Math.sin(lat),nz=Math.cos(lat)*Math.cos(lon);
+        float r=q.radius()*.97F;
+        Vector3f pos=discPt(q.dir(),u,v,DISTANCE+q.distOff(),(float)(-nx*r),(float)(ny*r));
+        // Duplicate atlas width permits continuous scrolling across the longitude seam.
+        float texU=(float)((.5+lon/(2*Math.PI)+phase)/2.0),texV=(float)(.5-lat/Math.PI);
+        double light=Math.max(0,-nx*.47+ny*.20+nz*.86);
+        int shade=(int)(255*(.36+.64*Math.sqrt(light)));
+        texVertex(b,pos,texU,texV,0xFF000000|shade<<16|shade<<8|shade);
+    }
     private static void drawTexturedQuads(Minecraft mc, List<TexturedQuad> quads) {
         if (quads.isEmpty()) return;
         ensureTextures(mc);
@@ -317,6 +796,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
                 RenderSystem.getModelViewMatrix(),
                 ARGB.vector4fFromARGB32(0xFFFFFFFF), new Vector3f(), new Matrix4f());
         for (var quad : quads) {
+            if(quad.bodyId().equals("europaview_jupiter") && FlightSite.at(mc.level)==FlightSite.EUROPA && drawRotatingJupiter(mc,quad,mc.level.getOverworldClockTime())) continue;
             var texId = Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "sky/" + quad.bodyId());
             var texture = mc.getTextureManager().getTexture(texId);
             if (texture.getTextureView() == null) continue;
@@ -327,12 +807,14 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             var v = basis[1];
             float r = quad.radius();
             float dist = DISTANCE + quad.distOff();
-            texVertex(tb, discPt(quad.dir(), u, v, dist, -r, r), 0.0F, 0.0F,quad.tint());
-            texVertex(tb, discPt(quad.dir(), u, v, dist, r, r), 1.0F, 0.0F,quad.tint());
-            texVertex(tb, discPt(quad.dir(), u, v, dist, r, -r), 1.0F, 1.0F,quad.tint());
-            texVertex(tb, discPt(quad.dir(), u, v, dist, -r, r), 0.0F, 0.0F,quad.tint());
-            texVertex(tb, discPt(quad.dir(), u, v, dist, r, -r), 1.0F, 1.0F,quad.tint());
-            texVertex(tb, discPt(quad.dir(), u, v, dist, -r, -r), 0.0F, 1.0F,quad.tint());
+            // The lunar Earth bitmap uses conventional geographic orientation.
+            float left = (quad.bodyId().equals("moonview_earth") || quad.bodyId().equals("europaview_jupiter") || quad.bodyId().equals("titanview_saturn") || quad.bodyId().equals("tritonview_neptune")) ? 1F : 0F, right = 1F-left;
+            texVertex(tb, discPt(quad.dir(), u, v, dist, -r, r), left, 0.0F,quad.tint());
+            texVertex(tb, discPt(quad.dir(), u, v, dist, r, r), right, 0.0F,quad.tint());
+            texVertex(tb, discPt(quad.dir(), u, v, dist, r, -r), right, 1.0F,quad.tint());
+            texVertex(tb, discPt(quad.dir(), u, v, dist, -r, r), left, 0.0F,quad.tint());
+            texVertex(tb, discPt(quad.dir(), u, v, dist, r, -r), right, 1.0F,quad.tint());
+            texVertex(tb, discPt(quad.dir(), u, v, dist, -r, -r), left, 1.0F,quad.tint());
             var mesh = tb.buildOrThrow();
             try {
                 if (mesh.vertexBuffer() == null) continue;
@@ -344,7 +826,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
                         target.getColorTextureView(), OptionalInt.empty(), target.getDepthTextureView(), OptionalDouble.empty())) {
                     pass.setPipeline(TEXTURED_SKY);
                     RenderSystem.bindDefaultUniforms(pass);
-                    pass.bindTexture("Sampler0", texture.getTextureView(), texture.getSampler());
+                    pass.bindTexture("Sampler0", texture.getTextureView(), (quad.bodyId().startsWith("earthview_") || FlightSite.at(mc.level)==FlightSite.MOON || FlightSite.at(mc.level)==FlightSite.MARS || FlightSite.at(mc.level)==FlightSite.EUROPA || FlightSite.at(mc.level)==FlightSite.TITAN) ? RenderSystem.getSamplerCache().getClampToEdge(com.mojang.blaze3d.textures.FilterMode.LINEAR) : texture.getSampler());
                     pass.setUniform("DynamicTransforms", transform);
                     pass.setVertexBuffer(0, vb);
                     pass.draw(0, 6);
@@ -793,5 +1275,11 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         return 0xFF000000 | red << 16 | green << 8 | blue;
     }
 }
+
+
+
+
+
+
 
 

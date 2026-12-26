@@ -11,6 +11,7 @@
     "astral_industries:oxygenator",
     "astral_industries:pressure_controller",
     "astral_industries:planetary_controller",
+    "astral_industries:dyson_controller",
     "astral_industries:horizon_interferometer",
     "astral_industries:cryogenic_refueler",
     "astral_industries:launch_fuel_module",

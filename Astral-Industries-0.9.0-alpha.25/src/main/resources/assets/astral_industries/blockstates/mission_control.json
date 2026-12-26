@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "astral_industries:block/mission_control",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "astral_industries:block/mission_control",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "astral_industries:block/mission_control",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "astral_industries:block/mission_control",
+      "y": 90
+    }
+  }
+}

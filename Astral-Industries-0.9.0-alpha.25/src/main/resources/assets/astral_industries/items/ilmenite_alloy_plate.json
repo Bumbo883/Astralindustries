@@ -1,1 +1,19 @@
-{"model":{"type":"minecraft:model","model":"astral_industries:item/ilmenite_alloy_plate"}}
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "astral_industries:item/hotbar/ilmenite_alloy_plate"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "astral_industries:item/ilmenite_alloy_plate"
+    }
+  }
+}

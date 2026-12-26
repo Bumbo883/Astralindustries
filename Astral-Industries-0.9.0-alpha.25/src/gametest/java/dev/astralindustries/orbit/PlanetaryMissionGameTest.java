@@ -49,12 +49,58 @@ public final class PlanetaryMissionGameTest {
     }
 
     private static void multiDestinationSurvey(GameTestHelper helper) {
+        // Balance is based only on actual mission distance; mapped reserves and spent counters persist.
+        int[] expected={32,38,44,50,56,64};
+        var stock = new PlanetaryMissionData.PlanetState(1,1,8,0,0,3,0,0,0);
+        for(var target:SurveyTarget.values()){
+            helper.assertValueEqual(stock.miningYield(target,3).common(),expected[target.ordinal()],"Distance yield "+target);
+            helper.assertValueEqual(stock.miningYield(target,3).rare(),3,"Rare yield unchanged "+target);
+            helper.assertValueEqual(stock.remainingMineral(1),384,"Finite common reserve "+target);
+            var exhausted=new PlanetaryMissionData.PlanetState(1,1,8,0,0,3,384,96,32);
+            helper.assertTrue(exhausted.miningYield(target,3).empty(),"Exhausted survey stays exhausted "+target);
+        }
+        var proximaPilot=helper.makeMockServerPlayerInLevel();
+        var proximaWorld=helper.getLevel();
+        var outerRocket=new ItemStack(AstralContent.DEEP_SPACE_CARGO_ROCKET.get());
+        RocketItem.setFuelLevel(outerRocket,96);
+        var survey=new ItemStack(AstralContent.ORBITAL_SATELLITE_TIER_3.get());
+        var proxima=SurveyTarget.PROXIMA_B;
+        helper.assertValueEqual(CargoMission.of(survey,proxima).readiness(proximaWorld,proximaPilot,outerRocket),CargoMission.Status.VISIT_REQUIRED,"Proxima first visit gate");
+        helper.assertFalse(CargoMission.dispatch(proximaWorld,proximaPilot,outerRocket,survey,proxima),"Unvisited Proxima dispatch bypass");
+        helper.assertValueEqual(RocketItem.fuelLevel(outerRocket),96,"Denied visit does not consume fuel");
+        PlanetaryStations.recordLanding(proximaPilot,dev.astralindustries.rocket.FlightSite.PROXIMA_B);
+        helper.assertValueEqual(CargoMission.of(new ItemStack(AstralContent.PLANETARY_STATION_KIT.get()),proxima).readiness(proximaWorld,proximaPilot,outerRocket),CargoMission.Status.NO_PLANETARY_ORBIT,"No nonexistent Proxima station");
+        var pd=PlanetaryMissionData.get(proximaWorld);long pn=clock(proximaWorld);
+        helper.assertTrue(CargoMission.dispatch(proximaWorld,proximaPilot,outerRocket,survey,proxima),"Proxima satellite mission");
+        helper.assertValueEqual(RocketItem.fuelLevel(outerRocket),70,"Proxima satellite fuel");
+        pd.complete(proxima,proximaPilot.getUUID(),MissionStatus.SATELLITE_READY);
+        helper.assertValueEqual(pd.planet(proxima,proximaPilot.getUUID()).mappedSectors(),8,"Proxima sectors");
+        var rover=new ItemStack(AstralContent.LUNAR_ROVER_TIER_3.get());
+        helper.assertTrue(CargoMission.dispatch(proximaWorld,proximaPilot,outerRocket,rover,proxima),"Proxima rover mission");
+        pd.complete(proxima,proximaPilot.getUUID(),MissionStatus.ROVER_READY);
+        var drone=new ItemStack(AstralContent.MINING_DRONE_TIER_3.get());
+        helper.assertTrue(CargoMission.dispatch(proximaWorld,proximaPilot,outerRocket,drone,proxima),"Proxima drone mission");
+        helper.assertValueEqual(RocketItem.fuelLevel(outerRocket),6,"Proxima total fuel");
+        helper.assertTrue(pd.recoverableDrone(proxima,proximaPilot.getUUID()).is(AstralContent.MINING_DRONE_TIER_3.get()),"Proxima MK III recovery");
+        pd.complete(proxima,proximaPilot.getUUID(),MissionStatus.DRONE_READY);
+        pd.complete(proxima,proximaPilot.getUUID(),MissionStatus.DRONE_READY); helper.assertValueEqual(pd.planet(proxima,proximaPilot.getUUID()).droneRuns(),1,"Proxima duplicate collection");
+        var persisted=roundTrip(helper,pd);
+        helper.assertValueEqual(persisted.planet(proxima,proximaPilot.getUUID()).commonMined(),64,"Proxima persisted extraction");
+        proximaPilot.connection.disconnect(net.minecraft.network.chat.Component.literal("GameTest complete"));
         var level = helper.getLevel();
         var data = PlanetaryMissionData.get(level);
         var controller = new BlockPos(2, 5, 2);
         helper.setBlock(controller, Machines.PLANETARY_CONTROLLER.get());
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
         var menu = menu(helper, helper.absolutePos(controller), player);
+        helper.assertFalse(menu.dysonOnly(),"Planetary menu mode must stay scientific");
+        helper.assertFalse(menu.clickMenuButton(player,PlanetaryControllerMenu.CALIBRATE_DYSON),"Planetary menu cannot calibrate Dyson");
+        var dysonPos=controller.offset(1,0,0);
+        helper.setBlock(dysonPos,Machines.DYSON_CONTROLLER.get());
+        var dysonMenu=new PlanetaryControllerMenu(93,player.getInventory(),net.minecraft.world.inventory.ContainerLevelAccess.create(level,helper.absolutePos(dysonPos)),true);
+        helper.assertTrue(dysonMenu.dysonOnly(),"Dedicated Dyson menu mode");
+        helper.assertFalse(dysonMenu.clickMenuButton(player,PlanetaryControllerMenu.SELECT_SITE + dev.astralindustries.rocket.FlightSite.MARS.ordinal()),"Dyson menu cannot select mining destination");
+        helper.assertFalse(dysonMenu.clickMenuButton(player,PlanetaryControllerMenu.CLAIM),"Dyson menu cannot claim mining payload");
         var rocket = new ItemStack(AstralContent.CARGO_ROCKET.get());
         RocketItem.setFuelLevel(rocket, 48);
         var unsupported = new ItemStack(AstralContent.ORBITAL_SATELLITE.get());

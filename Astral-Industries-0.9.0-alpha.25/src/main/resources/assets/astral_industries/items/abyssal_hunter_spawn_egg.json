@@ -1,3 +1,19 @@
 {
-  "model": { "type": "minecraft:model", "model": "astral_industries:item/abyssal_hunter_spawn_egg" }
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "astral_industries:item/hotbar/abyssal_hunter_spawn_egg"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "astral_industries:item/abyssal_hunter_spawn_egg"
+    }
+  }
 }

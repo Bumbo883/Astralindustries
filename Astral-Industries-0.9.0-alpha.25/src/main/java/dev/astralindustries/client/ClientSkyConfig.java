@@ -14,10 +14,11 @@ public final class ClientSkyConfig {
                 .comment("Master switch for the Astral celestial sky in custom dimensions. False restores the vanilla sky everywhere.")
                 .define("celestialSkyEnabled", true);
         OVERWORLD_CELESTIAL = builder
-                .comment("Use the Astral celestial sky in the Overworld instead of the vanilla sky (default: vanilla).")
-                .define("overworldCelestialSky", false);
+                .comment("Use the Astral night sky in the Overworld (daytime and heavy weather retain vanilla).")
+                .define("overworldCelestialSky", true);
         SPEC = builder.build();
     }
 
     private ClientSkyConfig() {}
 }
+

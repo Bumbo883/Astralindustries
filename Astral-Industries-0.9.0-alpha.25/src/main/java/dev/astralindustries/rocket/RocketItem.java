@@ -120,6 +120,7 @@ public final class RocketItem extends Item {
                 tooltip.accept(Component.translatable("tooltip.astral_industries.rocket_deck_size", deckSide, deckSide));
             }
             tooltip.accept(Component.translatable("tooltip.astral_industries.rocket_crew_launch"));
+            tooltip.accept(Component.translatable("tooltip.astral_industries.rocket_emergency_return"));
             if (destination(stack).isEmpty()) {
                 tooltip.accept(Component.translatable("tooltip.astral_industries.rocket_set_destination"));
             } else {

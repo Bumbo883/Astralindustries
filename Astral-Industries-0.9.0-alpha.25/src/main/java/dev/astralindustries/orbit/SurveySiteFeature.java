@@ -31,7 +31,7 @@ public final class SurveySiteFeature extends Feature<NoneFeatureConfiguration> {
     @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         var level = context.level();
         var target = SurveyTarget.at(dev.astralindustries.rocket.FlightSite.at(level.getLevel()));
-        if (target == null) return false;
+        if (target == null || !target.hasSurfaceRelay()) return false;
         BlockPos origin = context.origin();
         BlockPos center = target.siteCenter(level.getSeed(), Math.floorDiv(origin.getX(), SurveyTarget.REGION),
                 Math.floorDiv(origin.getZ(), SurveyTarget.REGION));
@@ -45,14 +45,14 @@ public final class SurveySiteFeature extends Feature<NoneFeatureConfiguration> {
             case MARS -> Blocks.RED_TERRACOTTA;
             case EUROPA -> Blocks.PACKED_ICE;
             case TITAN -> Blocks.BROWN_TERRACOTTA;
-            case TRITON -> Blocks.BLUE_ICE;
+            case TRITON -> Blocks.BLUE_ICE; case PROXIMA_B -> Blocks.BLACKSTONE;
         };
         Block shell = switch (target) {
             case MOON -> Blocks.SMOOTH_STONE;
             case MARS -> Blocks.CUT_RED_SANDSTONE;
             case EUROPA -> Blocks.PRISMARINE_BRICKS;
             case TITAN -> Blocks.CUT_COPPER;
-            case TRITON -> Blocks.POLISHED_DEEPSLATE;
+            case TRITON -> Blocks.POLISHED_DEEPSLATE; case PROXIMA_B -> Blocks.BLACKSTONE;
         };
         var base = center.atY(y);
         var ground = level.getBlockState(base.below());

@@ -23,7 +23,7 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
     public static final int SATELLITE_DURATION = 200, ROVER_DURATION = 400, DRONE_DURATION = 600;
 
     public enum Route { EARTH_ORBIT, MOON_ORBIT, MOON_SURFACE, STATION, SOLAR_ORBIT, PLANETARY_STATION, DYSON, BLACK_HOLE }
-    public enum Status { NO_ROCKET, EMPTY, OBSTRUCTED, FUEL, BUSY, TARGET_TIER, COVERAGE_REQUIRED, ROVER_REQUIRED, LIMIT, READY, COUNTDOWN, ASCENT, RETURNING, VISIT_REQUIRED, STATION_RESERVED, COLLECTORS_REQUIRED, INTERSTELLAR_REQUIRED, BLACK_HOLE_PAYLOAD_REQUIRED, MODULE_TIER, DEPOSIT_DEPLETED }
+    public enum Status { NO_ROCKET, EMPTY, OBSTRUCTED, FUEL, BUSY, TARGET_TIER, COVERAGE_REQUIRED, ROVER_REQUIRED, LIMIT, READY, COUNTDOWN, ASCENT, RETURNING, VISIT_REQUIRED, STATION_RESERVED, COLLECTORS_REQUIRED, INTERSTELLAR_REQUIRED, BLACK_HOLE_PAYLOAD_REQUIRED, MODULE_TIER, DEPOSIT_DEPLETED, DEEP_SPACE_REQUIRED, INNER_SYSTEM_REQUIRED, NO_PLANETARY_ORBIT }
 
     public static CargoMission of(ItemStack cargo) { return of(cargo, SurveyTarget.MOON); }
 
@@ -82,6 +82,14 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
         if (!level.dimension().equals(Level.OVERWORLD) || profile == null || !profile.carriesCargo()) return Status.NO_ROCKET;
         if (usesCryogenicFuel() && profile != RocketProfile.INTERSTELLAR_CARGO) return Status.INTERSTELLAR_REQUIRED;
         if (!usesCryogenicFuel() && profile == RocketProfile.INTERSTELLAR_CARGO) return Status.BLACK_HOLE_PAYLOAD_REQUIRED;
+        // Orbital infrastructure and the Dyson retain their existing standard Cargo Rocket route.
+        // Planetary dispatches are separated by their destination, not by payload sensor tier.
+        boolean outer = target != null && target != SurveyTarget.MOON && target != SurveyTarget.MARS;
+        if (outer && profile != RocketProfile.DEEP_SPACE_CARGO) return Status.DEEP_SPACE_REQUIRED;
+        if (!outer && profile == RocketProfile.DEEP_SPACE_CARGO) return Status.INNER_SYSTEM_REQUIRED;
+        if (route == Route.PLANETARY_STATION && target.site().orbit() == null) return Status.NO_PLANETARY_ORBIT;
+        // A remote endgame expedition cannot bypass the player's first crewed landing.
+        if (target == SurveyTarget.PROXIMA_B && !PlanetaryStations.hasVisited(owner, target)) return Status.VISIT_REQUIRED;
         if ((usesCryogenicFuel() ? RocketItem.cryogenicFuel(rocket) : RocketItem.fuelLevel(rocket)) < fuel) return Status.FUEL;
         if (route == Route.PLANETARY_STATION) {
             if (!PlanetaryStations.hasVisited(owner, target)) return Status.VISIT_REQUIRED;
@@ -111,7 +119,7 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
             return Status.COVERAGE_REQUIRED;
         }
         if (planetary == MissionType.DRONE && planet.surfaceRovers() == 0) return Status.ROVER_REQUIRED;
-        if (planetary == MissionType.DRONE && planet.miningYield(tier).empty()) return Status.DEPOSIT_DEPLETED;
+        if (planetary == MissionType.DRONE && planet.miningYield(target, tier).empty()) return Status.DEPOSIT_DEPLETED;
         if ((planetary == MissionType.SATELLITE && (planet.activeSatellites() == PlanetState.MAX_ASSETS || planet.mappedSectors() == PlanetState.TOTAL_SECTORS) && tier <= planet.sensorTier())
                 || (planetary == MissionType.ROVER && planet.surfaceRovers() == PlanetState.MAX_ASSETS)) return Status.LIMIT;
         return Status.READY;

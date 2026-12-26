@@ -20,6 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
+@net.neoforged.fml.common.EventBusSubscriber(modid = AstralIndustries.MOD_ID)
 public final class OrbitalLogistics extends SavedData {
     public enum Payload implements StringRepresentable {
         HABITAT("habitat"), COMMUNICATIONS("communications"), SURVEY("survey"), SOLAR("solar"), SURVEY_TIER_2("survey_tier_2"), SURVEY_TIER_3("survey_tier_3");
@@ -114,6 +115,30 @@ public final class OrbitalLogistics extends SavedData {
             satellites.merge(shipment.payload(), 1, (current, one) -> Math.min(MAX_SATELLITES, current + one));
             pending.remove();
             setDirty();
+        }
+    }
+
+    public boolean foundationInTransit() {
+        return shipments.values().stream().anyMatch(s -> s.payload() == Payload.HABITAT);
+    }
+
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void establishFoundation(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+        ServerLevel earth = event.getServer().overworld();
+        long now = clock(earth);
+        if (now % 20 != 0) return;
+        var data = get(earth);
+        var orbit = event.getServer().getLevel(net.minecraft.resources.ResourceKey.create(
+                net.minecraft.core.registries.Registries.DIMENSION, dev.astralindustries.rocket.FlightSite.STATION.dimension()));
+        if (orbit == null || OrbitalStation.exists(orbit, OrbitalStation.DEFAULT)) return;
+        for (var entry : data.shipments.entrySet()) {
+            if (entry.getValue().payload() != Payload.HABITAT || entry.getValue().arrival() > now) continue;
+            if (OrbitalStation.prepare(orbit) != null) {
+                EarthStationRegistry.get(earth).adopt(entry.getKey());
+                var player = event.getServer().getPlayerList().getPlayer(entry.getKey());
+                if (player != null) player.sendSystemMessage(Component.translatable("message.astral_industries.earth_station_online"));
+            }
+            break;
         }
     }
 

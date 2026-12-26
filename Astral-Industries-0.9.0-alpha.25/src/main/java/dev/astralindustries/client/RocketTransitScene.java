@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 /** Draws the exterior flight view without replacing the player's camera or moving the vehicle. */
 final class RocketTransitScene {
     static final int MODULE_SHOT_TICKS = 32;
-    private static final int SPACE = 0xff081421;
+    private static final int SPACE = 0xff060a12;
     private static final int FADE_TICKS = 12;
     private static final Identifier MODULE_MODEL = id("landing_module");
 
@@ -22,8 +22,8 @@ final class RocketTransitScene {
     private final FlightSite origin;
     private final FlightSite destination;
     private final int duration;
-    private final ItemStack rocket;
-    private final ItemStack landingModule;
+    private final net.minecraft.client.renderer.entity.state.ItemEntityRenderState rocket;
+    private final net.minecraft.client.renderer.entity.state.ItemEntityRenderState landingModule;
     private int elapsed;
 
     static RocketTransitScene start(BoardableRocketEntity vehicle) {
@@ -39,9 +39,8 @@ final class RocketTransitScene {
         this.destination = destination;
         duration = FlightSite.transitTicks(origin, destination);
         elapsed = Math.max(0, duration - vehicle.transitSeconds() * 20);
-        rocket = vehicle.getItem().copy();
-        landingModule = rocket.copy();
-        landingModule.set(DataComponents.ITEM_MODEL, MODULE_MODEL);
+        rocket = BoardableRocketRenderer.cinematicState(vehicle,false);
+        landingModule=BoardableRocketRenderer.cinematicState(vehicle,true);
     }
 
     boolean follows(BoardableRocketEntity vehicle) {
@@ -74,7 +73,7 @@ final class RocketTransitScene {
         float t = moduleShot > 0 ? 1.0F : progress(partialTick);
         int span = Math.min(width, height);
         gui.fill(0, 0, width, height, SPACE);
-        drawStars(gui, width, height, t);
+        gui.blit(id("textures/sky/overworld_stars.png"),0,0,width,height,.12F+t*.09F,.62F+t*.09F,.20F,.68F);
 
         float leaving = smooth(t / 0.64F);
         float arriving = smooth((t - 0.22F) / 0.78F);
@@ -102,6 +101,45 @@ final class RocketTransitScene {
                 : Math.min(ticks, duration - ticks) / FADE_TICKS;
         int shade = Math.round(255 * (1 - Math.clamp(fade, 0, 1)));
         if (shade > 0) gui.fill(0, 0, width, height, shade << 24 | (SPACE & 0xffffff));
+    }
+
+    boolean matchesDestination(net.minecraft.world.level.Level level){
+        return level!=null && FlightSite.at(level)==destination;
+    }
+
+    /** Seamlessly continues the voyage while the real vanilla chunk tracker is active. */
+    void drawLoading(GuiGraphicsExtractor gui,boolean measured,float rawProgress){
+        int w=gui.guiWidth(),h=gui.guiHeight(),span=Math.min(w,h);
+        var font=net.minecraft.client.Minecraft.getInstance().font;
+        gui.nextStratum();
+        gui.fill(0,0,w,h,SPACE);
+        gui.blit(id("textures/sky/overworld_stars.png"),0,0,w,h,.21F,.71F,.20F,.68F);
+        drawWorld(gui,destination,w*.72F,h*.51F,span*.78F,1);
+        drawShip(gui,rocket,w*.31F,h*.49F,span*.34F,.25F);
+        int bars=Math.max(4,h/18);
+        gui.nextStratum();
+        gui.fill(0,0,w,bars,0xff03070c);
+        gui.fill(0,h-bars,w,h,0xff03070c);
+        int center=w/2;
+        int box=Math.min(w-12,Math.max(202,font.width(routeLabel())+34));
+        int left=center-box/2,right=left+box,y=Math.max(bars+5, h/16);
+        gui.fill(left,y,right,y+40,0xe90b151d);
+        gui.fill(left,y,left+2,y+40,0xff79e0d5);
+        gui.fill(right-2,y,right,y+40,0xff79e0d5);
+        gui.text(font,"ASTRAL // FLIGHT",left+8,y+5,0xffa0b9c4,false);
+        gui.centeredText(font,Component.translatable("hud.astral_industries.rocket_loading_approach"),center,y+17,0xffeef5f6);
+        gui.centeredText(font,routeLabel(),center,h-h/7-7,0xffe5edf1);
+        int by=h-h/7+6,bw=Math.min(w-30,box-18),bx=center-bw/2;
+        gui.fill(bx,by,bx+bw,by+3,0xff354551);
+        if(measured && Float.isFinite(rawProgress)){
+            gui.fill(bx,by,bx+Math.round(bw*Math.clamp(rawProgress,0F,1F)),by+3,0xff79e0d5);
+        }else{
+            int pulse=Math.max(8,bw/6);
+            int offset=(int)((net.minecraft.util.Util.getMillis()/12)%(bw+pulse))-pulse;
+            int start=Math.max(bx,bx+offset),end=Math.min(bx+bw,bx+offset+pulse);
+            if(end>start)gui.fill(start,by,end,by+3,0xff79e0d5);
+        }
+        gui.centeredText(font,Component.translatable("hud.astral_industries.rocket_loading_terrain",destination.label()),center,by+7,0xffa6c0cc);
     }
 
     private static void drawStars(GuiGraphicsExtractor gui, int width, int height, float t) {
@@ -171,14 +209,17 @@ final class RocketTransitScene {
         return (int) (radius * Math.sqrt(Math.max(0, 1 - offset * offset)));
     }
 
-    private static void drawShip(GuiGraphicsExtractor gui, ItemStack ship, float x, float y, float size, float angle) {
+    private static void drawShip(GuiGraphicsExtractor gui, net.minecraft.client.renderer.entity.state.ItemEntityRenderState ship, float x,float y,float size,float angle){
+        if(ship==null || ship.item.isEmpty())return;
         gui.nextStratum();
-        gui.pose().pushMatrix();
-        gui.pose().translate(x, y);
-        gui.pose().rotate(angle);
-        gui.pose().scale(size / 16.0F);
-        gui.item(ship, -8, -8);
-        gui.pose().popMatrix();
+        float h=Math.max(.2F,ship.boundingBoxHeight);
+        float scale=size/h;
+        var rotation=new org.joml.Quaternionf().rotateZ((float)Math.PI+angle).rotateY(.48F).rotateX(-.17F);
+        var center=new org.joml.Vector3f(0,h*.5F,0);
+        rotation.transform(center);center.negate();
+        int extent=Math.round(size*.86F);
+        int cx=Math.round(x),cy=Math.round(y);
+        gui.entity(ship,scale,center,rotation,null,cx-extent,cy-extent,cx+extent,cy+extent);
     }
 
     private static float smooth(float value) {
@@ -190,3 +231,8 @@ final class RocketTransitScene {
         return Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, path);
     }
 }
+
+
+
+
+

@@ -31,6 +31,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
     private final DataSlot roverZ = DataSlot.standalone();
     private final DataSlot droneRuns = DataSlot.standalone();
 
+    private final boolean dysonOnly;
     private final Player owner;
     private final ContainerLevelAccess access;
     private final DataSlot status = DataSlot.standalone();
@@ -57,11 +58,20 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
     private long capacityChecked = Long.MIN_VALUE;
 
     public PlanetaryControllerMenu(int id, Inventory inventory) {
-        this(id, inventory, ContainerLevelAccess.NULL);
+        this(id, inventory, ContainerLevelAccess.NULL, false);
+    }
+
+    public PlanetaryControllerMenu(int id, Inventory inventory, boolean dysonOnly) {
+        this(id, inventory, ContainerLevelAccess.NULL, dysonOnly);
     }
 
     public PlanetaryControllerMenu(int id, Inventory inventory, ContainerLevelAccess access) {
-        super(Machines.PLANETARY_CONTROLLER_MENU.get(), id);
+        this(id, inventory, access, false);
+    }
+
+    public PlanetaryControllerMenu(int id, Inventory inventory, ContainerLevelAccess access, boolean dysonOnly) {
+        super(dysonOnly ? Machines.DYSON_CONTROLLER_MENU.get() : Machines.PLANETARY_CONTROLLER_MENU.get(), id);
+        this.dysonOnly = dysonOnly;
         this.owner = inventory.player;
         this.access = access;
         addDataSlot(site);
@@ -95,6 +105,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
         updateStatus();
     }
 
+    public boolean dysonOnly() { return dysonOnly; }
     public MissionStatus missionStatus() { return MissionStatus.values()[status.get()]; }
     public FlightSite site() { return FlightSite.values()[site.get()]; }
     public int roverX() { return roverX.get(); }
@@ -109,7 +120,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
     public int sensorTier() { return sensor.get(); }
     public int mineralReserve(int tier) { return mineralReserves.get(tier - 1); }
     public int pendingSatelliteCoverage() { return pendingScan.get(); }
-    public boolean canClaimMissions() { return earth.get() != 0; }
+    public boolean canClaimMissions() { return !dysonOnly && earth.get() != 0; }
     public int communicationSatellites() { return communications.get(); }
     public int surveySatellites() { return survey.get(); }
     public int solarCollectors() { return collectors.get(); }
@@ -160,10 +171,11 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
                 int sectors = Math.min(PlanetState.TOTAL_SECTORS, planet.mappedSectors() + pendingSurvey);
                 mapped.set(sectors);
                 discoveries.set(PlanetState.discoveryTier(sectors, bestSensor));
-                if (target != null && rovers.get() > 0) {
+                if (target != null && target.hasSurfaceRelay() && rovers.get() > 0) {
                     var waypoint = target.roverSite(server.getSeed(), rovers.get(), planet.relayIndex());
                     roverX.set(waypoint.getX());
                     roverZ.set(waypoint.getZ());
+                } else { roverX.set(0); roverZ.set(0);
                 }
                 OrbitalLogistics orbital = OrbitalLogistics.get(server);
                 orbital.update(now);
@@ -183,7 +195,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
                     dysonSectors.set(sector * 3 + 1, dyson.segments(sector));
                     dysonSectors.set(sector * 3 + 2, dyson.remainingSeconds(sector, now));
                 }
-                calibrationReady.set(FlightSite.at(server) == FlightSite.STATION
+                calibrationReady.set(dysonOnly && FlightSite.at(server) == FlightSite.STATION
                         && receiverCapacity.get() == DysonArray.ADVANCED_CAPACITY
                         && calibrationBattery(server, pos) != null ? 1 : 0);
                 dysonSectors.set(DysonArray.SECTORS * 3, dyson.remainingParts());
@@ -207,7 +219,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
     @Override public ItemStack quickMoveStack(Player player, int slot) { return ItemStack.EMPTY; }
 
     @Override public boolean stillValid(Player player) {
-        return player == owner && stillValid(access, player, Machines.PLANETARY_CONTROLLER.get());
+        return player == owner && stillValid(access, player, dysonOnly ? Machines.DYSON_CONTROLLER.get() : Machines.PLANETARY_CONTROLLER.get());
     }
 
     @Override
@@ -215,6 +227,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
         if (!stillValid(player) || !(player.level() instanceof ServerLevel)) return false;
         int calibration = button - CALIBRATE_DYSON;
         if (calibration >= 0 && calibration < DysonArray.SECTORS) {
+            if (!dysonOnly) return false;
             return access.evaluate((level, pos) -> {
                 if (!(level instanceof ServerLevel server) || FlightSite.at(server) != FlightSite.STATION
                         || DysonArray.receiverCapacityAtStation(server) != DysonArray.ADVANCED_CAPACITY)
@@ -238,16 +251,16 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
                 return true;
             }, false);
         }
+        if (dysonOnly) return false;
         int index = button - SELECT_SITE;
-        if (index >= 0 && index < FlightSite.values().length && FlightSite.values()[index].surface() == null
-                && FlightSite.values()[index] != FlightSite.PROXIMA_B) {
+        if (index >= 0 && index < FlightSite.values().length && FlightSite.values()[index].surface() == null) {
             selected = FlightSite.values()[index];
             updateStatus();
             return true;
         }
         var target = SurveyTarget.at(selected);
         if (target == null) return false;
-        if (button == NEXT_RELAY && player.level() instanceof ServerLevel level) {
+        if (button == NEXT_RELAY && target.hasSurfaceRelay() && player.level() instanceof ServerLevel level) {
             boolean changed = PlanetaryMissionData.get(level).nextRelay(target, player.getUUID());
             updateStatus();
             return changed;
@@ -278,7 +291,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
                 player.getInventory().setChanged();
                 return true;
             }
-            var mined = data.planet(target, player.getUUID()).miningYield(payloadTier);
+            var mined = data.planet(target, player.getUUID()).miningYield(target, payloadTier);
             if (mined.common() > 0) reward.add(new ItemStack(target.resource(1), mined.common()));
             if (mined.intermediate() > 0) reward.add(new ItemStack(target.resource(2), mined.intermediate()));
             if (mined.rare() > 0) reward.add(new ItemStack(target.resource(3), mined.rare()));
