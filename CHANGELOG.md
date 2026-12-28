@@ -4,6 +4,27 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 
 ## [Unreleased]
 
+### [0.9.0-alpha.36.2] - Celestial Odyssey: Progression Hotfix
+
+A focused follow-up to Alpha 36.1, resolving a crafting conflict and improving access to pressure equipment without changing the established progression or armor specializations.
+
+## Crafting and progression
+
+- **Mission Control and Cargo Launch Control:** Both previously shared the same crafting arrangement, so the cargo console could take precedence and prevent Mission Control from being crafted. The original Mission Control recipe is unchanged. Cargo Launch Control now uses a distinct arrangement with exactly the same ingredients and cost.
+- **Pressure Module:** A renewable crafting recipe now uses two Europa salts, one structural alloy plate and one advanced circuit. The guaranteed module in Europa observatory chests remains available. This gives explorers and multiplayer worlds an alternative to relying exclusively on one-time chest loot.
+- Added recipe-book unlocks for Mission Control, Cargo Launch Control, the Pressure Module and the pressurized thermal chestplate.
+- The thermal and reinforced pressure chestplates retain their existing attributes, specialized roles and conversion warning. This update does not change fluid capabilities: the existing pipe-based refinery and launch-fuel chain was verified working.
+
+## Validation
+
+- All 119 required GameTests passed on the official build, including the new crafting progression regression.
+- Real survival crafting confirmed both control outputs, two crafted pressure modules, consumption of exactly one module in a pressurized thermal chestplate, and rejection of an incomplete module recipe.
+- A copy of an older Alpha 36.1 QA world preserved existing crafted controls and pressure equipment, as well as its stored launch-fuel volume. Existing loot, worlds, sky rendering, flight mechanics and armor balance are unchanged.
+- Back up your worlds before updating, and use the same mod version on clients and servers.
+
+[Full release notes](docs/release/alpha.36.2/RELEASE_NOTES.md)
+
+
 ### [0.9.0-alpha.36.1] - Celestial Odyssey: Maintenance Update
 
 This maintenance release follows Alpha 36 and resolves verified issues identified during a focused integrity, survival, progression and performance audit. It preserves the established visual identity, recipes and progression; Eventide and A.R.I.S. are not included in this release.

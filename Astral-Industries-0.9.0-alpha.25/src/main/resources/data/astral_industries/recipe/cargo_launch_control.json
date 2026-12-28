@@ -3,8 +3,8 @@
   "category": "misc",
   "pattern": [
     "CGC",
-    "PFP",
-    "IRI"
+    "PRP",
+    "IFI"
   ],
   "key": {
     "C": "minecraft:copper_ingot",

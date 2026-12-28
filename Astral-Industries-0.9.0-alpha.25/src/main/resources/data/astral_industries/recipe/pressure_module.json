@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "astral_industries:pressure_module",
+    "count": 1
+  },
+  "category": "misc",
+  "ingredients": [
+    "astral_industries:europa_salts",
+    "astral_industries:europa_salts",
+    "astral_industries:structural_alloy_plate",
+    "astral_industries:advanced_circuit"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:maintenance_recipe_progression",
+  "max_ticks": 60,
+  "required": true,
+  "structure": "minecraft:empty",
+  "padding": 20
+}
