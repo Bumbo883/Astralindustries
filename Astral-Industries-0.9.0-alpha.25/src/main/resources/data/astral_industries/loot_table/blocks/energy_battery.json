@@ -6,7 +6,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "astral_industries:energy_battery"
+          "name": "astral_industries:energy_battery",
+          "functions": [
+            {
+              "include": [
+                "astral_industries:battery_energy"
+              ],
+              "source": "block_entity",
+              "function": "minecraft:copy_components"
+            }
+          ]
         }
       ],
       "conditions": [

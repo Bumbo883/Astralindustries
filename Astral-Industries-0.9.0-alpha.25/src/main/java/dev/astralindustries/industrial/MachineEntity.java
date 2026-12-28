@@ -655,6 +655,26 @@ public final class MachineEntity extends BlockEntity {
         return Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, path);
     }
 
+    private boolean storesBatteryItemEnergy() {
+        return kind == Kind.BATTERY || kind == Kind.DARK_ENERGY_BATTERY;
+    }
+
+    @Override protected void applyImplicitComponents(net.minecraft.core.component.DataComponentGetter input) {
+        super.applyImplicitComponents(input);
+        if (storesBatteryItemEnergy()) {
+            Integer charge = input.get(Machines.BATTERY_ENERGY.get());
+            if (charge != null) energy.set(Math.clamp(charge, 0, energy.getCapacityAsInt()));
+        }
+    }
+    @Override protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder builder) {
+        super.collectImplicitComponents(builder);
+        if (storesBatteryItemEnergy() && stored() > 0) builder.set(Machines.BATTERY_ENERGY.get(), stored());
+    }
+    @Override public void removeComponentsFromTag(ValueOutput output) {
+        super.removeComponentsFromTag(output);
+        if (storesBatteryItemEnergy()) output.discard("energy");
+    }
+
     @Override protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
         out.putInt("energy", stored());

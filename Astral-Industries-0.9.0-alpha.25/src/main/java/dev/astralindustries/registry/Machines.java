@@ -38,6 +38,12 @@ import net.neoforged.neoforge.capabilities.*;
 public final class Machines {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(AstralIndustries.MOD_ID);
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, AstralIndustries.MOD_ID);
+        private static final DeferredRegister.DataComponents COMPONENTS =
+            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, AstralIndustries.MOD_ID);
+    public static final DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<Integer>> BATTERY_ENERGY =
+            COMPONENTS.registerComponentType("battery_energy", builder -> builder
+                    .persistent(com.mojang.serialization.Codec.INT)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
     private static final DeferredRegister.Entities MOBILE_ENTITIES = DeferredRegister.createEntities(AstralIndustries.MOD_ID);
     public static final DeferredHolder<EntityType<?>, EntityType<BoardableRocketEntity>> BOARDABLE_ROCKET =
             MOBILE_ENTITIES.registerEntityType("boardable_rocket", BoardableRocketEntity::new, MobCategory.MISC,
@@ -107,9 +113,9 @@ public final class Machines {
     public static final DeferredBlock<MachineBlock> DARK_ENERGY_RECEIVER = BLOCKS.registerBlock("dark_energy_receiver", AdvancedProcessBlock::new,
             p -> p.strength(4.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<MachineBlock> ANTIMATTER_SYNTHESIZER = BLOCKS.registerBlock("antimatter_synthesizer", AdvancedProcessBlock::new,
-            p -> p.strength(4.5f).requiresCorrectToolForDrops());
+            p -> p.strength(4.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<MachineBlock> ORBITAL_REFINER = BLOCKS.registerBlock("orbital_refiner", AdvancedProcessBlock::new,
-            p -> p.strength(3.5f).requiresCorrectToolForDrops());
+            p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<MachineBlock> OIL_PUMP = BLOCKS.registerBlock("oil_pump", PumpBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<MachineBlock> OIL_REFINERY = BLOCKS.registerBlock("oil_refinery", RefineryBlock::new,
@@ -121,7 +127,7 @@ public final class Machines {
     public static final DeferredBlock<dev.astralindustries.orbit.RadioObservatoryBlock> RADIO_OBSERVATORY = BLOCKS.registerBlock("radio_observatory", dev.astralindustries.orbit.RadioObservatoryBlock::new,
             p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<dev.astralindustries.orbit.OrbitalObservatoryBlock> ORBITAL_OBSERVATORY = BLOCKS.registerBlock("orbital_observatory", dev.astralindustries.orbit.OrbitalObservatoryBlock::new,
-            p -> p.strength(3.5f).requiresCorrectToolForDrops());
+            p -> p.strength(3.5f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<PlanetaryControllerBlock> PLANETARY_CONTROLLER = BLOCKS.registerBlock(
             "planetary_controller", PlanetaryControllerBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredBlock<DysonControllerBlock> DYSON_CONTROLLER = BLOCKS.registerBlock("dyson_controller", DysonControllerBlock::new, p -> p.strength(4.0f).requiresCorrectToolForDrops().noOcclusion());
@@ -241,7 +247,7 @@ public final class Machines {
             MENUS.register("celestial_discovery", () -> new MenuType<>(dev.astralindustries.orbit.CelestialDiscoveryMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     public static void register(IEventBus bus) {
-        BLOCKS.register(bus); ENTITIES.register(bus); MENUS.register(bus); MOBILE_ENTITIES.register(bus);
+        BLOCKS.register(bus); ENTITIES.register(bus); MENUS.register(bus); MOBILE_ENTITIES.register(bus); COMPONENTS.register(bus);
         AstralContent.ITEMS.registerSimpleBlockItem(ORBITAL_SOLAR_PANEL, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(GENERATOR, p -> p);
         AstralContent.ITEMS.registerSimpleBlockItem(BATTERY, p -> p);

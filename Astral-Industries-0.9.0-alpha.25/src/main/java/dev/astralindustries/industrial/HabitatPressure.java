@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 final class HabitatPressure {
     static final int FE_PER_TICK = 1;
     private static final int HORIZONTAL_RADIUS = 4;
-    private static final int VERTICAL_RADIUS = 2;
+    private static final int VERTICAL_RADIUS = 4;
     private static final int MAX_AIR_CELLS = 147;
     private static final Volume LEAKING = new Volume(false, Set.of());
 

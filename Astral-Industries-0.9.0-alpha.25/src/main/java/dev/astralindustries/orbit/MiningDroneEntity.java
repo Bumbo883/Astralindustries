@@ -84,22 +84,22 @@ public final class MiningDroneEntity extends BlockEntity {
         if (miningTier < PlanetaryMiningRules.requiredModuleTier(world.dimension().identifier())) return false;
         return canStore(dropFor(Machines.LUNAR_IRON_ORE.get().defaultBlockState()))
                 || canStore(dropFor(Machines.LUNAR_CRYSTAL_ORE.get().defaultBlockState()))
-                || canStore(dropFor(Machines.LUNAR_ICE_ORE.get().defaultBlockState()));
+                || canStore(dropFor(Machines.LUNAR_ICE_ORE.get().defaultBlockState()))
+                || canStore(dropFor(Machines.LUNAR_ILMENITE_ORE.get().defaultBlockState()));
     }
 
     public void tick() {
         if (!(getLevel() instanceof ServerLevel world)) return;
         boolean active = false;
         if (MoonSurvival.isMoon(world) && readyToWork(world)) {
-            if (target == null || !isOre(world.getBlockState(target))) {
+            if (!validTarget(world, target)) {
+                if (target != null) { target = null; progress = 0; setChanged(); }
                 if (scanCountdown-- <= 0) {
                     target = findOre(world);
                     scanCountdown = 20;
                 }
             }
-            if (target != null && isOre(world.getBlockState(target)) && storedEnergy() >= fePerTick()
-                    && moduleAllows(world, world.getBlockState(target))
-                    && canStore(dropFor(world.getBlockState(target)))) {
+            if (validTarget(world, target) && storedEnergy() >= fePerTick()) {
                 energy.set(storedEnergy() - fePerTick());
                 progress++;
                 active = true;
@@ -113,6 +113,13 @@ public final class MiningDroneEntity extends BlockEntity {
         }
     }
 
+    /** Never inspect or force-load a target outside already loaded chunks. */
+    private boolean validTarget(ServerLevel world, BlockPos pos) {
+        if (pos == null || chebyshev(pos, getBlockPos()) > 3 || !world.hasChunkAt(pos)) return false;
+        BlockState state = world.getBlockState(pos);
+        return isOre(state) && moduleAllows(world, state) && canStore(dropFor(state));
+    }
+
     private BlockPos findOre(ServerLevel world) {
         BlockPos origin = getBlockPos();
         // TA-06 territorial split: another drone keeps the ore closer to it than to this one.
@@ -120,7 +127,7 @@ public final class MiningDroneEntity extends BlockEntity {
         for (int x = -3; x <= 3; x++) for (int y = -3; y <= 3; y++) for (int z = -3; z <= 3; z++) {
             BlockPos pos = origin.offset(x, y, z);
             if (pos.equals(origin)) continue;
-            if (pos.getX() >> 4 != origin.getX() >> 4 || pos.getZ() >> 4 != origin.getZ() >> 4) continue;
+            if (!world.hasChunkAt(pos)) continue;
             if (world.getBlockState(pos).is(Machines.MINING_DRONE.get())) others.add(pos.immutable());
         }
         for (int radius = 0; radius <= 3; radius++) {
@@ -128,9 +135,9 @@ public final class MiningDroneEntity extends BlockEntity {
                 for (int z = -radius; z <= radius; z++) {
                     if (Math.max(Math.max(Math.abs(x), Math.abs(y)), Math.abs(z)) != radius) continue;
                     BlockPos pos = origin.offset(x, y, z);
-                    if (pos.getX() >> 4 != origin.getX() >> 4 || pos.getZ() >> 4 != origin.getZ() >> 4) continue;
+                    if (!world.hasChunkAt(pos)) continue;
                     if (closerToOther(pos, origin, others)) continue;
-                    if (!world.getBlockState(pos).isAir() && isOre(world.getBlockState(pos))) return pos.immutable();
+                    if (validTarget(world, pos)) return pos.immutable();
                 }
         }
         return null;
@@ -149,13 +156,14 @@ public final class MiningDroneEntity extends BlockEntity {
 
     private boolean isOre(BlockState state) {
         return state.is(Machines.LUNAR_IRON_ORE.get()) || state.is(Machines.LUNAR_CRYSTAL_ORE.get())
-                || state.is(Machines.LUNAR_ICE_ORE.get());
+                || state.is(Machines.LUNAR_ICE_ORE.get()) || state.is(Machines.LUNAR_ILMENITE_ORE.get());
     }
 
     private ItemStack dropFor(BlockState state) {
         if (state.is(Machines.LUNAR_IRON_ORE.get())) return new ItemStack(Items.RAW_IRON);
         if (state.is(Machines.LUNAR_CRYSTAL_ORE.get())) return new ItemStack(AstralContent.LUNAR_CRYSTAL.get());
         if (state.is(Machines.LUNAR_ICE_ORE.get())) return new ItemStack(AstralContent.LUNAR_ICE.get());
+        if (state.is(Machines.LUNAR_ILMENITE_ORE.get())) return new ItemStack(AstralContent.RAW_ILMENITE.get());
         return ItemStack.EMPTY;
     }
 
@@ -170,11 +178,12 @@ public final class MiningDroneEntity extends BlockEntity {
     }
 
     private void mineTarget(ServerLevel world) {
-        if (target == null) return;
-        BlockState state = world.getBlockState(target);
-        if (!moduleAllows(world, state)) { progress = 0; return; }
-        ItemStack result = dropFor(state);
-        if (result.isEmpty() || !canStore(result)) { progress = miningTicks() - 1; return; }
+        if (!validTarget(world, target)) { target = null; progress = 0; scanCountdown = 0; return; }
+        ItemStack result = dropFor(world.getBlockState(target));
+        // The server must remove the actual ore before creating its output. Competing drones cannot duplicate it.
+        if (!world.setBlock(target, Machines.MOONSTONE.get().defaultBlockState(), Block.UPDATE_ALL)) {
+            target = null; progress = 0; scanCountdown = 0; return;
+        }
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
             ItemStack current = inventory.getItem(slot);
             if (current.isEmpty()) { inventory.setItem(slot, result); break; }
@@ -182,7 +191,6 @@ public final class MiningDroneEntity extends BlockEntity {
                 current.grow(result.getCount()); inventory.setChanged(); break;
             }
         }
-        world.setBlock(target, Machines.MOONSTONE.get().defaultBlockState(), Block.UPDATE_ALL);
         target = null;
         progress = 0;
         scanCountdown = 0;
@@ -216,6 +224,10 @@ public final class MiningDroneEntity extends BlockEntity {
 
     @Override public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (getLevel() instanceof ServerLevel world) {
+            int installedTier = miningTier;
+            miningTier = 1; // clear before popping to make removal replay-safe
+            if (installedTier == 2) Block.popResource(world, pos, new ItemStack(AstralContent.MINING_DRONE_TIER_2.get()));
+            else if (installedTier == 3) Block.popResource(world, pos, new ItemStack(AstralContent.MINING_DRONE_TIER_3.get()));
             for (int slot = 0; slot < inventory.getContainerSize(); slot++)
                 Block.popResource(world, pos, inventory.removeItemNoUpdate(slot));
         }

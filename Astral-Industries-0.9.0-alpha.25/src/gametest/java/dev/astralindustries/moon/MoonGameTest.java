@@ -114,10 +114,6 @@ public final class MoonGameTest {
         MoonSurvival.tickOxygen(player);
         helper.assertValueEqual(MoonSurvival.oxygen(player), 0, "Sprinting cannot drain below zero");
 
-        player.setOnGround(false);
-        player.setDeltaMovement(0, 0.4, 0);
-        MoonSurvival.applyLowGravity(player);
-        helper.assertTrue(player.getDeltaMovement().y > 0.4, "Lunar gravity should extend an upward jump");
         var gravity=player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY);double original=gravity.getValue();
         MoonSurvival.syncLunarGravity(player,true);helper.assertTrue(Math.abs(gravity.getValue()-original/6)<1e-5,"Moon gravity attribute must be one sixth");
         MoonSurvival.syncLunarGravity(player,true);helper.assertTrue(Math.abs(gravity.getValue()-original/6)<1e-5,"Repeated ticks must not stack gravity");
@@ -125,6 +121,9 @@ public final class MoonGameTest {
         MoonSurvival.syncEuropanGravity(player,true);helper.assertTrue(Math.abs(gravity.getValue()-original*0.134)<1e-5,"Europa gravity must be 13.4 percent");
         MoonSurvival.syncEuropanGravity(player,true);helper.assertTrue(Math.abs(gravity.getValue()-original*0.134)<1e-5,"Europa gravity must not stack");
         MoonSurvival.syncEuropanGravity(player,false);helper.assertTrue(Math.abs(gravity.getValue()-original)<1e-5,"Exiting Europa restores gravity");
+        MoonSurvival.syncProximanGravity(player,true);helper.assertTrue(Math.abs(gravity.getValue()-original*.30)<1e-5,"Proxima gravity must be thirty percent");
+        MoonSurvival.syncProximanGravity(player,true);helper.assertTrue(Math.abs(gravity.getValue()-original*.30)<1e-5,"Proxima gravity must not stack");
+        MoonSurvival.syncProximanGravity(player,false);helper.assertTrue(Math.abs(gravity.getValue()-original)<1e-5,"Exiting Proxima restores gravity");
         helper.succeed();
     }
 

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "padding": 20,
+  "function": "astral_industries:battery_item_charge",
+  "structure": "minecraft:empty",
+  "max_ticks": 200,
+  "required": true
+}

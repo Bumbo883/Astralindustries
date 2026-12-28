@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "padding": 20,
+  "function": "astral_industries:rocket_hopper_protection",
+  "structure": "minecraft:empty",
+  "max_ticks": 200,
+  "required": true
+}

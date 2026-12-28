@@ -211,6 +211,7 @@ public final class MoonSurvival {
         syncEuropanGravity(player,FlightSite.at(player.level())==FlightSite.EUROPA);
         syncTitanGravity(player,FlightSite.at(player.level())==FlightSite.TITAN);
         syncTritonGravity(player,FlightSite.at(player.level())==FlightSite.TRITON);
+        syncProximanGravity(player,FlightSite.at(player.level())==FlightSite.PROXIMA_B);
         if (requiresOxygen(player.level())) {
             FlightSite site = FlightSite.at(player.level());
             boolean inHabitat=sheltered(player);
@@ -230,7 +231,7 @@ public final class MoonSurvival {
                 applyEuropaDeepPressure(player);
                 applyVentEffects(player);
             }
-            if (site == FlightSite.PROXIMA_B) applyLowGravity(player);
+
             if(player.tickCount%10==0)syncHud(player,inHabitat);
             if(site==FlightSite.TRITON && player.tickCount%20==0){
                 Component notice=dev.astralindustries.industrial.TritonResources.oxygenNotice(player);
@@ -302,6 +303,7 @@ public final class MoonSurvival {
         syncEuropanGravity(player,FlightSite.at(player.level())==FlightSite.EUROPA);
         syncTitanGravity(player,FlightSite.at(player.level())==FlightSite.TITAN);
         syncTritonGravity(player,FlightSite.at(player.level())==FlightSite.TRITON);
+        syncProximanGravity(player,FlightSite.at(player.level())==FlightSite.PROXIMA_B);
         player.removeData(HABITAT_MARK);
         player.removeData(SHELTER_MARK);
         if(requiresOxygen(player.level()))syncHud(player,false);else if(player.hasData(HUD))player.setData(HUD,0);
@@ -378,15 +380,17 @@ public final class MoonSurvival {
         }else if(gravity.hasModifier(MARTIAN_GRAVITY))gravity.removeModifier(MARTIAN_GRAVITY);
     }
 
-    static void applyLowGravity(Player player) {
-        applyGravityAssist(player, 0.05, 0.064);
-    }
-
-    private static void applyGravityAssist(Player player, double rise, double descent) {
-        if (player.onGround() || player.getAbilities().flying || player.isFallFlying() || player.isPassenger()) return;
-        Vec3 motion = player.getDeltaMovement();
-        double lift = motion.y > 0.0 ? rise : descent;
-        player.setDeltaMovement(motion.x, Math.min(0.8, motion.y + lift), motion.z);
+    private static final net.minecraft.resources.Identifier PROXIMAN_GRAVITY =
+            net.minecraft.resources.Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "proximan_gravity");
+    /** Moderate low gravity (30% Earth), synchronized with client prediction like other worlds. */
+    static void syncProximanGravity(Player player, boolean proxima) {
+        var gravity = player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY);
+        if (gravity == null) return;
+        if (proxima) {
+            if (!gravity.hasModifier(PROXIMAN_GRAVITY)) gravity.addTransientModifier(
+                    new net.minecraft.world.entity.ai.attributes.AttributeModifier(PROXIMAN_GRAVITY, -0.70,
+                            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        } else if (gravity.hasModifier(PROXIMAN_GRAVITY)) gravity.removeModifier(PROXIMAN_GRAVITY);
     }
 
     public static void onLivingFall(LivingFallEvent event) {
