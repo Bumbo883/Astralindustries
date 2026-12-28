@@ -31,8 +31,7 @@ public final class OxygenCanisterItem extends Item {
             MoonSurvival.refill(player, MoonSurvival.CANISTER_OXYGEN_TICKS);
             if (!player.getAbilities().instabuild) canister.shrink(1);
             player.getInventory().setChanged();
-            player.sendOverlayMessage(Component.translatable("message.astral_industries.oxygen_refilled",
-                    MoonSurvival.oxygen(player) / 20));
+            player.sendOverlayMessage(MoonSurvival.refillMessage(player));
         }
         return InteractionResult.SUCCESS;
     }

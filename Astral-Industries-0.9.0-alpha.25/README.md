@@ -1,3 +1,7 @@
+# Astral Industries 0.9.0-alpha.36.1 - Celestial Odyssey: Maintenance Update
+
+Integrity, cryolite progression, oxygen timing, pressure energy, orbital loading and armor guidance fixes. See the [full release notes and in-game gallery](../docs/release/alpha.36.1/RELEASE_NOTES.md).
+
 # Astral Industries 0.9.0-alpha.36 - Celestial Odyssey
 
 Global visual and interaction review: items, flight, orbital infrastructure, scientific interfaces, planetary skies and life support. See the [full release notes and in-game gallery](../docs/release/alpha.36/RELEASE_NOTES.md).

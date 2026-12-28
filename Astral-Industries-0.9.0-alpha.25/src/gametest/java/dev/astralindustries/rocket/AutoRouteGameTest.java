@@ -131,6 +131,25 @@ public final class AutoRouteGameTest {
         helper.assertTrue(batch >= 1 && batch <= 2, "Batch must fit the sector's remaining slots, got " + batch);
         helper.assertValueEqual(menu.cost(), 14 * batch, "Console must show fuel x batch");
         helper.assertValueEqual(menu.stockCount(), 4, "Batch projection must not consume stock");
+        if (menu.status() == Status.COUNTDOWN) helper.assertTrue(menu.clickMenuButton(owner, CargoLaunchMenu.ABORT), "Abort queued launch before recovery");
+        if (rocket.autoRoute()) helper.assertTrue(menu.clickMenuButton(owner, CargoLaunchMenu.AUTO_ROUTE), "Keep manual route during recovery test");
+        rocket.cargo().setItem(0, ItemStack.EMPTY);
+        int beforeFuel = RocketItem.fuelLevel(rocket.getItem());
+        owner.setShiftKeyDown(true);
+        rocket.interact(owner, InteractionHand.MAIN_HAND, Vec3.ZERO);
+        helper.assertFalse(rocket.isRemoved(), "Owner recovered rocket with nonempty route stock");
+        helper.assertValueEqual(rocket.routeStockCount(), 4, "Blocked recovery lost queued payload");
+        helper.assertValueEqual(owner.getInventory().countItem(AstralContent.CARGO_ROCKET.get()), 0, "Blocked recovery created rocket item");
+        helper.assertValueEqual(RocketItem.fuelLevel(rocket.getItem()), beforeFuel, "Blocked recovery spent fuel");
+        helper.assertTrue(menu.clickMenuButton(owner, CargoLaunchMenu.CLEAR_STOCK), "Owner must clear stock before recovery");
+        helper.assertValueEqual(owner.getInventory().countItem(AstralContent.SOLAR_COLLECTOR.get()), 4, "Clear Stock lost payloads");
+        helper.assertValueEqual(rocket.routeStockCount(), 0, "Clear Stock left payloads queued");
+        rocket.interact(owner, InteractionHand.MAIN_HAND, Vec3.ZERO);
+        helper.assertTrue(rocket.isRemoved(), "Owner could not recover empty rocket");
+        helper.assertValueEqual(owner.getInventory().countItem(AstralContent.CARGO_ROCKET.get()), 1, "Recovery must return exactly one rocket");
+        var returned = owner.getInventory().getNonEquipmentItems().stream().filter(st -> st.is(AstralContent.CARGO_ROCKET.get())).findFirst().orElseThrow();
+        helper.assertValueEqual(RocketItem.fuelLevel(returned), beforeFuel, "Recovery changed stored fuel");
+        owner.setShiftKeyDown(false);
         helper.succeed();
     }
 }

@@ -236,8 +236,7 @@ public final class MachineEntity extends BlockEntity {
         }
         MoonSurvival.refill(player, MoonSurvival.CANISTER_OXYGEN_TICKS);
         if (!player.getAbilities().instabuild) inventory.removeItem(kind.inputSlots, 1);
-        player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(
-                "message.astral_industries.oxygen_refilled", MoonSurvival.oxygen(player) / 20));
+        player.sendOverlayMessage(MoonSurvival.refillMessage(player));
         return true;
     }
 
@@ -385,9 +384,10 @@ public final class MachineEntity extends BlockEntity {
             habitatSealed = volume.sealed();
             habitatScanCountdown = 19;
         }
-        habitatPressurized = habitatSealed && stored > 0;
+        int cost = IndustrialConfig.HABITAT_PRESSURE_FE_PER_TICK.get();
+        habitatPressurized = habitatSealed && stored >= cost;
         if (!habitatPressurized) return false;
-        energy.set(stored - IndustrialConfig.HABITAT_PRESSURE_FE_PER_TICK.get());
+        if (cost > 0) energy.set(stored - cost);
         for (ServerPlayer player : world.players()) {
             BlockPos feet = player.blockPosition();
             if (habitatAir.contains(feet) && habitatAir.contains(feet.above())) {

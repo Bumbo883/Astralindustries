@@ -161,9 +161,9 @@
   "message.astral_industries.proxima_unprotected": "Lethal pressure. Equip the full suit with a reinforced chestplate.",
   "message.astral_industries.proxima_pressure_warning": "%s | Lethal pressure: equip the reinforced suit",
   "message.astral_industries.moon_unprotected": "No pressure suit: you are suffocating on the Moon.",
-  "message.astral_industries.oxygen_canister_moon_only": "Use this canister on the Moon, on Mars or at the station.",
+  "message.astral_industries.oxygen_canister_moon_only": "Use this canister in locations without a breathable atmosphere.",
   "message.astral_industries.oxygen_full": "Your oxygen supply is already full.",
-  "message.astral_industries.oxygen_refilled": "Oxygen refilled. %s seconds remain.",
+  "message.astral_industries.oxygen_refilled": "Oxygen refilled. Estimated %s seconds at current consumption.",
   "screen.astral_industries.habitat_pressurized": "Habitat pressurized",
   "screen.astral_industries.habitat_leaking": "Not pressurized",
   "screen.astral_industries.rocket_hull": "Hull",
@@ -1170,6 +1170,10 @@
   "hud.astral_industries.rocket_ignition_sequence": "Ignition sequence", "hud.astral_industries.rocket_touchdown": "TOUCHDOWN CONFIRMED",
   "hud.astral_industries.rocket_loading_approach": "Orbital approach", "hud.astral_industries.rocket_loading_terrain": "Preparing arrival: %s",
   "hud.astral_industries.oxygen_cold": "O2 / COLD",
-  "hud.astral_industries.oxygen_pressure": "O2 / PRESS"
+  "hud.astral_industries.oxygen_pressure": "O2 / PRESS",
+  "tooltip.astral_industries.pressurized_thermal_role": "Cold and underwater pressure protection.",
+  "tooltip.astral_industries.abyssal_conversion_warning": "Abyssal conversion trades cold protection for reinforced pressure.",
+  "message.astral_industries.cargo_clear_route_before_recover": "Use Unstow at Cargo Launch Control before recovering this rocket.",
+  "tooltip.astral_industries.reinforced_pressure_role": "Reinforced pressure protection; no cold protection.",
+  "message.astral_industries.oxygen_refilled_habitat": "Oxygen refilled. Habitat protection is active."
 }
-

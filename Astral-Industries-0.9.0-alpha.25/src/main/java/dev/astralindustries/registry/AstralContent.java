@@ -101,9 +101,9 @@ public final class AstralContent {
             p -> p.humanoidArmor(PRESSURE_SUIT, ArmorType.CHESTPLATE).stacksTo(1));
     public static final DeferredItem<Item> THERMAL_CHESTPLATE = ITEMS.registerSimpleItem("thermal_chestplate",
             p -> p.humanoidArmor(PRESSURE_SUIT, ArmorType.CHESTPLATE).stacksTo(1));
-    public static final DeferredItem<Item> REINFORCED_PRESSURE_CHESTPLATE = ITEMS.registerSimpleItem("reinforced_pressure_chestplate",
+    public static final DeferredItem<Item> REINFORCED_PRESSURE_CHESTPLATE = ITEMS.registerItem("reinforced_pressure_chestplate", p -> new dev.astralindustries.moon.PressureChestplateItem(p, false),
             p -> p.humanoidArmor(PRESSURE_SUIT, ArmorType.CHESTPLATE).stacksTo(1));
-    public static final DeferredItem<Item> PRESSURIZED_THERMAL_CHESTPLATE = ITEMS.registerSimpleItem("pressurized_thermal_chestplate",
+    public static final DeferredItem<Item> PRESSURIZED_THERMAL_CHESTPLATE = ITEMS.registerItem("pressurized_thermal_chestplate", p -> new dev.astralindustries.moon.PressureChestplateItem(p, true),
             p -> p.humanoidArmor(PRESSURE_SUIT, ArmorType.CHESTPLATE).stacksTo(1));
     public static final DeferredItem<Item> PRESSURE_LEGGINGS = ITEMS.registerSimpleItem("pressure_leggings",
             p -> p.humanoidArmor(PRESSURE_SUIT, ArmorType.LEGGINGS).stacksTo(1));

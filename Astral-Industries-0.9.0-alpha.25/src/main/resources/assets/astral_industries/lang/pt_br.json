@@ -161,9 +161,9 @@
   "message.astral_industries.proxima_unprotected": "Pressão letal. Equipe o traje completo com peitoral reforçado.",
   "message.astral_industries.proxima_pressure_warning": "%s | Pressão letal: equipe o traje reforçado",
   "message.astral_industries.moon_unprotected": "Sem traje pressurizado: você está sufocando na Lua.",
-  "message.astral_industries.oxygen_canister_moon_only": "O cilindro pode ser usado na Lua, em Marte ou na estação.",
+  "message.astral_industries.oxygen_canister_moon_only": "Use este cilindro em locais sem atmosfera respirável.",
   "message.astral_industries.oxygen_full": "O suprimento de oxigênio já está cheio.",
-  "message.astral_industries.oxygen_refilled": "Oxigênio recarregado. Restam %s segundos.",
+  "message.astral_industries.oxygen_refilled": "Oxigênio recarregado. Estimativa: %s segundos no consumo atual.",
   "screen.astral_industries.habitat_pressurized": "Habitat pressurizado",
   "screen.astral_industries.habitat_leaking": "Sem pressão",
   "screen.astral_industries.rocket_hull": "Casco",
@@ -1170,6 +1170,10 @@
   "hud.astral_industries.rocket_ignition_sequence": "Sequência de ignição", "hud.astral_industries.rocket_touchdown": "POUSO CONFIRMADO",
   "hud.astral_industries.rocket_loading_approach": "Aproximação orbital", "hud.astral_industries.rocket_loading_terrain": "Preparando chegada: %s",
   "hud.astral_industries.oxygen_cold": "O2 / FRIO",
-  "hud.astral_industries.oxygen_pressure": "O2 / PRESSAO"
+  "hud.astral_industries.oxygen_pressure": "O2 / PRESSAO",
+  "tooltip.astral_industries.pressurized_thermal_role": "Proteção contra frio e pressão subaquática.",
+  "tooltip.astral_industries.abyssal_conversion_warning": "A conversão abissal troca proteção térmica por pressão reforçada.",
+  "message.astral_industries.cargo_clear_route_before_recover": "Use Retirar no Controle de Carga antes de recolher o foguete.",
+  "tooltip.astral_industries.reinforced_pressure_role": "Proteção reforçada contra pressão; sem proteção térmica.",
+  "message.astral_industries.oxygen_refilled_habitat": "Oxigênio recarregado. Proteção do habitat ativa."
 }
-

@@ -2,7 +2,7 @@
 
 Mod de progressão industrial e exploração espacial para Minecraft 26.1.2 com NeoForge.
 
-The active version is [Alpha 36 - Celestial Odyssey](Astral-Industries-0.9.0-alpha.25/README.md). Rocket presentation, mission control, cinematic flight, modular orbital stations, planetary skies and oxygen interactions have been reviewed and revitalized. See the [pre-releases and JARs](https://github.com/Bumbo883/Astralindustries/releases) and [changelog](CHANGELOG.md).
+The active version is [Alpha 36.1 - Celestial Odyssey: Maintenance Update](Astral-Industries-0.9.0-alpha.25/README.md). Rocket presentation, mission control, cinematic flight, modular orbital stations, planetary skies and oxygen interactions have been reviewed and revitalized. See the [pre-releases and JARs](https://github.com/Bumbo883/Astralindustries/releases) and [changelog](CHANGELOG.md).
 
 Para compilar e rodar os GameTests no Windows, use Java 25 e execute `.\scripts\validate.ps1` na raiz.
 

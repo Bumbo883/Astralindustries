@@ -58,12 +58,32 @@ public final class MoonSurvival {
     public static boolean hudHabitat(int packed) { return (packed & 65536)!=0; }
     public static boolean hudCold(int packed) { return (packed & 131072)!=0; }
     public static boolean hudPressure(int packed) { return (packed & 262144)!=0; }
+    /** Current consumption in reserve units per game-second (20 ticks), not a separate mechanic. */
+    public static int oxygenDrainUnitsPerSecond(Player player) {
+        boolean efficient = hasPressureProtection(FlightSite.at(player.level()), player)
+                && FlightSite.at(player.level()) != FlightSite.EUROPA;
+        return (efficient ? 10 : 20) * (player.isSprinting() ? 2 : 1);
+    }
+    public static int hudDrainUnitsPerSecond(int packed) {
+        return (packed & 524288) != 0 ? 10 : (packed & 1048576) != 0 ? 40 : 20;
+    }
+    public static int estimatedOxygenSeconds(int reserve,int rate) {
+        return (Math.max(0,reserve)+rate-1)/rate;
+    }
+    public static Component refillMessage(Player player) {
+        if (player instanceof ServerPlayer sp && sheltered(sp))
+            return Component.translatable("message.astral_industries.oxygen_refilled_habitat");
+        return Component.translatable("message.astral_industries.oxygen_refilled",
+                estimatedOxygenSeconds(Math.min(oxygen(player),oxygenCapacity(player)),oxygenDrainUnitsPerSecond(player)));
+    }
     private static void syncHud(ServerPlayer player,boolean habitat) {
         int cap=oxygenCapacity(player),reserve=Math.min(oxygen(player),cap);
         FlightSite site=FlightSite.at(player.level());
         int value=(reserve+1)|(cap==MAX_OXYGEN_TICKS?32768:0)|(habitat?65536:0)
                 |(exposedToCold(site,player,habitat)?131072:0)
                 |(!habitat && requiresReinforcedPressure(site) && !hasPressureProtection(site,player)?262144:0);
+        int rate=oxygenDrainUnitsPerSecond(player);
+        value |= rate==10?524288:rate==40?1048576:0;
         if(player.getData(HUD)!=value)player.setData(HUD,value);
     }
     public static void register(net.neoforged.bus.api.IEventBus modBus) {
@@ -309,9 +329,8 @@ public final class MoonSurvival {
         }
         boolean fullSuit = hasPressureProtection(FlightSite.at(player.level()), player);
         if (remaining > 0) {
-            boolean europa = FlightSite.at(player.level()) == FlightSite.EUROPA;
-            int drain = player.isSprinting() ? (fullSuit && !europa ? 1 : 2)
-                    : (fullSuit && !europa && player.tickCount % 2 != 0 ? 0 : 1);
+            int rate = oxygenDrainUnitsPerSecond(player);
+            int drain = rate==10 ? (player.tickCount % 2 != 0 ? 0 : 1) : rate/20;
             if (drain > 0) setOxygen(player, remaining - drain);
         } else if (fullSuit && player instanceof ServerPlayer serverPlayer && player.tickCount % 40 == 0) {
             serverPlayer.hurtServer((ServerLevel) player.level(), player.damageSources().drown(), 1.0F);

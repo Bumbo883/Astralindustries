@@ -802,6 +802,10 @@ public final class BoardableRocketEntity extends ItemEntity {
             }
         }
         if (player.isShiftKeyDown() && !isLandingModule()) {
+            if (isCargo() && !routeStock.isEmpty()) {
+                player.sendOverlayMessage(Component.translatable("message.astral_industries.cargo_clear_route_before_recover"));
+                return InteractionResult.SUCCESS_SERVER;
+            }
             if (player.getInventory().getFreeSlot() < 0) return InteractionResult.FAIL;
             var recovered = getItem().copy();
             if (!player.getInventory().add(recovered)) return InteractionResult.FAIL;

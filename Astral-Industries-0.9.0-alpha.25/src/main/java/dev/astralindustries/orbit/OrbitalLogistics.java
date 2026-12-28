@@ -128,11 +128,11 @@ public final class OrbitalLogistics extends SavedData {
         long now = clock(earth);
         if (now % 20 != 0) return;
         var data = get(earth);
-        var orbit = event.getServer().getLevel(net.minecraft.resources.ResourceKey.create(
-                net.minecraft.core.registries.Registries.DIMENSION, dev.astralindustries.rocket.FlightSite.STATION.dimension()));
-        if (orbit == null || OrbitalStation.exists(orbit, OrbitalStation.DEFAULT)) return;
         for (var entry : data.shipments.entrySet()) {
             if (entry.getValue().payload() != Payload.HABITAT || entry.getValue().arrival() > now) continue;
+            var orbit = event.getServer().getLevel(net.minecraft.resources.ResourceKey.create(
+                    net.minecraft.core.registries.Registries.DIMENSION, dev.astralindustries.rocket.FlightSite.STATION.dimension()));
+            if (orbit == null || OrbitalStation.exists(orbit, OrbitalStation.DEFAULT)) return;
             if (OrbitalStation.prepare(orbit) != null) {
                 EarthStationRegistry.get(earth).adopt(entry.getKey());
                 var player = event.getServer().getPlayerList().getPlayer(entry.getKey());

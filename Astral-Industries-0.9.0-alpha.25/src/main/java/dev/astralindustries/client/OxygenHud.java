@@ -38,8 +38,8 @@ public final class OxygenHud{
   g.fill(x+7,y+3,x+11,y+5,color);g.fill(x+6,y+5,x+12,y+11,color);
   g.fill(x+7,y+6,x+11,y+10,0xFF173441);g.fill(x+8,y+7,x+10,y+9,color);
   g.text(mc.font,label,x+15,y+3,color,false);
-  int sec=(value+19)/20;
-  String time=String.format(java.util.Locale.ROOT,"%d:%02d",sec/60,sec%60);
+  int sec=MoonSurvival.estimatedOxygenSeconds(value,MoonSurvival.hudDrainUnitsPerSecond(packed));
+  String time=habitat?"—":String.format(java.util.Locale.ROOT,"%d:%02d",sec/60,sec%60);
   g.text(mc.font,time,x+width-6-mc.font.width(time),y+3,0xFFF1F5FA,false);
   int segments=12,bw=100,barX=x+7,barY=y+15;
   for(int i=0;i<segments;i++){
