@@ -51,7 +51,7 @@ public final class OilFluids {
     }
 
     private static BaseFlowingFluid.Properties properties() {
-        return new BaseFlowingFluid.Properties(TYPE, STILL, FLOWING).block(POOL)
+        return new BaseFlowingFluid.Properties(TYPE, STILL, FLOWING).block(POOL).bucket(FluidNetwork.PETROLEUM_BUCKET)
                 .levelDecreasePerBlock(2).slopeFindDistance(2).tickRate(20);
     }
 

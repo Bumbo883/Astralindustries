@@ -28,6 +28,22 @@ public final class FluidTankBlock extends Block implements EntityBlock {
     }
 
     @Override
+    protected InteractionResult useItemOn(net.minecraft.world.item.ItemStack held, BlockState state,
+            Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        if (held.is(net.minecraft.world.item.Items.BUCKET) || held.getItem() instanceof IndustrialBucketItem) {
+            if (level.isClientSide()) return InteractionResult.SUCCESS;
+            if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, hit.getDirection(), held)) return InteractionResult.FAIL;
+            if (net.neoforged.neoforge.transfer.fluid.FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {
+                if (level.getBlockEntity(pos) instanceof FluidTankEntity tank) tank.refreshVisual();
+                return InteractionResult.SUCCESS;
+            }
+            player.sendOverlayMessage(Component.translatable("message.astral_industries.bucket_transfer_failed"));
+            return InteractionResult.FAIL;
+        }
+        return super.useItemOn(held, state, level, pos, player, hand, hit);
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
             BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FluidTankEntity tank) {

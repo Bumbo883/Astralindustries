@@ -14,7 +14,7 @@ public final class EuropaPopulationProbe {
                 if(EuropaPopulation.labCell(x+i,z+j))l++;
                 if(EuropaPopulation.markerRegion(x+i,z+j))r++;
             }
-            h.assertTrue(m==8&&s==8&&o==4&&l==4&&r==8,"balanced cells");
+            h.assertTrue(m==4&&s==4&&o==4&&l==4&&r==4,"balanced cells");
         }
         h.assertTrue(EuropaJourney.next(0)==EuropaObjective.MINE,"mine first");
         h.assertTrue(EuropaJourney.next(2)==EuropaObjective.STATION,"station second");

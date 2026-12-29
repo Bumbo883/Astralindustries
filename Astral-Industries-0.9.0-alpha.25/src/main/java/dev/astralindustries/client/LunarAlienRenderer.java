@@ -96,7 +96,7 @@ public final class LunarAlienRenderer extends MobRenderer<LunarAlienEntity, Livi
                 var center=alongY?new org.joml.Vector3f(0,r[0],r[3]):new org.joml.Vector3f(0,r[3],r[0]);
                 faces.add(new org.joml.Vector3f[]{a,b,center,center});normals.add(alongY?new org.joml.Vector3f(0,end==0?-1:1,0):new org.joml.Vector3f(0,0,end==0?-1:1));
             }
-            part.visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
+            FacetedModelPart.detach(part);part.visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
                 if(!path.isEmpty())return;
                 FacetedCubeMarker.mark(cube);
                 cube.polygons[0]=organicFace(faces.get(index),normals.get(index),cube.polygons[0]);

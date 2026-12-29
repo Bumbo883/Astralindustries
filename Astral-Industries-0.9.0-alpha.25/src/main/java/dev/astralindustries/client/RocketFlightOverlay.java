@@ -13,6 +13,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.minecraft.resources.Identifier;
 
 @EventBusSubscriber(modid = AstralIndustries.MOD_ID, value = Dist.CLIENT)
 public final class RocketFlightOverlay {
@@ -32,6 +36,28 @@ public final class RocketFlightOverlay {
     private static int pendingTouchdown;
     private static int transferGrace;
     private static int moduleShot;
+    private static boolean exteriorApplied;
+    private static final java.util.Set<Identifier> EXTERIOR_HIDDEN = java.util.Set.of(
+            VanillaGuiLayers.CROSSHAIR, VanillaGuiLayers.HOTBAR, VanillaGuiLayers.PLAYER_HEALTH,
+            VanillaGuiLayers.ARMOR_LEVEL, VanillaGuiLayers.FOOD_LEVEL, VanillaGuiLayers.VEHICLE_HEALTH,
+            VanillaGuiLayers.AIR_LEVEL, VanillaGuiLayers.CONTEXTUAL_INFO_BAR_BACKGROUND,
+            VanillaGuiLayers.EXPERIENCE_LEVEL, VanillaGuiLayers.CONTEXTUAL_INFO_BAR,
+            VanillaGuiLayers.SELECTED_ITEM_NAME, VanillaGuiLayers.EFFECTS,
+            Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "oxygen_hud"));
+
+    // Set only if the collision-aware camera really found an exterior view this frame.
+    public static void exteriorApplied(boolean active) { exteriorApplied=active; }
+    private static boolean hideExteriorControls() {
+        var client=Minecraft.getInstance();
+        return exteriorApplied && client.screen==null && client.level!=null && client.player!=null
+                && client.getCameraEntity()==client.player && !cameraSkipped;
+    }
+    @SubscribeEvent public static void hideExteriorHand(RenderHandEvent event) {
+        if(hideExteriorControls())event.setCanceled(true);
+    }
+    @SubscribeEvent public static void hideExteriorHud(RenderGuiLayerEvent.Pre event) {
+        if(hideExteriorControls() && EXTERIOR_HIDDEN.contains(event.getName()))event.setCanceled(true);
+    }
 
     @SubscribeEvent
     public static void registerKeys(RegisterKeyMappingsEvent event) {
@@ -47,7 +73,7 @@ public final class RocketFlightOverlay {
             stage = 0;
             transit = 0;
             descent = 0;
-            veil = 0; cameraSkipped=false; landedTicks=0; pendingTouchdown=0; lastVehicle=null;
+            exteriorApplied=false; veil = 0; cameraSkipped=false; landedTicks=0; pendingTouchdown=0; lastVehicle=null;
             clearScene();
             return;
         }

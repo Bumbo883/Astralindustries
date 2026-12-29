@@ -23,6 +23,7 @@ public abstract class RocketCinematicCameraMixin {
 
     @Inject(method="alignWithEntity",at=@At("RETURN"))
     private void astral$flightCamera(float partial, CallbackInfo callback) {
+        RocketFlightOverlay.exteriorApplied(false);
         var mc=Minecraft.getInstance();
         if(mc.player==null || mc.level==null || mc.screen!=null || mc.getCameraEntity()!=mc.player)return;
         BoardableRocketEntity rocket=mc.player.getVehicle() instanceof BoardableRocketEntity mounted && RocketFlightOverlay.exteriorCameraEnabled(mounted)?mounted:RocketFlightOverlay.touchdownCameraVehicle();
@@ -43,7 +44,7 @@ public abstract class RocketCinematicCameraMixin {
             var hit=mc.level.clip(new ClipContext(center,desired,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,mc.player));
             if(hit.getType()!=HitResult.Type.MISS){
                 double safe=Math.max(0,center.distanceTo(hit.getLocation())-.35);
-                if(safe<Math.max(3.0,size*.65))continue;
+                if(safe<Math.max(2.5,size*.45))continue;
                 desired=center.add(desired.subtract(center).normalize().scale(safe));
             }
             Vec3 view=center.subtract(desired);
@@ -52,6 +53,7 @@ public abstract class RocketCinematicCameraMixin {
             detached=true;
             setPosition(desired);
             setRotation(viewYaw,viewPitch,0);
+            RocketFlightOverlay.exteriorApplied(true);
             return;
         }
     }

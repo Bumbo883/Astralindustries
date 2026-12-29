@@ -34,6 +34,15 @@ public final class FluidNetwork {
             COMPONENTS.registerComponentType("tank_contents", builder ->
                     builder.persistent(FluidStackTemplate.CODEC).networkSynchronized(FluidStackTemplate.STREAM_CODEC));
 
+    public static final net.neoforged.neoforge.registries.DeferredItem<IndustrialBucketItem> PETROLEUM_BUCKET =
+            AstralContent.ITEMS.registerItem("crude_petroleum_bucket", p -> new IndustrialBucketItem(OilFluids.STILL.get(), p), p -> p.stacksTo(1));
+    public static final net.neoforged.neoforge.registries.DeferredItem<IndustrialBucketItem> REFINED_BUCKET =
+            AstralContent.ITEMS.registerItem("refined_oil_bucket", p -> new IndustrialBucketItem(PropellantFluids.REFINED_OIL.get(), p), p -> p.stacksTo(1));
+    public static final net.neoforged.neoforge.registries.DeferredItem<IndustrialBucketItem> ROCKET_BUCKET =
+            AstralContent.ITEMS.registerItem("rocket_fuel_bucket", p -> new IndustrialBucketItem(PropellantFluids.ROCKET_FUEL.get(), p), p -> p.stacksTo(1));
+    public static final net.neoforged.neoforge.registries.DeferredItem<IndustrialBucketItem> CRYOGENIC_BUCKET =
+            AstralContent.ITEMS.registerItem("cryogenic_fuel_bucket", p -> new IndustrialBucketItem(PropellantFluids.CRYOGENIC_FUEL.get(), p), p -> p.stacksTo(1));
+
     private FluidNetwork() {}
 
     public static void register(IEventBus bus) {
@@ -49,6 +58,9 @@ public final class FluidNetwork {
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, TANK_ENTITY.get(), (tank, side) -> tank.contents());
+        event.registerItem(Capabilities.Fluid.ITEM, (stack, access) ->
+                new net.neoforged.neoforge.transfer.fluid.BucketResourceHandler(access),
+                PETROLEUM_BUCKET.get(), REFINED_BUCKET.get(), ROCKET_BUCKET.get(), CRYOGENIC_BUCKET.get());
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
@@ -56,6 +68,10 @@ public final class FluidNetwork {
             event.accept(PIPE.get());
             event.accept(TANK.get());
             event.accept(REINFORCED_TANK.get());
+            event.accept(PETROLEUM_BUCKET.get());
+            event.accept(REFINED_BUCKET.get());
+            event.accept(ROCKET_BUCKET.get());
+            event.accept(CRYOGENIC_BUCKET.get());
         }
     }
 }

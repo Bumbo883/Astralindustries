@@ -85,7 +85,12 @@ public final class SurveySiteFeature extends Feature<NoneFeatureConfiguration> {
                 buildLunarShelter(level, base, foundation);
             }
         } else {
-            if (target == SurveyTarget.MARS) buildMarsShelter(level, base, foundation, shell);
+            boolean marsShelter = target == SurveyTarget.MARS && structuresEnabled(level)
+                    && isMarsShelterRegion(level.getSeed(), Math.floorDiv(origin.getX(), SurveyTarget.REGION),
+                            Math.floorDiv(origin.getZ(), SurveyTarget.REGION));
+            if (target == SurveyTarget.MARS) {
+                if (marsShelter) buildMarsShelter(level, base, foundation, shell);
+            }
             else if(target==SurveyTarget.EUROPA) {
                 int rx=Math.floorDiv(center.getX(),SurveyTarget.REGION),rz=Math.floorDiv(center.getZ(),SurveyTarget.REGION);
                 if(structuresEnabled(level)&&dev.astralindustries.europa.EuropaPopulation.markerRegion(rx,rz)){
@@ -104,7 +109,7 @@ public final class SurveySiteFeature extends Feature<NoneFeatureConfiguration> {
             } else if(target==SurveyTarget.TRITON){
                 if(structuresEnabled(level)&&dev.astralindustries.industrial.TritonPopulation.visibleSurvey(level.getSeed(),center))buildRelay(level,base,foundation,shell);
             } else buildRelay(level, base, foundation, shell);
-            if (target == SurveyTarget.MARS && structuresEnabled(level)) {
+            if (marsShelter) {
                 BlockPos chestPos = base.offset(3, 0, 0);
                 setBlock(level, chestPos, Blocks.CHEST.defaultBlockState()
                         .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,
@@ -118,6 +123,16 @@ public final class SurveySiteFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         return true;
+    }
+
+    /** One deterministic shelter per 2x2-region sector; seams remain available in every region. */
+    public static boolean isMarsShelterRegion(long seed, int regionX, int regionZ) {
+        int sectorX = Math.floorDiv(regionX, 2);
+        int sectorZ = Math.floorDiv(regionZ, 2);
+        var random = net.minecraft.util.RandomSource.create(seed
+                ^ (sectorX * 341873128712L + sectorZ * 132897987541L) ^ 0x4D415253L);
+        return Math.floorMod(regionX, 2) == random.nextInt(2)
+                && Math.floorMod(regionZ, 2) == random.nextInt(2);
     }
 
     /** Deterministic T2 shelter candidacy: one region per 10x10-region (960-block) sector. */

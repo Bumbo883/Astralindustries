@@ -2,9 +2,9 @@
 
 Mod de progressão industrial e exploração espacial para Minecraft 26.1.2 com NeoForge.
 
-Versão atual: [Beta 2 — First Field Feedback](https://github.com/Bumbo883/Astralindustries/releases/tag/v0.9.0-beta.2). Melhorias no Manual de Campo, catálogos, ícones de navegação e peitorais, e céu do Overworld. Veja o [changelog](CHANGELOG.md) e as [notas de lançamento](docs/release/beta.2/RELEASE_NOTES.md).
+Versão atual: [Beta 3 - Planetary Field Repairs](https://github.com/Bumbo883/Astralindustries/releases/tag/v0.9.0-beta.3). Correções de renderização de fauna, logística de fluidos, cinematics e exploração planetária. Veja o [changelog](CHANGELOG.md) e as [notas de lançamento](docs/release/beta.3/RELEASE_NOTES.md).
 
-Current version: [Beta 2 — First Field Feedback](https://github.com/Bumbo883/Astralindustries/releases/tag/v0.9.0-beta.2). Player-driven refinements to the Field Manual, item catalogs, navigation/armor icons and Overworld sky. See [release notes](docs/release/beta.2/RELEASE_NOTES.md).
+Current version: [Beta 3 - Planetary Field Repairs](https://github.com/Bumbo883/Astralindustries/releases/tag/v0.9.0-beta.3). Fauna rendering, fluid logistics, flight presentation and planetary exploration refinements. See [release notes](docs/release/beta.3/RELEASE_NOTES.md).
 
 Para compilar e rodar os GameTests no Windows, use Java 25 e execute `.\scripts\validate.ps1` na raiz.
 

@@ -1,4 +1,10 @@
 {
+  "item.astral_industries.crude_petroleum_bucket": "Crude Petroleum Bucket",
+  "item.astral_industries.refined_oil_bucket": "Refined Oil Bucket",
+  "item.astral_industries.rocket_fuel_bucket": "Rocket Fuel Bucket",
+  "item.astral_industries.cryogenic_fuel_bucket": "Cryogenic Fuel Bucket",
+  "message.astral_industries.bucket_transfer_failed": "Tank transfer requires a full bucket (1,000 mB) of compatible fluid and sufficient capacity.",
+
   "destination.astral_industries.eventide": "Eventide",
   "screen.astral_industries.flight_map.eventide_authorization": "Complete the Proxima b vault to authorize Eventide.",
   "screen.astral_industries.flight_map.preflight_eventide": "Eventide authorization",

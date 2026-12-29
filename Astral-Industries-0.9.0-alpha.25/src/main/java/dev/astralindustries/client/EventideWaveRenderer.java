@@ -36,6 +36,7 @@ import net.minecraft.world.phys.HitResult;
 public final class EventideWaveRenderer {
     private EventideWaveRenderer(){}
     private static final double LEADING=66, CREST=37.5, TAIL=EventideWave.BODY_LENGTH;
+    private static final java.util.List<SingleQuadParticle> WAVE_GRAINS = new java.util.ArrayList<>();
     // 108 blocks from the authoritative impact plane to tail at 6 blocks/s = 18s.
     // A broad leading swell blends into actual sea level; the crest rolls and trails behind it.
     private static final double[] X=EventideWave.PROFILE_X;
@@ -60,6 +61,8 @@ public final class EventideWaveRenderer {
         // into the horizon in BOTH directions; never despawn based on someone's hit.
         double edgeDistance=ahead>=0?ahead:Math.max(0,-ahead-TAIL);
         if(edgeDistance>visibility)return;
+        // Do not submit intersecting wave geometry inside a dry covered room.
+        if(rawImmersion(camera,tick)>0 && dryVisualShelter(mc,camera))return;
         // The first distant silhouette dissolves into the ocean horizon well before it reaches us.
         double fade=(1-smooth(Math.max(45,visibility-105),visibility,edgeDistance))*(1-immersion(mc,camera,tick)); if(fade<.005)return;
         double crestDistance=Math.abs(ahead+CREST);
@@ -110,6 +113,9 @@ public final class EventideWaveRenderer {
     private static double immersion(Minecraft mc,Vec3 camera,double tick){
         if(mc.level==null||mc.player==null||FlightSite.at(mc.level)!=FlightSite.EVENTIDE
             ||mc.gameRenderer.getMainCamera().getFluidInCamera()!=FogType.NONE)return 0;
+        double strength=rawImmersion(camera,tick); return strength>0&&dryVisualShelter(mc,camera)?0:strength;
+    }
+    private static double rawImmersion(Vec3 camera,double tick){
         long id=EventideWave.nearestId(tick,camera.x);
         double x=camera.x-EventideWave.front(tick,camera.z,id);
         if(x>LEADING||x<-TAIL)return 0;
@@ -120,14 +126,16 @@ public final class EventideWaveRenderer {
         }
         double depth=EventideWave.SEA+EventideWave.height(camera.z,id)*upper-camera.y;
         if(depth<=.15)return 0;
-        // A solid roof and upstream wall protect the same way as in the authoritative event.
-        // The visual check reads only nearby loaded collision shapes; it cannot mark protection or alter fluids.
-        Vec3 eye=mc.player.getEyePosition();
-        if(blocked(mc,eye,eye.add(0,7,0))
+        return smooth(.15,5.5,depth);
+    }
+    // Camera-local cover mirrors the authoritative rays without changing gameplay protection.
+    private static boolean dryVisualShelter(Minecraft mc,Vec3 eye){
+        return mc.player!=null && !mc.player.isInWater()
+            && mc.gameRenderer.getMainCamera().getFluidInCamera()==FogType.NONE
+            && blocked(mc,eye,eye.add(0,7,0))
             &&blocked(mc,eye.add(0,-.75,0),eye.add(-7,-.75,0))
             &&blocked(mc,eye.add(0,-.1,.25),eye.add(-7,-.1,.25))
-            &&blocked(mc,eye.add(0,-.1,-.25),eye.add(-7,-.1,-.25)))return 0;
-        return smooth(.15,5.5,depth);
+            &&blocked(mc,eye.add(0,-.1,-.25),eye.add(-7,-.1,-.25));
     }
     private static boolean blocked(Minecraft mc,Vec3 a,Vec3 b){
         return mc.level.clip(new ClipContext(a,b,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,mc.player)).getType()==HitResult.Type.BLOCK;
@@ -155,8 +163,14 @@ public final class EventideWaveRenderer {
      * particles in world space; no overlays over the HUD, no fake blocks or oxygen changes. */
     @SubscribeEvent public static void submergedFlow(ClientTickEvent.Post e){
         var mc=Minecraft.getInstance();
+        WAVE_GRAINS.removeIf(grain -> !grain.isAlive());
         if(mc.level==null||mc.player==null||FlightSite.at(mc.level)!=FlightSite.EVENTIDE
-            ||mc.options.particles().get()==ParticleStatus.MINIMAL||mc.level.getGameTime()%2!=0)return;
+            ||dryVisualShelter(mc,mc.gameRenderer.getMainCamera().position())){
+            WAVE_GRAINS.forEach(SingleQuadParticle::remove);
+            WAVE_GRAINS.clear();
+            return;
+        }
+        if(mc.options.particles().get()==ParticleStatus.MINIMAL||mc.level.getGameTime()%2!=0)return;
         double strength=liveImmersion();if(strength<.22)return;
         var rng=mc.level.getRandom();Vec3 eye=mc.gameRenderer.getMainCamera().position();
         int count=mc.options.particles().get()==ParticleStatus.DECREASED?2:4;
@@ -169,6 +183,7 @@ public final class EventideWaveRenderer {
                 grain.scale((.17f+rng.nextFloat()*.28f)*(float)strength);
                 grain.setParticleSpeed(.26+rng.nextDouble()*.08,.012+rng.nextDouble()*.025,(rng.nextDouble()-.5)*.045);
                 mc.particleEngine.add(grain);
+                WAVE_GRAINS.add(grain);
             }
         }
     }

@@ -579,6 +579,18 @@ public final class ResearchBunkerGameTest {
             }
         }
         System.out.println("[BUNKER-ANCHORS-42] " + MoonAnchorPlacement.anchorsForSeed(42L, 1500, 3));
+        // Mars shelters: one of four candidate regions, equally balanced across zero/negative sectors.
+        for (long seed : new long[]{42L, 517L, -29395L, 0L}) {
+            for (int sx = -3; sx <= 3; sx++) for (int sz = -3; sz <= 3; sz++) {
+                int count = 0;
+                for (int x = 0; x < 2; x++) for (int z = 0; z < 2; z++) {
+                    boolean selected = dev.astralindustries.orbit.SurveySiteFeature.isMarsShelterRegion(seed, sx * 2 + x, sz * 2 + z);
+                    if (selected) count++;
+                    helper.assertTrue(selected == dev.astralindustries.orbit.SurveySiteFeature.isMarsShelterRegion(seed, sx * 2 + x, sz * 2 + z), "Mars candidate must be deterministic");
+                }
+                helper.assertValueEqual(count, 1, "One Mars shelter candidate per four regions");
+            }
+        }
         // T2 survey shelter: exactly one candidate region per 10x10-region sector, deterministic.
         for (long seed : new long[]{42L, 517L, -29395L, 0L}) {
             for (int[] sector : new int[][]{{0, 0}, {1, -2}, {-3, 4}}) {

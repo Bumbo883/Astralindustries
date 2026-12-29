@@ -45,7 +45,85 @@ public final class FluidPipeBlock extends Block {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return ConduitVisual.connect(defaultBlockState().setValue(FACING,context.getNearestLookingDirection()),context.getLevel(),context.getClickedPos(),true);
+        Direction preferred = context.getNearestLookingDirection();
+        if (context.getLevel() instanceof ServerLevel server && context.getPlayer() != null
+                && !context.getPlayer().isShiftKeyDown()) {
+            preferred = placementOutput(server, context.getClickedPos(), preferred, context.getClickedFace());
+        }
+        return ConduitVisual.connect(defaultBlockState().setValue(FACING, preferred),context.getLevel(),context.getClickedPos(),true);
+    }
+
+    /** Select only an unambiguous continuation; crouch-placement retains explicit manual direction. */
+    Direction placementOutput(ServerLevel level, BlockPos pos, Direction preferred, Direction clickedFace) {
+        var inputs = java.util.EnumSet.noneOf(Direction.class);
+        var outputs = java.util.EnumSet.noneOf(Direction.class);
+        for (Direction face : Direction.values()) {
+            BlockPos adjacent = pos.relative(face);
+            if (!level.hasChunkAt(adjacent)) continue;
+            BlockState neighbor = level.getBlockState(adjacent);
+            if (neighbor.is(this)) {
+                if (neighbor.getValue(FACING) == face.getOpposite() || dangling(level, adjacent, neighbor)) inputs.add(face);
+                else if (safePath(level, adjacent, pos)) outputs.add(face);
+            } else if (face != clickedFace.getOpposite()
+                    && level.getCapability(Capabilities.Fluid.BLOCK, adjacent, face.getOpposite()) != null) {
+                outputs.add(face);
+            }
+        }
+        if (outputs.size() == 1) return outputs.iterator().next();
+        if (outputs.contains(preferred)) return preferred;
+        if (!inputs.contains(preferred)) return preferred;
+        if (inputs.size() == 1) return inputs.iterator().next().getOpposite();
+        return clickedFace;
+    }
+
+    private boolean dangling(ServerLevel level, BlockPos pos, BlockState state) {
+        Direction out = state.getValue(FACING);
+        BlockPos end = pos.relative(out);
+        return level.hasChunkAt(end) && !level.getBlockState(end).is(this)
+                && level.getCapability(Capabilities.Fluid.BLOCK, end, out.getOpposite()) == null;
+    }
+
+    /** Refuse a backwards path or an existing cycle; never load a distant chunk to orient a new pipe. */
+    private boolean safePath(ServerLevel level, BlockPos from, BlockPos forbidden) {
+        var seen = new java.util.HashSet<BlockPos>();
+        BlockPos at = from;
+        for (int i = 0; i < MAX_PIPES; i++) {
+            if (at.equals(forbidden) || !seen.add(at)) return false;
+            if (!level.hasChunkAt(at)) return false;
+            BlockState st = level.getBlockState(at);
+            if (!st.is(this)) return true;
+            at = at.relative(st.getValue(FACING));
+        }
+        return false;
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state,
+            net.minecraft.world.entity.LivingEntity placer, net.minecraft.world.item.ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!(level instanceof ServerLevel server) || !(placer instanceof net.minecraft.world.entity.player.Player player)
+                || player.isShiftKeyDown()) return;
+        // One dangling incoming neighbour can safely turn into this new corner. A live route or
+        // ambiguous junction is left untouched. Programmatic placement and migrated states stay exact.
+        Direction candidate = null;
+        for (Direction face : Direction.values()) {
+            if (face == state.getValue(FACING)) continue;
+            BlockPos adjacent = pos.relative(face);
+            if (!server.hasChunkAt(adjacent)) continue;
+            BlockState neighbor = server.getBlockState(adjacent);
+            if (!neighbor.is(this) || neighbor.getValue(FACING) == face.getOpposite()
+                    || !dangling(server, adjacent, neighbor)) continue;
+            if (!safePath(server, pos, adjacent)) continue;
+            if (candidate != null) return;
+            candidate = face;
+        }
+        if (candidate != null) {
+            BlockPos adjacent = pos.relative(candidate);
+            BlockState old = server.getBlockState(adjacent);
+            BlockState changed = ConduitVisual.connect(old.setValue(FACING,candidate.getOpposite()),server,adjacent,true);
+            server.setBlockAndUpdate(adjacent,changed);
+            server.setBlockAndUpdate(pos,ConduitVisual.connect(server.getBlockState(pos),server,pos,true));
+        }
     }
 
     @Override

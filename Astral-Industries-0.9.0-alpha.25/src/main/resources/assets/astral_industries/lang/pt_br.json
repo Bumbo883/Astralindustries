@@ -1,4 +1,10 @@
 {
+  "item.astral_industries.crude_petroleum_bucket": "Balde de petróleo bruto",
+  "item.astral_industries.refined_oil_bucket": "Balde de petróleo refinado",
+  "item.astral_industries.rocket_fuel_bucket": "Balde de combustível de foguete",
+  "item.astral_industries.cryogenic_fuel_bucket": "Balde de combustível criogênico",
+  "message.astral_industries.bucket_transfer_failed": "A transferência exige um balde inteiro (1.000 mB) de fluido compatível e espaço suficiente.",
+
   "destination.astral_industries.eventide": "Eventide",
   "screen.astral_industries.flight_map.eventide_authorization": "Conclua o cofre de Proxima b para autorizar Eventide.",
   "screen.astral_industries.flight_map.preflight_eventide": "Autorização de Eventide",

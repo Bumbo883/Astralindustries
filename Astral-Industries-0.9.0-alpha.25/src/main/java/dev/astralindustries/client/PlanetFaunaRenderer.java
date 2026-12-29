@@ -140,7 +140,7 @@ public final class PlanetFaunaRenderer
                 var center=alongY?new org.joml.Vector3f(0,r[0],r[3]):new org.joml.Vector3f(0,r[3],r[0]);
                 faces.add(new org.joml.Vector3f[]{a,b,center,center});normals.add(alongY?new org.joml.Vector3f(0,end==0?-1:1,0):new org.joml.Vector3f(0,0,end==0?-1:1));
             }
-            part.visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
+            FacetedModelPart.detach(part);part.visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
                 if(!path.isEmpty())return;
                 FacetedCubeMarker.mark(cube);
                 cube.polygons[0]=organicFace(faces.get(index),normals.get(index),cube.polygons[0]);
@@ -162,7 +162,7 @@ public final class PlanetFaunaRenderer
         private void taperPrismaticCrowns() {
             for(int i=0;i<9;i++){
                 var crown=body.getChild("prism"+i).getChild("crown");
-                var cube=crown.getRandomCube(net.minecraft.util.RandomSource.create(0));
+                FacetedModelPart.detach(crown);var cube=crown.getRandomCube(net.minecraft.util.RandomSource.create(0));
                 for(int n=0;n<cube.polygons.length;n++){
                     var polygon=cube.polygons[n];var vs=polygon.vertices().clone();
                     for(int j=0;j<vs.length;j++){
@@ -311,7 +311,7 @@ public final class PlanetFaunaRenderer
                 {3,0,.75F,.49F,0,1,.045F},{3,1,.49F,.66F,0,1,.052F},{3,2,.66F,.40F,0,.82F,.041F},{3,1,.49F,.23F,.35F,.74F,.032F},
                 {5,0,.30F,.46F,0,1,.052F},{5,1,.46F,.25F,0,1,.061F},{5,2,.25F,.51F,0,.9F,.048F},{5,1,.42F,.71F,.20F,.75F,.035F},
                 {7,0,.60F,.38F,0,1,.045F},{7,1,.38F,.56F,0,1,.052F},{7,2,.56F,.30F,0,.86F,.045F},{7,1,.45F,.72F,.40F,.85F,.035F}};
-            shell.getChild("fractures").visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
+            FacetedModelPart.detach(shell.getChild("fractures"));shell.getChild("fractures").visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
                 if(!path.isEmpty())return;
                 var l=lines[index];int face=(int)l[0],r=(int)l[1];float a=l[2],b=l[3],u=l[4],v=l[5],w=l[6];
                 var va=europaShellPoint(shellRings,r,face,a-w,u);
@@ -382,7 +382,7 @@ public final class PlanetFaunaRenderer
                 float angle=(float)(Math.PI*(k+1)/4);
                 normals.add(new org.joml.Vector3f((float)Math.cos(angle),0,(float)Math.sin(angle)));
             }
-            part.visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
+            FacetedModelPart.detach(part);part.visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
                 if (!path.isEmpty()) return;
                 FacetedCubeMarker.mark(cube);
                 cube.polygons[0]=organicFace(faces.get(index),normals.get(index),cube.polygons[0]);
@@ -586,7 +586,7 @@ public final class PlanetFaunaRenderer
             body.addOrReplaceChild("coreGlow",organicPlaceholder(LIGHT,3),PartPose.offset(0,-3.3F,-5.2F));
         }
         private static void guardianEye(ModelPart eye,int side){
-            eye.visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
+            FacetedModelPart.detach(eye);eye.visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
                 if(!path.isEmpty())return;
                 float x0=index==0?.34F:1.14F,x1=index==0?1.14F:2.34F;
                 float z0=index==0?-2.92F:-2.91F,z1=index==0?-2.91F:-1.82F;

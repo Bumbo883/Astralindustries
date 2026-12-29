@@ -52,7 +52,12 @@ public final class PropellantFluids {
         }
 
         private BaseFlowingFluid.Properties properties() {
-            return new BaseFlowingFluid.Properties(type, source, flowing);
+            return new BaseFlowingFluid.Properties(type, source, flowing)
+                    .bucket(() -> {
+                        if (this == REFINED) return FluidNetwork.REFINED_BUCKET.get();
+                        if (this == CONVENTIONAL) return FluidNetwork.ROCKET_BUCKET.get();
+                        return FluidNetwork.CRYOGENIC_BUCKET.get();
+                    });
         }
     }
 }

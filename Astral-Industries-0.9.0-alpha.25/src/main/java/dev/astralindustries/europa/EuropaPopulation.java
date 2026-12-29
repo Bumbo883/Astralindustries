@@ -7,10 +7,10 @@ import net.minecraft.core.BlockPos;
 public final class EuropaPopulation {
     private EuropaPopulation(){}
     public static final int MIN_LAB_OBSERVATORY=96;
-    public static boolean mineCell(int x,int z){return ((x+z)&1)==0;}
-    public static boolean stationCell(int x,int z){return !mineCell(x,z);}
+    public static boolean mineCell(int x,int z){return (x&1)==0&&(z&1)==0;}
+    public static boolean stationCell(int x,int z){return (x&1)==1&&(z&1)==1;}
     private static int deepSector(int x,int z){return Math.floorMod(x+2*(Math.floorDiv(z,8)&1),4);} public static boolean observatoryCell(int x,int z){return deepSector(x,z)==0;}
-    public static boolean markerRegion(int x,int z){return ((x+z)&1)==0;}
+    public static boolean markerRegion(int x,int z){return Math.floorMod(x+2*(z&1),4)==0;}
     public static boolean labCell(int x,int z){return deepSector(x,z)==2;}
     public static long horizontal(BlockPos a,BlockPos b){long x=(long)a.getX()-b.getX(),z=(long)a.getZ()-b.getZ();return x*x+z*z;}
     public static boolean allowsLab(long seed,EuropaLabFeature.LabSite site){
