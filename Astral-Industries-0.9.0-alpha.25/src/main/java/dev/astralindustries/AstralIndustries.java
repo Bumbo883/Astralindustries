@@ -63,11 +63,17 @@ public final class AstralIndustries {
         dev.astralindustries.proxima.ProximaVault.register(bus);
         dev.astralindustries.proxima.ProximaVaultSiteStructure.register(bus);
         dev.astralindustries.proxima.ProximaResources.register(bus);
-        dev.astralindustries.proxima.ProximaLandscape.register(bus); dev.astralindustries.proxima.ProximaSiteStructure.register(bus);
+        dev.astralindustries.eventide.EventideOutcrop.register(bus); dev.astralindustries.proxima.ProximaLandscape.register(bus); dev.astralindustries.proxima.ProximaSiteStructure.register(bus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(dev.astralindustries.proxima.GraviticAnomaly::onLevelTick);
+        dev.astralindustries.eventide.EventideWave.register(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(dev.astralindustries.eventide.EventideWave::tick);
+        dev.astralindustries.eventide.EventideContent.register(bus);
+        dev.astralindustries.aris.ArisContent.register(bus);
+        dev.astralindustries.eventide.EventideFacilityFeature.register(bus);
         AstralContent.register(bus);
         dev.astralindustries.industrial.PressRecipe.register(bus);
         dev.astralindustries.industrial.AlloyRecipe.register(bus);
+        dev.astralindustries.industrial.BatteryUpgradeRecipe.register(bus);
         dev.astralindustries.industrial.ForgingRecipe.register(bus);
         dev.astralindustries.industrial.OxygenRecipe.register(bus);
         dev.astralindustries.industrial.OrbitalRefiningRecipe.register(bus);

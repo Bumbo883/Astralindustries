@@ -100,7 +100,7 @@ public final class FlightMapMenu extends AbstractContainerMenu {
         for (FlightSite site : SITES) {
             Status status = site == origin ? Status.HERE
                     : !FlightSite.canFly(profile, origin, site) ? Status.TIER
-                    : site == FlightSite.STATION && !earthStationReady ? (earthStationTransit ? Status.STATION_TRANSIT : Status.STATION_REQUIRED)
+                    : site == FlightSite.EVENTIDE ? (dev.astralindustries.proxima.ProximaNarrativeData.get(level).eventideReady(player.getUUID()) ? Status.READY : Status.EVENTIDE_AUTHORIZATION) : site == FlightSite.STATION && !earthStationReady ? (earthStationTransit ? Status.STATION_TRANSIT : Status.STATION_REQUIRED)
                     : site.surface() != null ? stations.commissioned(site, player.getUUID()) ? Status.READY
                         : stations.inTransit(site, player.getUUID()) ? Status.STATION_TRANSIT : Status.STATION_REQUIRED
                     : linked == site || (site == FlightSite.EARTH ? RocketLaunchPadBlock.registeredPad(player, site) != null : carriesChart(player, site)) ? Status.READY
@@ -115,7 +115,7 @@ public final class FlightMapMenu extends AbstractContainerMenu {
         data.set(KNOWN, knownMask);
         Status linkedStatus = linked == null ? Status.NEEDS_DECK
                 : !FlightSite.canFly(profile, origin, linked) ? Status.TIER
-                : linked == FlightSite.STATION && !earthStationReady ? status(linked.ordinal())
+                : linked == FlightSite.EVENTIDE ? status(linked.ordinal()) : linked == FlightSite.STATION && !earthStationReady ? status(linked.ordinal())
                 : linked.surface() != null && !stations.commissioned(linked, player.getUUID()) ? status(linked.ordinal()) : Status.READY;
         data.set(FIRST_STATUS + LINKED, linkedStatus.ordinal());
         updateDepartureFuel(player, LINKED, linkedStatus, linked, profile);
@@ -221,7 +221,7 @@ public final class FlightMapMenu extends AbstractContainerMenu {
         return index >= 0 && index < SITES.length ? SITES[index] : null;
     }
 
-    public enum Status { READY, HERE, TIER, CHART, NEEDS_DECK, STATION_REQUIRED, STATION_TRANSIT, CONSOLE_REQUIRED }
+    public enum Status { READY, HERE, TIER, CHART, NEEDS_DECK, STATION_REQUIRED, STATION_TRANSIT, CONSOLE_REQUIRED, EVENTIDE_AUTHORIZATION }
 }
 
 

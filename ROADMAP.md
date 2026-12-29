@@ -1,3 +1,7 @@
+# Alpha 37 — Beyond the Event Horizon
+
+A07/A08 (EH-0–EH-9) implemented and accepted for this release: Eventide, A.R.I.S. MK I–V, seven modules, personality and post-expedition mining. Remaining roadmap acceptance includes A09 astronomical events, VO-14/A10 and final survival, dedicated multiplayer and performance gates. See [release notes](docs/release/alpha.37/RELEASE_NOTES.md).
+
 # Roadmap
 
 Consulte o [roadmap da versão ativa](Astral-Industries-0.9.0-alpha.25/ROADMAP.md) para ver a progressão atual.

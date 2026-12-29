@@ -43,6 +43,12 @@ public final class LunarProspectorItem extends Item {
     @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level instanceof ServerLevel serverLevel) {
+            if (dev.astralindustries.rocket.FlightSite.at(level) == dev.astralindustries.rocket.FlightSite.EVENTIDE) {
+                if(hand!=InteractionHand.MAIN_HAND||player.getCooldowns().isOnCooldown(stack))return InteractionResult.PASS;
+                player.getCooldowns().addCooldown(stack,USE_COOLDOWN_TICKS);
+                if(player instanceof ServerPlayer sp)dev.astralindustries.eventide.EventideExpedition.guide(sp);
+                return InteractionResult.SUCCESS;
+            }
             if (dev.astralindustries.rocket.FlightSite.at(level) == dev.astralindustries.rocket.FlightSite.TRITON) {
                 if(hand!=InteractionHand.MAIN_HAND||player.getCooldowns().isOnCooldown(stack))return InteractionResult.PASS;
                 player.getCooldowns().addCooldown(stack,USE_COOLDOWN_TICKS);
@@ -298,5 +304,6 @@ public final class LunarProspectorItem extends Item {
         tooltip.accept(Component.translatable("tooltip.astral_industries.prospector_radius"));
         tooltip.accept(Component.translatable("tooltip.astral_industries.lunar_outpost_find"));
         tooltip.accept(Component.translatable("tooltip.astral_industries.lunar_outpost_collect"));
+        tooltip.accept(Component.translatable("tooltip.astral_industries.eventide_prospector"));
     }
 }

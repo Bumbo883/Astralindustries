@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "required": true,
+  "max_ticks": 150,
+  "structure": "minecraft:empty",
+  "function": "astral_industries:aris_agriculture_worker",
+  "padding": 20,
+  "environment": "minecraft:default"
+}

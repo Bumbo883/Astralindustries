@@ -1,3 +1,9 @@
+# Astral Industries 0.9.0-alpha.37 — Beyond the Event Horizon
+
+Explore Eventide e desenvolva a A.R.I.S. MK I–V. / Cross the event horizon, recover the five components and develop a personal robotic companion.
+
+[Official release](https://github.com/Bumbo883/Astralindustries/releases/tag/v0.9.0-alpha.37) | [Release notes and in-game gallery](../docs/release/alpha.37/RELEASE_NOTES.md).
+
 # Astral Industries 0.9.0-alpha.36.1 - Celestial Odyssey: Maintenance Update
 
 Integrity, cryolite progression, oxygen timing, pressure energy, orbital loading and armor guidance fixes. See the [full release notes and in-game gallery](../docs/release/alpha.36.1/RELEASE_NOTES.md).

@@ -45,14 +45,14 @@ public final class SurveySiteFeature extends Feature<NoneFeatureConfiguration> {
             case MARS -> Blocks.RED_TERRACOTTA;
             case EUROPA -> Blocks.PACKED_ICE;
             case TITAN -> Blocks.BROWN_TERRACOTTA;
-            case TRITON -> Blocks.BLUE_ICE; case PROXIMA_B -> Blocks.BLACKSTONE;
+            case TRITON -> Blocks.BLUE_ICE; case PROXIMA_B, EVENTIDE -> Blocks.BLACKSTONE;
         };
         Block shell = switch (target) {
             case MOON -> Blocks.SMOOTH_STONE;
             case MARS -> Blocks.CUT_RED_SANDSTONE;
             case EUROPA -> Blocks.PRISMARINE_BRICKS;
             case TITAN -> Blocks.CUT_COPPER;
-            case TRITON -> Blocks.POLISHED_DEEPSLATE; case PROXIMA_B -> Blocks.BLACKSTONE;
+            case TRITON -> Blocks.POLISHED_DEEPSLATE; case PROXIMA_B, EVENTIDE -> Blocks.BLACKSTONE;
         };
         var base = center.atY(y);
         var ground = level.getBlockState(base.below());

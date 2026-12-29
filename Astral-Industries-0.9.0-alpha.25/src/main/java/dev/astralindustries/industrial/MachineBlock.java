@@ -29,6 +29,10 @@ public class MachineBlock extends Block implements EntityBlock {
         builder.add(ACTIVE);
     }
 
+    @Override public void setPlacedBy(Level level,BlockPos pos,BlockState state,net.minecraft.world.entity.LivingEntity placer,net.minecraft.world.item.ItemStack stack){
+        super.setPlacedBy(level,pos,state,placer,stack);
+        if(placer instanceof ServerPlayer p&&level.getBlockEntity(pos) instanceof MachineEntity machine)machine.recordPlacementOwner(p);
+    }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new MachineEntity(pos, state);
     }

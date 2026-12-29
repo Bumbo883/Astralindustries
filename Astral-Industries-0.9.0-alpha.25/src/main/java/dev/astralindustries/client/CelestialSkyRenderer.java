@@ -107,7 +107,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             "europa", new Profile(1.8F, 1.0F),
             "titan", new Profile(0.25F, 0.0F),
             "triton", new Profile(1.45F, 1.0F),
-            "proxima_b", new Profile(1.8F, 0.75F));
+            "proxima_b", new Profile(1.8F, 0.75F), "eventide", new Profile(.75F,.35F));
 
     private record Star(Vector3f dir, float size, float brightness, int tint) {}
 
@@ -172,7 +172,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
     }
 
     private static final String[] TEXTURED_BODIES = {
-            "sun", "proxima_centauri", "earth", "moon", "mars", "jupiter", "saturn", "europa", "titan", "neptune", "triton", "overworld_stars", "moon_stars", "mars_atmosphere", "mars_sun", "moonview_earth", "europaview_jupiter", "europaview_jupiter_map", "titanview_saturn", "tritonview_neptune", "proximaview_dwarf", "proximaview_black_hole", "earthview_mars", "earthview_jupiter", "earthview_saturn", "earthview_black_hole"
+            "sun", "proxima_centauri", "earth", "moon", "mars", "jupiter", "saturn", "europa", "titan", "neptune", "triton", "overworld_stars", "moon_stars", "mars_atmosphere", "mars_sun", "moonview_earth", "europaview_jupiter", "europaview_jupiter_map", "titanview_saturn", "tritonview_neptune", "proximaview_dwarf", "proximaview_black_hole", "eventide_black_hole", "earthview_mars", "earthview_jupiter", "earthview_saturn", "earthview_black_hole"
     };
 
     @Override
@@ -190,7 +190,11 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         boolean titanianSurface = site == FlightSite.TITAN;
         boolean tritonSurface = site == FlightSite.TRITON;
         boolean proximaSurface = site == FlightSite.PROXIMA_B;
-        if (observer == null) return false;
+        boolean eventideSurface = site == FlightSite.EVENTIDE;
+        // The approved sky is unmodified outside an exposed water surge; submerged view absorbs starlight.
+        float waveTransmission = eventideSurface ? (float)(1.0 - .97 * EventideWaveRenderer.liveImmersion()) : 1.0F;
+        if (observer == null && !eventideSurface) return false;
+        if (eventideSurface) observer = "eventide";
 
         for (var old : PENDING_CLOSE) old.close();
         PENDING_CLOSE.clear();
@@ -216,6 +220,10 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         var quads = new ArrayList<TexturedQuad>();
 
         for (var body : catalog.bodies()) {
+            if (eventideSurface) {
+                if (body.id().equals("black_hole")) quads.add(new TexturedQuad("eventide_black_hole",new Vector3f(0F,.52F,-1F).normalize(),110F,0F,((int)(255*waveTransmission)<<24)|0xFFFFFF));
+                continue;
+            }
             if (body.id().equals(observer)) continue;
             if (overworldDimension && !CelestialCatalog.visibleInOverworldSky(body.id(), dayTime)) continue;
             Vec3 dirVec = lunarSurface ? lunarSkyDirection(catalog, body.id(), epoch, dayTime) : martianSurface ? marsSkyDirection(catalog,body.id(),epoch,dayTime) : europanSurface ? europaSkyDirection(catalog,body.id(),epoch,dayTime) : titanianSurface ? titanSkyDirection(catalog,body.id(),epoch,dayTime) : tritonSurface ? tritonSkyDirection(catalog,body.id(),epoch,dayTime) : proximaSurface ? proximaSkyDirection(catalog,body.id(),epoch,dayTime) : catalog.skyDirection(observer, body.id(), epoch, dayTime);
@@ -440,7 +448,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         float starFloor = mc.level.dimension() == net.minecraft.world.level.Level.OVERWORLD ? 0.0F : profile.starFloor();
         float starAlpha = Math.max(sky.starBrightness * profile.starScale(), starFloor);
         if (overworldDimension && !CelestialCatalog.isOverworldNight(dayTime)) starAlpha = 0.0F;
-        if (!overworldDimension && !lunarSurface && !martianSurface && !europanSurface && !titanianSurface && !tritonSurface && !proximaSurface && starAlpha > 0.02F) {
+        if (!overworldDimension && !lunarSurface && !martianSurface && !europanSurface && !titanianSurface && !tritonSurface && !proximaSurface && !eventideSurface && starAlpha > 0.02F) {
             int alpha = (int) (255 * Math.min(1.0F, starAlpha));
             for (var star : STARS) {
                 if (star.dir.y < -0.05F) continue;
@@ -454,6 +462,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         try {
             if(overworldDimension) drawOverworldStars(mc, earthNight, dayTime, "overworld_stars");
             if(lunarSurface) drawOverworldStars(mc, 1F, Math.floorMod(epoch,655200L)*24000L/655200L, "moon_stars");
+            if(eventideSurface) {drawOverworldStars(mc,.70F*waveTransmission,7000L,"moon_stars");drawEventideAtmosphere(mc);}
             if(proximaSurface) { drawOverworldStars(mc,1F,9800L,"overworld_stars"); drawProximaAtmosphere(mc,epoch,dayTime); }
             if(tritonSurface) drawOverworldStars(mc,.82F,Math.floorMod(32000L-epoch,141120L)*24000L/141120L,"moon_stars");
             if(europanSurface) drawOverworldStars(mc,1F,Math.floorMod(epoch+19000L,85200L)*24000L/85200L,"moon_stars");
@@ -591,6 +600,44 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         rgb=mix(rgb,0xB84C32,warm*.90F);
         float alpha=Math.min(.79F,.11F+.26F*horizon+.51F*warm);
         return (int)(alpha*255)<<24 | rgb&0xFFFFFF;
+    }
+    private static int eventideSkyColor(Vector3f p,Vec3 sun) {
+        float y=Math.max(0,p.y/95F),horizon=(float)Math.exp(-y/.15F);
+        double align=(p.x*sun.x+p.y*sun.y+p.z*sun.z)/95.0;
+        float warm=(float)Math.exp(-Math.max(0,1-align)/.06);
+        int rgb=mix(0x060A15,0x426070,horizon);
+        rgb=mix(rgb,0x92775E,warm*.26F);
+        float alpha=Math.min(.83F,.12F+.68F*horizon+.12F*warm);
+        return (int)(alpha*255)<<24 | rgb&0xFFFFFF;
+    }
+    private static void drawEventideAtmosphere(Minecraft mc) {
+        ensureTextures(mc);
+        var texture=mc.getTextureManager().getTexture(Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID,"sky/mars_atmosphere"));
+        if(texture.getTextureView()==null)return;
+        Vec3 sun=new Vec3(0,.41,-1).normalize();
+        final int rings=40,slices=96;
+        var bytes=ByteBufferBuilder.exactlySized(1<<20);
+        var tb=new BufferBuilder(bytes,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR);
+        for(int y=0;y<rings;y++)for(int x=0;x<slices;x++){
+            float u0=x/(float)slices,u1=(x+1)/(float)slices,v0=y/(float)rings,v1=(y+1)/(float)rings;
+            Vector3f a=starSphere(u0,v0,0),b=starSphere(u1,v0,0),c=starSphere(u1,v1,0),d=starSphere(u0,v1,0);
+            int ca=eventideSkyColor(a,sun),cb=eventideSkyColor(b,sun),cc=eventideSkyColor(c,sun),cd=eventideSkyColor(d,sun);
+            texVertex(tb,a,.5F,.5F,ca);texVertex(tb,b,.5F,.5F,cb);texVertex(tb,c,.5F,.5F,cc);
+            texVertex(tb,a,.5F,.5F,ca);texVertex(tb,c,.5F,.5F,cc);texVertex(tb,d,.5F,.5F,cd);
+        }
+        var mesh=tb.buildOrThrow();
+        try {
+            var device=RenderSystem.getDevice();
+            var vb=device.createBuffer(()->"astral_eventide_atmosphere",com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX|com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST,mesh.vertexBuffer());
+            PENDING_CLOSE.add(vb);
+            var target=mc.getMainRenderTarget();
+            var transform=RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrix(),ARGB.vector4fFromARGB32(0xFFFFFFFF),new Vector3f(),new Matrix4f());
+            try(var pass=device.createCommandEncoder().createRenderPass(()->"Astral Eventide Atmosphere",target.getColorTextureView(),OptionalInt.empty(),target.getDepthTextureView(),OptionalDouble.empty())){
+                pass.setPipeline(TEXTURED_SKY);RenderSystem.bindDefaultUniforms(pass);
+                pass.bindTexture("Sampler0",texture.getTextureView(),texture.getSampler());
+                pass.setUniform("DynamicTransforms",transform);pass.setVertexBuffer(0,vb);pass.draw(0,rings*slices*6);
+            }
+        } finally {mesh.close();bytes.close();}
     }
     private static void drawProximaAtmosphere(Minecraft mc,long epoch,long dayTime) {
         ensureTextures(mc);

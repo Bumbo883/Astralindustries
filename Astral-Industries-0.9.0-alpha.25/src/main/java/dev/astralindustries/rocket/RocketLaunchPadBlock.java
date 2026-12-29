@@ -210,6 +210,10 @@ public final class RocketLaunchPadBlock extends Block {
             rejectTier(player, from, to);
             return null;
         }
+        if (to == FlightSite.EVENTIDE && !dev.astralindustries.proxima.ProximaNarrativeData.get(serverLevel).eventideReady(player.getUUID())) {
+            player.sendOverlayMessage(Component.translatable("screen.astral_industries.flight_map.eventide_authorization"));
+            return null;
+        }
         if (to == FlightSite.STATION && dev.astralindustries.orbit.EarthStationRegistry.readyLayout(serverLevel, player.getUUID()) == null) {
             player.sendOverlayMessage(Component.translatable("screen.astral_industries.flight_map.station_required"));
             return null;
@@ -246,7 +250,13 @@ public final class RocketLaunchPadBlock extends Block {
             }
         }
         if (crossDimension && !(player instanceof ServerPlayer)) return null;
-        if (!to.isStation()) {
+        if (to == FlightSite.EVENTIDE) {
+            destinationPos = EventideQaLanding.prepare(destinationLevel);
+            if (destinationPos == null) {
+                player.sendOverlayMessage(Component.translatable("message.astral_industries.rocket_landing_unavailable"));
+                return null;
+            }
+        } else if (!to.isStation()) {
             destinationPos = surfacePad(destinationLevel, to, destinationPos, player);
         } else if (destination.pos().equals(BlockPos.ZERO)) {
             destinationPos = registeredPad(player, to);

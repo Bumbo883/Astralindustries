@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "y": 180,
+      "model": "astral_industries:block/aris_resource_station"
+    },
+    "facing=west": {
+      "y": 270,
+      "model": "astral_industries:block/aris_resource_station"
+    },
+    "facing=east": {
+      "y": 90,
+      "model": "astral_industries:block/aris_resource_station"
+    },
+    "facing=north": {
+      "model": "astral_industries:block/aris_resource_station"
+    }
+  }
+}

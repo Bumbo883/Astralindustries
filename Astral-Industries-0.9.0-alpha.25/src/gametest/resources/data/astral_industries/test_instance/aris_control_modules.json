@@ -1,0 +1,1 @@
+{"environment":"minecraft:default","required":true,"type":"minecraft:function","structure":"minecraft:empty","padding":20,"max_ticks":200,"function":"astral_industries:aris_control_modules"}

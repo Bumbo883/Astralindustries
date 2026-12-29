@@ -50,7 +50,7 @@ public final class PlanetaryMissionGameTest {
 
     private static void multiDestinationSurvey(GameTestHelper helper) {
         // Balance is based only on actual mission distance; mapped reserves and spent counters persist.
-        int[] expected={32,38,44,50,56,64};
+        int[] expected={32,38,44,50,56,64,32}; // Eventide has its own approved capped yield.
         var stock = new PlanetaryMissionData.PlanetState(1,1,8,0,0,3,0,0,0);
         for(var target:SurveyTarget.values()){
             helper.assertValueEqual(stock.miningYield(target,3).common(),expected[target.ordinal()],"Distance yield "+target);
@@ -150,7 +150,7 @@ public final class PlanetaryMissionGameTest {
         var lookup = helper.getLevel().registryAccess();
         var height = net.minecraft.world.level.LevelHeightAccessor.create(0, 192);
         for (var target : SurveyTarget.values()) {
-            if (target == SurveyTarget.MOON) continue;
+            if (target == SurveyTarget.MOON || target == SurveyTarget.EVENTIDE) continue; // Eventide ocean terrain uses its dedicated tests.
             var id = target.site().dimension();
             var key = ResourceKey.create(Registries.NOISE_SETTINGS, id);
             var settings = lookup.lookupOrThrow(Registries.NOISE_SETTINGS).getOrThrow(key);
@@ -211,6 +211,9 @@ public final class PlanetaryMissionGameTest {
         helper.assertValueEqual(RocketItem.fuelLevel(satelliteRocket), SATELLITE_FUEL - 1, "Rejected fuel must remain intact");
         helper.assertValueEqual(satellite.getCount(), 1, "Rejected fuel must keep the payload intact");
 
+        // The shared GameTest world may already have completed a survey from another test.
+        // Assert the real documented bonus at launch, not the fixture ordering.
+        OrbitalLogistics.get(level).update(start);int surveyAdvance=Math.min(OrbitalLogistics.MAX_SATELLITES,OrbitalLogistics.get(level).surveySatellites())*25;
         RocketItem.setFuelLevel(satelliteRocket, SATELLITE_FUEL);
         withoutMoonChanges(helper, moon, () -> CargoMission.dispatch(level, owner, owner.getMainHandItem(), satellite));
         helper.assertValueEqual(data.view(ownerId, start), MissionStatus.SATELLITE_IN_FLIGHT, "Satellite flight did not start");
@@ -224,7 +227,7 @@ public final class PlanetaryMissionGameTest {
         helper.assertValueEqual(outsiderMenu.missionStatus(), MissionStatus.IDLE, "Another controller displayed the owner's flight");
 
         var restored = roundTrip(helper, data);
-        long ready = start + CargoMission.SATELLITE_DURATION;
+        long ready = start + CargoMission.SATELLITE_DURATION - surveyAdvance;
         helper.assertValueEqual(restored.view(ownerId, ready - 1), MissionStatus.SATELLITE_IN_FLIGHT, "Reload lost the in-flight satellite");
         helper.assertValueEqual(restored.view(ownerId, ready), MissionStatus.SATELLITE_READY, "Reload changed the satellite completion tick");
         helper.assertValueEqual(restored.view(outsiderId, ready), MissionStatus.IDLE, "Reload changed another player's status");

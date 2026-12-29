@@ -16,7 +16,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 @EventBusSubscriber(modid = AstralIndustries.MOD_ID, value = Dist.CLIENT)
 public final class LaunchFuelScreen extends LaunchConsoleScreen<LaunchFuelMenu> {
     private Button standardTransfer;
-    private Button cryogenicTransfer;
+    private Button cryogenicTransfer,aiStandard,aiCryogenic,aiReserve;
 
     public LaunchFuelScreen(LaunchFuelMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 186, "launch_fuel");
@@ -31,6 +31,9 @@ public final class LaunchFuelScreen extends LaunchConsoleScreen<LaunchFuelMenu> 
         super.init();
         standardTransfer = createTransfer(LaunchFuelMenu.TRANSFER_STANDARD, 23, AMBER);
         cryogenicTransfer = createTransfer(LaunchFuelMenu.TRANSFER_CRYOGENIC, 194, CYAN);
+        aiStandard=addRenderableWidget(new ConsoleButton(leftPos+23,topPos+113,75,15,text("ai_off"),b->buttonAction(LaunchFuelMenu.AI_STANDARD),AMBER));
+        aiCryogenic=addRenderableWidget(new ConsoleButton(leftPos+194,topPos+113,75,15,text("ai_off"),b->buttonAction(LaunchFuelMenu.AI_CRYOGENIC),CYAN));
+        aiReserve=addRenderableWidget(new ConsoleButton(leftPos+104,topPos+113,84,15,text("ai_floor",menu.aiReserve()),b->buttonAction(LaunchFuelMenu.AI_RESERVE),CYAN));
         updateButtons();
     }
 
@@ -45,6 +48,8 @@ public final class LaunchFuelScreen extends LaunchConsoleScreen<LaunchFuelMenu> 
     }
 
     private void updateButtons() {
+        aiStandard.setMessage(text(menu.aiEnabled(false)?"ai_on":"ai_off"));aiCryogenic.setMessage(text(menu.aiEnabled(true)?"ai_on":"ai_off"));aiReserve.setMessage(text("ai_floor",menu.aiReserve()));
+        aiStandard.active=menu.aiAuthorized()&&(menu.aiEnabled(false)||(menu.aiInstalled()&&menu.capacity(false)>0));aiCryogenic.active=menu.aiAuthorized()&&(menu.aiEnabled(true)||(menu.aiInstalled()&&menu.capacity(true)>0));aiReserve.active=menu.aiAuthorized()&&menu.aiInstalled()&&menu.profile()!=null;
         standardTransfer.active = menu.transferring(false) || (menu.reserve(false) > 0 && menu.fuel(false) < menu.capacity(false));
         cryogenicTransfer.active = menu.transferring(true) || (menu.reserve(true) > 0 && menu.fuel(true) < menu.capacity(true));
         standardTransfer.setMessage(text(menu.transferring(false) ? "stop_transfer" : "transfer"));
@@ -64,16 +69,17 @@ public final class LaunchFuelScreen extends LaunchConsoleScreen<LaunchFuelMenu> 
             default -> text("rocket", profile.tier());
         };
         if (profile != null) g.centeredText(font, Component.literal("●"), 146, 96, CYAN);
-        wrapped(g, status, 16, 129, 112, WHITE);
+        if(menu.aiStatus(false)!=0)g.centeredText(font,text("ai_status_"+menu.aiStatus(false)),60,130,menu.aiStatus(false)==1?CYAN:AMBER);if(menu.aiStatus(true)!=0)g.centeredText(font,text("ai_status_"+menu.aiStatus(true)),231,130,menu.aiStatus(true)==1?CYAN:AMBER);
+        wrapped(g,status,20,157,250,WHITE);
 
         var destination = menu.destination();
         if (destination != null) {
             int required = menu.roundTripFuel();
             int current = menu.fuel(menu.tripUsesCryogenics());
-            wrapped(g, text("trip", destination.label(), current, required), 20, 158, 250,
+            wrapped(g, text("trip", destination.label(), current, required), 20, 168, 250,
                     current >= required ? CYAN : AMBER);
         } else if (profile != null && profile.canBoard()) {
-            wrapped(g, text("chart_hint"), 20, 158, 250, WHITE);
+            wrapped(g, text("chart_hint"), 20, 168, 250, WHITE);
         }
     }
 

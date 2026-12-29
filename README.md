@@ -2,7 +2,9 @@
 
 Mod de progressão industrial e exploração espacial para Minecraft 26.1.2 com NeoForge.
 
-The active version is [Alpha 36.1 - Celestial Odyssey: Maintenance Update](Astral-Industries-0.9.0-alpha.25/README.md). Rocket presentation, mission control, cinematic flight, modular orbital stations, planetary skies and oxygen interactions have been reviewed and revitalized. See the [pre-releases and JARs](https://github.com/Bumbo883/Astralindustries/releases) and [changelog](CHANGELOG.md).
+Versão atual: [Alpha 37 — Beyond the Event Horizon](https://github.com/Bumbo883/Astralindustries/releases/tag/v0.9.0-alpha.37). Explore Eventide, atravesse o horizonte de eventos e desenvolva a A.R.I.S. MK I–V. Veja o [changelog](CHANGELOG.md) e as [notas de lançamento](docs/release/alpha.37/RELEASE_NOTES.md).
+
+Current version: [Alpha 37 — Beyond the Event Horizon](https://github.com/Bumbo883/Astralindustries/releases/tag/v0.9.0-alpha.37). Discover Eventide, colossal waves, five abandoned facilities and A.R.I.S. MK I–V with modular industrial automation. See [release notes](docs/release/alpha.37/RELEASE_NOTES.md).
 
 Para compilar e rodar os GameTests no Windows, use Java 25 e execute `.\scripts\validate.ps1` na raiz.
 

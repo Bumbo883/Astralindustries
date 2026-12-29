@@ -110,6 +110,7 @@ public final class RocketFlightOverlay {
         boolean showScene = client.screen == null && scene != null && !sceneSkipped && (transit > 0 || moduleShot > 0);
         if (showScene) {
             scene.draw(gui, partialTick, moduleShot);
+            if (scene.eventideOutbound()) {drawEventideHud(gui,client,partialTick,width,height);return;}
             gui.nextStratum();
             gui.centeredText(client.font, scene.routeLabel(), width / 2, height - height / 9 - 12, 0xffe5edf1);
             gui.centeredText(client.font, Component.translatable("hud.astral_industries.rocket_skip_scene",
@@ -179,6 +180,29 @@ public final class RocketFlightOverlay {
 
     }
 
+    /** Compact Eventide-specific labels leave the horizon and vehicle open.
+     * The seconds and progress are the same authoritative transit state. */
+    private static void drawEventideHud(GuiGraphicsExtractor gui,Minecraft client,float partialTick,int w,int h){
+        var font=client.font;int top=Math.max(5,h/18+4);
+        gui.nextStratum();
+        var label=scene.eventidePhase(partialTick,moduleShot);
+        int textWidth=font.width(label)+14;
+        gui.fill(6,top,6+textWidth,top+14,0xb5070d16);
+        gui.text(font,label,12,top+3,0xffffd69b,false);
+        if(transit>0){
+            Component time=Component.translatable("hud.astral_industries.rocket_transit",transit);
+            int tw=font.width(time)+12;
+            gui.fill(w-tw-6,top,w-6,top+14,0xb5070d16);
+            gui.text(font,time,w-tw,top+3,0xffdfe9ef,false);
+            int bar=Math.min(95,Math.max(35,textWidth));
+            gui.fill(6,top+16,6+bar,top+18,0xff354551);
+            gui.fill(6,top+16,6+Math.round(bar*scene.progress(partialTick)),top+18,0xffffc575);
+        }
+        int y=h-Math.max(11,h/18-3);
+        gui.text(font,scene.routeLabel(),8,y,0xffdce7ef,false);
+        Component skip=Component.translatable("hud.astral_industries.rocket_skip_scene",SKIP_SCENE.getTranslatedKeyMessage());
+        gui.text(font,skip,Math.max(w/2,w-font.width(skip)-8),y,0xffa0b8c9,false);
+    }
     public static BoardableRocketEntity touchdownCameraVehicle(){
         var client=Minecraft.getInstance();
         return landedTicks>0 && lastVehicle!=null && !lastVehicle.isRemoved() && lastVehicle.level()==client.level && client.player!=null && client.player.distanceTo(lastVehicle)<7F ? lastVehicle:null;

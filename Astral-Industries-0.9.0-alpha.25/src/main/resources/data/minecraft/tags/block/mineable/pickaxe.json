@@ -194,6 +194,10 @@
     "astral_industries:triton_relay_rib",
     "astral_industries:triton_vault_duct",
     "astral_industries:triton_vault_portal",
-    "astral_industries:triton_vault_rib"
+    "astral_industries:triton_vault_rib",
+    "astral_industries:aris_assembly_station",
+    "astral_industries:aris_rest_station",
+    "astral_industries:aris_control_station",
+    "astral_industries:aris_farm_station", "astral_industries:aris_resource_station"
   ]
 }

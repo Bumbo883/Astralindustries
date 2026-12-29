@@ -416,3 +416,8 @@ Este documento não resulta de inspeção da branch atual e não confirma que cl
 - **Ordem:** auditoria EH-0, infraestrutura logística/científica e render do buraco negro validados antes dos marcos que dependem deles. Concluir EH-1 a EH-10 na Alpha; não substituir a missão por fabricação convencional nem disponibilizar MK I–III antes de Eventide. Os marcos EH são locais ao documento e não números de release.
 
 *Industrialize. Automate. Explore. Transcend.*
+
+
+## Alpha 37 implementation record (2026-12-29)
+
+EH0–EH9 were implemented and approved for the Alpha37 expansion; the approved runtime behavior supersedes provisional values in this historical specification. See [release notes](../release/alpha.37/RELEASE_NOTES.md) for tested scope, exact features, numerical values and explicit limitations. EH10 and remaining roadmap acceptance are not claimed complete.

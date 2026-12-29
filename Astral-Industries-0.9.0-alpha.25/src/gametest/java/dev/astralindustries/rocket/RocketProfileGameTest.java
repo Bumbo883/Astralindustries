@@ -80,8 +80,8 @@ public final class RocketProfileGameTest {
         helper.assertFalse(FlightSite.canFly(RocketProfile.TIER_4, FlightSite.STATION, FlightSite.TRITON), "Triton tier requirement");
         for (FlightSite site : FlightSite.values()) {
             helper.assertValueEqual(FlightSite.canFly(RocketProfile.TIER_5, FlightSite.STATION, site),
-                    site != FlightSite.PROXIMA_B, "T5 accessibility for " + site);
-            helper.assertTrue(FlightSite.canFly(RocketProfile.TIER_6, FlightSite.STATION, site),
+                    site != FlightSite.PROXIMA_B && site != FlightSite.EVENTIDE, "T5 accessibility for " + site);
+            helper.assertValueEqual(FlightSite.canFly(RocketProfile.TIER_6, FlightSite.STATION, site),site != FlightSite.EVENTIDE,
                     "The T6 should reach " + site);
         }
         int tritonRoundTrip = FlightSite.roundTripFuel(FlightSite.STATION, FlightSite.TRITON);
@@ -90,6 +90,23 @@ public final class RocketProfileGameTest {
         helper.assertTrue(FlightSite.transitTicks(FlightSite.STATION, FlightSite.TRITON)
                 > FlightSite.transitTicks(FlightSite.STATION, FlightSite.TITAN), "Outer routes must take longer");
         checkInterstellarFlight(helper);
+        for (var profile : RocketProfile.values()) helper.assertValueEqual(FlightSite.canFly(profile,FlightSite.EARTH,FlightSite.EVENTIDE), profile == RocketProfile.TIER_6,"Eventide exclusive T6");
+        helper.assertTrue(FlightSite.canFly(RocketProfile.TIER_6,FlightSite.EVENTIDE,FlightSite.EARTH),"Eventide emergency return");
+        helper.assertValueEqual(FlightSite.departureFuel(FlightSite.EARTH,FlightSite.EVENTIDE,false),80,"Reserve both Eventide legs");
+        helper.assertValueEqual(FlightSite.departureFuel(FlightSite.EVENTIDE,FlightSite.EARTH,true),40,"No unnecessary return reserve");
+        helper.assertTrue(FlightSite.usesCryogenicFuel(FlightSite.EARTH,FlightSite.EVENTIDE),"Eventide cryogenic outbound");
+        helper.assertFalse(FlightSite.canFly(RocketProfile.TIER_6,FlightSite.EVENTIDE,FlightSite.PROXIMA_B),"EH1 only Earth return");
+        // Geometry contract: bounded, dry 7x7 center; irregular coast and shelf for two seeds.
+        for(long seed : new long[]{42L,507921L}){
+            int shallow=0, land=0, sea=0;
+            for(int x=-48;x<=48;x++)for(int z=-48;z<=48;z++){
+                int y=dev.astralindustries.eventide.EventideOutcrop.surface(seed,x,z,40);
+                if(Math.abs(x)<=3&&Math.abs(z)<=3)helper.assertValueEqual(y,99,"Dry central outcrop");
+                if(Math.abs(x)>40||Math.abs(z)>40)helper.assertTrue(y<96,"No dispersed islands");
+                if(y>=96)land++;else {sea++;int depth=95-y;if(depth>=2&&depth<=8)shallow++;}
+            }
+            helper.assertTrue(land>49&&sea>land*8&&shallow>0,"Small natural outcrop with shallow access");
+        }
         helper.succeed();
     }
 

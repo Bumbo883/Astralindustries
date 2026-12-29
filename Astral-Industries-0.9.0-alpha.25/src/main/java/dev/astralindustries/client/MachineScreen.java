@@ -19,12 +19,15 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu>{
  private static final int W=248,H=244;
  private static final int DARK=0xff0c1219,INK=0xff151e27,RECESS=0xff101820,PANEL=0xff202d37,LINE=0xff445661,STEEL=0xff71858d,CERAMIC=0xffded6c4,BEIGE=0xff9f998b,TEXT=0xffeaf2f5,MUTED=0xffa6bbc5,CYAN=0xff54d6e8,AMBER=0xfff3ba58,VIOLET=0xffb77cf6,RED=0xffdc795c,COPPER=0xffba8050,GREEN=0xff67d2aa,BLACK=0xff070c13;
  private final int accent;
- private final boolean dyson;
+ private final boolean dyson;private net.minecraft.client.gui.components.Button industrial,priority;
  public MachineScreen(MachineMenu menu,Inventory inv,Component title){super(menu,inv,title,W,H);inventoryLabelX=MachineMenu.PLAYER_INVENTORY_X-1;inventoryLabelY=149;
   dyson=menu.kind()==Kind.ORBITAL_RECEIVER&&title.equals(Machines.DYSON_RECEIVER.get().getName());
   accent=switch(menu.kind()){case DARK_ENERGY_RECEIVER,DARK_ENERGY_BATTERY->VIOLET;case GENERATOR,PRESS,ALLOY_SMELTER,AEROSPACE_FORGE,OIL_PUMP,OIL_REFINERY->AMBER;default->dyson?AMBER:CYAN;};
  }
  @SubscribeEvent public static void register(RegisterMenuScreensEvent e){e.register(Machines.MENU.get(),MachineScreen::new);}
+ @Override protected void init(){super.init();industrial=addRenderableWidget(net.minecraft.client.gui.components.Button.builder(label("aris_pause"),b->{if(minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,MachineMenu.INDUSTRIAL_TOGGLE);}).bounds(leftPos+159,topPos+3,86,15).build());priority=addRenderableWidget(net.minecraft.client.gui.components.Button.builder(label("aris_priority_normal"),b->{if(minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,MachineMenu.ENERGY_TOGGLE);}).bounds(leftPos+204,topPos+3,41,15).build());updateIndustrial();}
+ @Override protected void containerTick(){super.containerTick();updateIndustrial();}
+ private void updateIndustrial(){if(industrial==null)return;int state=menu.industrialControl();industrial.visible=state>0;industrial.active=state>0&&state!=4;int e=menu.energyControl();priority.visible=e>0;priority.active=e>0&&e!=3;priority.setMessage(label(e==2||e==4?"aris_priority_high":"aris_priority_normal"));priority.setTooltip(net.minecraft.client.gui.components.Tooltip.create(label(e==4?"aris_priority_manual":e==3?"aris_industry_unavailable":"aris_priority_tip")));industrial.setWidth(e>0?43:86);industrial.setMessage(label(e>0?(state==3?"aris_manual_short":state==2?"aris_resume_short":"aris_pause_short"):state==3?"aris_resume_manual":state==2?"aris_resume":"aris_pause"));industrial.setTooltip(net.minecraft.client.gui.components.Tooltip.create(label(state==4?"aris_industry_unavailable":state==3?"aris_manual_resume":"aris_industry_cost")));}
  private void box(GuiGraphicsExtractor g,int x,int y,int w,int h,int color){if(w>0&&h>0)g.fill(x,y,x+w,y+h,color);}
  private void frame(GuiGraphicsExtractor g,int x,int y,int w,int h,int rim,int color){box(g,x,y,w,h,rim);box(g,x+1,y+1,w-2,h-2,color);}
  private void bevel(GuiGraphicsExtractor g,int x,int y,int w,int h,int c){box(g,x,y,w,h,c);box(g,x,y,w,1,CERAMIC);box(g,x,y+h-1,w,1,BLACK);box(g,x,y,1,h,STEEL);box(g,x+w-1,y,1,h,BLACK);}
@@ -36,7 +39,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu>{
  private void arrow(GuiGraphicsExtractor g,int x,int y,int x2,int c){pipe(g,x,y,x2,y,c,false);line(g,x,y,x2-3,y,c,1);line(g,x2-4,y-4,x2,y,c,2);line(g,x2-4,y+4,x2,y,c,2);}
  private int pct(){return Mth.clamp(menu.progressPercent(),0,100);}
  private boolean moving(){return menu.displayState()==1;}
- private int stateColor(){return switch(menu.displayState()){case 1->accent;case 2,4->AMBER;case 3->GREEN;default->MUTED;};}
+ private int stateColor(){return switch(menu.displayState()){case 1->accent;case 2,4,5->AMBER;case 3->GREEN;default->MUTED;};}
  private int chamberColor(){return moving()?accent:menu.displayState()==2?0xff704b2f:menu.displayState()==3?GREEN:LINE;}
  private int fluidColor(int type){return switch(type){case 1->0xffa77a41;case 2->0xffdfac55;case 3->0xffffd34d;case 4->CYAN;case 5->0xff8dc9f4;case 6->0xffc4acd8;default->LINE;};}
  private void tank(GuiGraphicsExtractor g,int x,int y,int w,int h,int volume,int cap,int color){
@@ -149,7 +152,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu>{
   }
  }
  @Override protected void extractLabels(GuiGraphicsExtractor g,int mouseX,int mouseY){
-  centered(g,title,W/2,6,225,INK);
+  if(menu.industrialControl()>0||menu.energyControl()>0)centered(g,title,80,6,150,INK);else centered(g,title,W/2,6,225,INK);
   box(g,inventoryLabelX-2,151,font.width(playerInventoryTitle)+4,8,PANEL);g.text(font,playerInventoryTitle,inventoryLabelX,inventoryLabelY+2,MUTED,false);
   int capacity=Math.max(1,menu.capacity()),energy=menu.energy();
   centered(g,label("energy",energy,capacity),W/2,134,220,TEXT);
@@ -167,7 +170,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu>{
   for(int i=0;i<n;i++){Slot s=menu.getSlot(i);String k=menu.kind()==Kind.ANTIMATTER_SYNTHESIZER?(i==0?"synthesis_crystal":"synthesis_capsule"):i==0?"input":"additive";centered(g,label(k),s.x+8,s.y+19,55,MUTED);}
   Slot out=menu.getSlot(n);centered(g,label("output"),out.x+8,out.y+19,57,MUTED);
   String status=switch(menu.displayState()){case 1->"ui_running";case 2->menu.energy()==0?"ui_no_power":"ui_paused";case 3->"ui_ready";case 4->"ui_link_required";default->"ui_idle";};
-  if(menu.kind()==Kind.OIL_REFINERY){
+  if(menu.displayState()==5)status="aris_industry_paused";if(menu.kind()==Kind.OIL_REFINERY){
    centered(g,label(status),124,25,180,stateColor());centered(g,label("ui_in_short",menu.fluidInput(),menu.fluidCapacity()),76,109,100,fluidColor(menu.fluidInputType()));
    centered(g,label("ui_out_short",menu.fluidOutput(),menu.fluidCapacity()),172,109,100,fluidColor(menu.fluidOutputType()));
   }else if(menu.kind()==Kind.OIL_PUMP){

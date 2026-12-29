@@ -1,0 +1,9 @@
+{
+  "structure": "minecraft:empty",
+  "function": "astral_industries:aris_mk2_upgrade",
+  "environment": "minecraft:default",
+  "type": "minecraft:function",
+  "required": true,
+  "max_ticks": 650,
+  "padding": 20
+}

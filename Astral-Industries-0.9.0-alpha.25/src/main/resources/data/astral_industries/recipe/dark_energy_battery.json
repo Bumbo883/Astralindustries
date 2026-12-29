@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "astral_industries:battery_upgrade",
   "category": "redstone",
   "pattern": [
     "LCL",

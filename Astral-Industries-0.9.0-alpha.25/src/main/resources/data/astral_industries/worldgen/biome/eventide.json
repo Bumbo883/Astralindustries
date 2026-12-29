@@ -1,0 +1,35 @@
+{
+  "carvers": [],
+  "downfall": 0,
+  "effects": {
+    "water_color": 3109248
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "astral_industries:eventide_outcrop", "astral_industries:eventide_facility"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.32
+}

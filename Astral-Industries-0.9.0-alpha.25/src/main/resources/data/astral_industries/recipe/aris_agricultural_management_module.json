@@ -1,0 +1,18 @@
+{
+  "key": {
+    "W": "minecraft:wheat_seeds",
+    "H": "minecraft:iron_hoe",
+    "C": "astral_industries:advanced_circuit",
+    "S": "astral_industries:structural_alloy_plate"
+  },
+  "result": {
+    "id": "astral_industries:aris_agricultural_management_module"
+  },
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "WHW",
+    "C C"
+  ]
+}

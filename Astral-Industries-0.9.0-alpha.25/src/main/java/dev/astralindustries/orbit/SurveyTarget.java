@@ -16,7 +16,7 @@ public enum SurveyTarget implements StringRepresentable {
     MARS(FlightSite.MARS, 1, 3),
     EUROPA(FlightSite.EUROPA, 2, 6),
     TITAN(FlightSite.TITAN, 2, 9),
-    TRITON(FlightSite.TRITON, 3, 12), PROXIMA_B(FlightSite.PROXIMA_B, 3, 18);
+    TRITON(FlightSite.TRITON, 3, 12), PROXIMA_B(FlightSite.PROXIMA_B, 3, 18), EVENTIDE(FlightSite.EVENTIDE,3,24);
 
     public static final Codec<SurveyTarget> CODEC = StringRepresentable.fromEnum(SurveyTarget::values);
     public static final int REGION = 96;
@@ -34,7 +34,7 @@ public enum SurveyTarget implements StringRepresentable {
     public Component label() { return site.label(); }
     public int tier() { return tier; }
     public int fuelSurcharge() { return surcharge; }
-    public boolean hasSurfaceRelay() { return this != PROXIMA_B; }
+    public boolean hasSurfaceRelay() { return this != PROXIMA_B && this != EVENTIDE; }
     @Override public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }
 
     public static SurveyTarget at(FlightSite site) {
@@ -78,6 +78,7 @@ public enum SurveyTarget implements StringRepresentable {
             case EUROPA -> tier == 1 ? Items.PACKED_ICE : tier == 2 ? Items.BLUE_ICE : AstralContent.EUROPA_SALTS.get();
             case TITAN -> tier == 1 ? Items.RAW_IRON : tier == 2 ? Items.RAW_COPPER : AstralContent.TITAN_COMPOUND.get();
             case TRITON -> tier == 1 ? Items.PACKED_ICE : tier == 2 ? Items.QUARTZ : AstralContent.TRITON_CRYSTAL.get();
+            case EVENTIDE -> tier==1?dev.astralindustries.eventide.EventideContent.ABYSSAL_MINERAL.get():dev.astralindustries.eventide.EventideContent.GRAVITATIONAL_CRYSTAL.get();
             case PROXIMA_B -> tier == 1 ? Items.AMETHYST_BLOCK : tier == 2 ? dev.astralindustries.proxima.ProximaResources.RAW_XENOALLOY.get() : AstralContent.PROXIMA_CRYSTAL.get();
         };
     }
@@ -90,6 +91,7 @@ public enum SurveyTarget implements StringRepresentable {
             case TITAN -> Items.RAW_IRON;
             case TRITON -> Items.PACKED_ICE;
             case PROXIMA_B -> dev.astralindustries.proxima.ProximaResources.RESONANT_SHARD.get();
+            case EVENTIDE -> dev.astralindustries.eventide.EventideContent.ABYSSAL_MINERAL.get();
         };
     }
 }

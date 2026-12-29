@@ -1,5 +1,5 @@
 {
-  "textures": {
+  "textures": { "particle": "#iron",
     "iron": "minecraft:block/iron_block"
   },
   "elements": [

@@ -23,7 +23,7 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
     public static final int SATELLITE_DURATION = 200, ROVER_DURATION = 400, DRONE_DURATION = 600;
 
     public enum Route { EARTH_ORBIT, MOON_ORBIT, MOON_SURFACE, STATION, SOLAR_ORBIT, PLANETARY_STATION, DYSON, BLACK_HOLE }
-    public enum Status { NO_ROCKET, EMPTY, OBSTRUCTED, FUEL, BUSY, TARGET_TIER, COVERAGE_REQUIRED, ROVER_REQUIRED, LIMIT, READY, COUNTDOWN, ASCENT, RETURNING, VISIT_REQUIRED, STATION_RESERVED, COLLECTORS_REQUIRED, INTERSTELLAR_REQUIRED, BLACK_HOLE_PAYLOAD_REQUIRED, MODULE_TIER, DEPOSIT_DEPLETED, DEEP_SPACE_REQUIRED, INNER_SYSTEM_REQUIRED, NO_PLANETARY_ORBIT }
+    public enum Status { NO_ROCKET, EMPTY, OBSTRUCTED, FUEL, BUSY, TARGET_TIER, COVERAGE_REQUIRED, ROVER_REQUIRED, LIMIT, READY, COUNTDOWN, ASCENT, RETURNING, VISIT_REQUIRED, STATION_RESERVED, COLLECTORS_REQUIRED, INTERSTELLAR_REQUIRED, BLACK_HOLE_PAYLOAD_REQUIRED, MODULE_TIER, DEPOSIT_DEPLETED, DEEP_SPACE_REQUIRED, INNER_SYSTEM_REQUIRED, NO_PLANETARY_ORBIT, EVENTIDE_EXPEDITION_REQUIRED }
 
     public static CargoMission of(ItemStack cargo) { return of(cargo, SurveyTarget.MOON); }
 
@@ -77,7 +77,8 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
         return stack.is(third.asItem()) ? 3 : 0;
     }
 
-    public Status readiness(ServerLevel level, Player owner, ItemStack rocket) {
+    public Status readiness(ServerLevel level, Player owner, ItemStack rocket) {return readiness(level,owner,rocket,fuel);}
+    public Status readiness(ServerLevel level, Player owner, ItemStack rocket,int effectiveFuel) {
         var profile = RocketItem.profile(rocket);
         if (!level.dimension().equals(Level.OVERWORLD) || profile == null || !profile.carriesCargo()) return Status.NO_ROCKET;
         if (usesCryogenicFuel() && profile != RocketProfile.INTERSTELLAR_CARGO) return Status.INTERSTELLAR_REQUIRED;
@@ -90,7 +91,8 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
         if (route == Route.PLANETARY_STATION && target.site().orbit() == null) return Status.NO_PLANETARY_ORBIT;
         // A remote endgame expedition cannot bypass the player's first crewed landing.
         if (target == SurveyTarget.PROXIMA_B && !PlanetaryStations.hasVisited(owner, target)) return Status.VISIT_REQUIRED;
-        if ((usesCryogenicFuel() ? RocketItem.cryogenicFuel(rocket) : RocketItem.fuelLevel(rocket)) < fuel) return Status.FUEL;
+        if(target==SurveyTarget.EVENTIDE&&!dev.astralindustries.eventide.EventideExpeditionData.get(level).complete(owner.getUUID()))return Status.EVENTIDE_EXPEDITION_REQUIRED;
+        if ((usesCryogenicFuel() ? RocketItem.cryogenicFuel(rocket) : RocketItem.fuelLevel(rocket)) < effectiveFuel) return Status.FUEL;
         if (route == Route.PLANETARY_STATION) {
             if (!PlanetaryStations.hasVisited(owner, target)) return Status.VISIT_REQUIRED;
             return PlanetaryStations.get(level).reserved(target, owner.getUUID()) ? Status.STATION_RESERVED : Status.READY;
@@ -120,6 +122,7 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
         }
         if (planetary == MissionType.DRONE && planet.surfaceRovers() == 0) return Status.ROVER_REQUIRED;
         if (planetary == MissionType.DRONE && planet.miningYield(target, tier).empty()) return Status.DEPOSIT_DEPLETED;
+        if(target==SurveyTarget.EVENTIDE&&planetary==MissionType.SATELLITE&&tier==3&&(planet.mappedSectors()<PlanetState.TOTAL_SECTORS||planet.canReprospectEventide()))return Status.READY;
         if ((planetary == MissionType.SATELLITE && (planet.activeSatellites() == PlanetState.MAX_ASSETS || planet.mappedSectors() == PlanetState.TOTAL_SECTORS) && tier <= planet.sensorTier())
                 || (planetary == MissionType.ROVER && planet.surfaceRovers() == PlanetState.MAX_ASSETS)) return Status.LIMIT;
         return Status.READY;
@@ -150,8 +153,15 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
 
     /** Batch-aware dispatch: one flight delivering `batch` identical parts (fuel × batch). */
     public static boolean dispatch(ServerLevel level, Player owner, ItemStack rocket, ItemStack cargo, SurveyTarget target, int sector, int batch) {
-        CargoMission mission = ofBatch(cargo, target, sector, sector, batch);
-        if (mission == null || mission.readiness(level, owner, rocket) != Status.READY) return false;
+        return dispatchQuoted(level,owner,rocket,cargo,target,sector,batch,-1,null,1);
+    }
+    public static boolean dispatchQuoted(ServerLevel level,Player owner,ItemStack rocket,ItemStack cargo,SurveyTarget target,int sector,int batch,int quote,net.minecraft.core.BlockPos pad,int quoteTier){
+        CargoMission mission=ofBatch(cargo,target,sector,sector,batch);
+        if(mission==null)return false;
+        int cost=quote<0?mission.fuel:quote;boolean optimized=cost<mission.fuel;
+        if(cost!=mission.fuel&&cost!=dev.astralindustries.aris.ArisModuleTasks.optimizedCost(mission.fuel,quoteTier))return false;
+        if(optimized&&(pad==null||quoteTier<1||quoteTier>5||dev.astralindustries.aris.ArisModuleTasks.flightTier(level,owner)<quoteTier||dev.astralindustries.aris.ArisModuleTasks.state(level,owner,pad,true,dev.astralindustries.aris.ArisModuleTasks.FLIGHT_COST)!=dev.astralindustries.aris.ArisModuleTasks.State.READY))return false;
+        if(mission.readiness(level,owner,rocket,cost)!=Status.READY)return false;
         var logistics = OrbitalLogistics.get(level);
         long now = OrbitalLogistics.clock(level);
         boolean started;
@@ -170,8 +180,9 @@ public record CargoMission(Route route, Payload orbital, MissionType planetary, 
                     now + mission.duration - advance, mission.tier, cargo);
         }
         if (!started) return false;
-        if (mission.usesCryogenicFuel()) RocketItem.setCryogenicFuel(rocket, RocketItem.cryogenicFuel(rocket) - mission.fuel);
-        else RocketItem.setFuelLevel(rocket, RocketItem.fuelLevel(rocket) - mission.fuel);
+        if(optimized&&!dev.astralindustries.aris.ArisModuleTasks.spend(level,owner,pad,true,dev.astralindustries.aris.ArisModuleTasks.FLIGHT_COST))throw new IllegalStateException("Validated A.R.I.S. flight energy changed within dispatch");
+        if (mission.usesCryogenicFuel()) RocketItem.setCryogenicFuel(rocket, RocketItem.cryogenicFuel(rocket) - cost);
+        else RocketItem.setFuelLevel(rocket, RocketItem.fuelLevel(rocket) - cost);
         cargo.shrink(1);
         return true;
     }

@@ -73,12 +73,14 @@ public final class RocketLaunchGameTest {
         });
         helper.runAfterDelay(8 + BoardableRocketEntity.COUNTDOWN_TICKS + 35, () -> {
             helper.assertTrue(player.getVehicle() == rocket, "The player should stay in the cabin during ascent");
+            helper.assertTrue(dev.astralindustries.eventide.EventideWave.flightProtected(player),"Committed routed ascent must be protected");
             helper.assertTrue(rocket.getY() > absoluteOrigin.getY() + 2, "A routed rocket must climb before traveling");
             helper.assertValueEqual(RocketItem.fuelLevel(rocket.getItem()), 16, "Fuel is committed on arrival");
         });
         helper.runAfterDelay(20 + BoardableRocketEntity.COUNTDOWN_TICKS + BoardableRocketEntity.ASCENT_TICKS, () -> {
             helper.assertTrue(player.getVehicle() instanceof BoardableRocketEntity, "The arrival must keep the pilot aboard");
             var arriving = (BoardableRocketEntity) player.getVehicle();
+            helper.assertTrue(dev.astralindustries.eventide.EventideWave.flightProtected(player),"Committed routed descent must be protected");
             helper.assertTrue(arriving != rocket && rocket.isRemoved(), "Only the destination vehicle should remain");
             helper.assertTrue(arriving.descentPercent() > 0 && arriving.getY() > absoluteDestination.getY() + 20,
                     "The staged arrival must begin above the landing deck");
@@ -117,6 +119,7 @@ public final class RocketLaunchGameTest {
         helper.assertValueEqual(deployed.size(), 1, "Deploying T1 should create one rocket on the test deck");
         var rocket = deployed.getFirst();
         helper.assertFalse(player.isPassenger(), "Deploying the T1 should not board the player");
+        helper.assertFalse(dev.astralindustries.eventide.EventideWave.flightProtected(player),"Stationary launch vehicle must not serve as shelter");
         helper.assertValueEqual(RocketItem.fuelLevel(rocket.getItem()), RocketLaunchPadBlock.FUEL_COST + 1,
                 "Deploying should not consume flight fuel");
         helper.runAfterDelay(5, () -> {
@@ -127,9 +130,11 @@ public final class RocketLaunchGameTest {
             helper.assertFalse(menu.clickMenuButton(player, FlightMapMenu.PRACTICE), "The removed test flight must not be exposed in the console");
             helper.assertTrue(rocket.beginFlight(player, ""), "Internal flight-engine test still boards its owner");
             helper.assertTrue(player.getVehicle() == rocket, "The player must ride the rocket entity");
+            helper.assertTrue(dev.astralindustries.eventide.EventideWave.flightProtected(player),"Committed countdown must preserve flight protection");
         });
         helper.runAfterDelay(9 + BoardableRocketEntity.COUNTDOWN_TICKS, () -> {
             helper.assertTrue(player.getVehicle() == rocket, "The pilot should remain aboard during ascent");
+            helper.assertFalse(dev.astralindustries.eventide.EventideWave.flightProtected(player),"Removed internal practice path is not a committed route");
             helper.assertTrue(rocket.getY() > absolute.getY() + 0.75, "The crewed rocket should ascend");
             helper.assertValueEqual(RocketItem.fuelLevel(rocket.getItem()), 1, "Ignition should debit four fuel units");
             player.connection.disconnect(net.minecraft.network.chat.Component.literal("GameTest complete"));

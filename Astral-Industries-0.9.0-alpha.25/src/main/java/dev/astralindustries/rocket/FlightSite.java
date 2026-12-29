@@ -16,7 +16,7 @@ public enum FlightSite {
     TITAN(id("titan"), 4, 20),
     TRITON(id("triton"), 5, 28),
     MOON_ORBIT(MOON), MARS_ORBIT(MARS), EUROPA_ORBIT(EUROPA), TITAN_ORBIT(TITAN), TRITON_ORBIT(TRITON),
-    PROXIMA_B(id("proxima_b"), 6, 40);
+    PROXIMA_B(id("proxima_b"), 6, 40), EVENTIDE(id("eventide"), 6, 40); // EH-1 provisional fuel, not final balance
 
     private final Identifier dimension;
     private final int minimumTier;
@@ -79,13 +79,13 @@ public enum FlightSite {
 
     public static int transitTicks(FlightSite origin, FlightSite destination) {
         if (origin == destination) return 0;
-        if (origin == PROXIMA_B || destination == PROXIMA_B) return 32 * 20;
+        if (origin == PROXIMA_B || destination == PROXIMA_B || origin == EVENTIDE || destination == EVENTIDE) return 32 * 20;
         return (2 + fuelCost(origin, destination) / 2) * 20;
     }
 
     static boolean canFly(RocketProfile profile, FlightSite origin, FlightSite destination) {
         return profile != null && origin != null && destination != null
-                && profile.tier() >= Math.max(origin.minimumTier, destination.minimumTier);
+                && (origin != EVENTIDE && destination != EVENTIDE || profile == RocketProfile.TIER_6 && (origin == EARTH || destination == EARTH)) && profile.tier() >= Math.max(origin.minimumTier, destination.minimumTier);
     }
 
     public static int fuelCost(FlightSite origin, FlightSite destination) {
@@ -99,11 +99,11 @@ public enum FlightSite {
     }
 
     private boolean cryogenic() {
-        return this == TITAN || this == TRITON || this == PROXIMA_B || surface == TITAN || surface == TRITON;
+        return this == TITAN || this == TRITON || this == PROXIMA_B || this == EVENTIDE || surface == TITAN || surface == TRITON;
     }
 
     static int departureFuel(FlightSite origin, FlightSite destination, boolean landingModule) {
-        if (origin != destination && (destination == PROXIMA_B || landingModule && origin != PROXIMA_B)) {
+        if (origin != destination && (destination == PROXIMA_B || destination == EVENTIDE || landingModule && origin != PROXIMA_B && origin != EVENTIDE)) {
             return roundTripFuel(origin, destination);
         }
         return fuelCost(origin, destination);

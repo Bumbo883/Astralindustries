@@ -57,7 +57,7 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
             for(FlightSite site:FlightSite.values()){
                 if(site.surface()!=null)continue;
                 int i=site.ordinal();
-                Button b=button(8+col++*49,28,47,18,site==FlightSite.STATION?label("scientific_orbit"):site==FlightSite.PROXIMA_B?label("scientific_proxima"):site.label(),()->action(PlanetaryControllerMenu.SELECT_SITE+i),CYAN);
+                Button b=button(8+col++*43,28,42,18,site==FlightSite.STATION?label("scientific_orbit"):site==FlightSite.PROXIMA_B?label("scientific_proxima"):site.label(),()->action(PlanetaryControllerMenu.SELECT_SITE+i),CYAN);
                 b.setTooltip(Tooltip.create(site.label()));sites.put(site,b);
             }
             missions=button(8,49,87,17,label("planetary_missions_tab"),()->{view=View.MISSIONS;updateButtons();},CYAN);
@@ -81,7 +81,7 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
         boolean m=view==View.MISSIONS;
         sites.forEach((site,b)->{b.visible=m||site==FlightSite.MOON||site==FlightSite.MARS;b.active=site!=menu.site();});
         missions.active=!m;expeditions.active=m;
-        nextRelay.visible=m&&menu.surfaceRovers()>0&&menu.site()!=FlightSite.PROXIMA_B;
+        nextRelay.visible=m&&menu.surfaceRovers()>0&&menu.site()!=FlightSite.PROXIMA_B&&menu.site()!=FlightSite.EVENTIDE;
         nextRelay.active=nextRelay.visible&&menu.missionStatus()!=MissionStatus.ROVER_READY;
         claim.visible=m;
         var st=menu.missionStatus();
@@ -119,7 +119,7 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
             int n=menu.mappedSectors();
             for(int i=0;i<12;i++){int x=12+i*18;rect(g,x,88,x+15,92,i<n?CYAN:0xff30485d);}
             for(int i=0;i<3;i++){
-                if(i<menu.discoveryTier())g.fakeItem(target.resource(i+1).getDefaultInstance(),leftPos+246,topPos+149+i*18);
+                if(target==SurveyTarget.EVENTIDE&&i==1)continue;if(i<menu.discoveryTier())g.fakeItem(target.resource(i+1).getDefaultInstance(),leftPos+246,topPos+149+i*18);
                 rect(g,244,167+i*18,393,168+i*18,0xff294354);
             }
         }
@@ -180,7 +180,7 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
             fit(g,label("planetary_drone_runs",menu.droneRuns()),246,111,145,TEXT);
             fit(g,label("scientific_reserves"),246,139,144,CYAN);
             for(int i=0;i<3;i++){
-                int y=154+i*18;
+                int y=154+i*18;if(target==SurveyTarget.EVENTIDE&&i==1){fit(g,label("eventide_campaign",menu.eventideCampaign()+1),246,y,145,CYAN);continue;}
                 Component name=i<menu.discoveryTier()?target.resource(i+1).getDefaultInstance().getHoverName():label("scientific_locked");
                 fit(g,name,265,y,86,i<menu.discoveryTier()?TEXT:MUTED);
                 fit(g,Component.literal(Integer.toString(menu.mineralReserve(i+1))),354,y,36,i<menu.discoveryTier()?AMBER:MUTED);
@@ -190,7 +190,7 @@ public final class PlanetaryControllerScreen extends AbstractContainerScreen<Pla
             Component detail=menu.remainingSeconds()>0?label("planetary_timer",menu.remainingSeconds()):
                 menu.surfaceRovers()>0?(target.hasSurfaceRelay()?label("planetary_rover_waypoint",menu.roverX(),menu.roverZ()):label("planetary_remote_only")):
                 label("planetary_coverage",PlanetState.coverageRemaining(menu.mappedSectors(),PlanetState.ROVER_COVERAGE),PlanetState.coverageRemaining(menu.mappedSectors(),PlanetState.DRONE_COVERAGE));
-            fit(g,detail,12,225,162,MUTED);
+            if(target==SurveyTarget.EVENTIDE)detail=!menu.eventideUnlocked()?label("eventide_locked"):menu.eventideResurvey()?label("eventide_resurvey",menu.eventideCost()):detail;fit(g,detail,12,225,162,MUTED);
         }else{
             fit(g,label(menu.site()==FlightSite.EARTH?"planetary_earth_summary":"planetary_station_summary"),246,74,145,CYAN);
             fit(g,label("scientific_satellites",menu.communicationSatellites()+menu.surveySatellites(),0),246,91,145,TEXT);

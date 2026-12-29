@@ -113,6 +113,56 @@ public final class MachineEntity extends BlockEntity {
     private static final Identifier FLUID_CRYOGENIC_FUEL = id("fluid_cryogenic_fuel");
     private static final int CRYOGENIC_FUEL_UNITS_PER_BATCH = 16;
 
+    private java.util.UUID managementOwner;
+    private boolean industrialPaused;
+    private boolean highPriority;
+    public static final int ENERGY_COMMAND_FE=50;
+    public boolean energyPrioritySupported(){return industrialSupported()||kind==Kind.BATTERY||kind==Kind.DARK_ENERGY_BATTERY||kind==Kind.OIL_PUMP||kind==Kind.OIL_REFINERY;}
+    public boolean highPriority(){return highPriority;}
+    public int energyControl(Player p){
+        if(!energyPrioritySupported()||!managementOwnedBy(p)||!(getLevel() instanceof ServerLevel l)||p.level()!=l||!l.mayInteract(p,getBlockPos()))return 0;
+        var u=dev.astralindustries.aris.ArisRegistry.get(l).record(p.getUUID());
+        if(u==null||u.tier()<5||!u.energyModule().is(dev.astralindustries.aris.ArisContent.ENERGY_MODULE.get()))return highPriority?4:0;
+        var state=dev.astralindustries.aris.ArisModuleTasks.managementState(l,p,getBlockPos(),5,dev.astralindustries.aris.ArisContent.ENERGY_MODULE.get(),ENERGY_COMMAND_FE);
+        return state==dev.astralindustries.aris.ArisModuleTasks.State.READY?(highPriority?2:1):(highPriority?4:3);
+    }
+    public boolean energyToggle(Player p){
+        if(!(getLevel() instanceof ServerLevel l)||!inventory.stillValid(p))return false;
+        int state=energyControl(p);if(state==0||state==3)return false;
+        if(state!=4&&!dev.astralindustries.aris.ArisModuleTasks.spendManagement(l,p,getBlockPos(),5,dev.astralindustries.aris.ArisContent.ENERGY_MODULE.get(),ENERGY_COMMAND_FE))return false;
+        highPriority=!highPriority;setChanged();return true;
+    }
+    private int[] priorityWeights(ServerLevel world,java.util.List<EnergyRoutes.Target> routes){
+        int[] weights=new int[routes.size()];java.util.Arrays.fill(weights,1);
+        if(managementOwner==null)return weights;
+        var p=world.getPlayerByUUID(managementOwner);
+        if(p==null||dev.astralindustries.aris.ArisModuleTasks.managementState(world,p,getBlockPos(),5,dev.astralindustries.aris.ArisContent.ENERGY_MODULE.get(),0)!=dev.astralindustries.aris.ArisModuleTasks.State.READY)return weights;
+        // Mixed/unknown/third-party networks and any life-support recipient retain the original equal-share algorithm.
+        for(var route:routes){if(!(world.getBlockEntity(route.pos()) instanceof MachineEntity other)||!managementOwner.equals(other.managementOwner)||other.kind==Kind.OXYGENATOR||other.kind==Kind.PRESSURE_CONTROLLER)return weights;}
+        for(int i=0;i<routes.size();i++){var route=routes.get(i);var other=(MachineEntity)world.getBlockEntity(route.pos());if(other.highPriority&&other.energyPrioritySupported()&&dev.astralindustries.aris.ArisModuleTasks.managementState(world,p,route.pos(),5,dev.astralindustries.aris.ArisContent.ENERGY_MODULE.get(),0)==dev.astralindustries.aris.ArisModuleTasks.State.READY)weights[i]=2;}
+        return weights;
+    }
+    public static final int INDUSTRIAL_COMMAND_FE=25;
+    public void recordPlacementOwner(ServerPlayer p){if(getLevel() instanceof ServerLevel l&&p.level()==l&&managementOwner==null){managementOwner=p.getUUID();setChanged();}}
+    public java.util.UUID managementOwner(){return managementOwner;}
+    public boolean managementOwnedBy(Player p){return managementOwner!=null&&p!=null&&managementOwner.equals(p.getUUID());}
+    public boolean industrialSupported(){return kind==Kind.PRESS||kind==Kind.ALLOY_SMELTER||kind==Kind.AEROSPACE_FORGE;}
+    public boolean industrialPaused(){return industrialPaused;} public int resourceInputSlots(){return industrialSupported()?kind.inputSlots:0;}public int resourceOutputSlot(){return industrialSupported()?kind.inputSlots:-1;}public boolean resourceAccepts(int slot,ItemStack stack){return industrialSupported()&&slot>=0&&slot<kind.inputSlots&&acceptsInput(slot,stack);}
+    public int industrialControl(Player p){
+        if(!industrialSupported()||!managementOwnedBy(p)||!(getLevel() instanceof ServerLevel l)||p.level()!=l||!l.mayInteract(p,getBlockPos()))return 0;
+        var state=dev.astralindustries.aris.ArisModuleTasks.managementState(l,p,getBlockPos(),4,dev.astralindustries.aris.ArisContent.INDUSTRIAL_MODULE.get(),INDUSTRIAL_COMMAND_FE);
+        if(state==dev.astralindustries.aris.ArisModuleTasks.State.READY)return industrialPaused?2:1;
+        // An owner can always undo a manual production pause; no robot loss can permanently lock a machine.
+        if(industrialPaused)return 3;
+        var u=dev.astralindustries.aris.ArisRegistry.get(l).record(p.getUUID());
+        return u!=null&&u.tier()>=4&&u.industrialModule().is(dev.astralindustries.aris.ArisContent.INDUSTRIAL_MODULE.get())?4:0;
+    }
+    public boolean industrialToggle(Player p){
+        if(!(getLevel() instanceof ServerLevel l)||!inventory.stillValid(p))return false;
+        int state=industrialControl(p);if(state==0||state==4)return false;
+        if(state!=3&&!dev.astralindustries.aris.ArisModuleTasks.spendManagement(l,p,getBlockPos(),4,dev.astralindustries.aris.ArisContent.INDUSTRIAL_MODULE.get(),INDUSTRIAL_COMMAND_FE))return false;
+        industrialPaused=!industrialPaused;setChanged();return true;
+    }
     private final Kind kind;
     private final Inventory inventory;
     private final SimpleEnergyHandler energy;
@@ -256,11 +306,11 @@ public final class MachineEntity extends BlockEntity {
                 setChanged();
             }
         }
-        if (kind == Kind.PRESS) active = tickPress(world, stored);
+        if (kind == Kind.PRESS&&!industrialPaused) active = tickPress(world, stored);
         if (kind == Kind.OIL_PUMP) active = tickOilPump(world, stored);
         if (kind == Kind.OIL_REFINERY) active = tickOilRefinery(world, stored);
-        if (kind == Kind.ALLOY_SMELTER) active = tickAlloy(world, stored);
-        if (kind == Kind.AEROSPACE_FORGE) active = tickForging(world, stored);
+        if (kind == Kind.ALLOY_SMELTER&&!industrialPaused) active = tickAlloy(world, stored);
+        if (kind == Kind.AEROSPACE_FORGE&&!industrialPaused) active = tickForging(world, stored);
         if (kind == Kind.ANTIMATTER_SYNTHESIZER) active = tickSynthesis(world, stored);
         if (kind == Kind.DARK_ENERGY_RECEIVER) active = tickDarkEnergy(world, stored);
         if (kind == Kind.OXYGENATOR) active = tickOxygenator(world, stored);
@@ -336,13 +386,13 @@ public final class MachineEntity extends BlockEntity {
         int count = receivers.size();
         if (count == 0) return false;
         int start = Math.floorMod(transferCursor, count);
-        int share = Math.max(1, budget / count);
+        int[] weights=priorityWeights(world,routes);int totalWeight=java.util.Arrays.stream(weights).sum();int initialBudget=budget;int share = Math.max(1, budget / count);
         boolean movedAny = false;
         int lastServed = -1;
         for (int pass = 0; pass < 2 && budget > 0; pass++) {
             for (int i = 0; i < count && budget > 0; i++) {
                 int index = (start + i) % count;
-                int offer = pass == 0 ? Math.min(share, budget) : budget;
+                int weightedShare=totalWeight==count?share:Math.max(1,(int)((long)initialBudget*weights[index]/totalWeight));int offer = pass == 0 ? Math.min(weightedShare, budget) : budget;
                 try (Transaction tx = Transaction.openRoot()) {
                     int moved = receivers.get(index).insert(offer, tx);
                     if (moved > 0 && energy.extract(moved, tx) == moved) {
@@ -677,7 +727,7 @@ public final class MachineEntity extends BlockEntity {
 
     @Override protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
-        out.putInt("energy", stored());
+        out.storeNullable("aris_management_owner",net.minecraft.core.UUIDUtil.CODEC,managementOwner);if(industrialPaused)out.putBoolean("aris_industrial_paused",true);if(highPriority)out.putBoolean("aris_energy_priority",true);out.putInt("energy", stored());
         out.putInt("burn", burn);
         out.putInt("progress", progress);
         if(titanEvidence!=0)out.putInt("titan_industrial_evidence",titanEvidence);
@@ -692,7 +742,7 @@ public final class MachineEntity extends BlockEntity {
 
     @Override protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
-        energy.set(Math.clamp(in.getIntOr("energy", 0), 0, kind.capacity()));
+        managementOwner=in.read("aris_management_owner",net.minecraft.core.UUIDUtil.CODEC).orElse(null);industrialPaused=managementOwner!=null&&industrialSupported()&&in.getBooleanOr("aris_industrial_paused",false);highPriority=managementOwner!=null&&energyPrioritySupported()&&in.getBooleanOr("aris_energy_priority",false);energy.set(Math.clamp(in.getIntOr("energy", 0), 0, kind.capacity()));
         burn = Math.clamp(in.getIntOr("burn", 0), 0, IndustrialConfig.GENERATOR_FUEL_TICKS.get());
         titanEvidence=in.getIntOr("titan_industrial_evidence",0)&3;
         int savedProgress = in.getIntOr("progress", 0);

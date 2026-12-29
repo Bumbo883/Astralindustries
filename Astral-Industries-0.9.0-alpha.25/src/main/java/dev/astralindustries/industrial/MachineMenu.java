@@ -19,7 +19,7 @@ public final class MachineMenu extends AbstractContainerMenu {
     private final MachineEntity.Kind kind;
     private final Container inventory;
     private final MachineEntity machine;
-    private final DataSlot energyLow = DataSlot.standalone();
+    public static final int INDUSTRIAL_TOGGLE=31,ENERGY_TOGGLE=32;private final DataSlot industrial=DataSlot.standalone(),energyPriority=DataSlot.standalone();private final Player operator;private final DataSlot energyLow = DataSlot.standalone();
     private final DataSlot energyHigh = DataSlot.standalone();
     private final DataSlot work = DataSlot.standalone();
     private final DataSlot capacityLow=DataSlot.standalone(),capacityHigh=DataSlot.standalone(), actualProgress=DataSlot.standalone(), displayState=DataSlot.standalone();
@@ -39,7 +39,7 @@ public final class MachineMenu extends AbstractContainerMenu {
 
     private MachineMenu(int id, Inventory player, MachineEntity.Kind kind, MachineEntity machine) {
         super(Machines.MENU.get(), id);
-        this.kind = kind;
+        this.kind = kind;operator=player.player;
         this.machine = machine;
         inventory = machine == null ? new SimpleContainer(kind.slots) : machine.inventory();
         for (int index = 0; index < kind.inputSlots; index++) {
@@ -66,7 +66,7 @@ public final class MachineMenu extends AbstractContainerMenu {
             });
         }
         addStandardInventorySlots(player, PLAYER_INVENTORY_X, PLAYER_INVENTORY_Y);
-        addDataSlot(energyLow);
+        addDataSlot(industrial);addDataSlot(energyPriority);addDataSlot(energyLow);
         addDataSlot(energyHigh);
         addDataSlot(work); addDataSlot(capacityLow); addDataSlot(capacityHigh); addDataSlot(actualProgress); addDataSlot(displayState); addDataSlot(rateLow); addDataSlot(rateHigh);
         if (kind == MachineEntity.Kind.ANTIMATTER_SYNTHESIZER || kind == MachineEntity.Kind.DARK_ENERGY_RECEIVER) {
@@ -81,7 +81,7 @@ public final class MachineMenu extends AbstractContainerMenu {
     }
 
     private void synchronize() {
-        energyLow.set(machine.stored() & 0xffff);
+        industrial.set(machine.industrialControl(operator));energyPriority.set(machine.energyControl(operator));energyLow.set(machine.stored() & 0xffff);
         energyHigh.set(machine.stored() >>> 16);
         int actualCapacity=machine.energy().getCapacityAsInt();
         capacityLow.set(actualCapacity & 0xffff); capacityHigh.set(actualCapacity >>> 16);
@@ -93,7 +93,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         if(kind==MachineEntity.Kind.ORBITAL_RECEIVER && state.hasProperty(ReceiverBlock.COLLECTING))display=state.getValue(ReceiverBlock.COLLECTING)?1:machine.stored()>=actualCapacity?3:0;
         if(state.hasProperty(AdvancedProcessBlock.PHASE)&&state.getValue(AdvancedProcessBlock.PHASE)==11)display=4;
         if(kind.handlesFluids()&&!active&&machine.workRemaining()==0&&machine.fluidTanks().getAmountAsInt(MachineFluidTanks.OUTPUT)>0)display=3;
-        displayState.set(display);
+        displayState.set(machine.industrialPaused()?5:display);
         int rate=kind==MachineEntity.Kind.ANTIMATTER_SYNTHESIZER?IndustrialConfig.ANTIMATTER_SYNTHESIS_FE_PER_TICK.get():kind==MachineEntity.Kind.DARK_ENERGY_RECEIVER?machine.darkEnergyWorkRate():0;
         rateLow.set(rate&0xffff);rateHigh.set(rate>>>16);
         work.set(kind == MachineEntity.Kind.DARK_ENERGY_RECEIVER
@@ -150,7 +150,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         return false;
     }
 
-    @Override public boolean stillValid(Player player) { return inventory.stillValid(player); }
+    public int industrialControl(){return industrial.get();}public int energyControl(){return energyPriority.get();} @Override public boolean clickMenuButton(Player p,int button){return p==operator&&machine!=null&&stillValid(p)&&(button==INDUSTRIAL_TOGGLE?machine.industrialToggle(p):button==ENERGY_TOGGLE&&machine.energyToggle(p)); } @Override public boolean stillValid(Player player) { return inventory.stillValid(player); }
 
     @Override public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = slots.get(index);

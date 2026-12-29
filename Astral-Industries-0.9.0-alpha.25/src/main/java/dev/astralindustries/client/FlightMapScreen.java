@@ -53,7 +53,7 @@ public final class FlightMapScreen extends AbstractContainerScreen<FlightMapMenu
         updateLaunch();
     }
     private Button addRoute(int route,Component title,int y) {
-        return addRenderableWidget(new ConsoleButton(leftPos+11,topPos+y,108,15,title,b->{
+        return addRenderableWidget(new ConsoleButton(leftPos+11,topPos+y,108,13,title,b->{
             initialized=true; selected=route; planned=false; updateLaunch();
         },CYAN));
     }
@@ -84,7 +84,7 @@ public final class FlightMapScreen extends AbstractContainerScreen<FlightMapMenu
             Button button=destinations.get(site);
             if(button==null)continue;
             button.visible=offered(site); button.active=button.visible;
-            if(button.visible){button.setY(topPos+y);y+=16;}
+            if(button.visible){button.setY(topPos+y);y+=14;}
         }
         if(selected<FlightMapMenu.LINKED && (menu.destination(selected)==null || !offered(menu.destination(selected)))){
             selected=FlightMapMenu.LINKED; planned=false;
@@ -151,7 +151,8 @@ public final class FlightMapScreen extends AbstractContainerScreen<FlightMapMenu
         rect(g,261,141,395,172,0xff453d59);rect(g,262,142,394,171,0xff151427);
         dot(g,278,156,10,0xff382759);dot(g,278,156,7,0xff9468ce);dot(g,278,156,5,0xff080911);
         for(int i=0;i<28;i++){int x=278+(int)(Math.cos(Math.TAU*i/28)*13),y=156+(int)(Math.sin(Math.TAU*i/28)*3);rect(g,x,y,x+2,y+1,0xff9d66d0);}
-        g.text(font,text("unknown_signal"),leftPos+295,topPos+152,0xffc299eb,false);
+        g.text(font,FlightSite.EVENTIDE.label(),leftPos+295,topPos+146,lit(FlightSite.EVENTIDE)?TEXT:MUTED,false);
+        g.text(font,text(lit(FlightSite.EVENTIDE)?"available":"locked"),leftPos+295,topPos+157,lit(FlightSite.EVENTIDE)?CYAN:MUTED,false);
     }
     private int seventy(){return 71;}
     private boolean lit(FlightSite site){
@@ -236,7 +237,7 @@ public final class FlightMapScreen extends AbstractContainerScreen<FlightMapMenu
         int round=menu.roundTripFuel(selected);
         if(verified)check(g,text(menu.usesCryogenic(selected)?"preflight_cryo":"preflight_fuel",fuel,required),137,211,123,menu.hasDepartureFuel(selected));
         else detailAt(g,text("preflight_estimate",fuel,Math.max(nominal,round)),137,211,123,AMBER);
-        check(g,text(target.isStation()?"preflight_station":target==FlightSite.EARTH?"preflight_dock":"preflight_chart"),270,211,119,verified);
+        check(g,text(target.isStation()?"preflight_station":target==FlightSite.EARTH?"preflight_dock":target==FlightSite.EVENTIDE?"preflight_eventide":"preflight_chart"),270,211,119,verified);
         if(!verified){
             detailAt(g,text(status.name().toLowerCase(Locale.ROOT)),137,227,254,AMBER);
         } else {

@@ -30,6 +30,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
     private final DataSlot roverX = DataSlot.standalone();
     private final DataSlot roverZ = DataSlot.standalone();
     private final DataSlot droneRuns = DataSlot.standalone();
+    private final DataSlot eventideCampaign=DataSlot.standalone(),eventideUnlocked=DataSlot.standalone(),eventideResurvey=DataSlot.standalone(),eventideCost=DataSlot.standalone();
 
     private final boolean dysonOnly;
     private final Player owner;
@@ -77,7 +78,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
         addDataSlot(site);
         addDataSlot(roverX);
         addDataSlot(roverZ);
-        addDataSlot(droneRuns);
+        addDataSlot(droneRuns);addDataSlot(eventideCampaign);addDataSlot(eventideUnlocked);addDataSlot(eventideResurvey);addDataSlot(eventideCost);
         site.set(FlightSite.MOON.ordinal());
         addDataSlot(status);
         addDataSlot(seconds);
@@ -110,7 +111,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
     public FlightSite site() { return FlightSite.values()[site.get()]; }
     public int roverX() { return roverX.get(); }
     public int roverZ() { return roverZ.get(); }
-    public int droneRuns() { return droneRuns.get(); }
+    public int droneRuns() { return droneRuns.get(); } public int eventideCampaign(){return eventideCampaign.get();}public boolean eventideUnlocked(){return eventideUnlocked.get()!=0;}public boolean eventideResurvey(){return eventideResurvey.get()!=0;}public int eventideCost(){return eventideCost.get();}
     public int remainingSeconds() { return seconds.get(); }
     public int activeSatellites() { return satellites.get(); }
     public int surfaceRovers() { return rovers.get(); }
@@ -167,7 +168,8 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
                         target == SurveyTarget.MOON && OrbitalProgress.hasSatellite(owner) ? 1 : 0));
                 rovers.set(planet.surfaceRovers() + pendingRover);
                 droneRuns.set(planet.droneRuns());
-                for (int tier = 1; tier <= 3; tier++) mineralReserves.set(tier - 1, planet.remainingMineral(tier));
+                for (int tier = 1; tier <= 3; tier++) mineralReserves.set(tier - 1, planet.remainingMineral(target,tier));
+                eventideCampaign.set(planet.surveyCampaign());eventideUnlocked.set(dev.astralindustries.eventide.EventideExpeditionData.get(server).complete(owner.getUUID())?1:0);eventideResurvey.set(target==SurveyTarget.EVENTIDE&&planet.canReprospectEventide()?1:0);eventideCost.set(dev.astralindustries.industrial.IndustrialConfig.SATELLITE_FUEL.get()+SurveyTarget.EVENTIDE.fuelSurcharge());
                 int sectors = Math.min(PlanetState.TOTAL_SECTORS, planet.mappedSectors() + pendingSurvey);
                 mapped.set(sectors);
                 discoveries.set(PlanetState.discoveryTier(sectors, bestSensor));
@@ -269,6 +271,7 @@ public final class PlanetaryControllerMenu extends AbstractContainerMenu {
         return access.evaluate((level, pos) -> {
             if (!(level instanceof ServerLevel server) || !server.dimension().equals(Level.OVERWORLD)) return false;
             PlanetaryMissionData data = PlanetaryMissionData.get(server);
+            if(target==SurveyTarget.EVENTIDE&&!dev.astralindustries.eventide.EventideExpeditionData.get(server).complete(player.getUUID()))return false;
             return claim(player, data, target, data.view(target, player.getUUID(), OrbitalLogistics.clock(server)));
         }, false);
     }

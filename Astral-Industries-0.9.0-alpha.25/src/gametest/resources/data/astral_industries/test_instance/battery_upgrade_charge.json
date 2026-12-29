@@ -1,0 +1,1 @@
+{"structure":"minecraft:empty","function":"astral_industries:battery_upgrade_charge","environment":"minecraft:default","type":"minecraft:function","required":true,"max_ticks":600,"padding":20}

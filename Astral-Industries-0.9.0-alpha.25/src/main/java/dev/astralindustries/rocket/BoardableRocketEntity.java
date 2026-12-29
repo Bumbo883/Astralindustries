@@ -67,6 +67,7 @@ public final class BoardableRocketEntity extends ItemEntity {
     };
     private BlockPos cargoDeparture;
     private int cargoCountdown;
+    private int cargoQuoteBase, cargoQuoteCost, cargoQuoteBatch,cargoQuoteTier=1, lastCargoBase, lastCargoCost;
     private boolean cargoReturning;
     private boolean autoRoute;
     /** Queued payloads for automatic routes (1b): consumed one per cycle after each delivery. */
@@ -123,6 +124,7 @@ public final class BoardableRocketEntity extends ItemEntity {
             output.store("cargo_payload", ItemStack.OPTIONAL_CODEC, cargo.getItem(0));
             if (cargoDeparture != null) output.store("cargo_departure", BlockPos.CODEC, cargoDeparture);
             output.putBoolean("cargo_auto_route", autoRoute);
+            output.putInt("cargo_quote_base",cargoQuoteBase);output.putInt("cargo_quote_cost",cargoQuoteCost);output.putInt("cargo_quote_batch",cargoQuoteBatch);output.putInt("cargo_quote_tier",cargoQuoteTier);output.putInt("last_cargo_base",lastCargoBase);output.putInt("last_cargo_cost",lastCargoCost);
             output.store("cargo_route_stock", ItemStack.OPTIONAL_CODEC.listOf(), List.copyOf(routeStock));
         }
         if (departure != null) output.store("flight_departure", BlockPos.CODEC, departure);
@@ -147,6 +149,7 @@ public final class BoardableRocketEntity extends ItemEntity {
                 if (!stock.isEmpty() && routeStock.size() < MAX_ROUTE_STOCK) routeStock.add(stock.copy());
             }
             cargoDeparture = input.read("cargo_departure", BlockPos.CODEC).orElse(null);
+            cargoQuoteBase=input.getIntOr("cargo_quote_base",0);cargoQuoteCost=input.getIntOr("cargo_quote_cost",0);cargoQuoteBatch=input.getIntOr("cargo_quote_batch",0);cargoQuoteTier=Math.clamp(input.getIntOr("cargo_quote_tier",1),1,5);lastCargoBase=input.getIntOr("last_cargo_base",0);lastCargoCost=input.getIntOr("last_cargo_cost",0);
             recoverCargoAfterLoad = cargoDeparture != null;
             updateCargoVisual();
         }
@@ -175,7 +178,7 @@ public final class BoardableRocketEntity extends ItemEntity {
                 recoverCargoAfterLoad = false;
                 parkCargo(server);
             }
-            if (cargoDeparture != null) tickCargo(server);
+            if (cargoDeparture != null) tickCargo(server);else if(tickCount%20==0)tickScheduledCargo(server);
         }
         if (level() instanceof ServerLevel server && departure != null) {
             advanceAscent(server);
@@ -275,7 +278,7 @@ public final class BoardableRocketEntity extends ItemEntity {
     }
 
     boolean canHandleCargo(Player player) {
-        return cargoDeparture == null && ownsCargo(player) && isAtLaunchDeck(blockPosition());
+        return cargoDeparture == null && ownsCargo(player) && isAtLaunchDeck(blockPosition()) && !hasSchedule();
     }
 
     boolean ownsCargo(Player player) {
@@ -293,17 +296,69 @@ public final class BoardableRocketEntity extends ItemEntity {
         return checkCargo(level, owner, blockPosition());
     }
 
+    int cargoFuelQuote(ServerLevel l,Player p,CargoMission mission,BlockPos pad){
+        if(mission==null)return 0;
+        if(cargoDeparture!=null)return cargoQuoteBase>0&&cargoQuoteCost<cargoQuoteBase?cargoQuoteCost:mission.fuel();
+        int base=mission.fuel();int reduced=dev.astralindustries.aris.ArisModuleTasks.optimizedCost(base,dev.astralindustries.aris.ArisModuleTasks.flightTier(l,p));
+        if(reduced>=base)return base;
+        return dev.astralindustries.aris.ArisModuleTasks.state(l,p,pad,true,dev.astralindustries.aris.ArisModuleTasks.FLIGHT_COST)==dev.astralindustries.aris.ArisModuleTasks.State.READY?reduced:base;
+    }
+    int cargoBaseQuote(CargoMission mission){return cargoDeparture!=null&&cargoQuoteBase>0&&cargoQuoteCost<cargoQuoteBase?cargoQuoteBase:mission==null?0:mission.fuel();}
+    int lastCargoBase(){return lastCargoBase;}int lastCargoCost(){return lastCargoCost;}
     private Status checkCargo(ServerLevel level, Player owner, BlockPos pad) {
         if (!level.getBlockState(pad).is(Machines.ROCKET_LAUNCH_PAD.get())
                 || !RocketLaunchPadBlock.hasCrewedClearance(level, pad, CARGO_FLIGHT_HEIGHT + 4)) {
             return Status.OBSTRUCTED;
         }
         CargoMission mission = cargoMission(level);
-        return mission == null ? Status.EMPTY : mission.readiness(level, owner, getItem());
+        if(mission==null)return Status.EMPTY;
+        if(cargoDeparture!=null&&cargoQuoteBase>0&&cargoQuoteCost<cargoQuoteBase&&(mission.fuel()!=cargoQuoteBase||mission.batch()!=cargoQuoteBatch||dev.astralindustries.aris.ArisModuleTasks.flightTier(level,owner)<cargoQuoteTier||dev.astralindustries.aris.ArisModuleTasks.state(level,owner,pad,true,dev.astralindustries.aris.ArisModuleTasks.FLIGHT_COST)!=dev.astralindustries.aris.ArisModuleTasks.State.READY))return Status.FUEL;
+        return mission.readiness(level,owner,getItem(),cargoFuelQuote(level,owner,mission,pad));
     }
 
+    private dev.astralindustries.aris.ArisMissionScheduleData.Job scheduledJob(){
+        if(!(level() instanceof ServerLevel l)||getTarget()==null||!isCargo())return null;
+        var j=dev.astralindustries.aris.ArisMissionScheduleData.get(l).job(getTarget());return j!=null&&j.matches(getUUID(),l)?j:null;
+    }
+    boolean hasSchedule(){return scheduledJob()!=null;}
+    boolean scheduleCargo(ServerLevel level,Player p,int seconds){
+        if(seconds!=30&&seconds!=60&&seconds!=120)return false;
+        if(!ownsCargo(p)||autoRoute||cargoDeparture!=null||cargoStatus(level,p)!=Status.READY)return false;
+        var m=cargoMission(level);if(m==null)return false;int cost=cargoFuelQuote(level,p,m,blockPosition());
+        int fe=dev.astralindustries.aris.ArisMissionScheduleData.COST+(cost<m.fuel()?dev.astralindustries.aris.ArisModuleTasks.FLIGHT_COST:0);
+        if(dev.astralindustries.aris.ArisModuleTasks.missionState(level,p,blockPosition(),fe)!=dev.astralindustries.aris.ArisModuleTasks.State.READY)return false;
+        var data=dev.astralindustries.aris.ArisMissionScheduleData.get(level);
+        var j=new dev.astralindustries.aris.ArisMissionScheduleData.Job(getUUID(),level.dimension().identifier().toString(),blockPosition(),OrbitalLogistics.clock(level)+seconds*20L,cargo.getItem(0),cargoTarget.ordinal(),m.sector(),m.batch(),m.fuel(),cost,dev.astralindustries.aris.ArisModuleTasks.flightTier(level,p));
+        return data.reserve(p.getUUID(),j);
+    }
+    boolean scheduledAscent(){return cargoDeparture!=null&&cargoCountdown<=0;}
+    boolean cancelScheduledCargo(ServerLevel l,Player p){
+        if(!ownsCargo(p))return false;return cancelScheduleForOwner(l,p.getUUID()); } boolean cancelScheduleForOwner(ServerLevel l,java.util.UUID owner){ if(!owner.equals(getTarget())||!hasSchedule()||scheduledAscent())return false;
+        var d=dev.astralindustries.aris.ArisMissionScheduleData.get(l);var j=scheduledJob();
+        if(cargoDeparture!=null)parkCargo(l);return d.clear(owner,j);
+    }
+    int scheduleReason(ServerLevel l,Player p,dev.astralindustries.aris.ArisMissionScheduleData.Job j){
+        if(j==null||!j.matches(getUUID(),l)||!ownsCargo(p))return 1;
+        BlockPos pad=cargoDeparture==null?blockPosition():cargoDeparture;
+        if(!j.pad().equals(pad)||!l.isLoaded(pad)||autoRoute||!ItemStack.isSameItemSameComponents(j.payload(),cargo.getItem(0))||!hasStockForBatch(cargo.getItem(0),j.batch())||j.target()!=cargoTarget.ordinal())return 2;
+        var m=cargoMission(l);if(m==null||m.sector()!=j.sector()||m.batch()!=j.batch()||m.fuel()!=j.base())return 2;
+        int fe=dev.astralindustries.aris.ArisMissionScheduleData.COST+(j.fuel()<j.base()?dev.astralindustries.aris.ArisModuleTasks.FLIGHT_COST:0);
+        var state=dev.astralindustries.aris.ArisModuleTasks.missionState(l,p,pad,fe);
+        if(state!=dev.astralindustries.aris.ArisModuleTasks.State.READY)return 3+state.ordinal();if(cargoFuelQuote(l,p,m,pad)!=j.fuel())return 2;
+        if(checkCargo(l,p,pad)!=Status.READY)return 10;
+        return 0;
+    }
+    private void tickScheduledCargo(ServerLevel l){
+        var j=scheduledJob();if(j==null||OrbitalLogistics.clock(l)<j.due())return;var p=l.getPlayerByUUID(getTarget());
+        if(p!=null&&scheduleReason(l,p,j)==0)beginCargoInternal(l,p);
+    }
     boolean beginCargo(ServerLevel level, Player owner) {
+        if(hasSchedule())return false;
+        return beginCargoInternal(level,owner);
+    }
+    private boolean beginCargoInternal(ServerLevel level, Player owner) {
         if (cargoStatus(level, owner) != Status.READY) return false;
+        var mission=cargoMission(level);if(mission==null)return false;cargoQuoteBase=mission.fuel();cargoQuoteCost=cargoFuelQuote(level,owner,mission,blockPosition());cargoQuoteBatch=mission.batch();cargoQuoteTier=dev.astralindustries.aris.ArisModuleTasks.flightTier(level,owner);
         cargoDeparture = blockPosition();
         cargoCountdown = COUNTDOWN_TICKS;
         entityData.set(FLIGHT_STAGE, -cargoCountdown);
@@ -314,12 +369,12 @@ public final class BoardableRocketEntity extends ItemEntity {
     public boolean autoRoute() { return autoRoute; }
 
     public void toggleAutoRoute(Player player) {
-        if (ownsCargo(player)) autoRoute = !autoRoute;
+        if (ownsCargo(player)&&!hasSchedule()) autoRoute = !autoRoute;
     }
 
     /** Pure eligibility check for an automatic launch (no state change). */
     boolean canAutoLaunch(ServerLevel level, Player owner) {
-        return autoRoute && cargoDeparture == null && !cargoReturning
+        return autoRoute && !hasSchedule() && cargoDeparture == null && !cargoReturning
                 && cargoMission() != null && cargoStatus(level, owner) == Status.READY;
     }
 
@@ -342,7 +397,7 @@ public final class BoardableRocketEntity extends ItemEntity {
      * Only payloads valid for the rocket's current target/sector are accepted.
      */
     public int loadRouteStock(Player player) {
-        if (!ownsCargo(player) || !(player.level() instanceof ServerLevel)) return 0;
+        if (!ownsCargo(player) || hasSchedule() || !(player.level() instanceof ServerLevel)) return 0;
         int moved = 0;
         var inventory = player.getInventory();
         for (int slot = 0; slot < inventory.getContainerSize() && routeStock.size() < MAX_ROUTE_STOCK; slot++) {
@@ -360,7 +415,7 @@ public final class BoardableRocketEntity extends ItemEntity {
 
     /** Returns route stock to the player's inventory; leftovers stay queued, never voided. */
     public boolean clearRouteStock(Player player) {
-        if (!ownsCargo(player)) return false;
+        if (!ownsCargo(player)||hasSchedule()) return false;
         boolean changed = false;
         var remaining = new ArrayList<ItemStack>();
         for (ItemStack stock : routeStock) {
@@ -390,7 +445,7 @@ public final class BoardableRocketEntity extends ItemEntity {
     }
 
     boolean cancelCargo(ServerLevel level, Player owner) {
-        if (!ownsCargo(owner) || cargoCountdown <= 0) return false;
+        if (!ownsCargo(owner) || cargoCountdown <= 0) return false; if(hasSchedule())return cancelScheduledCargo(level,owner);
         parkCargo(level);
         return true;
     }
@@ -412,7 +467,7 @@ public final class BoardableRocketEntity extends ItemEntity {
             parkCargo(level);
             return;
         }
-        if (cargoCountdown > 0) {
+        var schedule=scheduledJob();if(schedule!=null&&scheduleReason(level,owner,schedule)!=0){abortCargo(level,owner);return;} if (cargoCountdown > 0) {
             entityData.set(FLIGHT_STAGE, -cargoCountdown);
             if (--cargoCountdown != 0) {
                 if (cargoCountdown <= 20 && cargoCountdown % 4 == 0) {
@@ -443,12 +498,17 @@ public final class BoardableRocketEntity extends ItemEntity {
             ItemStack rocket = getItem().copy();
             if (mission == null || !hasStockForBatch(cargo.getItem(0), batch)
                     || checkCargo(level, owner, cargoDeparture) != Status.READY
-                    || !CargoMission.dispatch(level, owner, rocket, cargo.getItem(0), cargoTarget, mission.sector(), batch)) {
+                    || !CargoMission.dispatchQuoted(level,owner,rocket,cargo.getItem(0),cargoTarget,mission.sector(),batch,cargoQuoteCost<cargoQuoteBase?cargoQuoteCost:mission.fuel(),cargoDeparture,cargoQuoteTier)) {
                 abortCargo(level, owner);
                 return;
             }
+            if(schedule!=null){
+                if(!dev.astralindustries.aris.ArisModuleTasks.spendMission(level,owner,cargoDeparture,dev.astralindustries.aris.ArisMissionScheduleData.COST))throw new IllegalStateException("Validated A.R.I.S. mission energy changed within dispatch");
+                if(!dev.astralindustries.aris.ArisMissionScheduleData.get(level).clear(owner.getUUID(),schedule))throw new IllegalStateException("Validated A.R.I.S. schedule changed within dispatch");
+                owner.sendSystemMessage(Component.translatable("message.astral_industries.aris_schedule_dispatched"));dev.astralindustries.aris.ArisPersonalityData.emit(owner,dev.astralindustries.aris.ArisPersonalityData.Event.MISSION);
+            }
             // Server thread: dispatch consumed the bay; debit the already validated prefix exactly.
-            routeStock.subList(0, batch - 1).clear();
+            lastCargoBase=mission.fuel();lastCargoCost=cargoQuoteCost<cargoQuoteBase?cargoQuoteCost:mission.fuel();routeStock.subList(0, batch - 1).clear();
             setItem(rocket);
             cargo.setItem(0, ItemStack.EMPTY);
             cargoReturning = true;
@@ -481,6 +541,7 @@ public final class BoardableRocketEntity extends ItemEntity {
                     net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cargoDeparture));
         }
         cargoDeparture = null;
+        cargoQuoteBase=cargoQuoteCost=cargoQuoteBatch=0;cargoQuoteTier=1;
         cargoCountdown = 0;
         cargoReturning = false;
         updateCargoVisual();

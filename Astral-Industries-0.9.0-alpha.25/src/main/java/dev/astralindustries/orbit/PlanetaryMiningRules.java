@@ -47,7 +47,7 @@ public final class PlanetaryMiningRules {
             FlightSite.EUROPA.dimension(), Tier.DIAMOND,
             FlightSite.TITAN.dimension(), Tier.DIAMOND,
             FlightSite.TRITON.dimension(), Tier.NETHERITE,
-            FlightSite.PROXIMA_B.dimension(), Tier.NETHERITE);
+            FlightSite.PROXIMA_B.dimension(), Tier.NETHERITE, FlightSite.EVENTIDE.dimension(),Tier.NETHERITE);
 
     /** Vanilla blocks generated as secondary deposits; they cannot use a global vanilla tag. */
     private static final Map<Identifier, Set<Block>> SECONDARY_DEPOSITS = Map.of(
