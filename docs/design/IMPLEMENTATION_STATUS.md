@@ -1,3 +1,11 @@
+# Implementation status - Beta 1
+
+- First approved Beta milestone: native Field Manual, 31 pages across six chapters, 98 reference recipes, English and Brazilian Portuguese, searchable index and custom notebook UI.
+- Approved candidate dev4, SHA-256 3019A7F99FF81E33426E6C01F88050A86C866BCF22815366CE84CA5AB5094CE7. Base Alpha38 official commit 7cba19e4866630055744202024b61ef6c63f4cb9.
+- First grant, respawn request, inventory/offhand and pending grant checks, optional replacement recipe (book, copper ingot, paper). No dependency on GuideME/Patchouli.
+- Candidate QA: 153 required GameTests, real native Survival replacement crafting and manual opening, real PT/EN UI, old-save migration. Fullpack 199 JARs (including QA harness), 19,774 recipes, 137 Astral, 220 checks, zero conflicts, 21 KubeJS scripts loaded. Native extraction and fullpack matching are separate proofs.
+- No new planetary or automation mechanics, no claim of full fresh-world survival, simultaneous dedicated multiplayer or performance certification. Further Beta scope requires approval.
+
 # Implementation status - Alpha 38
 
 - Active official release: 0.9.0-alpha.38; active source folder Astral-Industries-0.9.0-alpha.25; base official Alpha37 commit 883723589b3d8ac592f6ccb462a936a969c88c0b.

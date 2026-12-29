@@ -2,9 +2,9 @@
 
 Mod de progressão industrial e exploração espacial para Minecraft 26.1.2 com NeoForge.
 
-Versão atual: [Alpha 38 - Celestial Phenomena](https://github.com/Bumbo883/Astralindustries/releases/tag/v0.9.0-alpha.38). Eclipses solares e lunares, chuva de meteoros no Overworld, pousos resilientes em Eventide e preservação da carga das estações A.R.I.S. Veja o [changelog](CHANGELOG.md) e as [notas de lançamento](docs/release/alpha.38/RELEASE_NOTES.md).
+Versão atual: [Beta 1 — The Astral Field Manual](https://github.com/Bumbo883/Astralindustries/releases/tag/v0.9.0-beta.1). Manual de campo nativo, bilíngue, com 31 páginas em seis capítulos, busca e referências de receitas. Veja o [changelog](CHANGELOG.md) e as [notas de lançamento](docs/release/beta.1/RELEASE_NOTES.md).
 
-Current version: [Alpha 38 - Celestial Phenomena](https://github.com/Bumbo883/Astralindustries/releases/tag/v0.9.0-alpha.38). Experience three astronomical phenomena in the Overworld and maintenance improvements to Eventide landings and A.R.I.S. station charge. See [release notes](docs/release/alpha.38/RELEASE_NOTES.md).
+Current version: [Beta 1 — The Astral Field Manual](https://github.com/Bumbo883/Astralindustries/releases/tag/v0.9.0-beta.1). The first Beta milestone adds a native bilingual field manual with 31 pages, searchable navigation and recipe references. See [release notes](docs/release/beta.1/RELEASE_NOTES.md).
 
 Para compilar e rodar os GameTests no Windows, use Java 25 e execute `.\scripts\validate.ps1` na raiz.
 

@@ -22,6 +22,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 public final class AstralContent {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(AstralIndustries.MOD_ID);
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, AstralIndustries.MOD_ID);
+    public static final DeferredItem<dev.astralindustries.manual.FieldManualItem> FIELD_MANUAL = ITEMS.registerItem("field_manual", dev.astralindustries.manual.FieldManualItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<Item> AEROSPACE_STEEL = ITEMS.registerSimpleItem("aerospace_steel", p -> p);
     public static final DeferredItem<Item> AEROSPACE_PLATE = ITEMS.registerSimpleItem("aerospace_plate", p -> p);
     public static final DeferredItem<Item> STRUCTURAL_ALLOY = ITEMS.registerSimpleItem("structural_alloy", p -> p);
@@ -170,6 +171,7 @@ public final class AstralContent {
         .title(Component.translatable("itemGroup.astral_industries"))
         .icon(() -> NAVIGATION_CORE.get().getDefaultInstance())
         .displayItems((parameters, output) -> {
+            output.accept(FIELD_MANUAL.get());
             output.accept(AEROSPACE_STEEL.get());
             output.accept(AEROSPACE_PLATE.get()); output.accept(dev.astralindustries.aris.ArisContent.STATION_ITEM.get()); output.accept(dev.astralindustries.aris.ArisContent.REST_ITEM.get()); output.accept(dev.astralindustries.aris.ArisContent.CONTROL_ITEM.get()); output.accept(dev.astralindustries.aris.ArisContent.FUEL_MODULE.get()); output.accept(dev.astralindustries.aris.ArisContent.FLIGHT_MODULE.get());output.accept(dev.astralindustries.aris.ArisContent.AGRICULTURE_MODULE.get());output.accept(dev.astralindustries.aris.ArisContent.FARM_ITEM.get());output.accept(dev.astralindustries.eventide.EventideContent.NEURAL_FRAGMENT.get());output.accept(dev.astralindustries.eventide.EventideContent.NAVIGATION_FRAGMENT.get());output.accept(dev.astralindustries.aris.ArisContent.MISSION_MODULE.get());output.accept(dev.astralindustries.aris.ArisContent.INDUSTRIAL_MODULE.get());output.accept(dev.astralindustries.eventide.EventideContent.INDUSTRIAL_FRAGMENT.get());output.accept(dev.astralindustries.eventide.EventideContent.ENERGY_FRAGMENT.get());output.accept(dev.astralindustries.eventide.EventideContent.ABYSSAL_MINERAL.get());output.accept(dev.astralindustries.eventide.EventideContent.GRAVITATIONAL_CRYSTAL.get());output.accept(dev.astralindustries.aris.ArisContent.ENERGY_MODULE.get());output.accept(dev.astralindustries.aris.ArisContent.RESOURCE_MODULE.get());output.accept(dev.astralindustries.aris.ArisContent.RESOURCE_ITEM.get());
             output.accept(STRUCTURAL_ALLOY.get());

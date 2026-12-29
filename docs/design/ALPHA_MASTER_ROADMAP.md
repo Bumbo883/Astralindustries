@@ -138,3 +138,7 @@ Estado deste pacote: especificações de design consolidadas (revisão 1.1, 2026
 Lucas aprovou o recorte final A09: exclusivamente eclipse solar e lunar, chuva de meteoros no Overworld e previsão no observatório. Cometas, auroras, alinhamentos, anomalias gravitacionais, atividade de buracos negros e oportunidades científicas adicionais ficam fora deste lançamento, sujeitos a decisão futura. Sem obrigação de novo planeta ou sistema antes de Beta.
 
 A Alpha38 encerra o escopo de funcionalidades Alpha aprovado por Lucas. A aprovação da fase não significa que todo teste ideal foi executado: provas comparativas de desempenho, campanha Survival integral e concorrência dedicada multi-cliente continuam como trabalho de maturação. O primeiro marco planejado da Beta é o Manual de Campo Astral nativo, bilíngue e progressivo; iniciar implementação somente após aprovação específica.
+
+## Beta 1 - Manual de Campo Astral
+
+Primeiro marco Beta autorizado: manual nativo, bilíngue, opcional, 31 páginas e 98 referências de receitas. A progressão existente permanece intacta. Validação isolada e smoke de integração concluídos; Survival integral, multiplayer dedicado simultâneo e benchmarks comparativos continuam pendentes. Próximos marcos somente após aprovação.

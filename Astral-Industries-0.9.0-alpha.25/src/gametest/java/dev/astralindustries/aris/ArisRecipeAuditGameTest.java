@@ -30,7 +30,7 @@ public final class ArisRecipeAuditGameTest {
     shapeless++;var cells=new ArrayList<ItemStack>();for(var x:j.getAsJsonArray("ingredients"))cells.add(item(x.getAsString()));while(cells.size()<9)cells.add(ItemStack.EMPTY);check(h,mgr,expected,CraftingInput.of(3,3,cells));checks++;
    }else processes++;
   }
-  h.assertValueEqual(shaped,105,"all shaped recipes audited");h.assertValueEqual(shapeless,9,"all shapeless recipes audited");h.assertValueEqual(processes,22,"all process recipe resources present");
+  h.assertValueEqual(shaped,105,"all shaped recipes audited");h.assertValueEqual(shapeless,10,"all shapeless recipes audited including field manual");h.assertValueEqual(processes,22,"all process recipe resources present");
   com.mojang.logging.LogUtils.getLogger().info("ASTRAL RECIPE AUDIT PASS shaped={} mirrored={} shapeless={} native recipes scanned={} processResources={}",shaped,shaped,shapeless,mgr.getRecipes().size(),processes);h.succeed();
  }
  private static void check(GameTestHelper h,RecipeManager mgr,Identifier expected,CraftingInput in){
