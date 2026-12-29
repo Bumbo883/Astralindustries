@@ -54,7 +54,7 @@ public final class VaultSecurity {
    bus.addListener(VaultSecurity::creative);
  }
  public static List<DeferredBlock<Block>> creativeBlocks(){return List.of(ALLOY,PANEL,GLASS,GRATE);}
- private static void creative(BuildCreativeModeTabContentsEvent event){if(event.getTabKey().equals(AstralContent.TAB.getKey()))for(var b:creativeBlocks())event.accept(b.get());}
+ private static void creative(BuildCreativeModeTabContentsEvent event){if(event.getTabKey().equals(AstralContent.TAB.getKey()))for(var b:creativeBlocks())if(!dev.astralindustries.registry.StructureCatalogVisibility.isHidden(b.get()))event.accept(b.get());}
  static BlockPos control(BlockPos gate){return gate.offset(-9,0,8);}
  static BlockPos cooling(BlockPos gate){return gate.offset(5,0,8);}
  static BlockPos guard(BlockPos gate){return gate.offset(-2,0,4);}

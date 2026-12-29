@@ -1564,9 +1564,9 @@
   "manual.astral_industries.index": "ÍNDICE DE MISSÃO",
   "manual.astral_industries.search": "Buscar...",
   "manual.astral_industries.references": "ITENS / RECEITAS DE REFERÊNCIA",
-  "manual.astral_industries.recipe_note": "Confira a receita atual no livro de receitas ou JEI.",
+  "manual.astral_industries.recipe_note": "Clique no item para consultar a receita.",
   "manual.astral_industries.empty": "Nenhum resultado. Tente outro termo.",
-  "manual.astral_industries.footer": "ASTRAL INDUSTRIES • BETA 01",
+  "manual.astral_industries.footer": "ASTRAL INDUSTRIES",
   "manual.astral_industries.scroll": "Role para ler mais",
   "manual.astral_industries.previous": "Anterior",
   "manual.astral_industries.next": "Próximo",
@@ -1594,8 +1594,8 @@
   "manual.astral_industries.page.flight.body": "Na Terra, abra o Controle de Missão, vincule o foguete na plataforma e escolha o destino liberado pela carta. Confira traje, combustível e pré-voo. Use o botão direito para embarcar e siga o console. Fora da Terra, o módulo de pouso oferece retorno: não dependa de construir um console terrestre no destino.",
   "manual.astral_industries.page.survival.title": "Sobrevivência espacial",
   "manual.astral_industries.page.survival.body": "Equipe capacete e traje adequado; leve recipientes de oxigênio e comida. A barra mostra a reserva e o ritmo estimado. O oxigenador processa gelo em reservas; um controlador de pressão energizado só protege um ambiente realmente vedado. Cada destino pode exigir proteção térmica ou de pressão diferente.",
-  "manual.astral_industries.page.charts.title": "Observação e cartas",
-  "manual.astral_industries.page.charts.body": "A observação começa com o telescópio óptico e prossegue no observatório de rádio e orbital. Consulte o catálogo, as cartas e dados de navegação disponíveis. Alimente os observatórios para produzir cartas conforme os requisitos. O catálogo também prevê eclipses e chuvas de meteoros cosméticos na Terra.",
+  "manual.astral_industries.page.charts.title": "Dados de navegação e cartas",
+  "manual.astral_industries.page.charts.body": "Fabrique um Observatório de Rádio MK I com 1 Circuito Avançado, 2 Estruturas Industriais e 4 Barras de Cobre. Posicione-o e conecte energia FE (gerador e cabo de energia funcionam). Abra, selecione a Lua e clique em Exportar: com 4.000 FE e espaço livre, 1 Dado de Navegação da Lua vai diretamente ao seu inventário. Fabrique a Carta Lunar com esse dado, 7 papéis e uma bússola; use a carta para selecionar a rota no Controle de Missão. Para cada destino seguinte, visite o anterior e melhore o observatório: 2 unidades do material exigido e 1 Circuito Avançado. MK II usa Placas de Liga Lunar, III Cristais Marcianos Refinados, IV Sais de Europa, V Compostos de Titã Refinados e VI Cristais de Tritão. Exporte o dado correspondente e fabrique a carta. O Observatório Orbital é alternativa posterior, não obrigatória na primeira missão. O observatório também prevê eventos do céu terrestre.",
   "manual.astral_industries.page.moon.title": "Lua — Tier I",
   "manual.astral_industries.page.moon.body": "O primeiro destino é a Lua. Explore com oxigênio e retorno planejado; colete gelo, cristais e ilmenita conforme sua ferramenta. Procure registros de navegação e estruturas sem presumir que sejam seguras. A liga lunar e placas de ilmenita alimentam a evolução para Marte.",
   "manual.astral_industries.page.mars.title": "Marte — Tier II",
@@ -1651,5 +1651,9 @@
   "manual.astral_industries.kind.oxygenating": "Oxigenador",
   "manual.astral_industries.kind.pressing": "Prensa industrial",
   "manual.astral_industries.kind.orbital_refining": "Refinador orbital",
-  "manual.astral_industries.kind.antimatter_synthesis": "Sintetizador de antimatéria"
+  "manual.astral_industries.kind.antimatter_synthesis": "Sintetizador de antimatéria",
+  "item.astral_industries.orbital_observatory": "Observatório Orbital",
+  "block.astral_industries.mine_tower_brace": "Reforço da torre de mineração",
+  "item.astral_industries.mine_tower_brace": "Reforço da torre de mineração",
+  "manual.astral_industries.no_recipe": "Nenhuma receita de fabricação é referenciada para este item. Ele pode ser obtido por exploração, observatório, máquina ou outra etapa descrita nesta página. Confira o livro de receitas ou JEI e clique em Guia para voltar."
 }

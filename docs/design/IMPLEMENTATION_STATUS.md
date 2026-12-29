@@ -1,3 +1,10 @@
+# Implementation status - Beta 2
+
+- Approved candidate dev2 SHA-256 838FD900C58D94D49FB47204BFB7C0E6FA14A60151369D20D3ABBFC96F7EB42D. Base official Beta1 commit aa668037b9a17e876c95f56cd333777e636869d3.
+- Player feedback scope: direct manual recipe lookup and navigation-data tutorial; missing translations; shared catalog visibility (145 scenery items, 205 creative display entries); 6 new navigation-data and 3 armor icons; Sun/Moon apparent scale and common starfield rotation in Overworld.
+- 153 required GameTests; native and 199-JAR integration tests: 124 recipe outputs available in creative + JEI, 220 matching checks zero conflicts, 19,774 recipes/137 Astral; EN/PT UI, actual clicks, old QA save one manual and same MKV logical identity. Real fixed-clock Sun/Moon/eclipses and two distant-celestial screenshots.
+- Existing gameplay recipes/protection, registry IDs, worldgen, drops, astronomical schedule and other dimensions unchanged. Full organic survival, simultaneous dedicated MP and comparative benchmarks remain Beta validation work.
+
 # Implementation status - Beta 1
 
 - First approved Beta milestone: native Field Manual, 31 pages across six chapters, 98 reference recipes, English and Brazilian Portuguese, searchable index and custom notebook UI.

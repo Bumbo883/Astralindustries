@@ -259,6 +259,8 @@ public final class AstralContent {
             output.accept(MARS_CHART.get());
             output.accept(EUROPA_CHART.get());
             output.accept(OPTICAL_TELESCOPE.get());
+            output.accept(Machines.RADIO_OBSERVATORY.get());
+            output.accept(Machines.ORBITAL_OBSERVATORY.get());
             output.accept(TITAN_CHART.get());
             output.accept(TRITON_CHART.get());
             output.accept(PROXIMA_CHART.get());

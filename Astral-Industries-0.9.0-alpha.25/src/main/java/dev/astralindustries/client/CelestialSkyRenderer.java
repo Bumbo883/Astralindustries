@@ -227,6 +227,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             if (body.id().equals(observer)) continue;
             if (overworldDimension && !CelestialCatalog.visibleInOverworldSky(body.id(), dayTime)) continue;
             Vec3 dirVec = lunarSurface ? lunarSkyDirection(catalog, body.id(), epoch, dayTime) : martianSurface ? marsSkyDirection(catalog,body.id(),epoch,dayTime) : europanSurface ? europaSkyDirection(catalog,body.id(),epoch,dayTime) : titanianSurface ? titanSkyDirection(catalog,body.id(),epoch,dayTime) : tritonSurface ? tritonSkyDirection(catalog,body.id(),epoch,dayTime) : proximaSurface ? proximaSkyDirection(catalog,body.id(),epoch,dayTime) : catalog.skyDirection(observer, body.id(), epoch, dayTime);
+            if(overworldDimension&&!body.id().equals("sun")&&!body.id().equals("moon"))dirVec=CelestialCatalog.rotateOverworldStarfield(dirVec,dayTime);
             if (dirVec.lengthSqr() < 0.5 || dirVec.y < -0.08) continue;
             double angular = catalog.angularRadius(observer, body.id(), epoch);
             if (!overworldDimension && !lunarSurface && !martianSurface && !europanSurface && !titanianSurface && !tritonSurface && !proximaSurface && angular < 0.002 && body.type() != dev.astralindustries.orbit.CelestialBody.Type.STAR
@@ -405,7 +406,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
                 if(body.type()==dev.astralindustries.orbit.CelestialBody.Type.MOON && angular < .002) continue;
             }
             if (overworldDimension) {
-                radius = switch(body.id()) { case "moon" -> 2.25F; case "mars" -> .43F; case "jupiter" -> .70F; case "saturn" -> 1.0F; case "black_hole" -> .65F; default -> 0F; };
+                radius = switch(body.id()) { case "moon" -> 3.375F; case "mars" -> .43F; case "jupiter" -> .70F; case "saturn" -> 1.0F; case "black_hole" -> .65F; default -> 0F; };
                 if(radius<=0)continue;
             }
             if(overworldDimension&&body.id().equals("moon")){
@@ -511,13 +512,13 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         for(var old:PENDING_CLOSE)old.close();PENDING_CLOSE.clear();
         var dir=pose.last().pose().transformDirection(new Vector3f(0,1,0)).normalize();
         int opacity=(int)(rain*255);
-        var sun=new TexturedQuad("eclipse_solar",dir,24F,0F,(opacity<<24)|0xFFFFFF);
+        var sun=new TexturedQuad("eclipse_solar",dir,12F,0F,(opacity<<24)|0xFFFFFF);
         if(p<0){drawTexturedQuads(mc,List.of(sun));return;}
         var axis=pose.last().pose().transformDirection(new Vector3f(1,0,0)).normalize();
-        var moonDir=new Vector3f(dir).mul(DISTANCE).add(new Vector3f(axis).mul((p-.5F)*60F)).normalize();
+        var moonDir=new Vector3f(dir).mul(DISTANCE).add(new Vector3f(axis).mul((p-.5F)*30F)).normalize();
         float silhouette=Math.clamp(Math.min(p,1-p)*12F,0F,1F);
         drawTexturedQuads(mc,List.of(sun,
-            new TexturedQuad("eclipse_shadow",moonDir,12.8F,1F,((int)(opacity*silhouette)<<24)|0xFFFFFF)));
+            new TexturedQuad("eclipse_shadow",moonDir,6.4F,1F,((int)(opacity*silhouette)<<24)|0xFFFFFF)));
     }
     /** All visible meteors share one bounded textured mesh and one render pass. */
     private static void drawMeteorShower(Minecraft mc,long epoch,float night){
@@ -794,7 +795,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         var tb=new BufferBuilder(bytes,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR);
         final int rings=24, slices=64;
         // The field rotates with the clock; the texture itself has no painted celestial bodies.
-        float turn=(float)(Math.floorMod(dayTime,24000L)*2*Math.PI/24000L);
+        float turn=(float)CelestialCatalog.overworldStarfieldTurn(dayTime);
         for(int y=0;y<rings;y++)for(int x=0;x<slices;x++){
             float u0=x/(float)slices,u1=(x+1)/(float)slices,v0=y/(float)rings,v1=(y+1)/(float)rings;
             Vector3f a=starSphere(u0,v0,turn),b=starSphere(u1,v0,turn),c=starSphere(u1,v1,turn),d=starSphere(u0,v1,turn);

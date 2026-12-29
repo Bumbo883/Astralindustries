@@ -1564,9 +1564,9 @@
   "manual.astral_industries.index": "MISSION INDEX",
   "manual.astral_industries.search": "Search...",
   "manual.astral_industries.references": "REFERENCE ITEMS / RECIPES",
-  "manual.astral_industries.recipe_note": "Check current recipes in the recipe book or JEI.",
+  "manual.astral_industries.recipe_note": "Click an item to view its recipe.",
   "manual.astral_industries.empty": "No results. Try another term.",
-  "manual.astral_industries.footer": "ASTRAL INDUSTRIES • BETA 01",
+  "manual.astral_industries.footer": "ASTRAL INDUSTRIES",
   "manual.astral_industries.scroll": "Scroll to read more",
   "manual.astral_industries.previous": "Previous",
   "manual.astral_industries.next": "Next",
@@ -1594,8 +1594,8 @@
   "manual.astral_industries.page.flight.body": "On Earth, open Mission Control, select the rocket on its pad and choose a chart-unlocked destination. Check suit, fuel and preflight. Right-click to board and follow the console. Away from Earth, the landing module offers return: do not rely on placing Earth Mission Control at the destination.",
   "manual.astral_industries.page.survival.title": "Space survival",
   "manual.astral_industries.page.survival.body": "Equip a suitable helmet and suit; bring oxygen canisters and food. The HUD shows reserve and estimated duration. The oxygenator processes ice into reserves; a powered pressure controller only protects a truly sealed habitat. Destinations may require different thermal or pressure protection.",
-  "manual.astral_industries.page.charts.title": "Observing and charts",
-  "manual.astral_industries.page.charts.body": "Start observing with the optical telescope, then the radio and orbital observatories. Consult the catalog, charts and navigation data. Power observatories to produce charts according to their requirements. The catalog also forecasts cosmetic eclipses and meteor showers on Earth.",
+  "manual.astral_industries.page.charts.title": "Navigation data and charts",
+  "manual.astral_industries.page.charts.body": "Craft a Radio Observatory MK I using 1 Advanced Circuit, 2 Industrial Frames and 4 Copper Ingots. Place it and connect FE power (a generator and energy cable work). Open it, select the Moon and click Export: with 4,000 FE and inventory space, one Moon Navigation Data goes directly into your inventory. Craft the Lunar Chart with that data, 7 paper and a compass; use the chart to select the route at Mission Control. For each later planet, visit the previous destination first and upgrade the observatory: 2 of the required material plus 1 Advanced Circuit. MK II needs Lunar Alloy Plates, III Refined Martian Crystals, IV Europa Salts, V Refined Titan Compounds, and VI Triton Crystals. Export the corresponding Navigation Data and craft its chart. The Orbital Observatory is a later alternative, not required for the first mission. The observatory also forecasts Earth sky events.",
   "manual.astral_industries.page.moon.title": "Moon — Tier I",
   "manual.astral_industries.page.moon.body": "The Moon is the first destination. Explore with oxygen and a planned return; gather ice, crystals and ilmenite with the appropriate tool. Look for navigation records and structures without assuming they are safe. Lunar alloy and ilmenite plates support the upgrade toward Mars.",
   "manual.astral_industries.page.mars.title": "Mars — Tier II",
@@ -1651,5 +1651,9 @@
   "manual.astral_industries.kind.oxygenating": "Oxygenator",
   "manual.astral_industries.kind.pressing": "Industrial press",
   "manual.astral_industries.kind.orbital_refining": "Orbital refiner",
-  "manual.astral_industries.kind.antimatter_synthesis": "Antimatter synthesizer"
+  "manual.astral_industries.kind.antimatter_synthesis": "Antimatter synthesizer",
+  "item.astral_industries.orbital_observatory": "Orbital Observatory",
+  "block.astral_industries.mine_tower_brace": "Mine Tower Brace",
+  "item.astral_industries.mine_tower_brace": "Mine Tower Brace",
+  "manual.astral_industries.no_recipe": "No crafting recipe is referenced for this item. It may be obtained through exploration, an observatory, a machine or another step described on this page. Check the current recipe book or JEI, then choose Guide to return."
 }

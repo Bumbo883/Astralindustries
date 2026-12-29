@@ -52,7 +52,7 @@ public final class LunarDecor {
     public static List<DeferredBlock<? extends Block>> collectible(){return List.of(REGOLITH,DUST,BASALT,BOULDER,HULL,TRIM,HULL_CORNER,HULL_SLOPE,AMBER_LAMP,VIEWPORT,DISH,LOWER_BEVEL,CEILING_LIGHT,WORKBENCH,SUPPLY_LOCKER,SAMPLE_STATION,PILOT_SEAT,DOME_PANEL,BUNKER_PORTAL,VESSEL_PANEL,MINING_TRUSS,MINING_DUCT,PROCESSING_HOPPER,DRILL_ASSEMBLY);}
     public static boolean naturalGround(BlockState s){return s.is(Machines.MOONSTONE.get())||s.is(REGOLITH.get())||s.is(DUST.get())||s.is(BASALT.get());}
     public static void register(IEventBus bus){BLOCKS.register(bus);for(var b:collectible())AstralContent.ITEMS.registerSimpleBlockItem(b,p->p);bus.addListener(LunarDecor::creative);}
-    private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey().equals(AstralContent.TAB.getKey()))for(var b:collectible())e.accept(b.get());}
+    private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey().equals(AstralContent.TAB.getKey()))for(var b:collectible())if(!dev.astralindustries.registry.StructureCatalogVisibility.isHidden(b.get()))e.accept(b.get());}
     public static final class BoulderBlock extends Block {
         public static final IntegerProperty FORM=IntegerProperty.create("form",0,15);
         private static final VoxelShape[][] SHAPES=new VoxelShape[4][4];

@@ -43,13 +43,7 @@ public final class IndustrialJeiPlugin implements IModPlugin {
 
     @Override public Identifier getPluginUid() { return ID; }
     @Override public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime runtime) {
-        runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,dev.astralindustries.industrial.VaultSecurity.creativeBlocks().stream().map(b->new net.minecraft.world.item.ItemStack(b.get())).toList());
-        runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,java.util.List.of(new net.minecraft.world.item.ItemStack(dev.astralindustries.proxima.ProximaDecor.CORE.get())));
-        runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,dev.astralindustries.moon.LunarDecor.collectible().stream().map(b->new net.minecraft.world.item.ItemStack(b.get())).toList());
-        runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,dev.astralindustries.mars.MarsDecor.collectible().stream().map(b->new net.minecraft.world.item.ItemStack(b.get())).toList());
-        runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,dev.astralindustries.europa.EuropaDecor.collectible().stream().map(b->new net.minecraft.world.item.ItemStack(b.get())).toList());
-        runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,dev.astralindustries.industrial.TitanDecor.collectible().stream().map(b->new net.minecraft.world.item.ItemStack(b.get())).toList());
-        runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,dev.astralindustries.industrial.TritonDecor.collectible().stream().map(b->new net.minecraft.world.item.ItemStack(b.get())).toList());
+        runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,dev.astralindustries.registry.StructureCatalogVisibility.hiddenStacks());
     }
 
     @Override public void registerCategories(IRecipeCategoryRegistration registration) {

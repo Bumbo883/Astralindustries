@@ -22,7 +22,7 @@ public final class FieldManualScreen extends Screen {
     private static final String[] CHAPTER_ICONS={"coal_generator","modular_rocket","pressure_helmet","survey_satellite","dyson_controller","aris_control_station"};
     private int x,y,w,h,side,article,articleW,index,scroll,chapter=-1,top,bodyTop,refsY,footerY;
     private boolean compact,recipeMode;
-    private int recipeIndex;
+    private int recipeIndex; private String selectedReference;
     private List<Page> visible=FieldManualPages.ALL;
     private EditBox search;
     private Button prev,next,recipes;
@@ -31,7 +31,7 @@ public final class FieldManualScreen extends Screen {
     private static Component tr(String key){return Component.translatable("manual.astral_industries."+key);}
     private static Component text(Page p,String field){return tr("page."+p.id()+"."+field);}
     private static ItemStack item(String id){return new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(id)));}
-    private List<Recipe> currentRecipes(){return visible.isEmpty()?List.of():FieldManualRecipes.forPage(visible.get(index));}
+    private List<Recipe> currentRecipes(){return selectedReference!=null?FieldManualRecipes.forItem(selectedReference):visible.isEmpty()?List.of():FieldManualRecipes.forPage(visible.get(index));}
     private final class ManualButton extends Button {
         private final java.util.function.BooleanSupplier chosen;
         private final int section;
@@ -70,17 +70,35 @@ public final class FieldManualScreen extends Screen {
         int bw=Math.max(33,Math.min(64,(articleW-8)/3));
         prev=button(tr("previous"),article,footerY,bw,17,b->navigate(-1),()->false);
         next=button(tr("next"),article+articleW-bw,footerY,bw,17,b->navigate(1),()->false);
-        recipes=button(tr("recipes"),x+w-79,y+(compact?6:9),70,18,b->{recipeMode=!recipeMode;recipeIndex=0;updateButtons();},()->recipeMode);
+        recipes=button(tr("recipes"),x+w-79,y+(compact?6:9),70,18,b->{recipeMode=!recipeMode;selectedReference=null;recipeIndex=0;updateButtons();},()->recipeMode);
         filter("");
     }
     private void filter(String value){
         String q=FieldManualPages.normalize(value);
         visible=FieldManualPages.ALL.stream().filter(p->q.isEmpty()?(chapter<0||p.chapter()==chapter):
             FieldManualPages.normalize(tr("chapter."+p.chapter()).getString()+" "+text(p,"title").getString()+" "+text(p,"body").getString()+" "+p.items().stream().map(s->item(s).getHoverName().getString()).reduce("",(a,b)->a+" "+b)).contains(q)).toList();
-        index=0;scroll=0;recipeMode=false;recipeIndex=0;updateButtons();
+        index=0;scroll=0;recipeMode=false;selectedReference=null;recipeIndex=0;updateButtons();
     }
     private void updateButtons(){if(prev!=null)prev.active=(recipeMode?recipeIndex:index)>0;if(next!=null)next.active=recipeMode?recipeIndex+1<currentRecipes().size():index+1<visible.size();if(recipes!=null){recipes.setMessage(tr(recipeMode?"guide":"recipes"));recipes.active=recipeMode||!currentRecipes().isEmpty();}}
     private void navigate(int step){if(visible.isEmpty())return;if(recipeMode){var rs=currentRecipes();if(!rs.isEmpty())recipeIndex=Math.clamp(recipeIndex+step,0,rs.size()-1);}else{index=Math.clamp(index+step,0,visible.size()-1);scroll=0;}updateButtons();}
+    private int referenceTile(Page p){return Math.min(compact?27:50,Math.max(20,(articleW-10)/Math.max(1,p.items().size())));}
+    private int referenceSize(){return compact?19:26;}
+    private String referenceAt(Page p,double mx,double my){
+        int tile=referenceTile(p),size=referenceSize(),yy=refsY+17;
+        if(my<yy||my>=yy+size)return null;
+        for(int j=0;j<p.items().size();j++){
+            int px=article+5+j*tile;if(px+size>article+articleW)break;
+            if(mx>=px&&mx<px+size)return p.items().get(j);
+        }
+        return null;
+    }
+    @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event,boolean doubleClick){
+        if(!recipeMode&&!visible.isEmpty()&&event.button()==0){
+            String id=referenceAt(visible.get(index),event.x(),event.y());
+            if(id!=null){selectedReference=id;recipeMode=true;recipeIndex=0;updateButtons();return true;}
+        }
+        return super.mouseClicked(event,doubleClick);
+    }
     private int lineStep(){return compact?10:12;}
     private int bodyRows(){return Math.max(1,(refsY-bodyTop-6)/lineStep());}
     @Override public boolean mouseScrolled(double mx,double my,double sx,double sy){
@@ -119,7 +137,7 @@ public final class FieldManualScreen extends Screen {
             box(g,article+3,bodyTop-7,articleW-6,1,RULE);
             if(recipeMode)renderRecipe(g,mx,my);
             else renderArticle(g,p,mx,my);
-            int current=recipeMode?recipeIndex+1:index+1, total=recipeMode?currentRecipes().size():visible.size();
+            int current=recipeMode?recipeIndex+1:index+1, total=recipeMode?Math.max(1,currentRecipes().size()):visible.size();
             g.centeredText(font,Component.literal(String.format("%02d / %02d",current,total)),article+articleW/2,footerY+5,MUTED);
         }
         super.extractRenderState(g,mx,my,pt);
@@ -131,11 +149,11 @@ public final class FieldManualScreen extends Screen {
         // Dedicated reference card with actual inventory models and full names on hover.
         box(g,article,refsY,articleW,footerY-refsY-5,CARD);box(g,article,refsY,articleW,1,RULE);
         g.text(font,tr("references"),article+5,refsY+4,MUTED,false);
-        int tile=Math.min(compact?27:50,Math.max(20,(articleW-10)/Math.max(1,p.items().size()))),size=compact?19:26;
+        int tile=referenceTile(p),size=referenceSize();
         int yy=refsY+17;
         for(int j=0;j<p.items().size();j++){
             int px=article+5+j*tile;if(px+size>article+articleW)break;
-            box(g,px,yy,size,size,BORDER);box(g,px+1,yy+1,size-2,size-2,CASE);
+            boolean hover=mx>=px&&mx<px+size&&my>=yy&&my<yy+size;box(g,px,yy,size,size,hover?CYAN:BORDER);box(g,px+1,yy+1,size-2,size-2,hover?SPINE:CASE);
             var stack=item(p.items().get(j));g.fakeItem(stack,px+(size-16)/2,yy+(size-16)/2);
             if(mx>=px&&mx<px+size&&my>=yy&&my<yy+size)g.setTooltipForNextFrame(font,stack,mx,my);
         }
@@ -144,7 +162,17 @@ public final class FieldManualScreen extends Screen {
         if(mx>=article&&mx<article+articleW&&my>=footerY-12&&my<footerY)g.setTooltipForNextFrame(font,tr("recipe_note"),mx,my);
     }
     private void renderRecipe(GuiGraphicsExtractor g,int mx,int my){
-        var rs=currentRecipes();if(rs.isEmpty())return;Recipe r=rs.get(Math.clamp(recipeIndex,0,rs.size()-1));
+        var rs=currentRecipes();
+        if(rs.isEmpty()){
+            if(selectedReference!=null){
+                var stack=item(selectedReference);g.fakeItem(stack,article+6,bodyTop+2);
+                g.text(font,shorten(stack.getHoverName().getString(),articleW-30),article+26,bodyTop+6,WHITE,false);
+                var lines=font.split(tr("no_recipe"),articleW-12);
+                for(int j=0;j<lines.size()&&bodyTop+26+j*lineStep()<footerY-8;j++)g.text(font,lines.get(j),article+5,bodyTop+26+j*lineStep(),MUTED,false);
+            }
+            return;
+        }
+        Recipe r=rs.get(Math.clamp(recipeIndex,0,rs.size()-1));
         int rowWidth=Math.max(1,r.width()),step=compact?17:24,size=compact?16:22;
         int startX=article+7,startY=bodyTop+15;
         g.text(font,tr("kind."+r.kind()),article+5,bodyTop,AMBER,false);

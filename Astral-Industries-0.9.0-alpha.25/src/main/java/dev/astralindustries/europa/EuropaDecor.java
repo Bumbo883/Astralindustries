@@ -48,7 +48,7 @@ public final class EuropaDecor {
  public static boolean nativeIce(BlockState s){return s.is(Blocks.PACKED_ICE)||s.is(Blocks.BLUE_ICE)||s.is(Blocks.SNOW_BLOCK)||s.is(Machines.EUROPA_ICE.get());}
  public static boolean icebreakerGround(BlockState s){return s.is(Blocks.PACKED_ICE)||s.is(Machines.EUROPA_ICE.get())||s.is(STRATA.get())||s.is(BAND.get())||s.is(FROST.get());}
  public static void register(IEventBus bus){BLOCKS.register(bus);for(var b:collectible())AstralContent.ITEMS.registerSimpleBlockItem(b,p->p);bus.addListener(EuropaDecor::creative);}
- private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey().equals(AstralContent.TAB.getKey()))for(var b:collectible())e.accept(b.get());}
+ private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey().equals(AstralContent.TAB.getKey()))for(var b:collectible())if(!dev.astralindustries.registry.StructureCatalogVisibility.isHidden(b.get()))e.accept(b.get());}
  private EuropaDecor(){}
 }
 

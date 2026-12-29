@@ -312,7 +312,7 @@ public final class Machines {
         AstralContent.ITEMS.registerSimpleBlockItem(LUNAR_ICE_ORE, p -> p);
         AstralContent.ITEMS.registerItem("mining_drone", p -> new MiningDroneItem(MINING_DRONE.get(), p), p -> p.stacksTo(16));
         AstralContent.ITEMS.registerSimpleBlockItem(RADIO_OBSERVATORY, p -> p);
-        AstralContent.ITEMS.registerItem("orbital_observatory", p -> new dev.astralindustries.orbit.OrbitalObservatoryItem(ORBITAL_OBSERVATORY.get(), p), p -> p);
+        AstralContent.ITEMS.registerItem("orbital_observatory", p -> new dev.astralindustries.orbit.OrbitalObservatoryItem(ORBITAL_OBSERVATORY.get(), p.useBlockDescriptionPrefix()), p -> p);
         bus.addListener(Machines::capabilities);
     }
     private static void capabilities(RegisterCapabilitiesEvent event) {

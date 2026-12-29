@@ -52,7 +52,7 @@ public final class MarsDecor {
  public static boolean grazerGround(BlockState s){return duneGround(s)||s.is(Blocks.RED_TERRACOTTA)||s.is(REGOLITH.get())||s.is(STRATUM.get());}
  public static boolean stalkerGround(BlockState s){return s.is(Blocks.RED_TERRACOTTA)||s.is(Blocks.BASALT)||s.is(REGOLITH.get())||s.is(STRATUM.get())||s.is(BASALT.get());}
  public static void register(IEventBus bus){BLOCKS.register(bus);for(var b:collectible())if(b!=DOOR)AstralContent.ITEMS.registerSimpleBlockItem(b,p->p);AstralContent.ITEMS.registerItem("martian_pressure_door",p->new net.minecraft.world.item.DoubleHighBlockItem(DOOR.get(),p.useBlockDescriptionPrefix()),p->p);bus.addListener(MarsDecor::creative);}
- private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey().equals(AstralContent.TAB.getKey()))for(var b:collectible())e.accept(b.get());}
+ private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey().equals(AstralContent.TAB.getKey()))for(var b:collectible())if(!dev.astralindustries.registry.StructureCatalogVisibility.isHidden(b.get()))e.accept(b.get());}
  private MarsDecor(){}
 }
 

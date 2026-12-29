@@ -106,6 +106,16 @@ public final class CelestialCatalog {
                 direction.x * Math.sin(angle) + direction.z * Math.cos(angle));
     }
 
+    /** Visual-only rotation shared with the terrestrial star atlas: longitude increases
+     * once per day around the vertical axis. Orbital catalog and telescope unchanged. */
+    public static double overworldStarfieldTurn(long dayTime) {
+        return Math.floorMod(dayTime, DAY) * 2.0 * Math.PI / DAY;
+    }
+    public static Vec3 rotateOverworldStarfield(Vec3 direction, long dayTime) {
+        double turn=overworldStarfieldTurn(dayTime), c=Math.cos(turn), s=Math.sin(turn);
+        return new Vec3(direction.x*c-direction.z*s,direction.y,direction.x*s+direction.z*c);
+    }
+
     /** The telescope uses the same Earth Sun/Moon horizon as the rendered sky. */
     public double skyElevation(String observerId, String targetId, long epochTicks, long dayTime) {
         if ("earth".equals(observerId) && ("sun".equals(targetId) || "moon".equals(targetId))) {

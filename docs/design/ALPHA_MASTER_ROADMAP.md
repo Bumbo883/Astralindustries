@@ -142,3 +142,7 @@ A Alpha38 encerra o escopo de funcionalidades Alpha aprovado por Lucas. A aprova
 ## Beta 1 - Manual de Campo Astral
 
 Primeiro marco Beta autorizado: manual nativo, bilíngue, opcional, 31 páginas e 98 referências de receitas. A progressão existente permanece intacta. Validação isolada e smoke de integração concluídos; Survival integral, multiplayer dedicado simultâneo e benchmarks comparativos continuam pendentes. Próximos marcos somente após aprovação.
+
+## Beta 2 - First Field Feedback
+
+Correções oriundas da primeira prova orgânica: tutorial e navegação direta de receitas, tradução, catálogo Criativo/JEI, ícones e escala/rotação celeste do Overworld. Nenhuma nova mecânica, alteração de proteção de trajes, alteração de receitas ou calendário. Provas isoladas e modpack completo aprovadas, campanha integral e multiplayer dedicado/performance permanecem etapas da Beta.

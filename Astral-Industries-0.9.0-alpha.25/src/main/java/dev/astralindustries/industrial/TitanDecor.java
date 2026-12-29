@@ -63,6 +63,6 @@ public final class TitanDecor {
  public static List<DeferredBlock<? extends Block>> collectible(){return List.of(DUNE,SEDIMENT,STRATA,CRUST,BOULDER,SCARP,SURVEY_ARCH,SURVEY_RIB,SURVEY_END,SURVEY_PANEL,SURVEY_FRAME,SURVEY_BENCH,SURVEY_CASE,SURVEY_BEACON,SURVEY_MARKER,DEPOT_ARCH,DEPOT_RIB,DEPOT_END,DEPOT_TANK,DEPOT_VAT,DEPOT_DUCT,DEPOT_LIGHT,DEPOT_PORTAL);}
  public static boolean ground(BlockState s){return s.is(DUNE.get())||s.is(SEDIMENT.get())||s.is(STRATA.get())||s.is(CRUST.get());}
  public static void register(IEventBus bus){BLOCKS.register(bus);for(var b:collectible())AstralContent.ITEMS.registerSimpleBlockItem(b,p->p);bus.addListener(TitanDecor::creative);}
- private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey().equals(AstralContent.TAB.getKey()))for(var b:collectible())e.accept(b.get());}
+ private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey().equals(AstralContent.TAB.getKey()))for(var b:collectible())if(!dev.astralindustries.registry.StructureCatalogVisibility.isHidden(b.get()))e.accept(b.get());}
  private TitanDecor(){}
 }

@@ -58,10 +58,26 @@ public final class FieldManualGameTest {
         var oldRecipe=h.getLevel().recipeAccess().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING,oldGrid,h.getLevel());
         h.assertFalse(oldRecipe.isPresent()&&oldRecipe.get().value().assemble(oldGrid).is(AstralContent.FIELD_MANUAL.get()),"old conflicting recipe still crafts manual");
         h.assertTrue(FieldManualRecipes.ALL.size()>=90,"recipe references missing");
+        h.assertTrue(FieldManualRecipes.forItem("astral_industries:energy_cable_mk1").stream().allMatch(r->r.output().equals("astral_industries:energy_cable_mk1"))&&!FieldManualRecipes.forItem("astral_industries:energy_cable_mk1").isEmpty(),"direct cable recipe missing");
+        h.assertTrue(FieldManualRecipes.forItem("astral_industries:navigation_data_moon").isEmpty(),"navigation data should be exported, not craftable");
+        var charts=FieldManualPages.ALL.stream().filter(pg->pg.id().equals("charts")).findFirst().orElseThrow();
+        h.assertValueEqual(charts.chapter(),1,"navigation tutorial must precede flight");
+        h.assertTrue(charts.items().contains("astral_industries:navigation_data_moon")&&!FieldManualRecipes.forItem("astral_industries:radio_observatory").isEmpty()&&!FieldManualRecipes.forItem("astral_industries:lunar_chart").isEmpty(),"navigation tutorial reference missing");
         for(var r:FieldManualRecipes.ALL){
             h.assertFalse(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(r.output()))).isEmpty(),"missing recipe output "+r.output());
             for(String id:r.inputs())if(!id.isEmpty())h.assertFalse(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(id))).isEmpty(),"missing recipe input "+id);
         }
+        var v=new net.minecraft.world.phys.Vec3(1,.3,0);
+        var u=new net.minecraft.world.phys.Vec3(0,.3,1);
+        var rotated=dev.astralindustries.orbit.CelestialCatalog.rotateOverworldStarfield(v,6000L);
+        var rotatedU=dev.astralindustries.orbit.CelestialCatalog.rotateOverworldStarfield(u,6000L);
+        h.assertTrue(rotated.distanceTo(new net.minecraft.world.phys.Vec3(0,.3,1))<1e-8,"starfield quarter-turn differs from distant body");
+        h.assertTrue(Math.abs(rotated.dot(rotatedU)-v.dot(u))<1e-8,"rotation altered relative celestial separation");
+        h.assertTrue(dev.astralindustries.orbit.CelestialCatalog.rotateOverworldStarfield(v,24000L).distanceTo(v)<1e-8,"starfield day turn not cyclic");
+        var hidden=dev.astralindustries.registry.StructureCatalogVisibility.hiddenStacks();
+        h.assertValueEqual(hidden.stream().map(ItemStack::getItem).distinct().count(),(long)hidden.size(),"hidden catalog contains duplicate item");
+        h.assertTrue(hidden.stream().anyMatch(st->st.is(dev.astralindustries.proxima.ProximaDecor.OUTPOST_HULL.get().asItem())),"Proxima scenery missing from shared hidden catalog");
+        h.assertFalse(hidden.stream().anyMatch(st->st.is(dev.astralindustries.proxima.ProximaResources.XENOALLOY_ORE.get().asItem())||st.is(dev.astralindustries.proxima.ProximaResources.RESONANT_CLUSTER.get().asItem())||st.is(AstralContent.NAV_DATA_MOON.get())||st.is(AstralContent.PRESSURE_CHESTPLATE.get())||st.is(AstralContent.FIELD_MANUAL.get())||st.is(dev.astralindustries.registry.Machines.RADIO_OBSERVATORY.get().asItem())||st.is(dev.astralindustries.registry.Machines.ORBITAL_OBSERVATORY.get().asItem())),"progression item hidden");
         h.succeed();
     }
 }

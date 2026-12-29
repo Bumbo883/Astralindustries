@@ -24,6 +24,9 @@ public final class FieldManualRecipes {
         } catch(java.io.IOException e){throw new IllegalStateException("Cannot read manual recipe references",e);}
         return List.copyOf(result);
     }
+    public static List<Recipe> forItem(String id) {
+        return ALL.stream().filter(r->r.output().equals(id)).toList();
+    }
     public static List<Recipe> forPage(FieldManualPages.Page page) {
         return ALL.stream().filter(r->page.items().contains(r.output())).toList();
     }

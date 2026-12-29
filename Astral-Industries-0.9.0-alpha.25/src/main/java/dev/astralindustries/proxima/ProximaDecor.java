@@ -62,7 +62,7 @@ public final class ProximaDecor {
     }
     private static void creative(BuildCreativeModeTabContentsEvent e){
         if(e.getTabKey().equals(AstralContent.TAB.getKey())){
-            for(var b:collectible())e.accept(b.get()); e.accept(CORE.get());
+            for(var b:collectible())if(!dev.astralindustries.registry.StructureCatalogVisibility.isHidden(b.get()))e.accept(b.get()); if(!dev.astralindustries.registry.StructureCatalogVisibility.isHidden(CORE.get()))e.accept(CORE.get());
         }
     }
     public static final class CrystalBlock extends Block {

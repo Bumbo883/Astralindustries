@@ -66,6 +66,6 @@ public final class TritonDecor {
  public static boolean ground(BlockState s){return s.is(FROST.get())||s.is(ICE.get())||s.is(STRATA.get())||s.is(DARK.get());}
  public static List<DeferredBlock<? extends Block>> collectible(){return List.of(FROST,ICE,STRATA,DARK,BOULDER,RELAY_ARCH,RELAY_RIB,RELAY_CORNER,RELAY_BENCH,RELAY_LIGHT,LAB_ARCH,LAB_RIB,LAB_CAPSULE,LAB_BENCH,LAB_DISPLAY,VAULT_PORTAL,VAULT_RIB,VAULT_DUCT,VAULT_BADGE);}
  public static void register(IEventBus bus){BLOCKS.register(bus);for(var b:collectible())AstralContent.ITEMS.registerSimpleBlockItem(b,p->p);bus.addListener(TritonDecor::creative);}
- private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey().equals(AstralContent.TAB.getKey()))for(var b:collectible())e.accept(b.get());}
+ private static void creative(BuildCreativeModeTabContentsEvent e){if(e.getTabKey().equals(AstralContent.TAB.getKey()))for(var b:collectible())if(!dev.astralindustries.registry.StructureCatalogVisibility.isHidden(b.get()))e.accept(b.get());}
  private TritonDecor(){}
 }
