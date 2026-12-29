@@ -95,7 +95,22 @@ public final class ArisAssemblyEntity extends BlockEntity {
   p.sendSystemMessage(Component.translatable("message.astral_industries.aris_assembled"));ArisPersonalityData.emit(p,ArisPersonalityData.Event.ASSEMBLED);
   return true;
  }
+ /** Portable charge only. Ownership, inventories and operation state remain block/world data. */
+ @Override protected void applyImplicitComponents(net.minecraft.core.component.DataComponentGetter input){
+  super.applyImplicitComponents(input);
+  Integer charge=input.get(ArisContent.STATION_ENERGY.get());
+  if(charge!=null)energy.set(Math.clamp(charge,0,CAPACITY));
+ }
+ @Override protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder builder){
+  super.collectImplicitComponents(builder);
+  if(energy.getAmountAsInt()>0)builder.set(ArisContent.STATION_ENERGY.get(),energy.getAmountAsInt());
+ }
+ @Override public void removeComponentsFromTag(ValueOutput output){
+  super.removeComponentsFromTag(output);
+  output.discard("energy");
+ }
  @Override protected void saveAdditional(ValueOutput out){super.saveAdditional(out);if(holder!=null)out.store("holder",UUIDUtil.CODEC,holder);out.putInt("energy",energy.getAmountAsInt());for(int i=0;i<7;i++)out.store("input"+i,ItemStack.OPTIONAL_CODEC,inputs.getItem(i));for(int i=0;i<4;i++)out.store("upgrade"+i,ItemStack.OPTIONAL_CODEC,upgradeInputs.getItem(i));}
  @Override protected void loadAdditional(ValueInput in){super.loadAdditional(in);holder=in.read("holder",UUIDUtil.CODEC).orElse(null);energy.set(Math.clamp(in.getIntOr("energy",0),0,CAPACITY));for(int i=0;i<7;i++)inputs.setItem(i,in.read("input"+i,ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));running=false;progress=0;for(int i=0;i<4;i++)upgradeInputs.setItem(i,in.read("upgrade"+i,ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));upgrading=false;upgradeProgress=0;}
  @Override public void preRemoveSideEffects(BlockPos pos,BlockState state){super.preRemoveSideEffects(pos,state);if(level instanceof ServerLevel l){for(int i=0;i<7;i++){var s=inputs.removeItemNoUpdate(i);if(!s.isEmpty())Block.popResource(l,pos,s);}for(int i=0;i<4;i++){var s=upgradeInputs.removeItemNoUpdate(i);if(!s.isEmpty())Block.popResource(l,pos,s);}}}
 }
+

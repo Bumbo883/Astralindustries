@@ -1552,5 +1552,11 @@
   "screen.astral_industries.cargo_status_eventide_expedition_required": "Recupere primeiro as cinco peças da A.R.I.S. em Eventide.",
   "screen.astral_industries.eventide_campaign": "Expedição de prospecção %s",
   "screen.astral_industries.eventide_locked": "Recupere primeiro as cinco peças de Eventide.",
-  "screen.astral_industries.eventide_resurvey": "Nova prospecção: satélite MK III, %s combustível base."
+  "screen.astral_industries.eventide_resurvey": "Nova prospecção: satélite MK III, %s combustível base.", 
+  "screen.astral_industries.events.solar": "Eclipse solar",
+"screen.astral_industries.events.lunar": "Eclipse lunar",
+"screen.astral_industries.events.meteors": "Chuva de meteoros",
+"screen.astral_industries.events.active": "Evento na Terra: %s | Termina em ~%s min",
+"screen.astral_industries.events.forecast": "Previsao na Terra: %s | Em ~%s min",
+  "tooltip.astral_industries.aris_station_energy": "Carga armazenada: %s / %s FE"
 }

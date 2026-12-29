@@ -697,9 +697,11 @@ public final class BoardableRocketEntity extends ItemEntity {
         if (remaining <= 4 || verticalCollision) {
             if (!approach.canTouchDown(level, this)) {
                 FlightSite site = FlightSite.at(level);
-                LandingApproach alternate = site != null && site.isStation()
+                LandingApproach alternate = site == FlightSite.EVENTIDE
+                        ? EventideQaLanding.prepare(level, approach.pos(), RocketItem.profile(getItem()), this)
+                        : site != null && site.isStation()
                         ? LandingApproach.alternateDeck(level, approach.pos(), this) : null;
-                if (alternate == null) alternate = LandingApproach.surface(level, approach.pos(), this);
+                if (alternate == null && site != FlightSite.EVENTIDE) alternate = LandingApproach.surface(level, approach.pos(), this);
                 if (alternate != null) {
                     approach = alternate;
                     entityData.set(LANDING_MODULE, alternate.module());
@@ -757,7 +759,9 @@ public final class BoardableRocketEntity extends ItemEntity {
         if (departure != null) return returnPosition();
         if (approach != null && level() instanceof ServerLevel server) {
             if (approach.canTouchDown(server, this)) return approach.touchdown();
-            var alternate = LandingApproach.surface(server, approach.pos(), this);
+            var alternate = FlightSite.at(server) == FlightSite.EVENTIDE
+                    ? EventideQaLanding.prepare(server, approach.pos(), RocketItem.profile(getItem()), this)
+                    : LandingApproach.surface(server, approach.pos(), this);
             if (alternate != null) return alternate.touchdown();
         }
         return super.getDismountLocationForPassenger(passenger);
@@ -915,6 +919,7 @@ public final class BoardableRocketEntity extends ItemEntity {
         return true;
     }
 }
+
 
 
 

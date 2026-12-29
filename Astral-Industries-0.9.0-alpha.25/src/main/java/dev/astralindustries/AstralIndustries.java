@@ -25,6 +25,8 @@ public final class AstralIndustries {
         dev.astralindustries.industrial.OilFieldFeature.register(bus);
         dev.astralindustries.industrial.OilRefiningRecipe.register(bus);
         MoonSurvival.register(bus);
+        dev.astralindustries.orbit.AstronomicalEvents.register(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(dev.astralindustries.orbit.AstronomicalEvents::tick);
         dev.astralindustries.moon.LunarCraterFeature.register(bus);
         dev.astralindustries.moon.LunarDecor.register(bus);
         dev.astralindustries.moon.LunarLandscape.register(bus);

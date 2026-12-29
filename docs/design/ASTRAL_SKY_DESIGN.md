@@ -81,12 +81,13 @@ Interface de observação: corpo selecionado, tipo/sistema, atmosfera, tier de f
 
 **Aceitação AS-08:** identificação de corpo visível, registro legítimo de dados, tentativa de desbloqueio inválida recusada, progressão e cartas existentes preservadas, efeitos desligados não impedem ciência/viagem. Testar contexto de dia/noite e observadores distintos.
 
-## 7. AS-09 — Eventos celestes
+## 7. AS-09 - Eventos celestes (escopo Alpha38 aprovado)
 
-Representar visualmente eclipses, meteoros, cometas, auroras/tempestades solares, alinhamentos e anomalias/atividade de buracos negros. Usar mesmo scheduler de gameplay A09; não criar relógio duplicado. Evento somente visual não altera geração, consumo ou progressão. Evento de gameplay continua operando se jogador desativar efeitos. Avisos em terminal e A.R.I.S. após desbloqueio, sem spam. Nenhuma destruição de infraestrutura, janela obrigatória rara ou alteração global de tempo. Eventide mantém ciclo de ondas independente.
+O recorte aprovado em 29/12/2026 compreende eclipse solar, eclipse lunar e chuva de meteoros cosméticos no Overworld. O calendário persistente segue o relógio existente no servidor; previsão no observatório informa o próximo evento ou tempo restante. A opção visual pode ser desativada no cliente. Eclipse solar conserva o disco circular antes, durante e depois da cobertura; lunar tem tonalidade acobreada; meteoros são rastros móveis. Nenhuma alteração de tempo, dano, economia, geração/iluminação de gameplay ou progressão. Os céus planetários e ciclo de ondas Eventide são independentes.
 
-**Aceitação AS-09:** evento visível para observadores válidos, sincronização e encerramento, reinício durante evento, qualidade baixa/efeitos desligados, avisos e custos coerentes. Ver documento industrial §7.
+Cometas, auroras/tempestades solares, alinhamentos, anomalias e atividade de buracos negros, oportunidades científicas adicionais e alertas A.R.I.S. para esses eventos ampliados ficam fora deste lançamento, sujeitos a decisões futuras.
 
+**Aceitação Alpha38:** três eventos visíveis em Minecraft, sincronização autoritativa, previsão e restauração, opção visual desligada e reabertura de save QA comprovadas. Simultaneidade dedicada multi-cliente e comparação de desempenho permanecem como validações de maturação.
 ## 8. AS-10 — Renderização, compatibilidade e desempenho
 
 ### 8.1 Arquitetura candidata

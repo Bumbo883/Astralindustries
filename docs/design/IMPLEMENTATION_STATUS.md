@@ -1,3 +1,15 @@
+# Implementation status - Alpha 38
+
+- Active official release: 0.9.0-alpha.38; active source folder Astral-Industries-0.9.0-alpha.25; base official Alpha37 commit 883723589b3d8ac592f6ccb462a936a969c88c0b.
+- Approved final candidate: dev5 SHA-256 852FEB3CF47EC186BE56DC2F53781605024FFE6D2523F20BB934CB7D7D052FF4. Official JAR SHA-256 B88B997CC98934F1D50FCFB684870583CAA4AE8C3AD9CE55F6D915EEF2AE0BCB; 8,247 file entries compared, only META-INF/neoforge.mods.toml changed version.
+- A09 scoped: cosmetic solar eclipse, lunar eclipse and meteor shower in Overworld; persistent server calendar, observatory forecast, optional client visual effects, no economy/damage/world-clock/gameplay light changes. Original planetary skies and Eventide waves preserved.
+- Fix verified: Eventide accepts valid registered/requested pad and searches bounded nearby safe surface when original berth is obstructed or occupied; no destructive platform placement, reject preflight without fuel debit. Real T6 round trip with obstructed center, exact 80/40/0 reserve, full health.
+- Fix verified: Assembly and Rest preserve exact stored FE on item (2M/8M capacity), no owner, inventory or active operation portable. Actual Survival two break-and-replace cycles per station. Fixed open airlock particle alias.
+- 152 required GameTests; native real scenario tests plus 199 JAR fullpack smoke, 19,773 recipe entries, 136 Astral, 219 matcher checks with zero collisions; 21/21 KubeJS scripts, 0 failures. Existing QA MKV identity, resource module, personality and five-part history preserved. Fullpack mipmap lowering external; native mipmap4.
+- Alpha feature scope closed by Lucas; broader astronomical features deferred. Beta refinement, comprehensive multiplayer/dedicated testing, full fresh-world Survival, comparative performance and remaining documentation are not claimed finished. First planned Beta milestone is native bilingual field manual; implementation gated by explicit scope approval.
+- Match versions across client/server and back up saves before updating.
+
+## Previous Alpha37 checkpoint
 # Implementation status — Alpha 37
 
 - Active release candidate: 0.9.0-alpha.37, active source folder `Astral-Industries-0.9.0-alpha.25`; base Alpha36.3 commit cbe34ce.

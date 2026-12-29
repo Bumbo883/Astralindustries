@@ -23,6 +23,9 @@ public final class ArisContent {
   private static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks(AstralIndustries.MOD_ID);
  private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,AstralIndustries.MOD_ID);
  private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,AstralIndustries.MOD_ID);
+ private static final DeferredRegister.DataComponents COMPONENTS=DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE,AstralIndustries.MOD_ID);
+ public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.core.component.DataComponentType<?>,net.minecraft.core.component.DataComponentType<Integer>> STATION_ENERGY=
+     COMPONENTS.registerComponentType("aris_station_energy",builder->builder.persistent(com.mojang.serialization.Codec.INT).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
  public static final net.neoforged.neoforge.registries.DeferredBlock<ArisAssemblyBlock> STATION=BLOCKS.registerBlock("aris_assembly_station",ArisAssemblyBlock::new,p->p.strength(4).requiresCorrectToolForDrops().noOcclusion().lightLevel(s->5));
  public static final java.util.function.Supplier<BlockEntityType<ArisAssemblyEntity>> STATION_ENTITY=BLOCK_ENTITIES.register("aris_assembly_station",()->new BlockEntityType<>(ArisAssemblyEntity::new,STATION.get()));
  public static final java.util.function.Supplier<MenuType<ArisAssemblyMenu>> MENU=MENUS.register("aris_assembly_station",()->new MenuType<>(ArisAssemblyMenu::new,FeatureFlags.DEFAULT_FLAGS));
@@ -47,7 +50,15 @@ public final class ArisContent {
  public static final java.util.function.Supplier<BlockEntityType<ArisResourceEntity>> RESOURCE_ENTITY=BLOCK_ENTITIES.register("aris_resource_station",()->new BlockEntityType<>(ArisResourceEntity::new,RESOURCE.get()));
  public static final java.util.function.Supplier<MenuType<ArisResourceMenu>> RESOURCE_MENU=MENUS.register("aris_resource_station",()->new MenuType<>(ArisResourceMenu::new,FeatureFlags.DEFAULT_FLAGS));
  public static final net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.BlockItem> RESOURCE_ITEM=AstralContent.ITEMS.registerSimpleBlockItem(RESOURCE,p->p);
- public static void register(IEventBus bus){ENTITIES.register(bus);BLOCKS.register(bus);BLOCK_ENTITIES.register(bus);MENUS.register(bus);}
+ public static void register(IEventBus bus){ENTITIES.register(bus);BLOCKS.register(bus);BLOCK_ENTITIES.register(bus);MENUS.register(bus);COMPONENTS.register(bus);}
  @SubscribeEvent public static void capabilities(RegisterCapabilitiesEvent e){e.registerBlockEntity(Capabilities.Item.BLOCK,RESOURCE_ENTITY.get(),(be,side)->be.port(side));e.registerBlockEntity(Capabilities.Energy.BLOCK,STATION_ENTITY.get(),(be,side)->be.energy());e.registerBlockEntity(Capabilities.Energy.BLOCK,REST_ENTITY.get(),(be,side)->be.energy());}
+ @SubscribeEvent public static void stationChargeTooltip(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent event){
+  var stack=event.getItemStack();
+  int capacity=stack.is(STATION_ITEM.get())?ArisAssemblyEntity.CAPACITY:stack.is(REST_ITEM.get())?ArisRestEntity.CAPACITY:0;
+  if(capacity==0)return;
+  int charge=Math.clamp(stack.getOrDefault(STATION_ENERGY.get(),0),0,capacity);
+  if(charge>0)event.getToolTip().add(net.minecraft.network.chat.Component.translatable("tooltip.astral_industries.aris_station_energy",charge,capacity).withStyle(net.minecraft.ChatFormatting.AQUA));
+ }
  @SubscribeEvent public static void attributes(EntityAttributeCreationEvent e){e.put(TYPE.get(),ArisEntity.attributes().build());}
 }
+

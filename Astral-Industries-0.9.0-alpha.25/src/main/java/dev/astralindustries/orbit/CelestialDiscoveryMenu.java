@@ -28,7 +28,7 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
     private final Player owner;
     private final RadioObservatoryEntity observatory;
     private final net.minecraft.world.inventory.ContainerLevelAccess access;
-    private final SimpleContainerData data = new SimpleContainerData(10);
+    private final SimpleContainerData data = new SimpleContainerData(13);
 
     public CelestialDiscoveryMenu(int id, Inventory inventory) {
         this(id, inventory, null);
@@ -54,6 +54,10 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
     public int storedEnergy() { return (data.get(7) << 16) | (data.get(6) & 0xffff); }
     public boolean hasUnlock(int slot) { return (data.get(2) & (1 << slot)) != 0; }
 
+    public int eventKind(){return data.get(10);}
+    public boolean eventActive(){return data.get(11)!=0;}
+    public int eventMinutes(){return data.get(12);}
+
     private void refresh(ServerLevel level) {
         var discoveries = CelestialDiscoveryData.get(level);
         var discovered = discoveries.discovered(owner.getUUID());
@@ -62,6 +66,7 @@ public final class CelestialDiscoveryMenu extends AbstractContainerMenu {
             if (discovered.contains(BODIES.get(i).id())) mask |= 1 << i;
         }
         data.set(0, mask);
+        if(observatory!=null){long now=level.getServer().overworld().getOverworldClockTime();var w=AstronomicalEvents.get(level).forecast(now);data.set(10,w.kind().ordinal());data.set(11,w.active(now)?1:0);data.set(12,(int)Math.min(32767,Math.max(0,((w.active(now)?w.end():w.start())-now+1199)/1200)));}
         var research = CelestialResearchData.get(level);
         data.set(1, research.balance(owner.getUUID(), discoveries));
         int unlockMask = 0;

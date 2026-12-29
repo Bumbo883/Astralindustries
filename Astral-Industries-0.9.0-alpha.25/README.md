@@ -1,3 +1,9 @@
+# Astral Industries 0.9.0-alpha.38 - Celestial Phenomena
+
+Eclipses solares e lunares, chuva de meteoros, pouso resiliente em Eventide e preservação da carga das estações A.R.I.S. / Solar and lunar eclipses, meteor showers, resilient Eventide landings and station charge preservation.
+
+[Official release](https://github.com/Bumbo883/Astralindustries/releases/tag/v0.9.0-alpha.38) | [Release notes and in-game gallery](../docs/release/alpha.38/RELEASE_NOTES.md).
+
 # Astral Industries 0.9.0-alpha.37 — Beyond the Event Horizon
 
 Explore Eventide e desenvolva a A.R.I.S. MK I–V. / Cross the event horizon, recover the five components and develop a personal robotic companion.

@@ -63,7 +63,7 @@ Marcos abaixo são identificadores de planejamento, não números de release. Di
 | **PEV** | **Planetary Visual Revitalization (after Alpha 31, before A07): Moon, Mars, Europa, Titan and Triton; terrain materials, decor and architecture, planet-specific visual identity** | Alpha 31 released/frozen; concept/art approval by planet, before/after real screenshots, survival, generation, migration and performance validation; preserve existing progression. |
 | A07 | Beyond the Event Horizon: EH-0 a EH-5, rota T6, cutscene, Eventide, ondas e cinco peças | A04–A06 e PE-12; buraco negro renderizado, retorno seguro e missão individual |
 | A08 | A.R.I.S.: EH-6 a EH-9, montagem na Terra, entidade, terminal, MK I–V, módulos, personalidade e mineração pós-missão | A02–A03 e A07; um por jogador; sem dependências circulares |
-| A09 | Astronomical Events: eventos dinâmicos, alertas A.R.I.S., oportunidades científicas | A04–A08; não bloquear a campanha ou destruir bases |
+| A09 | Astronomical Events (Alpha38): eclipse solar, eclipse lunar e chuva de meteoros cosméticos no Overworld; previsão no observatório | A04-A08; sem modificar economia, dano, tempo, iluminação de gameplay ou bloquear progressão |
 | **VO** | **Visual Identity & Graphics Overhaul (entre A09 e A10): VO-00/01 fundação contínua, VO-02–11 lotes por família, VO-12 otimização, VO-13 material comercial, VO-14 aprovação global** | Aprovação visual contínua desde A00; funcionalidades principais concluídas; VO-14 antes de A10 |
 | A10 | Alpha Finalization: EH-10, compatibilidade, balanceamento global, migração, documentação e testes | Todos os marcos essenciais (incluindo PE e VO-14) aceitos; autorização para Beta |
 
@@ -132,3 +132,9 @@ Estado deste pacote: especificações de design consolidadas (revisão 1.1, 2026
 
 **Correcao pendente (24/12/2026, relato de Lucas) - oxigenio:** na Lua, clicar com o botao direito em qualquer lugar aparentemente recupera oxigenio. Reproduzir em Sobrevivencia com oxigenio parcialmente gasto, mao vazia e itens/blocos comuns; medir antes/depois, incluindo mao secundaria e outros mundos. Corrigir para reabastecer apenas por fonte legitima (recipiente consumido, recarga, habitat/estacao pressurizada conforme regra existente), sem prejudicar interacoes normais. Incluir regressao de uso incorreto, uso correto, multiplayer e modpack na auditoria mecanica global pre-Eventide. Ainda nao investigado nem corrigido.
 
+
+## Decisão de 29/12/2026 - Alpha38 e transição para Beta
+
+Lucas aprovou o recorte final A09: exclusivamente eclipse solar e lunar, chuva de meteoros no Overworld e previsão no observatório. Cometas, auroras, alinhamentos, anomalias gravitacionais, atividade de buracos negros e oportunidades científicas adicionais ficam fora deste lançamento, sujeitos a decisão futura. Sem obrigação de novo planeta ou sistema antes de Beta.
+
+A Alpha38 encerra o escopo de funcionalidades Alpha aprovado por Lucas. A aprovação da fase não significa que todo teste ideal foi executado: provas comparativas de desempenho, campanha Survival integral e concorrência dedicada multi-cliente continuam como trabalho de maturação. O primeiro marco planejado da Beta é o Manual de Campo Astral nativo, bilíngue e progressivo; iniciar implementação somente após aprovação específica.

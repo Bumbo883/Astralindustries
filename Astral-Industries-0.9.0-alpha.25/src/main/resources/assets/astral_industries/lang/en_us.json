@@ -1552,5 +1552,11 @@
   "screen.astral_industries.cargo_status_eventide_expedition_required": "Recover all five A.R.I.S. parts on Eventide first.",
   "screen.astral_industries.eventide_campaign": "Survey expedition %s",
   "screen.astral_industries.eventide_locked": "Recover all five Eventide parts first.",
-  "screen.astral_industries.eventide_resurvey": "New survey: MK III satellite, %s base fuel."
+  "screen.astral_industries.eventide_resurvey": "New survey: MK III satellite, %s base fuel.", 
+  "screen.astral_industries.events.solar": "Solar eclipse",
+"screen.astral_industries.events.lunar": "Lunar eclipse",
+"screen.astral_industries.events.meteors": "Meteor shower",
+"screen.astral_industries.events.active": "Earth event: %s | Ends in ~%s min",
+"screen.astral_industries.events.forecast": "Earth forecast: %s | In ~%s min",
+  "tooltip.astral_industries.aris_station_energy": "Stored charge: %s / %s FE"
 }

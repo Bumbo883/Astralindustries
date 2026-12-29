@@ -250,12 +250,15 @@ public final class RocketLaunchPadBlock extends Block {
             }
         }
         if (crossDimension && !(player instanceof ServerPlayer)) return null;
+        LandingApproach eventideApproach = null;
         if (to == FlightSite.EVENTIDE) {
-            destinationPos = EventideQaLanding.prepare(destinationLevel);
-            if (destinationPos == null) {
+            BlockPos preferred = destinationPos.equals(BlockPos.ZERO) ? registeredPad(player, to) : destinationPos;
+            eventideApproach = EventideQaLanding.prepare(destinationLevel, preferred, profile, null);
+            if (eventideApproach == null) {
                 player.sendOverlayMessage(Component.translatable("message.astral_industries.rocket_landing_unavailable"));
                 return null;
             }
+            destinationPos = eventideApproach.pos();
         } else if (!to.isStation()) {
             destinationPos = surfacePad(destinationLevel, to, destinationPos, player);
         } else if (destination.pos().equals(BlockPos.ZERO)) {
@@ -271,7 +274,7 @@ public final class RocketLaunchPadBlock extends Block {
                 dev.astralindustries.orbit.EarthStationRegistry.get(destinationLevel).adopt(pilot.getUUID());
             }
         }
-        LandingApproach approach = LandingApproach.deck(destinationLevel, destinationPos, profile);
+        LandingApproach approach = eventideApproach != null ? eventideApproach : LandingApproach.deck(destinationLevel, destinationPos, profile);
         if (approach == null && crossDimension && !to.isStation()) {
             approach = LandingApproach.surface(destinationLevel, destinationPos != null ? destinationPos : BlockPos.ZERO);
         }
@@ -482,4 +485,5 @@ public final class RocketLaunchPadBlock extends Block {
 
     private record Destination(Identifier dimension, BlockPos pos) {}
 }
+
 

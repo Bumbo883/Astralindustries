@@ -172,7 +172,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
     }
 
     private static final String[] TEXTURED_BODIES = {
-            "sun", "proxima_centauri", "earth", "moon", "mars", "jupiter", "saturn", "europa", "titan", "neptune", "triton", "overworld_stars", "moon_stars", "mars_atmosphere", "mars_sun", "moonview_earth", "europaview_jupiter", "europaview_jupiter_map", "titanview_saturn", "tritonview_neptune", "proximaview_dwarf", "proximaview_black_hole", "eventide_black_hole", "earthview_mars", "earthview_jupiter", "earthview_saturn", "earthview_black_hole"
+            "sun", "proxima_centauri", "earth", "moon", "mars", "jupiter", "saturn", "europa", "titan", "neptune", "triton", "overworld_stars", "moon_stars", "mars_atmosphere", "mars_sun", "moonview_earth", "europaview_jupiter", "europaview_jupiter_map", "titanview_saturn", "tritonview_neptune", "proximaview_dwarf", "proximaview_black_hole", "eventide_black_hole", "earthview_mars", "earthview_jupiter", "earthview_saturn", "earthview_black_hole", "eclipse_solar", "eclipse_shadow", "meteor_streak"
     };
 
     @Override
@@ -408,6 +408,10 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
                 radius = switch(body.id()) { case "moon" -> 2.25F; case "mars" -> .43F; case "jupiter" -> .70F; case "saturn" -> 1.0F; case "black_hole" -> .65F; default -> 0F; };
                 if(radius<=0)continue;
             }
+            if(overworldDimension&&body.id().equals("moon")){
+                float lunar=AstronomicalEventVisual.progress(dev.astralindustries.orbit.AstronomicalEvents.Kind.LUNAR);
+                if(lunar>=0){float blood=dev.astralindustries.orbit.AstronomicalEvents.envelope(lunar);quads.add(new TexturedQuad("moon",dir,radius,0F,AstronomicalEventVisual.blend(0xFFFFFFFF,0xFFD8784F,blood)));continue;}
+            }
             if (overworldDimension && (body.id().equals("mars") || body.id().equals("jupiter") || body.id().equals("saturn") || body.id().equals("black_hole"))) {
                 quads.add(new TexturedQuad("earthview_"+body.id(),dir,radius,0F));
                 continue;
@@ -476,6 +480,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
             if(tritonSurface) quads.sort(java.util.Comparator.comparingInt(q -> q.bodyId().equals("tritonview_neptune")?1:0));
             drawTexturedQuads(mc, quads);
             drawFanPass(mc, overlayBuilder, overlaySpans);
+            if(overworldDimension)drawMeteorShower(mc,epoch,earthNight);
         } finally {
             overlayByteBuilder.close();
             byteBuilder.close();
@@ -498,6 +503,64 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         Vec3 dir=catalog.skyDirection("mars",target,epoch,dayTime);
         double along=dir.dot(east),c=Math.cos(angle),s=Math.sin(angle);
         return new Vec3(along*c-dir.y*s,along*s+dir.y*c,dir.dot(north)).normalize();
+    }
+    /** Consistent Earth sun in normal daylight and throughout the solar eclipse.
+     * The Moon alone covers the same texture; its halo becomes the visible corona. */
+    public static void renderOverworldSun(com.mojang.blaze3d.vertex.PoseStack pose,float p,float rain){
+        var mc=Minecraft.getInstance();
+        for(var old:PENDING_CLOSE)old.close();PENDING_CLOSE.clear();
+        var dir=pose.last().pose().transformDirection(new Vector3f(0,1,0)).normalize();
+        int opacity=(int)(rain*255);
+        var sun=new TexturedQuad("eclipse_solar",dir,24F,0F,(opacity<<24)|0xFFFFFF);
+        if(p<0){drawTexturedQuads(mc,List.of(sun));return;}
+        var axis=pose.last().pose().transformDirection(new Vector3f(1,0,0)).normalize();
+        var moonDir=new Vector3f(dir).mul(DISTANCE).add(new Vector3f(axis).mul((p-.5F)*60F)).normalize();
+        float silhouette=Math.clamp(Math.min(p,1-p)*12F,0F,1F);
+        drawTexturedQuads(mc,List.of(sun,
+            new TexturedQuad("eclipse_shadow",moonDir,12.8F,1F,((int)(opacity*silhouette)<<24)|0xFFFFFF)));
+    }
+    /** All visible meteors share one bounded textured mesh and one render pass. */
+    private static void drawMeteorShower(Minecraft mc,long epoch,float night){
+        float p=AstronomicalEventVisual.progress(dev.astralindustries.orbit.AstronomicalEvents.Kind.METEORS);
+        if(p<0||night<.08F)return;
+        ensureTextures(mc);
+        var texture=mc.getTextureManager().getTexture(Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID,"sky/meteor_streak"));
+        if(texture.getTextureView()==null)return;
+        var bytes=ByteBufferBuilder.exactlySized(32768);
+        var tb=new BufferBuilder(bytes,VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_TEX_COLOR);
+        int count=0;
+        try{
+            for(int i=0;i<24;i++){
+                long age=Math.floorMod(epoch+i*13L,100L);
+                if(age>30)continue;
+                long cycle=Math.floorDiv(epoch+i*13L,100L);
+                var rng=RandomSource.create(98231L+cycle*127L+i*37L);
+                float angle=rng.nextFloat()*(float)Math.PI*2,elevation=.32F+rng.nextFloat()*.95F;
+                var dir=new Vector3f((float)(Math.cos(angle)*Math.cos(elevation)),(float)Math.sin(elevation),(float)(Math.sin(angle)*Math.cos(elevation))).normalize();
+                var side=new Vector3f(0,1,0).cross(dir).normalize();
+                var down=new Vector3f(dir).cross(side).normalize().negate();
+                var motion=new Vector3f(down).mul(.85F).add(new Vector3f(side).mul(.5F)).normalize();
+                var center=new Vector3f(dir).mul(DISTANCE).add(new Vector3f(motion).mul(age*.42F));
+                var tail=new Vector3f(center).sub(new Vector3f(motion).mul(6.5F+rng.nextFloat()*3F));
+                var width=new Vector3f(dir).cross(motion).normalize().mul(.32F);
+                float alpha=night*Math.min(1F,Math.min(age,30-age)/5F)*Math.min(1F,dev.astralindustries.orbit.AstronomicalEvents.envelope(p)*3F);
+                if(alpha<=0)continue;
+                int tint=((int)(alpha*255)<<24)|0xFFFFFF;
+                var a=new Vector3f(tail).add(width);var b=new Vector3f(center).add(width);var c=new Vector3f(center).sub(width);var d=new Vector3f(tail).sub(width);
+                texVertex(tb,a,0,0,tint);texVertex(tb,b,1,0,tint);texVertex(tb,c,1,1,tint);
+                texVertex(tb,a,0,0,tint);texVertex(tb,c,1,1,tint);texVertex(tb,d,0,1,tint);
+                count+=6;
+            }
+            if(count==0)return;
+            var mesh=tb.buildOrThrow();
+            try{
+                var device=RenderSystem.getDevice();var vb=device.createBuffer(()->"astral_meteor_streaks",com.mojang.blaze3d.buffers.GpuBuffer.USAGE_VERTEX|com.mojang.blaze3d.buffers.GpuBuffer.USAGE_COPY_DST,mesh.vertexBuffer());
+                PENDING_CLOSE.add(vb);var target=mc.getMainRenderTarget();var transform=RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrix(),ARGB.vector4fFromARGB32(0xFFFFFFFF),new Vector3f(),new Matrix4f());
+                try(var pass=device.createCommandEncoder().createRenderPass(()->"Astral meteor shower",target.getColorTextureView(),OptionalInt.empty(),target.getDepthTextureView(),OptionalDouble.empty())){
+                    pass.setPipeline(TEXTURED_SKY);RenderSystem.bindDefaultUniforms(pass);pass.bindTexture("Sampler0",texture.getTextureView(),RenderSystem.getSamplerCache().getClampToEdge(com.mojang.blaze3d.textures.FilterMode.LINEAR));pass.setUniform("DynamicTransforms",transform);pass.setVertexBuffer(0,vb);pass.draw(0,count);
+                }
+            }finally{mesh.close();}
+        }finally{bytes.close();}
     }
     private static int martianSkyColor(Vector3f p,float sunY,Vec3 sun,float storm) {
         float y=Math.max(0,p.y/95F);
@@ -1322,6 +1385,7 @@ public final class CelestialSkyRenderer implements CustomSkyboxRenderer {
         return 0xFF000000 | red << 16 | green << 8 | blue;
     }
 }
+
 
 
 

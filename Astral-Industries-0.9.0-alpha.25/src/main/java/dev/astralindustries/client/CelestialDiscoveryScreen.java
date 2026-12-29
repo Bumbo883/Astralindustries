@@ -22,7 +22,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 @EventBusSubscriber(modid=AstralIndustries.MOD_ID,value=Dist.CLIENT)
 public final class CelestialDiscoveryScreen extends AbstractContainerScreen<CelestialDiscoveryMenu> {
-    private static final int W=404,H=272,TEXT=0xffe6eef6,CYAN=0xff57dce9,MUTED=0xff90a9c2,AMBER=0xffffb848,GREEN=0xff80dfac;
+    private static final int W=404,H=294,TEXT=0xffe6eef6,CYAN=0xff57dce9,MUTED=0xff90a9c2,AMBER=0xffffb848,GREEN=0xff80dfac;
     private static final List<String> ROUTES=List.of("moon","mars","europa","titan","triton","proxima_b");
     private final List<Button> rows=new ArrayList<>();
     private Button destinations,catalog,record,radio,deep,export,upgrade;
@@ -82,7 +82,7 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
         String id=body().id();boolean locked=menu.observatoryTier()>0&&route()>menu.observatoryTier()&&!menu.discovered(selected);
         if(id.equals("black_hole")){rect(g,160,73,229,130,0xff202336);rect(g,173,85,216,117,0xff04060b);}
         else {String img=id.equals("proxima_centauri")?"sun":id;texture(g,img+(locked?"_locked":""),151,58,86,86,64,64);}
-        panel(g,120,176,269,200);panel(g,120,202,269,241);panel(g,271,176,399,241);panel(g,5,243,399,267);
+        panel(g,120,176,269,200);panel(g,120,202,269,241);panel(g,271,176,399,241);panel(g,5,243,399,267);panel(g,5,269,399,289);
         int tier=menu.observatoryTier();
         if(tier>0){
             rect(g,278,125,392,135,0xff344454);rect(g,279,126,391,134,0xff101720);
@@ -127,5 +127,6 @@ public final class CelestialDiscoveryScreen extends AbstractContainerScreen<Cele
         }else if(tier==6)fit(g,label("max_tier"),278,184,114,GREEN);
         else fit(g,label("telescope_mode"),278,184,114,MUTED);
         for(int i=1;i<=6;i++)fit(g,Component.literal("MK "+i),27+(i-1)*64,251,35,i<=tier?CYAN:MUTED);
+        if(tier>0&&menu.eventKind()>0){var event=AstronomicalEvents.Kind.values()[menu.eventKind()];fit(g,Component.translatable(menu.eventActive()?"screen.astral_industries.events.active":"screen.astral_industries.events.forecast",Component.translatable("screen.astral_industries.events."+event.name().toLowerCase(Locale.ROOT)),menu.eventMinutes()),12,275,380,menu.eventActive()?AMBER:CYAN);}
     }
 }

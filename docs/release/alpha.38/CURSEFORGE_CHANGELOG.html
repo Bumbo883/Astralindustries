@@ -1,0 +1,39 @@
+<h1>Alpha 38 — Celestial Phenomena</h1>
+<p><strong>Alpha pre-release | Minecraft 26.1.2 | NeoForge 26.1.2.130+ | Java 25</strong></p>
+<p>Look up. The final Alpha feature milestone brings rare celestial events to the Overworld, improves landing resilience on Eventide, and protects the stored energy in A.R.I.S. stations. The next phase focuses on Beta refinement and player feedback.</p>
+<h2>Astronomical events - the Overworld</h2><ul>
+<li>Experience a solar eclipse with a circular Sun, a gradually advancing lunar silhouette, a bright corona at totality and temporary visual dimming. The same Sun is rendered before, during and after the event.</li>
+<li>Watch a full Moon take on a copper-red tint during a lunar eclipse, then gradually return to its normal appearance.</li>
+<li>Look for luminous moving meteor trails against the night sky and Milky Way.</li>
+<li>Events follow a persistent server-owned calendar tied to the existing world clock: solar and lunar eclipses recur on their respective new/full-moon phases in a sixteen-day cycle, and meteor showers occur on eligible nights in a four-day cycle.</li>
+<li>The observatory catalog forecasts the next event or the time remaining during an active event. The event display supports English and Brazilian Portuguese and does not require additional energy or a new research resource.</li>
+<li>A client-side option can disable astronomical event effects. These three events are cosmetic: they do not damage players or infrastructure, modify fuel or energy production, alter gameplay lighting/spawn rules, change the world clock, or gate progression. They are limited to the Overworld; Eventide waves and the established planetary skies remain independent.</li>
+</ul>
+<h2>Eventide - resilient landings</h2><ul>
+<li>A valid explicit or player-registered landing deck is now honored. Otherwise the existing natural or legacy landing site is preserved whenever it remains safe and unobstructed.</li>
+<li>If the usual site is obstructed or occupied by another visible vehicle, the flight can select a nearby valid three-by-three surface using a bounded search. It does not destroy or generate a replacement platform.</li>
+<li>If no safe arrival is available at preflight, the mission is refused without debiting fuel. The native landing checks run again during the flight; standard Tier 6 round-trip reserve and return mechanics are unchanged.</li>
+</ul>
+<h2>A.R.I.S. station charge preservation</h2><ul>
+<li>Breaking and replacing an Assembly Station or Rest Station now preserves its stored FE in the dropped block item, up to its existing capacity (2,000,000 FE and 8,000,000 FE respectively). A charged item displays its stored FE in the tooltip.</li>
+<li>Only the energy component is portable. Station ownership, inventories, reconstruction/upgrade jobs, and home/operation state do not move inside the item; normal material drops and recovery rules are unchanged. Existing items without stored charge remain empty.</li>
+<li>Fixed a missing particle texture alias on the open Europa airlock door without changing its visual faces.</li>
+</ul>
+<h2>Validation and known limits</h2><ul>
+<li>Official build: 152 required GameTests passed. Real isolated Minecraft tests covered all three astronomical effects, save re-opening, the observatory forecast, the client visual toggle, and a Tier 6 Earth-Eventide-Earth round trip with an obstructed original berth (80 to 40 to 0 cryogenic fuel, full health).</li>
+<li>Both A.R.I.S. stations retained their exact charge through two real Survival break-and-replace cycles. Material drops did not duplicate; automated tests covered charge clamping, old items, zero charge, stack splitting and distinct charge values.</li>
+<li>Integration smoke: 199 JARs including the QA harness, 19,773 loaded recipes, 136 Astral recipes, 219 matching checks without collisions, and 21/21 KubeJS server scripts loaded without errors. Existing A.R.I.S. MK V identity, Resource module, personality and expedition progress were preserved. Solar activation and restoration were also observed.</li>
+<li>The integration profile includes Sodium, Jade and Lootr; shaders were disabled for the smoke test. External texture sizes lower the fullpack mipmap level; Astral alone retains level 4.</li>
+<li>Individual QA scenarios use disposable saves and explicit setup fixtures. This is not a claim of uninterrupted fresh-world Survival, simultaneous multi-client dedicated-server testing, or a comparative performance benchmark. The Alpha feature scope is approved for closure; wider astronomical events and remaining refinement/compatibility work are deferred to Beta or later decisions. The next planned Beta milestone is the in-game field manual.</li>
+<li>Back up your worlds before updating and keep the same version installed on clients and servers.</li>
+</ul>
+<h2>In-game gallery</h2><p>Actual gameplay screenshots from approved builds and QA. No concept art.</p>
+<p><strong>Sun before the eclipse</strong><br><img src="https://raw.githubusercontent.com/Bumbo883/Astralindustries/v0.9.0-alpha.38/docs/release/alpha.38/images/solar-before.png" alt="Sun before the eclipse"></p>
+<p><strong>Partial solar eclipse</strong><br><img src="https://raw.githubusercontent.com/Bumbo883/Astralindustries/v0.9.0-alpha.38/docs/release/alpha.38/images/solar-partial.png" alt="Partial solar eclipse"></p>
+<p><strong>Solar totality</strong><br><img src="https://raw.githubusercontent.com/Bumbo883/Astralindustries/v0.9.0-alpha.38/docs/release/alpha.38/images/solar-totality.png" alt="Solar totality"></p>
+<p><strong>The circular Sun restored</strong><br><img src="https://raw.githubusercontent.com/Bumbo883/Astralindustries/v0.9.0-alpha.38/docs/release/alpha.38/images/solar-restored.png" alt="The circular Sun restored"></p>
+<p><strong>Copper-red lunar eclipse</strong><br><img src="https://raw.githubusercontent.com/Bumbo883/Astralindustries/v0.9.0-alpha.38/docs/release/alpha.38/images/lunar-eclipse.png" alt="Copper-red lunar eclipse"></p>
+<p><strong>Meteor shower beneath the stars</strong><br><img src="https://raw.githubusercontent.com/Bumbo883/Astralindustries/v0.9.0-alpha.38/docs/release/alpha.38/images/meteor-shower.png" alt="Meteor shower beneath the stars"></p>
+<p><strong>Safe alternative Eventide touchdown</strong><br><img src="https://raw.githubusercontent.com/Bumbo883/Astralindustries/v0.9.0-alpha.38/docs/release/alpha.38/images/eventide-safe-landing.png" alt="Safe alternative Eventide touchdown"></p>
+<p><strong>Official JAR SHA-256:</strong> B88B997CC98934F1D50FCFB684870583CAA4AE8C3AD9CE55F6D915EEF2AE0BCB</p>
+<p>Thank you for exploring Astral Industries! 🌻</p>

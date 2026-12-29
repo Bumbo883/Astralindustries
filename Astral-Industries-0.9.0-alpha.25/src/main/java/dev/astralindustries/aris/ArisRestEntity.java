@@ -83,7 +83,22 @@ public final class ArisRestEntity extends BlockEntity {
   if(kind==REBUILD)for(int i=0;i<3;i++)inputs.getItem(i).shrink(count(i));inputs.setChanged();cancel();
   p.sendSystemMessage(Component.translatable("message.astral_industries.aris_rest_complete",expected.logical().toString()));return true;
  }
+ /** Portable charge only. Ownership, inventories and operation state remain block/world data. */
+ @Override protected void applyImplicitComponents(net.minecraft.core.component.DataComponentGetter input){
+  super.applyImplicitComponents(input);
+  Integer charge=input.get(ArisContent.STATION_ENERGY.get());
+  if(charge!=null)energy.set(Math.clamp(charge,0,CAPACITY));
+ }
+ @Override protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder builder){
+  super.collectImplicitComponents(builder);
+  if(energy.getAmountAsInt()>0)builder.set(ArisContent.STATION_ENERGY.get(),energy.getAmountAsInt());
+ }
+ @Override public void removeComponentsFromTag(ValueOutput output){
+  super.removeComponentsFromTag(output);
+  output.discard("energy");
+ }
  @Override protected void saveAdditional(ValueOutput out){super.saveAdditional(out);if(owner!=null)out.store("owner",UUIDUtil.CODEC,owner);out.putInt("energy",energy.getAmountAsInt());for(int i=0;i<3;i++)out.store("input"+i,ItemStack.OPTIONAL_CODEC,inputs.getItem(i));}
  @Override protected void loadAdditional(ValueInput in){super.loadAdditional(in);owner=in.read("owner",UUIDUtil.CODEC).orElse(null);energy.set(Math.clamp(in.getIntOr("energy",0),0,CAPACITY));for(int i=0;i<3;i++)inputs.setItem(i,in.read("input"+i,ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));operation=NONE;progress=0;}
  @Override public void preRemoveSideEffects(BlockPos pos,BlockState state){super.preRemoveSideEffects(pos,state);if(level instanceof ServerLevel l){if(owner!=null)ArisRegistry.get(l).clearHome(owner,pos);for(int i=0;i<3;i++){var item=inputs.removeItemNoUpdate(i);if(!item.isEmpty())Block.popResource(l,pos,item);}}}
 }
+

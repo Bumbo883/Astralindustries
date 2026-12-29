@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "astral_industries:aris_assembly_station"
+          "name": "astral_industries:aris_assembly_station", "functions": [{"function":"minecraft:copy_components","source":"block_entity","include":["astral_industries:aris_station_energy"]}]
         }
       ],
       "conditions": [

@@ -25,7 +25,7 @@ record LandingApproach(BlockPos pos, boolean module) {
         return deck(level, pos, profile, null);
     }
 
-    private static LandingApproach deck(ServerLevel level, BlockPos pos, RocketProfile profile, BoardableRocketEntity vehicle) {
+    static LandingApproach deck(ServerLevel level, BlockPos pos, RocketProfile profile, BoardableRocketEntity vehicle) {
         if (pos == null || !level.getWorldBorder().isWithinBounds(pos)
                 || !level.getBlockState(pos).is(Machines.ROCKET_LAUNCH_PAD.get())) return null;
         int radius = Math.max(1, RocketLaunchPadBlock.deckSize(profile) / 2);
@@ -97,3 +97,4 @@ record LandingApproach(BlockPos pos, boolean module) {
                 rocket -> rocket != vehicle).isEmpty();
     }
 }
+
