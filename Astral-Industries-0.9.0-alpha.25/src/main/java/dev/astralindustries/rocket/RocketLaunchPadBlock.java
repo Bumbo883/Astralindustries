@@ -427,6 +427,7 @@ public final class RocketLaunchPadBlock extends Block {
     }
 
     static void emitArrivalEffect(ServerLevel level, BlockPos pos) {
+        dev.astralindustries.registry.AstralSounds.play(level, pos, dev.astralindustries.registry.AstralSounds.TOUCHDOWN.get(), 0.6f);
         level.sendParticles(ParticleTypes.POOF, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
                 16, 0.65, 0.12, 0.65, 0.055);
         level.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,

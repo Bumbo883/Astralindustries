@@ -19,12 +19,14 @@ public final class FluidTankEntity extends BlockEntity {
     public static final int REINFORCED_CAPACITY = 2 * CAPACITY;
     private final int capacity;
     private final FluidStacksResourceHandler contents;
+    private boolean visualDirty = true;
 
     public FluidTankEntity(BlockPos pos, BlockState state) {
         super(FluidNetwork.TANK_ENTITY.get(), pos, state);
         capacity = state.is(FluidNetwork.REINFORCED_TANK.get()) ? REINFORCED_CAPACITY : CAPACITY;
         contents = new FluidStacksResourceHandler(1, capacity) {
             @Override protected void onContentsChanged(int index, FluidStack previousContents) {
+                visualDirty = true;
                 setChanged();
             }
         };
@@ -34,6 +36,8 @@ public final class FluidTankEntity extends BlockEntity {
     // Read committed contents only; the gauge cannot change storage or transfer.
     void refreshVisual(){
         if(level==null||level.isClientSide()||!getBlockState().hasProperty(FluidTankBlock.LEVEL))return;
+        if (!visualDirty) return;
+        visualDirty = false;
         int amount=contents.getAmountAsInt(0);
         var state=getBlockState();
         var next=state.setValue(FluidTankBlock.LEVEL,BatteryBlock.gauge(amount,capacity))
@@ -84,6 +88,7 @@ public final class FluidTankEntity extends BlockEntity {
 
     private void restore(FluidStack fluid) {
         contents.set(0, FluidResource.of(fluid), Math.min(fluid.getAmount(), capacity));
+        visualDirty = true;
     }
 }
 

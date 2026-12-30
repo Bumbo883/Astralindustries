@@ -10,6 +10,7 @@ import net.neoforged.fml.common.Mod;
 public final class AstralIndustries {
     public static final String MOD_ID = "astral_industries";
     public AstralIndustries(IEventBus bus, net.neoforged.fml.ModContainer container) {
+        dev.astralindustries.registry.AstralSounds.register(bus);
         RocketItem.register(bus);
         dev.astralindustries.industrial.OilFluids.register(bus);
         dev.astralindustries.industrial.MethaneFluids.register(bus);

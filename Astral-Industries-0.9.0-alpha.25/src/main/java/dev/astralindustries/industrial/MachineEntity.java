@@ -324,7 +324,28 @@ public final class MachineEntity extends BlockEntity {
         if ((kind.generatesEnergy() || kind.storesEnergyForDistribution()) && stored() > 0) {
             if (distributeEnergy(world)) active = true;
         }
+        // Short process-specific cues: an active transition or a staggered repeat.
         BlockState state = getBlockState();
+        if (active && !kind.storesEnergyForDistribution() && (kind != Kind.GENERATOR || burning)
+                && (!state.getValue(MachineBlock.ACTIVE)
+                    || dev.astralindustries.registry.AstralSounds.machineCueDue(world.getGameTime(), getBlockPos()))) {
+            var cue = switch (kind) {
+                case GENERATOR -> dev.astralindustries.registry.AstralSounds.GENERATOR;
+                case PRESS -> dev.astralindustries.registry.AstralSounds.PRESS;
+                case ALLOY_SMELTER -> dev.astralindustries.registry.AstralSounds.SMELTER;
+                case AEROSPACE_FORGE -> dev.astralindustries.registry.AstralSounds.FORGE;
+                case OIL_PUMP -> dev.astralindustries.registry.AstralSounds.PUMP;
+                case OIL_REFINERY -> dev.astralindustries.registry.AstralSounds.REFINERY;
+                case OXYGENATOR -> dev.astralindustries.registry.AstralSounds.OXYGENATOR;
+                case PRESSURE_CONTROLLER -> dev.astralindustries.registry.AstralSounds.PRESSURE;
+                case ORBITAL_RECEIVER -> dev.astralindustries.registry.AstralSounds.ORBITAL_RECEIVER;
+                case ORBITAL_REFINER -> dev.astralindustries.registry.AstralSounds.ORBITAL_REFINER;
+                case ANTIMATTER_SYNTHESIZER -> dev.astralindustries.registry.AstralSounds.ANTIMATTER;
+                case DARK_ENERGY_RECEIVER -> dev.astralindustries.registry.AstralSounds.DARK_ENERGY;
+                default -> null;
+            };
+            if (cue != null) dev.astralindustries.registry.AstralSounds.machine(world, getBlockPos(), cue.get());
+        }
         BlockState visual = state.setValue(MachineBlock.ACTIVE, active);
         if (state.hasProperty(AdvancedProcessBlock.PHASE)) {
             boolean linked = switch(kind) {

@@ -2,6 +2,7 @@ package dev.astralindustries.compat.jei;
 
 import dev.astralindustries.AstralIndustries;
 import dev.astralindustries.industrial.AlloyRecipe;
+import dev.astralindustries.industrial.ForgingRecipe;
 import dev.astralindustries.industrial.AntimatterSynthesisRecipe;
 import dev.astralindustries.industrial.DarkEnergyExtractionRecipe;
 import dev.astralindustries.industrial.PressRecipe;
@@ -34,6 +35,7 @@ public final class IndustrialJeiPlugin implements IModPlugin {
     private static final Identifier ID = Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "pressing");
     private IRecipeType<RecipeHolder<PressRecipe>> type;
     private IRecipeType<RecipeHolder<AlloyRecipe>> alloyType;
+    private IRecipeType<RecipeHolder<ForgingRecipe>> forgingType;
     private IRecipeType<RecipeHolder<OxygenRecipe>> oxygenType;
     private IRecipeType<RecipeHolder<OrbitalRefiningRecipe>> orbitalType;
 
@@ -50,6 +52,7 @@ public final class IndustrialJeiPlugin implements IModPlugin {
         var gui = registration.getJeiHelpers().getGuiHelper();
         type = IRecipeType.create(PressRecipe.TYPE.get());
         alloyType = IRecipeType.create(AlloyRecipe.TYPE.get());
+        forgingType = IRecipeType.create(ForgingRecipe.TYPE.get());
         oxygenType = IRecipeType.create(OxygenRecipe.TYPE.get());
         orbitalType = IRecipeType.create(OrbitalRefiningRecipe.TYPE.get());
         oilType = IRecipeType.create(OilRefiningRecipe.TYPE.get());
@@ -60,6 +63,8 @@ public final class IndustrialJeiPlugin implements IModPlugin {
                         recipe -> List.of(recipe.input()), PressRecipe::result),
                 new Category<>(alloyType, Machines.ALLOY_SMELTER.get().getName(),
                         gui.createDrawableItemLike(Machines.ALLOY_SMELTER.get()), AlloyRecipe::ingredients, AlloyRecipe::result),
+                new Category<>(forgingType, Machines.AEROSPACE_FORGE.get().getName(),
+                        gui.createDrawableItemLike(Machines.AEROSPACE_FORGE.get()), ForgingRecipe::ingredients, ForgingRecipe::result),
                 new Category<>(oxygenType, Machines.OXYGENATOR.get().getName(),
                         gui.createDrawableItemLike(Machines.OXYGENATOR.get()), recipe -> List.of(recipe.input()), OxygenRecipe::result),
                 new Category<>(orbitalType, Machines.ORBITAL_REFINER.get().getName(),
@@ -79,6 +84,7 @@ public final class IndustrialJeiPlugin implements IModPlugin {
     @Override public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(type, SyncedIndustrialRecipes.pressing());
         registration.addRecipes(alloyType, SyncedIndustrialRecipes.alloying());
+        registration.addRecipes(forgingType, SyncedIndustrialRecipes.forging());
         registration.addRecipes(oxygenType, SyncedIndustrialRecipes.oxygenating());
         registration.addRecipes(orbitalType, SyncedIndustrialRecipes.orbitalRefining());
         registration.addRecipes(oilType, SyncedIndustrialRecipes.oilRefining());
@@ -89,6 +95,7 @@ public final class IndustrialJeiPlugin implements IModPlugin {
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addCraftingStation(type, Machines.PRESS.get());
         registration.addCraftingStation(alloyType, Machines.ALLOY_SMELTER.get());
+        registration.addCraftingStation(forgingType, Machines.AEROSPACE_FORGE.get());
         registration.addCraftingStation(oxygenType, Machines.OXYGENATOR.get());
         registration.addCraftingStation(orbitalType, Machines.ORBITAL_REFINER.get());
         registration.addCraftingStation(oilType, Machines.OIL_REFINERY.get());

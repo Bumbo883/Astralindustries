@@ -4,6 +4,26 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 
 ## [Unreleased]
 
+### [0.9.0-beta.5] - Industrial Soundscapes & Fluid Refinements
+
+#### Industrial soundscapes
+- Added 12 distinct machine sound identities and 17 new OGG sound assets, with localized subtitles.
+- Machine sounds are emitted only while the corresponding machine is working; idle machinery stays quiet.
+- Refueling, rocket ignition, ascent and descent now have dedicated audible cues. Continuous propulsion follows the active flight phase and fades or stops when the phase ends. Crewed landings have a touchdown cue; cargo return does not use that cue.
+
+#### Fluid handling and industrial interfaces
+- Improved client-side pipe placement prediction for known local connections while preserving authoritative server routing and directed flow.
+- Dark-energy receiver progress now follows the configured work duration and stays within the valid display range.
+- Fluid tanks skip redundant idle visual refresh work and update after actual fluid changes or reload.
+- Compatible fluid-handling machines now support full-bucket interactions with conservation and rejection of invalid exchanges. Industrial fuel recipes preserve their empty bucket remainders.
+- Added Aerospace Forge recipe visibility to JEI, including synchronized recipes and its crafting station.
+
+#### Validation
+- 155 required automated GameTests passed.
+- All nine rocket profiles were exercised in native gameplay: six crewed tiers and three cargo variants. Flight-phase sound events, loop lifetime and shutdown were checked. Cargo missions were dispatched and the rockets returned to their decks.
+- Native targeted Oritech, Pipez and JEI compatibility checks passed; no complete modpack regression claim is made.
+- Existing progression and published worlds remain unchanged.
+
 ### [0.9.0-beta.4] - Field Manual & Fluid Compatibility
 
 #### Field Manual, catalog and localization

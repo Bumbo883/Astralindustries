@@ -1,0 +1,155 @@
+{
+  "generator_operating": {
+    "subtitle": "subtitles.astral_industries.generator_operating",
+    "sounds": [
+      {
+        "name": "astral_industries:generator_operating",
+        "stream": false
+      }
+    ]
+  },
+  "press_operating": {
+    "subtitle": "subtitles.astral_industries.press_operating",
+    "sounds": [
+      {
+        "name": "astral_industries:press_operating",
+        "stream": false
+      }
+    ]
+  },
+  "smelter_operating": {
+    "subtitle": "subtitles.astral_industries.smelter_operating",
+    "sounds": [
+      {
+        "name": "astral_industries:smelter_operating",
+        "stream": false
+      }
+    ]
+  },
+  "forge_operating": {
+    "subtitle": "subtitles.astral_industries.forge_operating",
+    "sounds": [
+      {
+        "name": "astral_industries:forge_operating",
+        "stream": false
+      }
+    ]
+  },
+  "pump_operating": {
+    "subtitle": "subtitles.astral_industries.pump_operating",
+    "sounds": [
+      {
+        "name": "astral_industries:pump_operating",
+        "stream": false
+      }
+    ]
+  },
+  "refinery_operating": {
+    "subtitle": "subtitles.astral_industries.refinery_operating",
+    "sounds": [
+      {
+        "name": "astral_industries:refinery_operating",
+        "stream": false
+      }
+    ]
+  },
+  "oxygenator_operating": {
+    "subtitle": "subtitles.astral_industries.oxygenator_operating",
+    "sounds": [
+      {
+        "name": "astral_industries:oxygenator_operating",
+        "stream": false
+      }
+    ]
+  },
+  "pressure_operating": {
+    "subtitle": "subtitles.astral_industries.pressure_operating",
+    "sounds": [
+      {
+        "name": "astral_industries:pressure_operating",
+        "stream": false
+      }
+    ]
+  },
+  "orbital_receiver_operating": {
+    "subtitle": "subtitles.astral_industries.orbital_receiver_operating",
+    "sounds": [
+      {
+        "name": "astral_industries:orbital_receiver_operating",
+        "stream": false
+      }
+    ]
+  },
+  "orbital_refiner_operating": {
+    "subtitle": "subtitles.astral_industries.orbital_refiner_operating",
+    "sounds": [
+      {
+        "name": "astral_industries:orbital_refiner_operating",
+        "stream": false
+      }
+    ]
+  },
+  "antimatter_operating": {
+    "subtitle": "subtitles.astral_industries.antimatter_operating",
+    "sounds": [
+      {
+        "name": "astral_industries:antimatter_operating",
+        "stream": false
+      }
+    ]
+  },
+  "dark_energy_operating": {
+    "subtitle": "subtitles.astral_industries.dark_energy_operating",
+    "sounds": [
+      {
+        "name": "astral_industries:dark_energy_operating",
+        "stream": false
+      }
+    ]
+  },
+  "refuel": {
+    "subtitle": "subtitles.astral_industries.refuel",
+    "sounds": [
+      {
+        "name": "astral_industries:refuel",
+        "stream": false
+      }
+    ]
+  },
+  "rocket_ignition": {
+    "subtitle": "subtitles.astral_industries.rocket_ignition",
+    "sounds": [
+      {
+        "name": "astral_industries:rocket_ignition",
+        "stream": false
+      }
+    ]
+  },
+  "rocket_ascent": {
+    "subtitle": "subtitles.astral_industries.rocket_ascent",
+    "sounds": [
+      {
+        "name": "astral_industries:rocket_ascent",
+        "stream": false
+      }
+    ]
+  },
+  "rocket_descent": {
+    "subtitle": "subtitles.astral_industries.rocket_descent",
+    "sounds": [
+      {
+        "name": "astral_industries:rocket_descent",
+        "stream": false
+      }
+    ]
+  },
+  "rocket_touchdown": {
+    "subtitle": "subtitles.astral_industries.rocket_touchdown",
+    "sounds": [
+      {
+        "name": "astral_industries:rocket_touchdown",
+        "stream": false
+      }
+    ]
+  }
+}

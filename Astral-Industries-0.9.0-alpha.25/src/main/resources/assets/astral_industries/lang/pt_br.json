@@ -1661,5 +1661,22 @@
   "item.astral_industries.orbital_observatory": "Observatório Orbital",
   "block.astral_industries.mine_tower_brace": "Reforço da torre de mineração",
   "item.astral_industries.mine_tower_brace": "Reforço da torre de mineração",
-  "manual.astral_industries.no_recipe": "Nenhuma receita de fabricação é referenciada para este item. Ele pode ser obtido por exploração, observatório, máquina ou outra etapa descrita nesta página. Confira o livro de receitas ou JEI e clique em Guia para voltar."
+  "manual.astral_industries.no_recipe": "Nenhuma receita de fabricação é referenciada para este item. Ele pode ser obtido por exploração, observatório, máquina ou outra etapa descrita nesta página. Confira o livro de receitas ou JEI e clique em Guia para voltar.",
+  "subtitles.astral_industries.generator_operating": "Gerador em funcionamento",
+  "subtitles.astral_industries.press_operating": "Prensa hidráulica em funcionamento",
+  "subtitles.astral_industries.smelter_operating": "Fundição de ligas em funcionamento",
+  "subtitles.astral_industries.forge_operating": "Forja aeroespacial em funcionamento",
+  "subtitles.astral_industries.pump_operating": "Bomba de petróleo em funcionamento",
+  "subtitles.astral_industries.refinery_operating": "Refinaria processando líquido",
+  "subtitles.astral_industries.oxygenator_operating": "Oxigenador ventilando",
+  "subtitles.astral_industries.pressure_operating": "Controlador de pressão regulando",
+  "subtitles.astral_industries.orbital_receiver_operating": "Receptor orbital rastreando",
+  "subtitles.astral_industries.orbital_refiner_operating": "Refinador orbital em funcionamento",
+  "subtitles.astral_industries.antimatter_operating": "Sintetizador de antimatéria em funcionamento",
+  "subtitles.astral_industries.dark_energy_operating": "Receptor de energia escura em funcionamento",
+  "subtitles.astral_industries.refuel": "Combustível fluindo para o foguete",
+  "subtitles.astral_industries.rocket_ignition": "Sequência de ignição do foguete",
+  "subtitles.astral_industries.rocket_ascent": "Propulsão do foguete",
+  "subtitles.astral_industries.rocket_descent": "Retropropulsão do foguete",
+  "subtitles.astral_industries.rocket_touchdown": "Pouso do foguete"
 }

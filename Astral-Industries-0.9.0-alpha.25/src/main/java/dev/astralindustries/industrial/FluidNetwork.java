@@ -35,13 +35,13 @@ public final class FluidNetwork {
                     builder.persistent(FluidStackTemplate.CODEC).networkSynchronized(FluidStackTemplate.STREAM_CODEC));
 
     public static final net.neoforged.neoforge.registries.DeferredItem<IndustrialBucketItem> PETROLEUM_BUCKET =
-            AstralContent.ITEMS.registerItem("crude_petroleum_bucket", p -> new IndustrialBucketItem(OilFluids.STILL.get(), p), p -> p.stacksTo(1));
+            AstralContent.ITEMS.registerItem("crude_petroleum_bucket", p -> new IndustrialBucketItem(OilFluids.STILL.get(), p), p -> p.stacksTo(1).craftRemainder(net.minecraft.world.item.Items.BUCKET));
     public static final net.neoforged.neoforge.registries.DeferredItem<IndustrialBucketItem> REFINED_BUCKET =
-            AstralContent.ITEMS.registerItem("refined_oil_bucket", p -> new IndustrialBucketItem(PropellantFluids.REFINED_OIL.get(), p), p -> p.stacksTo(1));
+            AstralContent.ITEMS.registerItem("refined_oil_bucket", p -> new IndustrialBucketItem(PropellantFluids.REFINED_OIL.get(), p), p -> p.stacksTo(1).craftRemainder(net.minecraft.world.item.Items.BUCKET));
     public static final net.neoforged.neoforge.registries.DeferredItem<IndustrialBucketItem> ROCKET_BUCKET =
-            AstralContent.ITEMS.registerItem("rocket_fuel_bucket", p -> new IndustrialBucketItem(PropellantFluids.ROCKET_FUEL.get(), p), p -> p.stacksTo(1));
+            AstralContent.ITEMS.registerItem("rocket_fuel_bucket", p -> new IndustrialBucketItem(PropellantFluids.ROCKET_FUEL.get(), p), p -> p.stacksTo(1).craftRemainder(net.minecraft.world.item.Items.BUCKET));
     public static final net.neoforged.neoforge.registries.DeferredItem<IndustrialBucketItem> CRYOGENIC_BUCKET =
-            AstralContent.ITEMS.registerItem("cryogenic_fuel_bucket", p -> new IndustrialBucketItem(PropellantFluids.CRYOGENIC_FUEL.get(), p), p -> p.stacksTo(1));
+            AstralContent.ITEMS.registerItem("cryogenic_fuel_bucket", p -> new IndustrialBucketItem(PropellantFluids.CRYOGENIC_FUEL.get(), p), p -> p.stacksTo(1).craftRemainder(net.minecraft.world.item.Items.BUCKET));
 
     private FluidNetwork() {}
 

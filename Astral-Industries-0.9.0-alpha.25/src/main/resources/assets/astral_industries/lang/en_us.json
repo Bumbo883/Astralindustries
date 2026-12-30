@@ -1661,5 +1661,22 @@
   "item.astral_industries.orbital_observatory": "Orbital Observatory",
   "block.astral_industries.mine_tower_brace": "Mine Tower Brace",
   "item.astral_industries.mine_tower_brace": "Mine Tower Brace",
-  "manual.astral_industries.no_recipe": "No crafting recipe is referenced for this item. It may be obtained through exploration, an observatory, a machine or another step described on this page. Check the current recipe book or JEI, then choose Guide to return."
+  "manual.astral_industries.no_recipe": "No crafting recipe is referenced for this item. It may be obtained through exploration, an observatory, a machine or another step described on this page. Check the current recipe book or JEI, then choose Guide to return.",
+  "subtitles.astral_industries.generator_operating": "Generator running",
+  "subtitles.astral_industries.press_operating": "Hydraulic press operating",
+  "subtitles.astral_industries.smelter_operating": "Alloy smelter firing",
+  "subtitles.astral_industries.forge_operating": "Aerospace forge striking",
+  "subtitles.astral_industries.pump_operating": "Oil pump drawing",
+  "subtitles.astral_industries.refinery_operating": "Refinery processing liquid",
+  "subtitles.astral_industries.oxygenator_operating": "Oxygenator ventilating",
+  "subtitles.astral_industries.pressure_operating": "Pressure controller regulating",
+  "subtitles.astral_industries.orbital_receiver_operating": "Orbital receiver tracking",
+  "subtitles.astral_industries.orbital_refiner_operating": "Orbital refiner operating",
+  "subtitles.astral_industries.antimatter_operating": "Antimatter synthesizer operating",
+  "subtitles.astral_industries.dark_energy_operating": "Dark energy receiver operating",
+  "subtitles.astral_industries.refuel": "Rocket fuel flowing",
+  "subtitles.astral_industries.rocket_ignition": "Rocket ignition sequence",
+  "subtitles.astral_industries.rocket_ascent": "Rocket engine thrust",
+  "subtitles.astral_industries.rocket_descent": "Rocket braking thrust",
+  "subtitles.astral_industries.rocket_touchdown": "Rocket touchdown"
 }

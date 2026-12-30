@@ -31,6 +31,9 @@ public final class DarkEnergyProgressionGameTest {
     }
 
     private static void progression(GameTestHelper helper) {
+        helper.assertValueEqual(MachineMenu.normalizedWork(100, 800), 12, "Custom cycle denominator");
+        helper.assertValueEqual(MachineMenu.normalizedWork(900, 800), 100, "Progress must clamp");
+        helper.assertValueEqual(MachineMenu.normalizedWork(0, 800), 0, "Empty progress");
         helper.assertValueEqual(MachineEntity.affordableWork(10, 2, 50), 5, "Nondefault work cost cannot overdraw 10 FE");
         helper.assertValueEqual(MachineEntity.affordableWork(10, 1, 50), 10, "Default work cost is unchanged");
         helper.assertValueEqual(MachineEntity.affordableWork(10, 7, 50), 1, "Fractional work cannot overdraw FE");

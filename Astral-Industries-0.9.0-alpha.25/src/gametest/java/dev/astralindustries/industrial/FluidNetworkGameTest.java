@@ -58,6 +58,8 @@ public final class FluidNetworkGameTest {
         helper.runAfterDelay(35, () -> {
             helper.assertValueEqual(source.getAmountAsInt(0), 875, "The full target leaves surplus in the source");
             helper.assertValueEqual(target.getAmountAsInt(0), FluidTankEntity.CAPACITY, "The elbow conveys the partial volume");
+            helper.assertValueEqual(tank.getBlockState().getValue(FluidTankBlock.LEVEL), 8, "Gauge updated after committed pipe transfer");
+            helper.assertValueEqual(tank.getBlockState().getValue(FluidTankBlock.FLUID), 3, "Gauge displays fuel type");
 
             var absolute = helper.absolutePos(targetPos);
             var level = helper.getLevel();
@@ -100,6 +102,7 @@ public final class FluidNetworkGameTest {
             h.assertValueEqual(tank.getAmountAsInt(0),1250,"Exact volume returned");
         }
         vanillaBucketBlockInteraction(h, pos, player);
+        machineBucketInteraction(h, pos, player);
         h.succeed();
     }
 
@@ -148,6 +151,36 @@ public final class FluidNetworkGameTest {
         h.assertTrue(level.getFluidState(adjacent).isEmpty(),"Adjacent block stayed dry after rejected interactions");
     }
 
+    private static void machineBucketInteraction(GameTestHelper h, BlockPos pos,
+            net.minecraft.world.entity.player.Player player) {
+        var level = h.getLevel();
+        var block = (MachineBlock) dev.astralindustries.registry.Machines.OIL_REFINERY.get();
+        h.setBlock(pos, block);
+        var absolute = h.absolutePos(pos);
+        var tanks = h.getBlockEntity(pos, MachineEntity.class).fluidTanks();
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(absolute),
+                Direction.EAST, absolute, false);
+        player.setItemInHand(hand, new net.minecraft.world.item.ItemStack(FluidNetwork.PETROLEUM_BUCKET.get()));
+        h.assertValueEqual(block.useItemOn(player.getItemInHand(hand),level.getBlockState(absolute),level,absolute,player,hand,hit),
+                net.minecraft.world.InteractionResult.SUCCESS,"Refinery accepts petroleum bucket");
+        h.assertValueEqual(tanks.getAmountAsInt(MachineFluidTanks.INPUT),1000,"Exact input volume");
+        h.assertTrue(player.getItemInHand(hand).is(net.minecraft.world.item.Items.BUCKET),"Empty bucket returned");
+        player.setItemInHand(hand, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+        h.assertValueEqual(block.useItemOn(player.getItemInHand(hand),level.getBlockState(absolute),level,absolute,player,hand,hit),
+                net.minecraft.world.InteractionResult.FAIL,"Refinery rejects water");
+        h.assertTrue(player.getItemInHand(hand).is(net.minecraft.world.item.Items.WATER_BUCKET),"Rejected bucket retained");
+        h.assertTrue(level.getFluidState(absolute.east()).isEmpty(),"No spill on failed transfer");
+        h.assertValueEqual(tanks.getAmountAsInt(MachineFluidTanks.INPUT),1000,"Input volume preserved");
+        tanks.set(MachineFluidTanks.OUTPUT,FluidResource.of(PropellantFluids.REFINED_OIL.get()),1000);
+        player.setItemInHand(hand,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BUCKET));
+        h.assertValueEqual(block.useItemOn(player.getItemInHand(hand),level.getBlockState(absolute),level,absolute,player,hand,hit),
+                net.minecraft.world.InteractionResult.SUCCESS,"Extract refinery output");
+        h.assertTrue(player.getItemInHand(hand).is(FluidNetwork.REFINED_BUCKET.get()),"Correct filled bucket");
+        h.assertValueEqual(tanks.getAmountAsInt(MachineFluidTanks.OUTPUT),0,"Output withdrawn");
+        h.assertValueEqual(tanks.getAmountAsInt(MachineFluidTanks.INPUT),1000,"Input unaffected by extraction");
+    }
+
     private static void automaticCorners(GameTestHelper h) {
         var level = h.getLevel();
         var p = new BlockPos(1,2,1);
@@ -163,6 +196,8 @@ public final class FluidNetworkGameTest {
         var actual = h.absolutePos(bend);
         Direction facing = block.placementOutput(level,actual,Direction.NORTH,Direction.SOUTH);
         h.assertValueEqual(facing,Direction.UP,"Unique vertical receiver selected");
+        h.assertValueEqual(block.predictPlacementOutput(level,actual,Direction.NORTH,Direction.SOUTH),
+                facing,"Known client topology predicts server corner without querying capabilities");
         h.setBlock(bend,pipe(facing));
         block.setPlacedBy(level,actual,level.getBlockState(actual),player,new net.minecraft.world.item.ItemStack(block));
         h.assertValueEqual(level.getBlockState(h.absolutePos(p)).getValue(FluidPipeBlock.FACING),Direction.SOUTH,"Dangling pipe turns automatically");

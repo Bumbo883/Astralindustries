@@ -45,6 +45,10 @@ public final class BoardableRocketEntity extends ItemEntity {
             SynchedEntityData.defineId(BoardableRocketEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TRANSIT_SECONDS =
             SynchedEntityData.defineId(BoardableRocketEntity.class, EntityDataSerializers.INT);
+    // Presentation state only; never persisted or used by flight validation.
+    private static final EntityDataAccessor<Integer> AUDIO_PHASE =
+            SynchedEntityData.defineId(BoardableRocketEntity.class, EntityDataSerializers.INT);
+    public static final int AUDIO_OFF = 0, AUDIO_ASCENT = 1, AUDIO_DESCENT = 2;
     private static final EntityDataAccessor<Integer> DESCENT =
             SynchedEntityData.defineId(BoardableRocketEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> LANDING_MODULE =
@@ -98,6 +102,7 @@ public final class BoardableRocketEntity extends ItemEntity {
         data.define(FLIGHT_STAGE, 0);
         data.define(TRANSIT_SECONDS, 0);
         data.define(DESCENT, 0);
+        data.define(AUDIO_PHASE, AUDIO_OFF);
         data.define(LANDING_MODULE, false);
         data.define(BLACK_HOLE_CARGO, false);
     }
@@ -110,6 +115,20 @@ public final class BoardableRocketEntity extends ItemEntity {
     public int transitSeconds() { return entityData.get(TRANSIT_SECONDS); }
 
     public int descentPercent() { return entityData.get(DESCENT); }
+
+    public int audioPhase() { return entityData.get(AUDIO_PHASE); }
+
+    // Read the authoritative process, not animation progress or elapsed clip time.
+    private void updateAudioPhase() {
+        int phase = AUDIO_OFF;
+        if (approach != null && isVehicle() && getDeltaMovement().y < -0.01) phase = AUDIO_DESCENT;
+        else if (cargoDeparture != null && cargoReturning && getDeltaMovement().y < -0.01) phase = AUDIO_DESCENT;
+        else if (cargoDeparture != null && cargoCountdown <= 0 && !cargoReturning) phase = AUDIO_ASCENT;
+        else if (departure != null && isVehicle() && cruiseTicks == 0) phase = AUDIO_ASCENT;
+        else if (departure == null && approach == null && isVehicle() && ignitionTicks == 0
+                && getDeltaMovement().y > 0.04) phase = AUDIO_ASCENT;
+        entityData.set(AUDIO_PHASE, phase);
+    }
 
     public boolean isLandingModule() { return entityData.get(LANDING_MODULE); }
 
@@ -210,6 +229,7 @@ public final class BoardableRocketEntity extends ItemEntity {
             serverLevel.sendParticles(ParticleTypes.CLOUD, getX(), exhaustY - 0.7, getZ(),
                     4, 0.36, 0.26, 0.36, 0.05);
         }
+        if (level() instanceof ServerLevel && !isRemoved()) updateAudioPhase();
     }
 
     BlockPos cargoPad() {
@@ -362,6 +382,8 @@ public final class BoardableRocketEntity extends ItemEntity {
         cargoDeparture = blockPosition();
         cargoCountdown = COUNTDOWN_TICKS;
         entityData.set(FLIGHT_STAGE, -cargoCountdown);
+        dev.astralindustries.registry.AstralSounds.play(level, blockPosition(),
+                dev.astralindustries.registry.AstralSounds.IGNITION.get(), 0.55f);
         return true;
     }
 
@@ -915,6 +937,9 @@ public final class BoardableRocketEntity extends ItemEntity {
         setItem(planned);
         ignitionTicks = COUNTDOWN_TICKS;
         entityData.set(FLIGHT_STAGE, -COUNTDOWN_TICKS);
+        if (level() instanceof ServerLevel soundLevel)
+            dev.astralindustries.registry.AstralSounds.play(soundLevel, blockPosition(),
+                    dev.astralindustries.registry.AstralSounds.IGNITION.get(), 0.55f);
         pilot.sendOverlayMessage(Component.translatable("message.astral_industries.rocket_boarded"));
         return true;
     }

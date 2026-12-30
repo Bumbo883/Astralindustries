@@ -2,6 +2,7 @@ package dev.astralindustries.compat.jei;
 
 import dev.astralindustries.AstralIndustries;
 import dev.astralindustries.industrial.AlloyRecipe;
+import dev.astralindustries.industrial.ForgingRecipe;
 import dev.astralindustries.industrial.AntimatterSynthesisRecipe;
 import dev.astralindustries.industrial.DarkEnergyExtractionRecipe;
 import dev.astralindustries.industrial.PressRecipe;
@@ -21,6 +22,7 @@ final class SyncedIndustrialRecipes {
     private static List<RecipeHolder<PressRecipe>> recipes = List.of();
 
     private static List<RecipeHolder<AlloyRecipe>> alloys = List.of();
+    private static List<RecipeHolder<ForgingRecipe>> forging = List.of();
     private static List<RecipeHolder<OxygenRecipe>> oxygen = List.of();
     private static List<RecipeHolder<OrbitalRefiningRecipe>> orbital = List.of();
 
@@ -33,6 +35,7 @@ final class SyncedIndustrialRecipes {
     static List<RecipeHolder<AntimatterSynthesisRecipe>> antimatterSynthesis() { return synthesis; }
     static List<RecipeHolder<OilRefiningRecipe>> oilRefining() { return oil; }
     static List<RecipeHolder<AlloyRecipe>> alloying() { return alloys; }
+    static List<RecipeHolder<ForgingRecipe>> forging() { return forging; }
 
     static List<RecipeHolder<PressRecipe>> pressing() { return recipes; }
     static List<RecipeHolder<OxygenRecipe>> oxygenating() { return oxygen; }
@@ -42,6 +45,9 @@ final class SyncedIndustrialRecipes {
     public static void onRecipesReceived(RecipesReceivedEvent event) {
         if (event.getRecipeTypes().contains(AlloyRecipe.TYPE.get())) {
             alloys = List.copyOf(event.getRecipeMap().byType(AlloyRecipe.TYPE.get()));
+        }
+        if (event.getRecipeTypes().contains(ForgingRecipe.TYPE.get())) {
+            forging = List.copyOf(event.getRecipeMap().byType(ForgingRecipe.TYPE.get()));
         }
         if (event.getRecipeTypes().contains(PressRecipe.TYPE.get())) {
             recipes = List.copyOf(event.getRecipeMap().byType(PressRecipe.TYPE.get()));
@@ -67,6 +73,7 @@ final class SyncedIndustrialRecipes {
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         recipes = List.of();
         alloys = List.of();
+        forging = List.of();
         oxygen = List.of();
         orbital = List.of();
         oil = List.of();

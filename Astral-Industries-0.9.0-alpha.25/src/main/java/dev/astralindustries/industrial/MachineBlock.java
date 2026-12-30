@@ -43,6 +43,21 @@ public class MachineBlock extends Block implements EntityBlock {
         };
     }
 
+    @Override protected InteractionResult useItemOn(net.minecraft.world.item.ItemStack held, BlockState state,
+            Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        if (held.getItem() instanceof net.minecraft.world.item.BucketItem
+                && !(held.getItem() instanceof net.minecraft.world.item.MobBucketItem)
+                && level.getBlockEntity(pos) instanceof MachineEntity machine && machine.kind().handlesFluids()) {
+            if (level.isClientSide()) return InteractionResult.SUCCESS;
+            if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, hit.getDirection(), held)) return InteractionResult.FAIL;
+            if (net.neoforged.neoforge.transfer.fluid.FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection()))
+                return InteractionResult.SUCCESS;
+            player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.astral_industries.bucket_transfer_failed"));
+            return InteractionResult.FAIL;
+        }
+        return super.useItemOn(held, state, level, pos, player, hand, hit);
+    }
+
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof MachineEntity machine) {
             TitanJourney.inspectMachine(serverPlayer,machine);

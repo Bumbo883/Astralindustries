@@ -46,9 +46,12 @@ public final class FluidPipeBlock extends Block {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction preferred = context.getNearestLookingDirection();
-        if (context.getLevel() instanceof ServerLevel server && context.getPlayer() != null
-                && !context.getPlayer().isShiftKeyDown()) {
-            preferred = placementOutput(server, context.getClickedPos(), preferred, context.getClickedFace());
+        if (context.getPlayer() != null && !context.getPlayer().isShiftKeyDown()) {
+            if (context.getLevel() instanceof ServerLevel server) {
+                preferred = placementOutput(server, context.getClickedPos(), preferred, context.getClickedFace());
+            } else {
+                preferred = predictPlacementOutput(context.getLevel(), context.getClickedPos(), preferred, context.getClickedFace());
+            }
         }
         return ConduitVisual.connect(defaultBlockState().setValue(FACING, preferred),context.getLevel(),context.getClickedPos(),true);
     }
@@ -76,6 +79,43 @@ public final class FluidPipeBlock extends Block {
         return clickedFace;
     }
 
+    /** Predict only known fluid endpoints and visible pipe directions; unknown modded capabilities remain server authoritative. */
+    Direction predictPlacementOutput(Level level, BlockPos pos, Direction preferred, Direction clickedFace) {
+        var inputs = java.util.EnumSet.noneOf(Direction.class);
+        var outputs = java.util.EnumSet.noneOf(Direction.class);
+        for (Direction face : Direction.values()) {
+            BlockPos adjacent = pos.relative(face);
+            if (!level.hasChunkAt(adjacent)) return preferred;
+            BlockState neighbor = level.getBlockState(adjacent);
+            if (neighbor.is(this)) {
+                Direction out = neighbor.getValue(FACING);
+                if (out == face.getOpposite()) {
+                    inputs.add(face);
+                    continue;
+                }
+                BlockPos end = adjacent.relative(out);
+                if (!level.hasChunkAt(end)) return preferred;
+                BlockState endState = level.getBlockState(end);
+                if (!endState.is(this) && !knownFluidEndpoint(level, end, endState)) {
+                    if (endState.hasBlockEntity()) return preferred;
+                    inputs.add(face);
+                } else if (safePath(level, adjacent, pos)) outputs.add(face);
+            } else if (face != clickedFace.getOpposite()) {
+                if (knownFluidEndpoint(level, adjacent, neighbor)) outputs.add(face);
+                else if (neighbor.hasBlockEntity()) return preferred;
+            }
+        }
+        if (outputs.size() == 1) return outputs.iterator().next();
+        if (outputs.contains(preferred) || !inputs.contains(preferred)) return preferred;
+        if (inputs.size() == 1) return inputs.iterator().next().getOpposite();
+        return clickedFace;
+    }
+
+    private static boolean knownFluidEndpoint(Level level, BlockPos pos, BlockState state) {
+        return state.getBlock() instanceof FluidTankBlock
+                || level.getBlockEntity(pos) instanceof MachineEntity machine && machine.kind().handlesFluids();
+    }
+
     private boolean dangling(ServerLevel level, BlockPos pos, BlockState state) {
         Direction out = state.getValue(FACING);
         BlockPos end = pos.relative(out);
@@ -84,7 +124,7 @@ public final class FluidPipeBlock extends Block {
     }
 
     /** Refuse a backwards path or an existing cycle; never load a distant chunk to orient a new pipe. */
-    private boolean safePath(ServerLevel level, BlockPos from, BlockPos forbidden) {
+    private boolean safePath(Level level, BlockPos from, BlockPos forbidden) {
         var seen = new java.util.HashSet<BlockPos>();
         BlockPos at = from;
         for (int i = 0; i < MAX_PIPES; i++) {

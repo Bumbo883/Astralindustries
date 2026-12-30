@@ -97,7 +97,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         int rate=kind==MachineEntity.Kind.ANTIMATTER_SYNTHESIZER?IndustrialConfig.ANTIMATTER_SYNTHESIS_FE_PER_TICK.get():kind==MachineEntity.Kind.DARK_ENERGY_RECEIVER?machine.darkEnergyWorkRate():0;
         rateLow.set(rate&0xffff);rateHigh.set(rate>>>16);
         work.set(kind == MachineEntity.Kind.DARK_ENERGY_RECEIVER
-                ? machine.workRemaining() * 100 / kind.workTicks : machine.workRemaining());
+                ? normalizedWork(machine.workRemaining(), kind.workTicks()) : machine.workRemaining());
         if (kind == MachineEntity.Kind.ANTIMATTER_SYNTHESIZER) machineLink.set(machine.synthesisLink().ordinal());
         if (kind == MachineEntity.Kind.DARK_ENERGY_RECEIVER) {
             machineLink.set(machine.darkEnergyLink().ordinal());
@@ -110,6 +110,10 @@ public final class MachineMenu extends AbstractContainerMenu {
             fluidInType.set(fluidInput.get()>0?ConduitVisual.fluidType(tanks.getResource(MachineFluidTanks.INPUT)):0);
             fluidOutType.set(fluidOutput.get()>0?ConduitVisual.fluidType(tanks.getResource(MachineFluidTanks.OUTPUT)):0);
         }
+    }
+
+    static int normalizedWork(int work, int total) {
+        return Math.clamp((int)(100L * work / Math.max(1, total)), 0, 100);
     }
 
     @Override public void broadcastChanges() {
