@@ -30,7 +30,10 @@ public final class FluidTankBlock extends Block implements EntityBlock {
     @Override
     protected InteractionResult useItemOn(net.minecraft.world.item.ItemStack held, BlockState state,
             Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
-        if (held.is(net.minecraft.world.item.Items.BUCKET) || held.getItem() instanceof IndustrialBucketItem) {
+        // A bucket may contain a foreign fluid, but a mob bucket carries an entity
+        // as well. Do not treat entity buckets or arbitrary partial canisters as fluid-only.
+        if (held.getItem() instanceof net.minecraft.world.item.BucketItem
+                && !(held.getItem() instanceof net.minecraft.world.item.MobBucketItem)) {
             if (level.isClientSide()) return InteractionResult.SUCCESS;
             if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, hit.getDirection(), held)) return InteractionResult.FAIL;
             if (net.neoforged.neoforge.transfer.fluid.FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {

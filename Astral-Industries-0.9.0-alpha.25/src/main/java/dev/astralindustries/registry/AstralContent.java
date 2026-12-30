@@ -331,6 +331,7 @@ public final class AstralContent {
             output.accept(Machines.MISSION_CONTROL.get());
             output.accept(Machines.MOONSTONE.get());
             output.accept(Machines.CABLE.get());
+            output.accept(Machines.LUNAR_ILMENITE_ORE.get());
             output.accept(Machines.LUNAR_IRON_ORE.get());
             output.accept(Machines.LUNAR_CRYSTAL_ORE.get());
             output.accept(Machines.LUNAR_ICE_ORE.get());

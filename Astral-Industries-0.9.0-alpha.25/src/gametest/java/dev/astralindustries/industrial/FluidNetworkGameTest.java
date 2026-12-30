@@ -99,7 +99,53 @@ public final class FluidNetworkGameTest {
             h.assertTrue(net.neoforged.neoforge.transfer.fluid.FluidUtil.interactWithFluidHandler(player,hand,h.absolutePos(pos),tank),"Drain full bucket");
             h.assertValueEqual(tank.getAmountAsInt(0),1250,"Exact volume returned");
         }
+        vanillaBucketBlockInteraction(h, pos, player);
         h.succeed();
+    }
+
+    // Exercise the block's actual item interaction, not merely FluidUtil.
+    private static void vanillaBucketBlockInteraction(GameTestHelper h, BlockPos pos,
+            net.minecraft.world.entity.player.Player player) {
+        var block=FluidNetwork.TANK.get();
+        var level=h.getLevel();
+        var absolute=h.absolutePos(pos);
+        var tank=h.getBlockEntity(pos,FluidTankEntity.class).contents();
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+        var adjacent=absolute.east();
+        h.setBlock(pos.east(),net.minecraft.world.level.block.Blocks.AIR);
+        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(absolute),
+                Direction.EAST,absolute,false);
+        var water=FluidResource.of(net.minecraft.world.level.material.Fluids.WATER);
+        var lava=FluidResource.of(net.minecraft.world.level.material.Fluids.LAVA);
+        var filled=new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.WATER_BUCKET,net.minecraft.world.item.Items.LAVA_BUCKET};
+        var resources=new FluidResource[]{water,lava};
+        tank.set(0,FluidResource.EMPTY,0);
+        for(int i=0;i<filled.length;i++){
+            player.setItemInHand(hand,new net.minecraft.world.item.ItemStack(filled[i]));
+            h.assertValueEqual(block.useItemOn(player.getItemInHand(hand),level.getBlockState(absolute),level,absolute,player,hand,hit),
+                    net.minecraft.world.InteractionResult.SUCCESS,"Full vanilla bucket must be consumed by the tank interaction");
+            h.assertTrue(player.getItemInHand(hand).is(net.minecraft.world.item.Items.BUCKET),"Empty vanilla bucket returned");
+            h.assertValueEqual(tank.getResource(0),resources[i],"Stored exact foreign fluid");
+            h.assertValueEqual(tank.getAmountAsInt(0),1000,"Stored exact bucket volume");
+            h.assertTrue(level.getFluidState(adjacent).isEmpty(),"Tank transfer must not spill fluid");
+            h.assertValueEqual(block.useItemOn(player.getItemInHand(hand),level.getBlockState(absolute),level,absolute,player,hand,hit),
+                    net.minecraft.world.InteractionResult.SUCCESS,"Empty bucket extracts fluid");
+            h.assertTrue(player.getItemInHand(hand).is(filled[i]),"Correct vanilla fluid bucket extracted");
+            h.assertValueEqual(tank.getAmountAsInt(0),0,"Round trip conserves the full bucket");
+        }
+        tank.set(0,lava,1000);
+        player.setItemInHand(hand,new net.minecraft.world.item.ItemStack(filled[0]));
+        h.assertValueEqual(block.useItemOn(player.getItemInHand(hand),level.getBlockState(absolute),level,absolute,player,hand,hit),
+                net.minecraft.world.InteractionResult.FAIL,"Incompatible fluid must reject without terrain fallback");
+        h.assertTrue(player.getItemInHand(hand).is(filled[0]),"Incompatible bucket retained");
+        h.assertValueEqual(tank.getResource(0),lava,"Incompatible existing resource retained");
+        h.assertValueEqual(tank.getAmountAsInt(0),1000,"Incompatible existing volume retained");
+        tank.set(0,water,FluidTankEntity.CAPACITY-500);
+        h.assertValueEqual(block.useItemOn(player.getItemInHand(hand),level.getBlockState(absolute),level,absolute,player,hand,hit),
+                net.minecraft.world.InteractionResult.FAIL,"Insufficient free capacity must reject full bucket");
+        h.assertTrue(player.getItemInHand(hand).is(filled[0]),"Overcapacity bucket retained");
+        h.assertValueEqual(tank.getAmountAsInt(0),FluidTankEntity.CAPACITY-500,"No partial transfer on overflow");
+        h.assertTrue(level.getFluidState(adjacent).isEmpty(),"Adjacent block stayed dry after rejected interactions");
     }
 
     private static void automaticCorners(GameTestHelper h) {

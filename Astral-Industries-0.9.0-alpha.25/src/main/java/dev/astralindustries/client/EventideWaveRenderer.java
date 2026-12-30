@@ -62,9 +62,11 @@ public final class EventideWaveRenderer {
         double edgeDistance=ahead>=0?ahead:Math.max(0,-ahead-TAIL);
         if(edgeDistance>visibility)return;
         // Do not submit intersecting wave geometry inside a dry covered room.
-        if(rawImmersion(camera,tick)>0 && dryVisualShelter(mc,camera))return;
+        double strength=rawImmersion(camera,tick);
+        if(strength>0 && dryVisualShelter(mc,camera))return;
         // The first distant silhouette dissolves into the ocean horizon well before it reaches us.
-        double fade=(1-smooth(Math.max(45,visibility-105),visibility,edgeDistance))*(1-immersion(mc,camera,tick)); if(fade<.005)return;
+        double immersion=mc.player==null||mc.gameRenderer.getMainCamera().getFluidInCamera()!=FogType.NONE?0:strength;
+        double fade=(1-smooth(Math.max(45,visibility-105),visibility,edgeDistance))*(1-immersion); if(fade<.005)return;
         double crestDistance=Math.abs(ahead+CREST);
         double step=crestDistance>210?4:crestDistance>125?2.5:1.6;
         double span=Math.min(420,Math.max(140,crestDistance*1.3+70));
@@ -164,15 +166,23 @@ public final class EventideWaveRenderer {
     @SubscribeEvent public static void submergedFlow(ClientTickEvent.Post e){
         var mc=Minecraft.getInstance();
         WAVE_GRAINS.removeIf(grain -> !grain.isAlive());
-        if(mc.level==null||mc.player==null||FlightSite.at(mc.level)!=FlightSite.EVENTIDE
-            ||dryVisualShelter(mc,mc.gameRenderer.getMainCamera().position())){
+        if(mc.level==null||mc.player==null||FlightSite.at(mc.level)!=FlightSite.EVENTIDE){
             WAVE_GRAINS.forEach(SingleQuadParticle::remove);
             WAVE_GRAINS.clear();
             return;
         }
-        if(mc.options.particles().get()==ParticleStatus.MINIMAL||mc.level.getGameTime()%2!=0)return;
-        double strength=liveImmersion();if(strength<.22)return;
-        var rng=mc.level.getRandom();Vec3 eye=mc.gameRenderer.getMainCamera().position();
+        boolean emissionSkipped=mc.options.particles().get()==ParticleStatus.MINIMAL||mc.level.getGameTime()%2!=0;
+        if(emissionSkipped&&WAVE_GRAINS.isEmpty())return;
+        Vec3 eye=mc.gameRenderer.getMainCamera().position();
+        if(dryVisualShelter(mc,eye)){
+            WAVE_GRAINS.forEach(SingleQuadParticle::remove);
+            WAVE_GRAINS.clear();
+            return;
+        }
+        if(emissionSkipped||mc.gameRenderer.getMainCamera().getFluidInCamera()!=FogType.NONE)return;
+        double tick=mc.level.getGameTime()+mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        double strength=rawImmersion(eye,tick);if(strength<.22)return;
+        var rng=mc.level.getRandom();
         int count=mc.options.particles().get()==ParticleStatus.DECREASED?2:4;
         for(int i=0;i<count;i++){
             double x=eye.x-2-rng.nextDouble()*7,z=eye.z+(rng.nextDouble()-.5)*9,y=eye.y+(rng.nextDouble()-.45)*5;

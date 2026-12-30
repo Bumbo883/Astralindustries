@@ -4,6 +4,23 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 
 ## [Unreleased]
 
+### [0.9.0-beta.4] - Field Manual & Fluid Compatibility
+
+#### Field Manual, catalog and localization
+- Added Optical Telescope to the Navigation Data and Charts page, including its existing recipe.
+- Restored Lunar Ilmenite Ore to the Astral creative catalog; verified visibility in JEI.
+- Improved Brazilian Portuguese translations for Black Hole Cargo, containment components and related laboratory text.
+
+#### Industrial logistics
+- Astral fluid tanks now recognize standard compatible filled fluid buckets and compatible foreign bucket items, while preserving full-bucket volume conservation and failure rejection.
+- Tested water, lava and Oritech diesel in Survival and real Pipez fluid transfer. Entity-bearing buckets and arbitrary partial containers are excluded.
+
+#### Eventide
+- Removed duplicate client immersion/shelter checks and unnecessary shelter checks on ticks with no live particles or emission. Existing gameplay, visual protection and immediate particle cleanup remain intact.
+
+#### Validation
+- 155 GameTests, native Eventide and focused Oritech/Pipez/JEI client checks passed. Archived fullpack boot/recipe load and inventory conservation confirmed; complete fullpack regression not repeated.
+
 ### [0.9.0-beta.3] - Planetary Field Repairs
 
 The second field-feedback update focuses on rendering compatibility, industrial fluid handling, flight presentation and planetary exploration quality of life. The existing space progression and previously approved skies remain intact.

@@ -14,7 +14,7 @@ public final class FieldManualPages {
         new Page(1, "oil", List.of("astral_industries:oil_prospector", "astral_industries:oil_pump", "astral_industries:fluid_pipe", "astral_industries:fluid_tank", "astral_industries:oil_refinery")),
         new Page(1, "fuel", List.of("astral_industries:rocket_fuel", "astral_industries:launch_fuel_module", "astral_industries:rocket_launch_pad", "astral_industries:fluid_tank")),
         new Page(1, "rocket", List.of("astral_industries:rocket_assembly_bench", "astral_industries:rocket_cockpit", "astral_industries:rocket_engine", "astral_industries:rocket_tank", "astral_industries:modular_rocket")),
-        new Page(1, "charts", List.of("astral_industries:radio_observatory", "astral_industries:navigation_data_moon", "astral_industries:lunar_chart", "astral_industries:orbital_observatory")),
+        new Page(1, "charts", List.of("astral_industries:radio_observatory", "astral_industries:navigation_data_moon", "astral_industries:lunar_chart", "astral_industries:orbital_observatory", "astral_industries:optical_telescope")),
         new Page(1, "flight", List.of("astral_industries:mission_control", "astral_industries:lunar_chart", "astral_industries:modular_rocket")),
         new Page(2, "survival", List.of("astral_industries:pressure_helmet", "astral_industries:pressure_chestplate", "astral_industries:oxygen_canister", "astral_industries:oxygenator", "astral_industries:pressure_controller")),
         

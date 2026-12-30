@@ -62,6 +62,8 @@ public final class FieldManualGameTest {
         h.assertTrue(FieldManualRecipes.forItem("astral_industries:navigation_data_moon").isEmpty(),"navigation data should be exported, not craftable");
         var charts=FieldManualPages.ALL.stream().filter(pg->pg.id().equals("charts")).findFirst().orElseThrow();
         h.assertValueEqual(charts.chapter(),1,"navigation tutorial must precede flight");
+        h.assertTrue(charts.items().contains("astral_industries:optical_telescope")&&FieldManualRecipes.forPage(charts).stream().anyMatch(r->r.output().equals("astral_industries:optical_telescope")),"Optical telescope reference and recipe must be accessible in charts");
+        h.assertFalse(dev.astralindustries.registry.StructureCatalogVisibility.isHidden(dev.astralindustries.registry.Machines.LUNAR_ILMENITE_ORE.get()),"Lunar ilmenite ore should remain visible in the shared JEI catalog");
         h.assertTrue(charts.items().contains("astral_industries:navigation_data_moon")&&!FieldManualRecipes.forItem("astral_industries:radio_observatory").isEmpty()&&!FieldManualRecipes.forItem("astral_industries:lunar_chart").isEmpty(),"navigation tutorial reference missing");
         for(var r:FieldManualRecipes.ALL){
             h.assertFalse(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(r.output()))).isEmpty(),"missing recipe output "+r.output());
