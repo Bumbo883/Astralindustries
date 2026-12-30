@@ -159,10 +159,12 @@ public final class LaunchFuelModuleEntity extends BlockEntity {
         if (count == 0) return false;
         canister.consume(count, player);
         setReserveMb(cold, current + count * unit);
+        if (getLevel() instanceof net.minecraft.server.level.ServerLevel soundLevel) {
+            dev.astralindustries.registry.AstralSounds.refuel(soundLevel, getBlockPos());
+        }
         return true;
     }
 
-    private long nextFuelSoundTick = Long.MIN_VALUE;
     ItemStack transfer(ItemStack rocket, boolean cold) {
         int current = cold ? RocketItem.cryogenicFuel(rocket) : RocketItem.fuelLevel(rocket);
         int capacity = cold ? RocketItem.cryogenicCapacity(rocket) : RocketItem.fuelCapacity(rocket);
@@ -174,10 +176,8 @@ public final class LaunchFuelModuleEntity extends BlockEntity {
         if (cold) RocketItem.setCryogenicFuel(next, current + amount);
         else RocketItem.setFuelLevel(next, current + amount);
         setReserveMb(cold, reserveMb(cold) - amount * PropellantFluids.MILLIBUCKETS_PER_FUEL_ITEM);
-        if (getLevel() instanceof net.minecraft.server.level.ServerLevel soundLevel && soundLevel.getGameTime() >= nextFuelSoundTick) {
-            nextFuelSoundTick = soundLevel.getGameTime() + 60;
-            dev.astralindustries.registry.AstralSounds.play(soundLevel, getBlockPos(),
-                    dev.astralindustries.registry.AstralSounds.REFUEL.get(), 0.28f);
+        if (getLevel() instanceof net.minecraft.server.level.ServerLevel soundLevel) {
+            dev.astralindustries.registry.AstralSounds.refuel(soundLevel, getBlockPos());
         }
         return next;
     }

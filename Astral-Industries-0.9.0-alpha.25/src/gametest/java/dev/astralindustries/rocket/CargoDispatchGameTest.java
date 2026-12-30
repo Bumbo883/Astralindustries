@@ -74,6 +74,18 @@ public final class CargoDispatchGameTest {
         helper.assertFalse(rocket.canPlanFlight(owner), "A Cargo Rocket must not be boardable");
         helper.assertTrue(CargoLaunchControlBlock.findCargo(level, console, level.getBlockState(console), outsider) == null,
                 "Another player must not resolve the owner's rocket");
+        helper.assertTrue(rocket.ownsCargo(owner), "Local living owner can operate cargo");
+        helper.assertFalse(rocket.ownsCargo(outsider), "Foreign player cannot operate cargo");
+        var otherLevel = level.getServer().getLevel(net.minecraft.world.level.Level.NETHER);
+        helper.assertTrue(otherLevel != null && otherLevel != level, "A second dimension is needed for the cargo policy check");
+        var remoteRocket = Machines.BOARDABLE_ROCKET.get().create(otherLevel, EntitySpawnReason.TRIGGERED);
+        helper.assertTrue(remoteRocket != null, "Create unspawned remote cargo fixture");
+        remoteRocket.setItem(new ItemStack(AstralContent.CARGO_ROCKET.get()));
+        remoteRocket.setTarget(owner.getUUID());
+        helper.assertFalse(remoteRocket.ownsCargo(owner), "Matching UUID does not authorize a remote console interaction");
+        remoteRocket.toggleAutoRoute(owner);
+        helper.assertFalse(remoteRocket.autoRoute(), "Remote interaction cannot toggle a cargo route");
+        helper.assertValueEqual(remoteRocket.cargoStatus(otherLevel, owner), Status.NO_ROCKET, "Remote operator must not see the local cargo as controllable");
         var menu = new CargoLaunchMenu(1, owner.getInventory(), ContainerLevelAccess.create(level, console), rocket);
         helper.assertValueEqual(menu.status(), Status.EMPTY, "An unloaded rocket must show its empty slot");
         helper.assertFalse(menu.getSlot(0).mayPlace(new ItemStack(Items.COBBLESTONE)), "The cargo bay accepted a non-payload");

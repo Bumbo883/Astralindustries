@@ -38,6 +38,12 @@ public final class AstralSounds {
         long window = Long.MIN_VALUE;
         final java.util.HashSet<Long> chunks = new java.util.HashSet<>();
     }
+    // Block position rather than player/click: all ways to fill the same refueler share one cue budget.
+    private static final java.util.WeakHashMap<ServerLevel, RefuelBudget> REFUEL_BUDGET = new java.util.WeakHashMap<>();
+    private static final class RefuelBudget {
+        long nextSweep = Long.MIN_VALUE;
+        final java.util.HashMap<Long, Long> nextCue = new java.util.HashMap<>();
+    }
     private AstralSounds() {}
     private static DeferredHolder<SoundEvent, SoundEvent> event(String name) {
         return EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(
@@ -46,6 +52,20 @@ public final class AstralSounds {
     public static void register(IEventBus bus) { EVENTS.register(bus); }
     public static void play(ServerLevel level, BlockPos pos, SoundEvent event, float volume) {
         level.playSound(null, pos, event, SoundSource.BLOCKS, volume, 1.0f);
+    }
+
+    /** Refueling sounds only follow successful transactions, at most once per block every 60 ticks. */
+    public static synchronized void refuel(ServerLevel level, BlockPos pos) {
+        long now = level.getGameTime();
+        RefuelBudget budget = REFUEL_BUDGET.computeIfAbsent(level, ignored -> new RefuelBudget());
+        if (now >= budget.nextSweep) {
+            budget.nextCue.values().removeIf(due -> due <= now);
+            budget.nextSweep = now + 60L;
+        }
+        long key = pos.asLong();
+        if (now < budget.nextCue.getOrDefault(key, Long.MIN_VALUE)) return;
+        budget.nextCue.put(key, now + 60L);
+        play(level, pos, REFUEL.get(), 0.28f);
     }
 
     // Stagger short sounds so neighbouring machines do not all start simultaneously.

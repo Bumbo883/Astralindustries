@@ -175,11 +175,53 @@ public final class EuropaAirlockGameTest {
         AirlockPanelEntity p = panel(helper, base);
         helper.assertTrue(p.canOpenDoor(), "door allowed: dry + hatch closed");
         helper.assertFalse(p.canOpenHatch(), "hatch denied: dry phase");
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        for (int dx : new int[]{-2, 2}) {
+            BlockPos lower = base.offset(dx, 0, 2);
+            BlockPos upper = lower.above();
+            helper.setBlock(upper, helper.getBlockState(upper).setValue(AirlockDoorBlock.UPPER, true));
+            // Clicking either half must operate the entire two-block pressure door.
+            useAirlockDoor(helper, upper, player);
+            for (BlockPos pos : new BlockPos[]{lower, upper})
+                helper.assertTrue(helper.getBlockState(pos).getValue(AirlockDoorBlock.OPEN), "Both door halves must open");
+            useAirlockDoor(helper, lower, player);
+            for (BlockPos pos : new BlockPos[]{lower, upper})
+                helper.assertFalse(helper.getBlockState(pos).getValue(AirlockDoorBlock.OPEN), "Both door halves must close");
+            helper.assertTrue(helper.getBlockState(upper).getValue(AirlockDoorBlock.UPPER), "Interaction preserves upper model state");
+        }
+        // Recovered/creative pieces of distinct roles may be placed next to one another.
+        // They are not halves of one pressure door, despite vertical adjacency.
+        BlockPos walkwayLower = base.offset(-2, 0, 2);
+        BlockPos walkwayUpper = walkwayLower.above();
+        BlockState originalUpper = helper.getBlockState(walkwayUpper);
+        helper.setBlock(walkwayUpper, Machines.AIRLOCK_DOOR_EAST.get().defaultBlockState());
+        useAirlockDoor(helper, walkwayUpper, player);
+        helper.assertTrue(helper.getBlockState(walkwayUpper).getValue(AirlockDoorBlock.OPEN), "The clicked dry-room piece opens locally");
+        helper.assertFalse(helper.getBlockState(walkwayLower).getValue(AirlockDoorBlock.OPEN), "A different role below must stay closed");
+        useAirlockDoor(helper, walkwayUpper, player);
+        useAirlockDoor(helper, walkwayLower, player);
+        helper.assertTrue(helper.getBlockState(walkwayLower).getValue(AirlockDoorBlock.OPEN), "Walkway piece opens locally");
+        helper.assertFalse(helper.getBlockState(walkwayUpper).getValue(AirlockDoorBlock.OPEN), "A different role above must stay closed");
+        useAirlockDoor(helper, walkwayLower, player);
+        helper.setBlock(walkwayUpper, originalUpper);
         p.handleUse(null);
         helper.assertTrue(p.isFlooded(), "fill floods");
         helper.assertFalse(p.canOpenDoor(), "door denied while flooded");
         helper.assertTrue(p.canOpenHatch(), "hatch allowed while flooded with doors closed");
+        for (int dx : new int[]{-2, 2}) {
+            BlockPos upper = base.offset(dx, 1, 2);
+            useAirlockDoor(helper, upper, player);
+            for (BlockPos pos : new BlockPos[]{upper.below(), upper})
+                helper.assertFalse(helper.getBlockState(pos).getValue(AirlockDoorBlock.OPEN), "Locked door stays closed when either half is clicked");
+        }
         helper.succeed();
+    }
+
+    private static void useAirlockDoor(GameTestHelper helper, BlockPos localPos, net.minecraft.world.entity.player.Player player) {
+        var pos = helper.absolutePos(localPos);
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
+                net.minecraft.core.Direction.EAST, pos, false);
+        helper.getLevel().getBlockState(pos).useWithoutItem(helper.getLevel(), player, hit);
     }
 
     /** Sealed-room scan: enclosed air region is detected; a hole breaks the seal. */

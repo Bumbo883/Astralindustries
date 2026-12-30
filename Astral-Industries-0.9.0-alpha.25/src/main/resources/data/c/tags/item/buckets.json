@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "astral_industries:crude_petroleum_bucket",
+    "astral_industries:refined_oil_bucket",
+    "astral_industries:rocket_fuel_bucket",
+    "astral_industries:cryogenic_fuel_bucket"
+  ]
+}

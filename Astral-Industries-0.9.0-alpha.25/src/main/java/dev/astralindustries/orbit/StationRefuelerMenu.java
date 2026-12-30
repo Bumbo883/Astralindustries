@@ -105,6 +105,7 @@ public final class StationRefuelerMenu extends AbstractContainerMenu {
             }
             inputs.getItem(FUEL).consume(1, player);
             inputs.setChanged();
+            dev.astralindustries.registry.AstralSounds.refuel(level, pos);
             return true;
         }, false);
     }

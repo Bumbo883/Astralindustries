@@ -51,6 +51,7 @@ public final class StationRefuelerBlock extends Block {
         RocketItem.setFuelLevel(rocket, fuel + 1);
         capsule.consume(1, player);
         player.getInventory().setChanged();
+        if (level instanceof ServerLevel server) dev.astralindustries.registry.AstralSounds.refuel(server, pos);
         player.sendOverlayMessage(Component.translatable("message.astral_industries.rocket_refueled",
                 RocketItem.fuelLevel(rocket), RocketItem.fuelCapacity(rocket)));
         return InteractionResult.SUCCESS_SERVER;

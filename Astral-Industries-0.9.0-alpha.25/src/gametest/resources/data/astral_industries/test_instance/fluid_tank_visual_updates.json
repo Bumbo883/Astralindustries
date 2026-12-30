@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:fluid_tank_visual_updates",
+  "max_ticks": 60,
+  "required": true,
+  "structure": "minecraft:empty",
+  "padding": 20
+}

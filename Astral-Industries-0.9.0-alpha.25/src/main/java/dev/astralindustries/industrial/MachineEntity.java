@@ -35,7 +35,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -104,14 +103,6 @@ public final class MachineEntity extends BlockEntity {
     public enum DarkEnergyLink { READY, STATION_REQUIRED, RING_REQUIRED }
 
     public enum SynthesisLink { READY, STATION_REQUIRED, SPHERE_REQUIRED, RECEIVER_REQUIRED }
-
-    private static final Identifier FLUID_OIL_REFINING = id("fluid_oil_refining");
-    private static final Identifier FLUID_ROCKET_FUEL = id("fluid_rocket_fuel");
-    private static final Identifier FLUID_METHANE_FUEL = id("fluid_methane_fuel");
-    private static final Identifier FLUID_TITAN_POLYMER = id("fluid_titan_polymer");
-    private static final int METHANE_PER_POLYMER = 4 * PropellantFluids.MILLIBUCKETS_PER_BUCKET;
-    private static final Identifier FLUID_CRYOGENIC_FUEL = id("fluid_cryogenic_fuel");
-    private static final int CRYOGENIC_FUEL_UNITS_PER_BATCH = 16;
 
     private java.util.UUID managementOwner;
     private boolean industrialPaused;
@@ -326,8 +317,15 @@ public final class MachineEntity extends BlockEntity {
         }
         // Short process-specific cues: an active transition or a staggered repeat.
         BlockState state = getBlockState();
+        // Distribution can keep ACTIVE true even when a generator or receiver is not operating.
+        boolean wasOperating = switch (kind) {
+            case GENERATOR -> state.getValue(GeneratorBlock.BURNING);
+            case ORBITAL_RECEIVER -> state.getValue(ReceiverBlock.COLLECTING);
+            default -> state.getValue(MachineBlock.ACTIVE);
+        };
         if (active && !kind.storesEnergyForDistribution() && (kind != Kind.GENERATOR || burning)
-                && (!state.getValue(MachineBlock.ACTIVE)
+                && (kind != Kind.ORBITAL_RECEIVER || collecting)
+                && (!wasOperating
                     || dev.astralindustries.registry.AstralSounds.machineCueDue(world.getGameTime(), getBlockPos()))) {
             var cue = switch (kind) {
                 case GENERATOR -> dev.astralindustries.registry.AstralSounds.GENERATOR;
@@ -522,25 +520,24 @@ public final class MachineEntity extends BlockEntity {
         if (fluid.getFluid() == MethaneFluids.STILL.get()) {
             return tickTitanPolymer(world, fluid, stored);
         }
-        int bucket = PropellantFluids.MILLIBUCKETS_PER_BUCKET;
-        return processFluid(FLUID_OIL_REFINING, PropellantFluids.REFINED_OIL.get(), bucket, bucket, stored,
+        return processFluid(FluidProcesses.OIL_REFINING, stored,
                 IndustrialConfig.OIL_REFINERY_FE_PER_TICK.get());
     }
 
     private boolean tickTitanPolymer(ServerLevel world, FluidResource methane, int stored) {
         int cost = IndustrialConfig.OIL_REFINERY_FE_PER_TICK.get();
-        selectRecipe(FLUID_TITAN_POLYMER);
+        selectRecipe(FluidProcesses.TITAN_POLYMER.id());
         if (!world.dimension().identifier().equals(FlightSite.TITAN.dimension())
                 || !inventory.getItem(0).isEmpty()
-                || stored < cost || fluidTanks.getAmountAsInt(MachineFluidTanks.INPUT) < METHANE_PER_POLYMER) return false;
+                || stored < cost || fluidTanks.getAmountAsInt(MachineFluidTanks.INPUT) < FluidProcesses.TITAN_POLYMER.inputAmount()) return false;
         int slot = kind.inputSlots;
-        var result = new ItemStack(AstralContent.TITAN_POLYMER.get());
+        var result = new ItemStack(FluidProcesses.TITAN_POLYMER.itemOutput());
         var existing = inventory.getItem(slot);
         if (!existing.isEmpty() && (!ItemStack.isSameItemSameComponents(existing, result)
                 || existing.getCount() >= result.getMaxStackSize())) return false;
         if (progress + 1 >= kind.workTicks()) {
             try (Transaction tx = Transaction.openRoot()) {
-                if (fluidTanks.consume(methane, METHANE_PER_POLYMER, tx) != METHANE_PER_POLYMER) return false;
+                if (fluidTanks.consume(methane, FluidProcesses.TITAN_POLYMER.inputAmount(), tx) != FluidProcesses.TITAN_POLYMER.inputAmount()) return false;
                 inventory.setItem(slot, result.copyWithCount(existing.getCount() + 1));
                 tx.commit();
             }
@@ -584,29 +581,25 @@ public final class MachineEntity extends BlockEntity {
         var recipe = world.recipeAccess().getRecipeFor(AlloyRecipe.TYPE.get(), input, world).orElse(null);
         if (recipe == null && inventory.getItem(1).is(Items.COPPER_INGOT)) {
             var fluid = fluidTanks.getResource(MachineFluidTanks.INPUT).getFluid();
-            int fuelUnit = PropellantFluids.MILLIBUCKETS_PER_FUEL_ITEM;
-            if (fluid == MethaneFluids.STILL.get() && inventory.getItem(0).isEmpty()) {
-                int bucket = PropellantFluids.MILLIBUCKETS_PER_BUCKET;
-                return processFluid(FLUID_METHANE_FUEL, PropellantFluids.ROCKET_FUEL.get(), 2 * bucket, bucket, stored,
+            if (fluid == FluidProcesses.METHANE_FUEL.input() && inventory.getItem(0).isEmpty()) {
+                return processFluid(FluidProcesses.METHANE_FUEL, stored,
                         IndustrialConfig.ALLOY_SMELTER_FE_PER_TICK.get(), 1);
             }
-            if (fluid == PropellantFluids.REFINED_OIL.get() && inventory.getItem(0).isEmpty()) {
-                int bucket = PropellantFluids.MILLIBUCKETS_PER_BUCKET;
-                return processFluid(FLUID_ROCKET_FUEL, PropellantFluids.ROCKET_FUEL.get(), bucket, bucket, stored,
+            if (fluid == FluidProcesses.ROCKET_FUEL.input() && inventory.getItem(0).isEmpty()) {
+                return processFluid(FluidProcesses.ROCKET_FUEL, stored,
                         IndustrialConfig.ALLOY_SMELTER_FE_PER_TICK.get(), 1);
             }
-            if (fluid == PropellantFluids.ROCKET_FUEL.get() && inventory.getItem(0).is(Machines.EUROPA_ICE.get().asItem())) {
-                return processFluid(FLUID_CRYOGENIC_FUEL, PropellantFluids.CRYOGENIC_FUEL.get(), fuelUnit,
-                        CRYOGENIC_FUEL_UNITS_PER_BATCH * fuelUnit, stored, IndustrialConfig.ALLOY_SMELTER_FE_PER_TICK.get(), 0, 1);
+            if (fluid == FluidProcesses.CRYOGENIC_FUEL.input() && inventory.getItem(0).is(Machines.EUROPA_ICE.get().asItem())) {
+                return processFluid(FluidProcesses.CRYOGENIC_FUEL, stored, IndustrialConfig.ALLOY_SMELTER_FE_PER_TICK.get(), 0, 1);
             }
         }
         return process(recipe, input, stored, IndustrialConfig.ALLOY_SMELTER_FE_PER_TICK.get());
     }
 
-    private boolean processFluid(Identifier id, Fluid product, int required, int produced, int stored, int cost,
-                                 int... additives) {
-        selectRecipe(id);
-        var output = FluidResource.of(product);
+    private boolean processFluid(FluidProcesses recipe, int stored, int cost, int... additives) {
+        selectRecipe(recipe.id());
+        int required = recipe.inputAmount(), produced = recipe.outputAmount();
+        var output = FluidResource.of(recipe.fluidOutput());
         if (stored < cost || fluidTanks.getAmountAsInt(MachineFluidTanks.INPUT) < required
                 || !fluidTanks.canProduce(output, produced)) return false;
         if (progress + 1 >= kind.workTicks()) {
@@ -616,7 +609,7 @@ public final class MachineEntity extends BlockEntity {
                         || fluidTanks.produce(output, produced, tx) != produced) return false;
                 tx.commit();
             }
-            if(FLUID_METHANE_FUEL.equals(id)&&level!=null&&FlightSite.at(level)==FlightSite.TITAN)titanEvidence|=2;
+            if(recipe==FluidProcesses.METHANE_FUEL&&level!=null&&FlightSite.at(level)==FlightSite.TITAN)titanEvidence|=2;
             for (int slot : additives) inventory.removeItem(slot, 1);
             progress = 0;
         } else {

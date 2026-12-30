@@ -130,6 +130,14 @@ public final class EuropaFissureGameTest {
         assertBlock(helper, at(o, 8, W + 4, 6), Machines.AIRLOCK_PANEL.get(), "panel");
         assertBlock(helper, at(o, 6, W + 4, 8), Machines.AIRLOCK_DOOR_WEST.get(), "walkway door");
         assertBlock(helper, at(o, 10, W + 4, 8), Machines.AIRLOCK_DOOR_EAST.get(), "dry door");
+        // The fixed east/west generated chamber uses paired two-block pressure doors.
+        for (int x : new int[]{6, 10}) {
+            var lower = at(o, x, W + 4, 8);
+            var upper = lower.above();
+            helper.assertFalse(level.getBlockState(lower).getValue(AirlockDoorBlock.UPPER), "Generated lower door half");
+            helper.assertTrue(level.getBlockState(upper).is(level.getBlockState(lower).getBlock()), "Generated upper door belongs to same door");
+            helper.assertTrue(level.getBlockState(upper).getValue(AirlockDoorBlock.UPPER), "Generated upper door half");
+        }
         assertBlock(helper, at(o, 7, W + 3, 8), Machines.AIRLOCK_HATCH.get(), "hatch");
         assertBlock(helper, at(o, 9, W + 6, 6), Blocks.SEA_LANTERN, "chamber light on the wall");
         assertBlock(helper, at(o, 12, W + 4, 8), Blocks.CHEST, "module chest");

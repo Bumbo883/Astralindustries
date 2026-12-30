@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "astral_industries:receiver_sound",
+  "max_ticks": 40,
+  "required": true,
+  "structure": "minecraft:empty",
+  "padding": 20
+}

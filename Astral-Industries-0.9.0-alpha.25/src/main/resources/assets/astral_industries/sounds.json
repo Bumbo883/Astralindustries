@@ -130,7 +130,8 @@
     "sounds": [
       {
         "name": "astral_industries:rocket_ascent",
-        "stream": false
+        "stream": false,
+        "attenuation_distance": 24
       }
     ]
   },
@@ -139,7 +140,8 @@
     "sounds": [
       {
         "name": "astral_industries:rocket_descent",
-        "stream": false
+        "stream": false,
+        "attenuation_distance": 24
       }
     ]
   },

@@ -32,7 +32,13 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu>{
  private void frame(GuiGraphicsExtractor g,int x,int y,int w,int h,int rim,int color){box(g,x,y,w,h,rim);box(g,x+1,y+1,w-2,h-2,color);}
  private void bevel(GuiGraphicsExtractor g,int x,int y,int w,int h,int c){box(g,x,y,w,h,c);box(g,x,y,w,1,CERAMIC);box(g,x,y+h-1,w,1,BLACK);box(g,x,y,1,h,STEEL);box(g,x+w-1,y,1,h,BLACK);}
  private void bolt(GuiGraphicsExtractor g,int x,int y){box(g,x,y,3,3,DARK);box(g,x,y,2,1,STEEL);}
- private void line(GuiGraphicsExtractor g,int x,int y,int x2,int y2,int c,int thick){int dx=Math.abs(x2-x),sx=x<x2?1:-1,dy=-Math.abs(y2-y),sy=y<y2?1:-1,err=dx+dy;while(true){box(g,x-thick/2,y-thick/2,thick,thick,c);if(x==x2&&y==y2)break;int e=2*err;if(e>=dy){err+=dy;x+=sx;}if(e<=dx){err+=dx;y+=sy;}}}
+ private void line(GuiGraphicsExtractor g,int x,int y,int x2,int y2,int c,int thick){
+  // One opaque rectangle has the same pixel coverage as overlapping stamps.
+  if((c>>>24)==255){
+   if(y==y2){box(g,Math.min(x,x2)-thick/2,y-thick/2,Math.abs(x2-x)+thick,thick,c);return;}
+   if(x==x2){box(g,x-thick/2,Math.min(y,y2)-thick/2,thick,Math.abs(y2-y)+thick,c);return;}
+  }
+  int dx=Math.abs(x2-x),sx=x<x2?1:-1,dy=-Math.abs(y2-y),sy=y<y2?1:-1,err=dx+dy;while(true){box(g,x-thick/2,y-thick/2,thick,thick,c);if(x==x2&&y==y2)break;int e=2*err;if(e>=dy){err+=dy;x+=sx;}if(e<=dx){err+=dx;y+=sy;}}}
  private void disc(GuiGraphicsExtractor g,int x,int y,int r,int c){for(int yy=-r;yy<=r;yy++){int dx=(int)Math.sqrt(r*r-yy*yy);box(g,x-dx,y+yy,2*dx+1,1,c);}}
  private void ring(GuiGraphicsExtractor g,int x,int y,int r,int t,int c,int inner){disc(g,x,y,r,c);disc(g,x,y,Math.max(0,r-t),inner);}
  private void pipe(GuiGraphicsExtractor g,int x,int y,int x2,int y2,int color,boolean flow){line(g,x,y,x2,y2,LINE,7);line(g,x,y,x2,y2,BLACK,4);if(flow){line(g,x,y,x2,y2,color,2);}}

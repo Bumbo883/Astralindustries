@@ -1,6 +1,7 @@
 package dev.astralindustries.industrial;
 
 import java.util.ArrayDeque;
+import dev.astralindustries.rocket.LaunchFuelModuleBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -96,12 +97,12 @@ public final class FluidPipeBlock extends Block {
                 BlockPos end = adjacent.relative(out);
                 if (!level.hasChunkAt(end)) return preferred;
                 BlockState endState = level.getBlockState(end);
-                if (!endState.is(this) && !knownFluidEndpoint(level, end, endState)) {
+                if (!endState.is(this) && !knownFluidEndpoint(level, end, endState, out.getOpposite())) {
                     if (endState.hasBlockEntity()) return preferred;
                     inputs.add(face);
                 } else if (safePath(level, adjacent, pos)) outputs.add(face);
             } else if (face != clickedFace.getOpposite()) {
-                if (knownFluidEndpoint(level, adjacent, neighbor)) outputs.add(face);
+                if (knownFluidEndpoint(level, adjacent, neighbor, face.getOpposite())) outputs.add(face);
                 else if (neighbor.hasBlockEntity()) return preferred;
             }
         }
@@ -111,7 +112,11 @@ public final class FluidPipeBlock extends Block {
         return clickedFace;
     }
 
-    private static boolean knownFluidEndpoint(Level level, BlockPos pos, BlockState state) {
+    private static boolean knownFluidEndpoint(Level level, BlockPos pos, BlockState state, Direction side) {
+        if (state.getBlock() instanceof LaunchFuelModuleBlock) {
+            // The module exposes fluid input on every side except the deck-facing side.
+            return side != state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+        }
         return state.getBlock() instanceof FluidTankBlock
                 || level.getBlockEntity(pos) instanceof MachineEntity machine && machine.kind().handlesFluids();
     }

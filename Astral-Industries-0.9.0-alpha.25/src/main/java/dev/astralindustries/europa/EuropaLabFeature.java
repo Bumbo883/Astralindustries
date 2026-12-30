@@ -45,6 +45,7 @@ import org.joml.Vector3f;
  *  ever claimed twice (a shared vent/tunnel chunk could otherwise write into a neighbour's rooms).
  *  A chunk writes only its own columns, chunks generated before PE-06.2 are never edited, and a
  *  chunk of a site whose footprint is not on ice writes nothing (every chunk evaluates the same test). */
+@net.neoforged.fml.common.EventBusSubscriber(modid = AstralIndustries.MOD_ID)
 public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
     private static final DeferredRegister<Feature<?>> TYPES =
             DeferredRegister.create(Registries.FEATURE, AstralIndustries.MOD_ID);
@@ -102,9 +103,20 @@ public final class EuropaLabFeature extends Feature<NoneFeatureConfiguration> {
 
     /** Potential lab of each macro cell (before the conflict rule): a pure function of the seed. */
     private static final ConcurrentMap<CellKey, Optional<LabSite>> POTENTIAL = new ConcurrentHashMap<>();
+    private static final int MAX_POTENTIAL_CACHE = 32768;
+
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        POTENTIAL.clear();
+    }
 
     static LabSite potentialCell(long seed, int cellX, int cellZ) {
-        return POTENTIAL.computeIfAbsent(new CellKey(seed, cellX, cellZ), k -> {
+        CellKey key = new CellKey(seed, cellX, cellZ);
+        Optional<LabSite> cached = POTENTIAL.get(key);
+        if (cached != null) return cached.orElse(null);
+        // All entries are pure seed-derived values; eviction never changes generated sites.
+        if (POTENTIAL.size() >= MAX_POTENTIAL_CACHE) POTENTIAL.clear();
+        return POTENTIAL.computeIfAbsent(key, k -> {
             int n = EuropaFissureFeature.MACRO_CELL_CHUNKS;
             int best = EuropaFissureFeature.bestAnchor(seed, cellX, cellZ);
             if (best < 0) return Optional.empty();

@@ -36,6 +36,12 @@ public final class ArisRestEntity extends BlockEntity {
  private AABB area(){var q=dock();return new AABB(q.getX()+.125,q.getY(),q.getZ()+.125,q.getX()+.875,q.getY()+1.25,q.getZ()+.875);}
  private boolean clearDock(){return safeDock()&&level.getEntities(null,area()).isEmpty();}
  public ArisEntity loadedUnit(){if(!(level instanceof ServerLevel l)||owner==null)return null;var u=ArisRegistry.get(l).record(owner);if(u==null)return null;for(var world:l.getServer().getAllLevels())if(world.getEntity(u.physical()) instanceof ArisEntity ar&&owner.equals(ar.owner())&&!ar.isRemoved())return ar;return null;}
+ private ArisEntity loadedUnitHere(ServerLevel world){
+  if(owner==null)return null;
+  var u=ArisRegistry.get(world).record(owner);
+  if(u==null)return null;
+  return world.getEntity(u.physical()) instanceof ArisEntity ar&&owner.equals(ar.owner())&&!ar.isRemoved()?ar:null;
+ }
  public int unitTier(){if(!(level instanceof ServerLevel l)||owner==null)return 1;var u=ArisRegistry.get(l).record(owner);return u==null?1:u.tier();}
  public int unitBattery(){if(!(level instanceof ServerLevel l)||owner==null)return -1;var u=ArisRegistry.get(l).record(owner);if(u==null||!u.known()||u.dead())return -1;return u.battery();}
  public int cooldown(){if(!(level instanceof ServerLevel l)||owner==null)return 0;var u=ArisRegistry.get(l).record(owner);return u==null?0:(int)Math.clamp(u.readyAt()-l.getServer().overworld().getGameTime(),0,COOLDOWN);}
@@ -60,7 +66,7 @@ public final class ArisRestEntity extends BlockEntity {
  public void cancel(){operation=NONE;progress=0;setChanged();}
  public boolean requestReturn(ServerPlayer p){var ar=loadedUnit();return owns(p)&&bound()&&!running()&&ar!=null&&ar.level()==level&&ar.requestHome(this);}
  public int chargeUnit(){
-  if(running()||!bound()||energy.getAmountAsInt()<=0)return 0;var ar=loadedUnit();if(ar==null||ar.level()!=level||ar.distanceToSqr(dock().getX()+.5,dock().getY(),dock().getZ()+.5)>9)return 0;
+  if(running()||!bound()||energy.getAmountAsInt()<=0||!(level instanceof ServerLevel l))return 0;var ar=loadedUnitHere(l);if(ar==null||ar.level()!=level||ar.distanceToSqr(dock().getX()+.5,dock().getY(),dock().getZ()+.5)>9)return 0;
   int moved=ar.acceptCharge(Math.min(CHARGE_RATE,energy.getAmountAsInt()));if(moved>0)energy.set(energy.getAmountAsInt()-moved);return moved;
  }
  public void tick(){

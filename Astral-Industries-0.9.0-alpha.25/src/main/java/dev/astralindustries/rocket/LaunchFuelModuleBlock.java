@@ -103,6 +103,18 @@ public final class LaunchFuelModuleBlock extends Block implements EntityBlock {
                     module.reserve(cold), LaunchFuelModuleEntity.CAPACITY));
             return InteractionResult.SUCCESS_SERVER;
         }
+        if (stack.getItem() instanceof net.minecraft.world.item.BucketItem
+                && !(stack.getItem() instanceof net.minecraft.world.item.MobBucketItem)) {
+            if (level.isClientSide()) return InteractionResult.SUCCESS;
+            if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, hit.getDirection(), stack))
+                return InteractionResult.FAIL;
+            if (net.neoforged.neoforge.transfer.fluid.FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {
+                dev.astralindustries.registry.AstralSounds.refuel((net.minecraft.server.level.ServerLevel) level, pos);
+                return InteractionResult.SUCCESS;
+            }
+            player.sendOverlayMessage(Component.translatable("message.astral_industries.bucket_transfer_failed"));
+            return InteractionResult.FAIL;
+        }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
 

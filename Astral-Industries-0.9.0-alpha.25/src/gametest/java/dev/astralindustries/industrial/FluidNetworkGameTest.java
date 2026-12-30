@@ -198,6 +198,22 @@ public final class FluidNetworkGameTest {
         h.assertValueEqual(facing,Direction.UP,"Unique vertical receiver selected");
         h.assertValueEqual(block.predictPlacementOutput(level,actual,Direction.NORTH,Direction.SOUTH),
                 facing,"Known client topology predicts server corner without querying capabilities");
+        // Independent empty placement near the launch fuel module, including its blocked front face.
+        var modulePipe = p.east(4);
+        var modulePos = modulePipe.east();
+        var module = dev.astralindustries.registry.Machines.LAUNCH_FUEL_MODULE.get();
+        var moduleState = module.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH);
+        h.setBlock(modulePos,moduleState);
+        var modulePipeAbsolute = h.absolutePos(modulePipe);
+        h.assertValueEqual(block.placementOutput(level,modulePipeAbsolute,Direction.SOUTH,Direction.UP),
+                Direction.EAST,"Module accepts pipes from rear/side");
+        h.assertValueEqual(block.predictPlacementOutput(level,modulePipeAbsolute,Direction.SOUTH,Direction.UP),
+                Direction.EAST,"Client predicts module input");
+        h.setBlock(modulePos,moduleState.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,Direction.WEST));
+        h.assertValueEqual(block.placementOutput(level,modulePipeAbsolute,Direction.SOUTH,Direction.UP),
+                Direction.SOUTH,"Module deck-facing face is not an endpoint");
+        h.assertValueEqual(block.predictPlacementOutput(level,modulePipeAbsolute,Direction.SOUTH,Direction.UP),
+                Direction.SOUTH,"Client also rejects the module deck-facing face");
         h.setBlock(bend,pipe(facing));
         block.setPlacedBy(level,actual,level.getBlockState(actual),player,new net.minecraft.world.item.ItemStack(block));
         h.assertValueEqual(level.getBlockState(h.absolutePos(p)).getValue(FluidPipeBlock.FACING),Direction.SOUTH,"Dangling pipe turns automatically");

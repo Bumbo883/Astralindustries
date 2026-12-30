@@ -26,13 +26,29 @@ public final class FluidTankEntity extends BlockEntity {
         capacity = state.is(FluidNetwork.REINFORCED_TANK.get()) ? REINFORCED_CAPACITY : CAPACITY;
         contents = new FluidStacksResourceHandler(1, capacity) {
             @Override protected void onContentsChanged(int index, FluidStack previousContents) {
-                visualDirty = true;
+                markVisualDirty();
                 setChanged();
             }
         };
     }
 
     public int capacity() { return capacity; }
+
+    private void markVisualDirty() {
+        visualDirty = true;
+        // Defer the blockstate update rather than mutating the world in a transfer
+        // callback or while chunk/block-entity data is being loaded.
+        if (level instanceof net.minecraft.server.level.ServerLevel server && !isRemoved()
+                && getBlockState().getBlock() instanceof FluidTankBlock tank
+                && server.hasChunkAt(getBlockPos()) && server.getBlockState(getBlockPos()).is(tank)) {
+            server.scheduleTick(getBlockPos(), tank, 1);
+        }
+    }
+
+    @Override public void onLoad() {
+        super.onLoad();
+        markVisualDirty();
+    }
     // Read committed contents only; the gauge cannot change storage or transfer.
     void refreshVisual(){
         if(level==null||level.isClientSide()||!getBlockState().hasProperty(FluidTankBlock.LEVEL))return;
@@ -88,7 +104,7 @@ public final class FluidTankEntity extends BlockEntity {
 
     private void restore(FluidStack fluid) {
         contents.set(0, FluidResource.of(fluid), Math.min(fluid.getAmount(), capacity));
-        visualDirty = true;
+        markVisualDirty();
     }
 }
 

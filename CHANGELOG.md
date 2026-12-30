@@ -4,6 +4,32 @@ All notable changes are documented here. Format based on "Keep a Changelog"; ver
 
 ## [Unreleased]
 
+### [0.9.0-beta.6] - Precision & Stability
+
+#### Fluid handling and recipe visibility
+- Added direct bucket refueling to the Launch Fuel Module, with sided capability validation, fluid conservation and rejection of invalid transfers.
+- Improved client-side fluid pipe prediction at the Launch Fuel Module, preserving authoritative server routing and the deck-facing connection restriction.
+- JEI now displays five existing industrial fluid processes across the refinery and alloy smelter, with their actual volumes and additives. The Titan-only polymer process is marked accordingly.
+- Added localized stored-energy and fluid-capacity tooltips to batteries and tanks.
+
+#### Audio and industrial polish
+- Aligned external rocket motor selection and attenuation to a 24-block spherical range. Cockpit propulsion and all 17 approved sound assets are unchanged.
+- Orbital receivers now emit their operating cue only while collecting; ordinary buffer distribution stays silent.
+- Refueling cues now cover successful manual, orbital and cryogenic transfer paths, with a shared per-position cooldown to prevent repeated cues.
+- Corrected interaction between vertically adjacent Europa airlock pieces of different roles, retaining the generated two-part doors and flood-lock rules.
+
+#### Performance and lifecycle
+- Removed the idle fluid tank ticker; visual refreshes are scheduled after committed changes and on load or placement.
+- Reduced Eventide wave mesh allocations while preserving vertex geometry, transparency, immersion, damage and shelter protection.
+- Bound the Europa laboratory generation cache and clear it when the server stops.
+- Reduced A.R.I.S. local dock lookup and sided capability wrapper allocation; streamlined opaque machine GUI line rendering and Field Manual layout caching.
+
+#### Validation and scope
+- 157 required GameTests passed. Native targeted JEI, Oritech and Pipez checks passed, including full-bucket conservation and visual prediction.
+- Tier VI completed a native Earth–Proxima b–Earth round trip from its valid 1×1 platform, with correct fuel, full health, continuous propulsion and no residual loops. External observer range was checked at 18 and 29.7 blocks.
+- Native Eventide exposure and dry-shelter checks preserved existing impact damage, immersion and particle cleanup.
+- Existing recipes, progression, world generation, ownership rules, approved art and audio assets remain intact. This is a focused maintenance release, not a claim of full modpack or statistically measured FPS/MSPT certification.
+
 ### [0.9.0-beta.5] - Industrial Soundscapes & Fluid Refinements
 
 #### Industrial soundscapes

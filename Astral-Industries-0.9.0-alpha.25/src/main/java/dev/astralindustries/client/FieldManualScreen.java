@@ -13,7 +13,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import net.minecraft.util.FormattedCharSequence;
 
 public final class FieldManualScreen extends Screen {
     private static final int CASE=0xff111c22, SPINE=0xff1d2e36, PAPER=0xff24363e,
@@ -26,12 +29,24 @@ public final class FieldManualScreen extends Screen {
     private List<Page> visible=FieldManualPages.ALL;
     private EditBox search;
     private Button prev,next,recipes;
+    // Screen-local caches avoid allocations each frame without sharing mutable item stacks.
+    private final Map<String, ItemStack> items = new HashMap<>();
+    private final Map<Page, List<Recipe>> pageRecipes = new HashMap<>();
+    private final Map<String, List<Recipe>> itemRecipes = new HashMap<>();
+    private record WrapKey(Component component, int width) {}
+    private final Map<WrapKey, List<FormattedCharSequence>> wrapped = new HashMap<>();
+    private net.minecraft.locale.Language cachedLanguage;
     public FieldManualScreen(){super(tr("title"));}
     public static void open(){Minecraft.getInstance().setScreen(new FieldManualScreen());}
     private static Component tr(String key){return Component.translatable("manual.astral_industries."+key);}
     private static Component text(Page p,String field){return tr("page."+p.id()+"."+field);}
-    private static ItemStack item(String id){return new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(id)));}
-    private List<Recipe> currentRecipes(){return selectedReference!=null?FieldManualRecipes.forItem(selectedReference):visible.isEmpty()?List.of():FieldManualRecipes.forPage(visible.get(index));}
+    private ItemStack item(String id){return items.computeIfAbsent(id, key -> new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(key))));}
+    private List<Recipe> currentRecipes(){return selectedReference!=null?itemRecipes.computeIfAbsent(selectedReference,FieldManualRecipes::forItem):visible.isEmpty()?List.of():pageRecipes.computeIfAbsent(visible.get(index),FieldManualRecipes::forPage);}
+    private List<FormattedCharSequence> wrapped(Component component, int width){
+        var language = net.minecraft.locale.Language.getInstance();
+        if (language != cachedLanguage) { wrapped.clear(); cachedLanguage = language; }
+        return wrapped.computeIfAbsent(new WrapKey(component,width),k->font.split(k.component(),k.width()));
+    }
     private final class ManualButton extends Button {
         private final java.util.function.BooleanSupplier chosen;
         private final int section;
@@ -55,6 +70,7 @@ public final class FieldManualScreen extends Screen {
     private String shorten(String label,int width){return font.width(label)<=width?label:font.plainSubstrByWidth(label,Math.max(1,width-7))+"…";}
     private Button button(Component c,int xx,int yy,int ww,int hh,Button.OnPress f,java.util.function.BooleanSupplier chosen){return addRenderableWidget(new ManualButton(xx,yy,ww,hh,c,f,chosen,-1));}
     @Override protected void init(){
+        wrapped.clear();
         w=Math.min(500,width-12);h=Math.min(294,height-12);x=(width-w)/2;y=(height-h)/2;compact=h<220||w<360;
         int header=compact?27:38;top=y+header+3;footerY=y+h-23;
         side=Math.min(151,Math.max(92,w*31/100));article=x+side+17;articleW=w-side-29;
@@ -103,7 +119,7 @@ public final class FieldManualScreen extends Screen {
     private int bodyRows(){return Math.max(1,(refsY-bodyTop-6)/lineStep());}
     @Override public boolean mouseScrolled(double mx,double my,double sx,double sy){
         if(!recipeMode&&!visible.isEmpty()&&mx>=article&&mx<article+articleW&&my>=bodyTop&&my<refsY){
-            int lines=font.split(text(visible.get(index),"body"),articleW-12).size();
+            int lines=wrapped(text(visible.get(index),"body"),articleW-12).size();
             scroll=Math.clamp(scroll+(sy<0?2:-2),0,Math.max(0,lines-bodyRows()));return true;
         }
         return super.mouseScrolled(mx,my,sx,sy);
@@ -143,7 +159,7 @@ public final class FieldManualScreen extends Screen {
         super.extractRenderState(g,mx,my,pt);
     }
     private void renderArticle(GuiGraphicsExtractor g,Page p,int mx,int my){
-        var lines=font.split(text(p,"body"),articleW-12);int max=Math.max(0,lines.size()-bodyRows());scroll=Math.clamp(scroll,0,max);
+        var lines=wrapped(text(p,"body"),articleW-12);int max=Math.max(0,lines.size()-bodyRows());scroll=Math.clamp(scroll,0,max);
         for(int j=0;j<bodyRows()&&scroll+j<lines.size();j++)g.text(font,lines.get(scroll+j),article+4,bodyTop+j*lineStep(),WHITE,false);
         if(max>0){int track=bodyRows()*lineStep(),bar=Math.max(10,track*bodyRows()/lines.size());box(g,article+articleW-3,bodyTop,2,track,RULE);box(g,article+articleW-3,bodyTop+(track-bar)*scroll/max,2,bar,CYAN);}
         // Dedicated reference card with actual inventory models and full names on hover.
@@ -158,7 +174,7 @@ public final class FieldManualScreen extends Screen {
             if(mx>=px&&mx<px+size&&my>=yy&&my<yy+size)g.setTooltipForNextFrame(font,stack,mx,my);
         }
         int tipY=footerY-(compact?10:15);
-        if(!compact){var tip=font.split(tr("recipe_note"),articleW-10);for(int j=0;j<Math.min(tip.size(),1);j++)g.text(font,tip.get(j),article+5,tipY,AMBER,false);}
+        if(!compact){var tip=wrapped(tr("recipe_note"),articleW-10);for(int j=0;j<Math.min(tip.size(),1);j++)g.text(font,tip.get(j),article+5,tipY,AMBER,false);}
         if(mx>=article&&mx<article+articleW&&my>=footerY-12&&my<footerY)g.setTooltipForNextFrame(font,tr("recipe_note"),mx,my);
     }
     private void renderRecipe(GuiGraphicsExtractor g,int mx,int my){
@@ -167,7 +183,7 @@ public final class FieldManualScreen extends Screen {
             if(selectedReference!=null){
                 var stack=item(selectedReference);g.fakeItem(stack,article+6,bodyTop+2);
                 g.text(font,shorten(stack.getHoverName().getString(),articleW-30),article+26,bodyTop+6,WHITE,false);
-                var lines=font.split(tr("no_recipe"),articleW-12);
+                var lines=wrapped(tr("no_recipe"),articleW-12);
                 for(int j=0;j<lines.size()&&bodyTop+26+j*lineStep()<footerY-8;j++)g.text(font,lines.get(j),article+5,bodyTop+26+j*lineStep(),MUTED,false);
             }
             return;
@@ -182,9 +198,9 @@ public final class FieldManualScreen extends Screen {
         int outX=startX+gridW+12,outY=startY+Math.max(0,(gridH-size)/2);
         g.text(font,Component.literal("→"),outX-10,outY+size/2-4,CYAN,false);
         itemBox(g,r.output(),outX,outY,size,mx,my,r.count());
-        var nameLines=font.split(item(r.output()).getHoverName(),Math.max(12,article+articleW-outX-size-4));
+        var nameLines=wrapped(item(r.output()).getHoverName(),Math.max(12,article+articleW-outX-size-4));
         for(int j=0;j<Math.min(nameLines.size(),4);j++)g.text(font,nameLines.get(j),outX+size+4,outY+j*10,WHITE,false);
-        int textY=Math.min(footerY-21,startY+gridH+8);var labels=font.split(tr("baseline"),articleW-8);
+        int textY=Math.min(footerY-21,startY+gridH+8);var labels=wrapped(tr("baseline"),articleW-8);
         for(int j=0;j<Math.min(labels.size(),2);j++)g.text(font,labels.get(j),article+5,textY+j*10,MUTED,false);
     }
     private void itemBox(GuiGraphicsExtractor g,String id,int xx,int yy,int size,int mx,int my,int count){

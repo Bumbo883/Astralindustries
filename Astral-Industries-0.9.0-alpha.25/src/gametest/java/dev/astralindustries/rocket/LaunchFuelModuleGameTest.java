@@ -4,6 +4,7 @@ import dev.astralindustries.AstralIndustries;
 import dev.astralindustries.industrial.OilFluids;
 import dev.astralindustries.industrial.PropellantFluids;
 import dev.astralindustries.registry.AstralContent;
+import dev.astralindustries.registry.AstralSounds;
 import dev.astralindustries.registry.Machines;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
@@ -24,6 +25,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.event.PlayLevelSoundEvent;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
@@ -35,6 +38,19 @@ public final class LaunchFuelModuleGameTest {
         event.register(Registries.TEST_FUNCTION, registry -> registry.register(
                 Identifier.fromNamespaceAndPath(AstralIndustries.MOD_ID, "launch_fuel_module"),
                 (Consumer<GameTestHelper>) LaunchFuelModuleGameTest::exercise));
+    }
+
+    private record SoundProbe(Level level, BlockPos pos, java.util.concurrent.atomic.AtomicInteger count) {}
+    private static SoundProbe refuelProbe;
+
+    @SubscribeEvent
+    public static void recordRefuelSound(PlayLevelSoundEvent.AtPosition event) {
+        SoundProbe probe = refuelProbe;
+        if (probe != null && event.getLevel() == probe.level()
+                && event.getPosition().equals(Vec3.atCenterOf(probe.pos()))
+                && event.getSound() != null && event.getSound().value() == AstralSounds.REFUEL.get()) {
+            probe.count().incrementAndGet();
+        }
     }
 
     private static void exercise(GameTestHelper helper) {
@@ -69,14 +85,51 @@ public final class LaunchFuelModuleGameTest {
             helper.assertValueEqual(receiver.insert(fuel, 115, transfer), 115, "Commit fuel through the fluid capability");
             transfer.commit();
         }
-        var standard = new ItemStack(AstralContent.ROCKET_FUEL.get(), 10);
-        var cold = new ItemStack(AstralContent.CRYOGENIC_FUEL.get(), 10);
+        var hand = InteractionHand.MAIN_HAND;
         var hit = new BlockHitResult(Vec3.atCenterOf(absolute), Direction.UP, absolute, false);
-        helper.assertTrue(block.useItemOn(standard, state, level, absolute, player, InteractionHand.MAIN_HAND, hit).consumesAction(),
-                "Standard fuel must load from canisters");
-        helper.assertTrue(block.useItemOn(cold, state, level, absolute, player, InteractionHand.MAIN_HAND, hit).consumesAction(),
-                "Cryogenic fuel must load from canisters");
-        helper.assertTrue(standard.isEmpty() && cold.isEmpty(), "Loaded canisters must be consumed once");
+        var front = new BlockHitResult(Vec3.atCenterOf(absolute), facing, absolute, false);
+        var rocketBucket = dev.astralindustries.industrial.FluidNetwork.ROCKET_BUCKET.get();
+        var coldBucket = dev.astralindustries.industrial.FluidNetwork.CRYOGENIC_BUCKET.get();
+        var cueCount = new java.util.concurrent.atomic.AtomicInteger();
+        refuelProbe = new SoundProbe(level, absolute, cueCount);
+        try {
+            player.setItemInHand(hand, new ItemStack(rocketBucket));
+            helper.assertValueEqual(block.useItemOn(player.getItemInHand(hand), state, level, absolute, player, hand, front),
+                    net.minecraft.world.InteractionResult.FAIL, "Deck-facing side rejects buckets");
+            helper.assertTrue(player.getItemInHand(hand).is(rocketBucket), "Rejected bucket retained");
+            helper.assertValueEqual(reservoir.reserveMb(false), 115, "Rejected bucket adds no fluid");
+            helper.assertValueEqual(cueCount.get(), 0, "Rejected bucket must stay silent");
+            helper.assertTrue(block.useItemOn(player.getItemInHand(hand), state, level, absolute, player, hand, hit).consumesAction(),
+                    "Rocket fuel bucket transfers");
+            helper.assertTrue(player.getItemInHand(hand).is(net.minecraft.world.item.Items.BUCKET), "Empty bucket returned");
+            helper.assertValueEqual(reservoir.reserveMb(false), 1115, "Exactly 1000 mB transferred");
+            helper.assertValueEqual(cueCount.get(), 1, "Successful bucket transfer emits refueling cue");
+            helper.assertValueEqual(block.useItemOn(player.getItemInHand(hand), state, level, absolute, player, hand, hit),
+                    net.minecraft.world.InteractionResult.FAIL, "Empty bucket cannot extract reserve");
+            helper.assertValueEqual(reservoir.reserveMb(false), 1115, "No fuel extracted");
+            player.setItemInHand(hand, new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+            helper.assertValueEqual(block.useItemOn(player.getItemInHand(hand), state, level, absolute, player, hand, hit),
+                    net.minecraft.world.InteractionResult.FAIL, "Wrong fluid rejected");
+            helper.assertTrue(player.getItemInHand(hand).is(net.minecraft.world.item.Items.WATER_BUCKET), "Wrong fluid retained");
+            for (int i = 0; i < 2; i++) {
+                player.setItemInHand(hand, new ItemStack(coldBucket));
+                helper.assertTrue(block.useItemOn(player.getItemInHand(hand), state, level, absolute, player, hand, hit).consumesAction(),
+                        "Cryogenic bucket transfers");
+                helper.assertTrue(player.getItemInHand(hand).is(net.minecraft.world.item.Items.BUCKET), "Cryogenic bucket emptied");
+            }
+            helper.assertValueEqual(reservoir.reserveMb(true), 2000, "Exact cryogenic reserve");
+            // Preserve the total reserves of the original flight/refueling test.
+            var standard = new ItemStack(AstralContent.ROCKET_FUEL.get(), 6);
+            var cold = new ItemStack(AstralContent.CRYOGENIC_FUEL.get(), 9);
+            helper.assertTrue(block.useItemOn(standard, state, level, absolute, player, InteractionHand.MAIN_HAND, hit).consumesAction(),
+                    "Standard fuel must load from canisters");
+            helper.assertTrue(block.useItemOn(cold, state, level, absolute, player, InteractionHand.MAIN_HAND, hit).consumesAction(),
+                    "Cryogenic fuel must load from canisters");
+            helper.assertValueEqual(cueCount.get(), 1, "Bucket and capsule actions share refueling cue cooldown");
+            helper.assertTrue(standard.isEmpty() && cold.isEmpty(), "Loaded canisters must be consumed once");
+        } finally {
+            refuelProbe = null;
+        }
         var fresh = new ItemStack(AstralContent.ROCKET_TIER_5.get());
         RocketItem.setDestination(fresh, RocketLaunchPadBlock.chartRoute(FlightSite.TRITON));
         player.setItemInHand(InteractionHand.MAIN_HAND, fresh);

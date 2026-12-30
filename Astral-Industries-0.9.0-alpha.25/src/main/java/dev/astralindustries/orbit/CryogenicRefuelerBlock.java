@@ -7,6 +7,7 @@ import dev.astralindustries.rocket.RocketLaunchPadBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -55,6 +56,7 @@ public final class CryogenicRefuelerBlock extends Block {
             RocketItem.setCryogenicFuel(rocket, current + UNITS_PER_CANISTER);
             canister.consume(1, player);
             player.getInventory().setChanged();
+            if (level instanceof ServerLevel server) dev.astralindustries.registry.AstralSounds.refuel(server, pos);
             current = RocketItem.cryogenicFuel(rocket);
         }
         FlightSite target = FlightSite.fromChart(canister);

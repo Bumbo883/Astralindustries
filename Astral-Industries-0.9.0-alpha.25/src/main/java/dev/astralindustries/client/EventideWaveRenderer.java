@@ -48,7 +48,12 @@ public final class EventideWaveRenderer {
         RenderSetup.builder(RenderPipelines.ENTITY_TRANSLUCENT_EMISSIVE)
             .withTexture("Sampler0",WATER_TEXTURE,()->RenderSystem.getSamplerCache().getRepeat(FilterMode.LINEAR))
             .useOverlay().sortOnUpload().createRenderSetup());
-    private record Point(float x,float y,float z,float u,float v,float nx,float ny,float nz,int tint,int a){}
+    // Scratch vertices are private to a submitted geometry callback and are
+    // recycled only after their values have been written into the VertexConsumer.
+    private static final class Point {
+        float x,y,z,u,v,nx,ny,nz;
+        int tint,a;
+    }
     @SubscribeEvent public static void render(SubmitCustomGeometryEvent e){
         var mc=Minecraft.getInstance();if(mc.level==null||FlightSite.at(mc.level)!=FlightSite.EVENTIDE)return;
         var state=e.getLevelRenderState().cameraRenderState;
@@ -72,15 +77,16 @@ public final class EventideWaveRenderer {
         double span=Math.min(420,Math.max(140,crestDistance*1.3+70));
         int start=(int)Math.floor((camera.z-span)/step),end=(int)Math.ceil((camera.z+span)/step);
         int subdiv=crestDistance>210?1:2,rows=(X.length-1)*subdiv+1;
-        Point[][] grid=new Point[end-start+1][rows];
-        for(int z=start;z<=end;z++)for(int k=0;k<rows;k++){
-            double worldZ=z*step;
-            double edge=1-smooth(span*.82,span,Math.abs(worldZ-camera.z));
-            grid[z-start][k]=point(camera,tick,id,k/(double)subdiv,worldZ,fade*edge,crestDistance);
-        }
         e.getSubmitNodeCollector().submitCustomGeometry(e.getPoseStack(),WATER,(p,v)->{
-            for(int z=0;z<grid.length-1;z++)for(int k=0;k<rows-1;k++){
-                put(v,p,grid[z][k]);put(v,p,grid[z+1][k]);put(v,p,grid[z+1][k+1]);put(v,p,grid[z][k+1]);
+            Point[] current=new Point[rows],next=new Point[rows];
+            for(int k=0;k<rows;k++){current[k]=new Point();next[k]=new Point();}
+            fillRow(current,camera,tick,id,start*step,span,fade,subdiv);
+            for(int z=start;z<end;z++){
+                fillRow(next,camera,tick,id,(z+1)*step,span,fade,subdiv);
+                for(int k=0;k<rows-1;k++){
+                    put(v,p,current[k]);put(v,p,next[k]);put(v,p,next[k+1]);put(v,p,current[k+1]);
+                }
+                Point[] swap=current;current=next;next=swap;
             }
         });
         e.getSubmitNodeCollector().submitCustomGeometry(e.getPoseStack(),RenderTypes.debugQuads(),(p,v)->{
@@ -91,7 +97,11 @@ public final class EventideWaveRenderer {
             }
         });
     }
-    private static Point point(Vec3 camera,double tick,long id,double q,double z,double fade,double distance){
+    private static void fillRow(Point[] row,Vec3 camera,double tick,long id,double worldZ,double span,double fade,int subdiv){
+        double edge=1-smooth(span*.82,span,Math.abs(worldZ-camera.z));
+        for(int k=0;k<row.length;k++)point(row[k],camera,tick,id,k/(double)subdiv,worldZ,fade*edge);
+    }
+    private static void point(Point out,Vec3 camera,double tick,long id,double q,double z,double fade){
         int k=Math.min(X.length-2,(int)q);double local=q-k;
         double t=lerp(Y[k],Y[k+1],local);
         double x0=lerp(X[k],X[k+1],local);
@@ -107,9 +117,9 @@ public final class EventideWaveRenderer {
         double dx=X[k+1]-X[k],dy=(Y[k+1]-Y[k])*EventideWave.height(z,id);
         double norm=Math.max(.01,Math.hypot(dx,dy));
         // UVs are attached to the world-wave mesh; the texture has real repeating, filtered sampling.
-        return new Point((float)(x-camera.x),(float)(y-camera.y),(float)(z-camera.z),
-            (float)(z/48.0+tick*.00065),(float)(q/(X.length-1)),
-            (float)(dy/norm),(float)(-dx/norm),0,tint,alpha);
+        out.x=(float)(x-camera.x);out.y=(float)(y-camera.y);out.z=(float)(z-camera.z);
+        out.u=(float)(z/48.0+tick*.00065);out.v=(float)(q/(X.length-1));
+        out.nx=(float)(dy/norm);out.ny=(float)(-dx/norm);out.nz=0;out.tint=tint;out.a=alpha;
     }
     // Solve the same actual cross-section used by the mesh, including its curled overhang.
     private static double immersion(Minecraft mc,Vec3 camera,double tick){

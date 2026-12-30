@@ -1678,5 +1678,10 @@
   "subtitles.astral_industries.rocket_ignition": "Sequência de ignição do foguete",
   "subtitles.astral_industries.rocket_ascent": "Propulsão do foguete",
   "subtitles.astral_industries.rocket_descent": "Retropropulsão do foguete",
-  "subtitles.astral_industries.rocket_touchdown": "Pouso do foguete"
+  "subtitles.astral_industries.rocket_touchdown": "Pouso do foguete",
+  "tooltip.astral_industries.battery_energy": "Energia armazenada: %s FE",
+  "tooltip.astral_industries.tank_item_empty": "Tanque vazio (capacidade: %s mB)",
+  "tooltip.astral_industries.tank_item_contents": "%s: %s / %s mB",
+  "jei.astral_industries.fluid_process": "%s (Fluidos)",
+  "jei.astral_industries.titan_only": "Somente em Titã"
 }

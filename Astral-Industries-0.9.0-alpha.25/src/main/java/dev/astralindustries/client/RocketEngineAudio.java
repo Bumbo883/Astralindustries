@@ -20,6 +20,8 @@ import java.util.*;
 public final class RocketEngineAudio {
     private static ClientLevel world;
     private static final java.util.Map<UUID, Engine> active = new HashMap<>();
+    private static final int EXTERNAL_RANGE = 24;
+    private static final int EXTERNAL_RANGE_SQUARED = EXTERNAL_RANGE * EXTERNAL_RANGE;
     private static int ticks;
     private RocketEngineAudio() {}
 
@@ -51,7 +53,9 @@ public final class RocketEngineAudio {
         if (pilot != null) ensure(mc, pilot, true);
         if (ticks % 5 != 0) return;
         List<BoardableRocketEntity> nearby = new ArrayList<>(world.getEntitiesOfClass(BoardableRocketEntity.class,
-                mc.player.getBoundingBox().inflate(24), r -> r != pilot && r.audioPhase() != BoardableRocketEntity.AUDIO_OFF));
+                mc.player.getBoundingBox().inflate(EXTERNAL_RANGE), r -> r != pilot
+                        && r.audioPhase() != BoardableRocketEntity.AUDIO_OFF
+                        && mc.player.distanceToSqr(r) <= EXTERNAL_RANGE_SQUARED));
         nearby.sort(Comparator.comparingDouble(r -> mc.player.distanceToSqr(r)));
         int count = 0;
         for (BoardableRocketEntity rocket : nearby) {
@@ -97,7 +101,7 @@ public final class RocketEngineAudio {
         void fadeOut() { fading = true; }
         boolean wanted(Minecraft mc, BoardableRocketEntity pilot) {
             return !rocket.isRemoved() && rocket.level() == mc.level && rocket.audioPhase() == phase
-                    && (cockpit ? pilot == rocket : pilot != rocket && mc.player.distanceToSqr(rocket) <= 24 * 24);
+                    && (cockpit ? pilot == rocket : pilot != rocket && mc.player.distanceToSqr(rocket) <= EXTERNAL_RANGE_SQUARED);
         }
         private void locate() {
             x = cockpit ? 0 : rocket.getX();

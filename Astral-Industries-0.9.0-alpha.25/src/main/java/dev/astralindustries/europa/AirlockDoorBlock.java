@@ -40,7 +40,8 @@ public final class AirlockDoorBlock extends Block {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        BlockPos base = level.getBlockState(pos.below()).getBlock() instanceof AirlockDoorBlock ? pos.below() : pos;
+        // Pair only matching door roles; unrelated adjacent walkway/dry-room doors must not toggle together.
+        BlockPos base = level.getBlockState(pos.below()).is(state.getBlock()) ? pos.below() : pos;
         BlockState baseState = level.getBlockState(base);
         boolean opening = !baseState.getValue(OPEN);
         if (opening) {
@@ -57,7 +58,7 @@ public final class AirlockDoorBlock extends Block {
         for (int dy = 0; dy <= 1; dy++) {
             BlockPos p = base.above(dy);
             BlockState s = level.getBlockState(p);
-            if (s.getBlock() instanceof AirlockDoorBlock) level.setBlock(p, s.setValue(OPEN, opening).setValue(UPPER, dy == 1), 3);
+            if (s.is(baseState.getBlock())) level.setBlock(p, s.setValue(OPEN, opening).setValue(UPPER, dy == 1), 3);
         }
         return InteractionResult.SUCCESS;
     }

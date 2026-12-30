@@ -15,8 +15,15 @@ public final class FluidTankBlock extends Block implements EntityBlock {
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty LEVEL=net.minecraft.world.level.block.state.properties.IntegerProperty.create("fill_level",0,8);
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty FLUID=net.minecraft.world.level.block.state.properties.IntegerProperty.create("fluid_type",0,6);
     @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block,BlockState> b){b.add(LEVEL,FLUID);}
-    @Override public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level,BlockState state,net.minecraft.world.level.block.entity.BlockEntityType<T> type){
-      return level.isClientSide()?null:(w,pos,st,be)->{if(be instanceof FluidTankEntity tank) tank.refreshVisual();};
+    @Override
+    protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof FluidTankEntity tank) tank.refreshVisual();
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state,level,pos,oldState,movedByPiston);
+        if(!level.isClientSide() && oldState.getBlock()!=this) level.scheduleTick(pos,this,1);
     }
     public FluidTankBlock(Properties properties) {
         super(properties); registerDefaultState(defaultBlockState().setValue(LEVEL,0).setValue(FLUID,0));

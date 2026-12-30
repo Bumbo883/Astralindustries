@@ -30,7 +30,14 @@ public final class ArisResourceEntity extends BlockEntity{
  public boolean togglePorts(ServerPlayer p){if(!access(p))return false;ports=!ports;setChanged();if(level!=null){level.invalidateCapabilities(worldPosition);level.updateNeighborsAt(worldPosition,getBlockState().getBlock());}return true;}
  private boolean inputFace(net.minecraft.core.Direction side){return side==net.minecraft.core.Direction.UP||side==getBlockState().getValue(ArisResourceBlock.FACING).getOpposite();}
  private boolean outputFace(net.minecraft.core.Direction side){return side!=null&&side!=net.minecraft.core.Direction.UP&&side!=getBlockState().getValue(ArisResourceBlock.FACING)&&side!=getBlockState().getValue(ArisResourceBlock.FACING).getOpposite();}
- public net.neoforged.neoforge.transfer.ResourceHandler<net.neoforged.neoforge.transfer.item.ItemResource> port(net.minecraft.core.Direction side){return ports&&!isRemoved()&&side!=null&&(inputFace(side)||outputFace(side))?new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(portInventory(side),side):null;}
+ // Wrappers remain valid only while their original side role is enabled; existing
+ // inventory guards also protect wrappers retained by an external capability cache.
+ private final java.util.EnumMap<net.minecraft.core.Direction,net.neoforged.neoforge.transfer.ResourceHandler<net.neoforged.neoforge.transfer.item.ItemResource>> inputPorts=new java.util.EnumMap<>(net.minecraft.core.Direction.class),outputPorts=new java.util.EnumMap<>(net.minecraft.core.Direction.class);
+ public net.neoforged.neoforge.transfer.ResourceHandler<net.neoforged.neoforge.transfer.item.ItemResource> port(net.minecraft.core.Direction side){
+  if(!ports||isRemoved()||side==null)return null;
+  var handlers=inputFace(side)?inputPorts:outputFace(side)?outputPorts:null;
+  return handlers==null?null:handlers.computeIfAbsent(side,d->new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(portInventory(d),d));
+ }
  private net.minecraft.world.WorldlyContainer portInventory(net.minecraft.core.Direction boundSide){final boolean inputPort=inputFace(boundSide);return new net.minecraft.world.WorldlyContainer(){
   private final int[] input={0,1,2,3,4,5,6,7,8},out={9,10,11,12,13,14,15,16,17},none={};
   private boolean available(){return ports&&!ArisResourceEntity.this.isRemoved()&&level!=null&&(inputPort?inputFace(boundSide):outputFace(boundSide));}

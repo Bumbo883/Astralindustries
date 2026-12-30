@@ -192,6 +192,34 @@ public final class RocketLaunchGameTest {
             entity.discard();
             setDeck(helper, pad, width, Blocks.AIR);
         }
+        // Tier VI currently requires only its central pad,
+        // but the adjacent columns must still be unobstructed through the launch height.
+        var interstellar = new ItemStack(AstralContent.INTERSTELLAR_ROCKET.get());
+        helper.assertValueEqual(RocketItem.profile(interstellar), RocketProfile.TIER_6, "Interstellar rocket profile");
+        helper.assertValueEqual(RocketLaunchPadBlock.deckSize(RocketProfile.TIER_6), 1, "Tier VI uses a single central pad");
+        RocketItem.setCryogenicFuel(interstellar, 80);
+        player.setItemInHand(InteractionHand.MAIN_HAND, interstellar);
+        helper.assertFalse(RocketLaunchPadBlock.hasLaunchDeck(helper.getLevel(), absolute, RocketProfile.TIER_6),
+                "Tier VI must still require a launch pad");
+        helper.setBlock(pad, Machines.ROCKET_LAUNCH_PAD.get());
+        helper.assertTrue(RocketLaunchPadBlock.hasLaunchDeck(helper.getLevel(), absolute, RocketProfile.TIER_6),
+                "Tier VI must accept its exact single-block deck");
+        BlockPos adjacentObstruction = pad.offset(1, 12, 1);
+        helper.setBlock(adjacentObstruction, Blocks.STONE);
+        helper.assertFalse(usePad(helper, pad, player).consumesAction(), "Even Tier VI must reject an obstructed adjacent flight column");
+        helper.assertValueEqual(player.getMainHandItem().getCount(), 1, "Rejection must preserve the rocket");
+        helper.assertValueEqual(RocketItem.cryogenicFuel(player.getMainHandItem()), 80, "Rejection must preserve cryogenic fuel");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(BoardableRocketEntity.class, new AABB(absolute)).isEmpty(),
+                "Rejection must not create a rocket");
+        helper.setBlock(adjacentObstruction, Blocks.AIR);
+        helper.assertTrue(usePad(helper, pad, player).consumesAction(), "Clear 1x1 deck must accept Tier VI");
+        helper.assertTrue(player.getMainHandItem().isEmpty(), "Tier VI deployment must consume exactly one rocket");
+        var interstellarVehicles = helper.getLevel().getEntitiesOfClass(BoardableRocketEntity.class, new AABB(absolute));
+        helper.assertValueEqual(interstellarVehicles.size(), 1, "Tier VI deployment must create one vehicle");
+        var interstellarVehicle = interstellarVehicles.getFirst();
+        helper.assertTrue(interstellarVehicle.getItem().is(AstralContent.INTERSTELLAR_ROCKET.get()), "Correct Tier VI vehicle");
+        helper.assertValueEqual(RocketItem.cryogenicFuel(interstellarVehicle.getItem()), 80, "Deployment preserves cryogenic fuel");
+        interstellarVehicle.discard();
         helper.succeed();
     }
 

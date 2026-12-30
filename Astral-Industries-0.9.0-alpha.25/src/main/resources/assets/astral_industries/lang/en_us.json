@@ -1678,5 +1678,10 @@
   "subtitles.astral_industries.rocket_ignition": "Rocket ignition sequence",
   "subtitles.astral_industries.rocket_ascent": "Rocket engine thrust",
   "subtitles.astral_industries.rocket_descent": "Rocket braking thrust",
-  "subtitles.astral_industries.rocket_touchdown": "Rocket touchdown"
+  "subtitles.astral_industries.rocket_touchdown": "Rocket touchdown",
+  "tooltip.astral_industries.battery_energy": "Stored energy: %s FE",
+  "tooltip.astral_industries.tank_item_empty": "Empty tank (%s mB capacity)",
+  "tooltip.astral_industries.tank_item_contents": "%s: %s / %s mB",
+  "jei.astral_industries.fluid_process": "%s (Fluids)",
+  "jei.astral_industries.titan_only": "Titan only"
 }
